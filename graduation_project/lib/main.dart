@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:graduation_project/features/auth/representation/ui/screens/login.dart';
 
 void main() {
   runApp(const MARNApp());
@@ -8,12 +9,6 @@ class MARNApp extends StatelessWidget {
   const MARNApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: Scaffold(),
-    );
+    return MaterialApp(title: 'MARN', home: Login());
   }
 }

@@ -1,9 +1,11 @@
-// import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
-// abstract class AppColor {
-//   static const Color kPrimaryColor = Color(0xFF1B5E37);
-//   static const Color lightPrimaryColor = Color(0xFF2D9F5D);
-//   static const Color secondColor = Color(0xFFF4A91F);
-
-//   static const Color lightsecondColor = Color(0xFFF8C76D);
-// }
+abstract class AppColors {
+  static const Color kPrimaryColor = Color(0xFF3D3128);
+  static const Color kSecondaryColor = Color(0xFF8B7355);
+  static const Color kAccentColor = Color(0xFFAD8B73);
+  static const Color kAccentOverlay33 = Color(0x33AD8B73);
+  static const Color kAccentOverlay19 = Color(0x19AD8B73);
+  static const Color kLightBrownColor = Color(0xFFE3CAA5);
+  static const Color kWhiteColor = Colors.white;
+}
