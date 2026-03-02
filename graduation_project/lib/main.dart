@@ -9,6 +9,8 @@ class MARNApp extends StatelessWidget {
   const MARNApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'MARN', home: Login());
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'MARN', home: Login());
   }
 }

@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 
 Widget buildAppBar(context) {
-  return Container(
-    width: 401.99,
-    height: 47.97,
-    padding: const EdgeInsets.only(right: 0.03),
+  return SizedBox(
+    width: double.infinity,
+    height: 50,
     child: Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
-      spacing: 11.99,
+      spacing: 8,
       children: [
         Container(
-          width: 47.97,
-          height: 47.97,
+          width: 50,
+          height: 50,
           decoration: ShapeDecoration(
             gradient: LinearGradient(
               begin: Alignment(0.50, 0.00),
@@ -69,8 +68,8 @@ Widget buildAppBar(context) {
           ),
         ),
         SizedBox(
-          width: 99.29,
-          height: 47.97,
+          width: 100,
+          height: 50,
           child: Stack(
             children: [
               Positioned(
