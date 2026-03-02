@@ -1,6 +1,6 @@
+import 'package:MARN/core/widgets/build_appbar.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/welcome_back.dart';
 import 'package:flutter/material.dart';
-import 'package:graduation_project/core/widgets/build_appbar.dart';
-import 'package:graduation_project/features/auth/representation/ui/widgets/welcome_back.dart';
 
 class Login extends StatelessWidget {
   const Login({super.key});
@@ -8,6 +8,7 @@ class Login extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,

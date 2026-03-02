@@ -1,16 +1,31 @@
+import 'package:MARN/core/uitels/app_color.dart';
 import 'package:flutter/material.dart';
-import 'package:graduation_project/features/auth/representation/ui/screens/login.dart';
+import 'package:MARN/features/auth/representation/ui/screens/splash_screen.dart';
 
 void main() {
-  runApp(const MARNApp());
+  runApp(const MyApp());
 }
 
-class MARNApp extends StatelessWidget {
-  const MARNApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'MARN',
       debugShowCheckedModeBanner: false,
-      title: 'MARN', home: Login());
+      builder: (context, child) {
+        return Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [AppColors.kLightBrownColor, AppColors.kAccentColor],
+            ),
+          ),
+          child: child,
+        );
+      },
+      home: const SplashScreen(),
+    );
   }
 }
