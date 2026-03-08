@@ -1,3 +1,7 @@
+import 'package:MARN/core/widgets/build_appbar.dart';
+import 'package:MARN/core/widgets/build_footer.dart';
+import 'package:MARN/core/widgets/build_header.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sign_up_form.dart';
 import 'package:flutter/material.dart';
 
 class SignUpScreen extends StatelessWidget {
@@ -5,6 +9,25 @@ class SignUpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              buildAppBar(context),
+              const BuildHeader(
+                title: 'Join MARN',
+                subtitle: 'Start managing your properties today',
+              ),
+              SignUpForm(),
+              const BuildFooter(),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/uitels/app_color.dart';
+import 'package:MARN/core/utilities/app_color.dart';
 
 class AppTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -8,6 +8,7 @@ class AppTextField extends StatelessWidget {
   final Widget? suffixIcon;
   final bool obscureText;
   final String? Function(String?)? validator;
+  final void Function(String)? onChanged;
 
   const AppTextField({
     super.key,
@@ -17,6 +18,7 @@ class AppTextField extends StatelessWidget {
     this.suffixIcon,
     this.validator,
     this.obscureText = false,
+    this.onChanged,
   });
 
   @override
@@ -42,6 +44,7 @@ class AppTextField extends StatelessWidget {
       ),
 
       validator: validator,
+      onChanged: onChanged,
     );
   }
 }

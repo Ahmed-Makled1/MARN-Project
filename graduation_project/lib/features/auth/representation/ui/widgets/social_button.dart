@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/uitels/app_color.dart';
+import 'package:MARN/core/utilities/app_color.dart';
 
 class SocialButton extends StatelessWidget {
   final IconData icon;

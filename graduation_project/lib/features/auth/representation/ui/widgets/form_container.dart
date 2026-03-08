@@ -1,4 +1,4 @@
-import 'package:MARN/core/uitels/app_color.dart';
+import 'package:MARN/core/utilities/app_color.dart';
 import 'package:flutter/material.dart';
 
 class FormContainer extends StatelessWidget {

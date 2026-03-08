@@ -1,4 +1,4 @@
-import 'package:MARN/core/uitels/app_color.dart';
+import 'package:MARN/core/utilities/app_color.dart';
 import 'package:MARN/features/auth/representation/ui/screens/forgot_password.dart';
 import 'package:MARN/features/auth/representation/ui/screens/signup.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/app_text_field.dart';
@@ -53,7 +53,9 @@ class _SignInFormState extends State<SignInForm> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const SignUpScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => const SignUpScreen(),
+                      ),
                     );
                   },
                   child: const Text(
@@ -83,10 +85,11 @@ class _SignInFormState extends State<SignInForm> {
                   return "Email is required";
                 }
 
-                if (!value.contains("@")) {
-                  return "Enter valid email";
+                if (!RegExp(
+                  r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
+                ).hasMatch(value)) {
+                  return "Enter a valid email";
                 }
-
                 return null;
               },
             ),
@@ -106,7 +109,9 @@ class _SignInFormState extends State<SignInForm> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => const ForgotPasswordScreen(),
+                      ),
                     );
                   },
                   child: const Text(
