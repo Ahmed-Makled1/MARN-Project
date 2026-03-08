@@ -4,6 +4,7 @@ import 'package:MARN/core/utilities/app_color.dart';
 class AppTextField extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
+  final Widget? helper;
   final IconData prefixIcon;
   final Widget? suffixIcon;
   final bool obscureText;
@@ -15,6 +16,7 @@ class AppTextField extends StatelessWidget {
     required this.controller,
     required this.hintText,
     required this.prefixIcon,
+    this.helper,
     this.suffixIcon,
     this.validator,
     this.obscureText = false,
@@ -29,7 +31,7 @@ class AppTextField extends StatelessWidget {
 
       decoration: InputDecoration(
         hintText: hintText,
-
+        helper: helper,
         prefixIcon: Icon(prefixIcon, color: AppColors.kSecondaryColor),
 
         suffixIcon: suffixIcon,

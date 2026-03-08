@@ -1,10 +1,11 @@
 import 'package:MARN/core/utilities/app_color.dart';
 import 'package:MARN/features/auth/representation/ui/screens/forgot_password.dart';
 import 'package:MARN/features/auth/representation/ui/screens/signup.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/all_social_button.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/app_text_field.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/custom_divider.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/form_container.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/primary_button.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/social_button.dart';
 import 'package:flutter/material.dart';
 
 class SignInForm extends StatefulWidget {
@@ -193,42 +194,12 @@ class _SignInFormState extends State<SignInForm> {
             const SizedBox(height: 25),
 
             /// DIVIDER
-            Row(
-              children: const [
-                Expanded(child: Divider()),
-
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10),
-                  child: Text(
-                    "Or continue with",
-                    style: TextStyle(color: AppColors.kSecondaryColor),
-                  ),
-                ),
-
-                Expanded(child: Divider()),
-              ],
-            ),
+            CustomDivider(),
 
             const SizedBox(height: 20),
 
             /// SOCIAL BUTTONS
-            Row(
-              children: [
-                SocialButton(
-                  icon: Icons.g_mobiledata,
-                  text: "Google",
-                  onPressed: () {},
-                ),
-
-                const SizedBox(width: 12),
-
-                SocialButton(
-                  icon: Icons.facebook,
-                  text: "Facebook",
-                  onPressed: () {},
-                ),
-              ],
-            ),
+            AllSocialButtons(),
           ],
         ),
       ),

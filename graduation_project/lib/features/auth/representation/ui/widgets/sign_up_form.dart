@@ -1,8 +1,10 @@
 import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/all_social_button.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/app_text_field.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/custom_divider.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/form_container.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/gender_option.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/primary_button.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/social_button.dart';
 import 'package:flutter/material.dart';
 
 class SignUpForm extends StatefulWidget {
@@ -24,6 +26,7 @@ class _SignUpFormState extends State<SignUpForm> {
   bool termsAndServices = false;
   bool obscurePassword = true;
   bool obscureConfirmPassword = true;
+  String selectedGender = "";
 
   @override
   Widget build(BuildContext context) {
@@ -147,6 +150,13 @@ class _SignUpFormState extends State<SignUpForm> {
             AppTextField(
               controller: passwordController,
               hintText: "Create a password",
+              helper: Text(
+                "Must be at least 8 characters with a mix of letters and numbers",
+                style: TextStyle(
+                  fontSize: 10,
+                  color: AppColors.kSecondaryColor,
+                ),
+              ),
               prefixIcon: Icons.lock_outline,
               obscureText: obscurePassword,
 
@@ -186,7 +196,7 @@ class _SignUpFormState extends State<SignUpForm> {
 
             AppTextField(
               controller: confirmPasswordController,
-              hintText: "Re-enter your password",
+              hintText: "Confirm your password",
               prefixIcon: Icons.lock_outline,
               obscureText: obscureConfirmPassword,
 
@@ -220,6 +230,62 @@ class _SignUpFormState extends State<SignUpForm> {
             ),
 
             const SizedBox(height: 15),
+
+            // Gender
+            const Text(
+              "Gender",
+              style: TextStyle(color: AppColors.kPrimaryColor),
+            ),
+            const SizedBox(height: 8),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                GenderOption(
+                  label: 'Male',
+                  icon: Icon(Icons.male),
+                  isSelected: selectedGender == 'Male',
+                  onTap: () {
+                    setState(() {
+                      selectedGender = 'Male';
+                    });
+                  },
+                ),
+                const SizedBox(width: 16),
+                GenderOption(
+                  label: 'Female',
+                  icon: Icon(Icons.female),
+                  isSelected: selectedGender == 'Female',
+                  onTap: () {
+                    setState(() {
+                      selectedGender = 'Female';
+                    });
+                  },
+                ),
+              ],
+            ),
+            selectedGender == ""
+                ? Row(
+                    children: const [
+                      Icon(
+                        Icons.info_outline,
+                        color: AppColors.kSecondaryColor,
+                        size: 18,
+                      ),
+                      SizedBox(width: 6),
+                      Text(
+                        "Please select the Gender.",
+                        style: TextStyle(
+                          color: AppColors.kSecondaryColor,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  )
+                : const SizedBox(),
+
+            const SizedBox(height: 20),
 
             /// Terms and services
             Row(
@@ -299,12 +365,15 @@ class _SignUpFormState extends State<SignUpForm> {
             PrimaryButton(
               text: "Sign Up",
               onPressed: () {
-                if (_formKey.currentState!.validate() && termsAndServices) {
+                if (_formKey.currentState!.validate() &&
+                    termsAndServices &&
+                    selectedGender != "") {
                   print(firstNameController.text);
                   print(lastNameController.text);
                   print(emailController.text);
                   print(passwordController.text);
                   print(confirmPasswordController.text);
+                  print(selectedGender);
                 }
               },
             ),
@@ -312,42 +381,12 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 25),
 
             /// DIVIDER
-            Row(
-              children: const [
-                Expanded(child: Divider()),
-
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10),
-                  child: Text(
-                    "Or continue with",
-                    style: TextStyle(color: AppColors.kSecondaryColor),
-                  ),
-                ),
-
-                Expanded(child: Divider()),
-              ],
-            ),
+            CustomDivider(),
 
             const SizedBox(height: 20),
 
             /// SOCIAL BUTTONS
-            Row(
-              children: [
-                SocialButton(
-                  icon: Icons.g_mobiledata,
-                  text: "Google",
-                  onPressed: () {},
-                ),
-
-                const SizedBox(width: 12),
-
-                SocialButton(
-                  icon: Icons.facebook,
-                  text: "Facebook",
-                  onPressed: () {},
-                ),
-              ],
-            ),
+            AllSocialButtons(),
           ],
         ),
       ),
