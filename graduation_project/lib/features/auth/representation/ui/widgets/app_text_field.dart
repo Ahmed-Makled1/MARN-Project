@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:MARN/core/uitels/app_color.dart';
+
+class AppTextField extends StatelessWidget {
+  final TextEditingController controller;
+  final String hintText;
+  final IconData prefixIcon;
+  final Widget? suffixIcon;
+  final bool obscureText;
+  final String? Function(String?)? validator;
+
+  const AppTextField({
+    super.key,
+    required this.controller,
+    required this.hintText,
+    required this.prefixIcon,
+    this.suffixIcon,
+    this.validator,
+    this.obscureText = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      obscureText: obscureText,
+
+      decoration: InputDecoration(
+        hintText: hintText,
+
+        prefixIcon: Icon(prefixIcon, color: AppColors.kSecondaryColor),
+
+        suffixIcon: suffixIcon,
+
+        filled: true,
+        fillColor: AppColors.kAccentOverlay19,
+
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(50),
+          borderSide: BorderSide.none,
+        ),
+      ),
+
+      validator: validator,
+    );
+  }
+}

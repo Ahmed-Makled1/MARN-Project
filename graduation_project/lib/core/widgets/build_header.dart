@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
-class WelcomeBack extends StatelessWidget {
-  const WelcomeBack({super.key});
+class BuildHeader extends StatelessWidget {
+  final String title;
+  final String subtitle;
+
+  const BuildHeader({super.key, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +15,8 @@ class WelcomeBack extends StatelessWidget {
       spacing: 8,
       children: [
         Text(
-          'Welcome Back!',
+          title,
+          
           textAlign: TextAlign.center,
           style: TextStyle(
             color: const Color(0xFF3D3128),
@@ -23,7 +27,7 @@ class WelcomeBack extends StatelessWidget {
           ),
         ),
         Text(
-          'Access your dashboard and manage properties',
+          subtitle,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: const Color(0xFF8B7355),
