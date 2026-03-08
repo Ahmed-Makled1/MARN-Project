@@ -1,4 +1,4 @@
-import 'package:MARN/features/auth/representation/ui/widgets/social_button.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/social_button.dart';
 import 'package:flutter/material.dart';
 
 class AllSocialButtons extends StatelessWidget {

@@ -1,11 +1,12 @@
 import 'package:MARN/core/utilities/app_color.dart';
 import 'package:MARN/features/auth/representation/ui/screens/forgot_password_screen.dart';
 import 'package:MARN/features/auth/representation/ui/screens/signup_screen.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/all_social_button.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/app_text_field.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/custom_divider.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/form_container.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/primary_button.dart';
+import 'package:MARN/features/auth/representation/ui/screens/verify_email_screen.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/all_social_button.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/app_text_field.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/custom_divider.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/form_container.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 
 class SignInForm extends StatefulWidget {
@@ -187,6 +188,13 @@ class _SignInFormState extends State<SignInForm> {
                 if (_formKey.currentState!.validate()) {
                   print(emailController.text);
                   print(passwordController.text);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          VerifyEmailScreen(email: emailController.text),
+                    ),
+                  );
                 }
               },
             ),

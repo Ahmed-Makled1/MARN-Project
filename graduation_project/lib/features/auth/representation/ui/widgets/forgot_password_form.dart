@@ -1,7 +1,7 @@
 import 'package:MARN/core/utilities/app_color.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/app_text_field.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/form_container.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/primary_button.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/app_text_field.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/form_container.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 
 class ForgotPasswordForm extends StatefulWidget {
