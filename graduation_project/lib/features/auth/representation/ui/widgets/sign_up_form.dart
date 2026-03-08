@@ -2,6 +2,7 @@ import 'package:MARN/core/utilities/app_color.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/all_social_button.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/app_text_field.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/custom_divider.dart';
+import 'package:MARN/features/auth/representation/ui/widgets/date_picker_field.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/form_container.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/gender_option.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/primary_button.dart';
@@ -27,6 +28,7 @@ class _SignUpFormState extends State<SignUpForm> {
   bool obscurePassword = true;
   bool obscureConfirmPassword = true;
   String selectedGender = "";
+  String selectedBirthdate = "";
 
   @override
   Widget build(BuildContext context) {
@@ -285,6 +287,41 @@ class _SignUpFormState extends State<SignUpForm> {
                   )
                 : const SizedBox(),
 
+            const SizedBox(height: 15),
+            const Text(
+              "BirthDate",
+              style: TextStyle(color: AppColors.kPrimaryColor),
+            ),
+            DatePickerField(
+              hintText: 'Select your birthdate',
+              onDateSelected: (date) {
+                setState(() {
+                  selectedBirthdate = date.toString();
+                });
+              },
+            ),
+
+            selectedBirthdate == ""
+                ? Row(
+                    children: const [
+                      Icon(
+                        Icons.info_outline,
+                        color: AppColors.kSecondaryColor,
+                        size: 18,
+                      ),
+                      SizedBox(width: 6),
+                      Text(
+                        "Please select the birthdate.",
+                        style: TextStyle(
+                          color: AppColors.kSecondaryColor,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  )
+                : const SizedBox(),
+
             const SizedBox(height: 20),
 
             /// Terms and services
@@ -367,13 +404,15 @@ class _SignUpFormState extends State<SignUpForm> {
               onPressed: () {
                 if (_formKey.currentState!.validate() &&
                     termsAndServices &&
-                    selectedGender != "") {
+                    selectedGender != "" &&
+                    selectedBirthdate != "") {
                   print(firstNameController.text);
                   print(lastNameController.text);
                   print(emailController.text);
                   print(passwordController.text);
                   print(confirmPasswordController.text);
                   print(selectedGender);
+                  print(selectedBirthdate);
                 }
               },
             ),
