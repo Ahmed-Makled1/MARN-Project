@@ -1,6 +1,6 @@
 import 'package:MARN/core/utilities/app_color.dart';
-import 'package:MARN/features/auth/representation/ui/screens/forgot_password.dart';
-import 'package:MARN/features/auth/representation/ui/screens/signup.dart';
+import 'package:MARN/features/auth/representation/ui/screens/forgot_password_screen.dart';
+import 'package:MARN/features/auth/representation/ui/screens/signup_screen.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/all_social_button.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/app_text_field.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/custom_divider.dart';
