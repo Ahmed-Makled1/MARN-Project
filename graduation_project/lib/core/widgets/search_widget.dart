@@ -28,6 +28,9 @@ class SearchWidget extends StatelessWidget {
         ],
       ),
       child: TextField(
+        onSubmitted: (value) {
+          onPressed();
+        },
         controller: controller,
         decoration: InputDecoration(
           hintText: hintText,
