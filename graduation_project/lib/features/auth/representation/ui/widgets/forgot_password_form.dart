@@ -1,7 +1,7 @@
 import 'package:MARN/core/utilities/app_color.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/app_text_field.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/form_container.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/primary_button.dart';
+import 'package:MARN/core/widgets/custom_text_form_field.dart';
+import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
 
 class ForgotPasswordForm extends StatefulWidget {
@@ -18,7 +18,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
 
   @override
   Widget build(BuildContext context) {
-    return FormContainer(
+    return CustomGeneralContainer(
       child: Form(
         key: _formKey,
         child: Column(
@@ -51,7 +51,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
 
             const SizedBox(height: 8),
 
-            AppTextField(
+            CustomTextFormField(
               controller: emailController,
               hintText: "you@example.com",
               prefixIcon: Icons.email_outlined,
@@ -71,7 +71,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             const SizedBox(height: 20),
 
             /// SIGN IN BUTTON
-            PrimaryButton(
+            CustomGeneralButton(
               text: "Send Rest Link",
               onPressed: () {
                 if (_formKey.currentState!.validate()) {

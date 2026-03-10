@@ -3,10 +3,10 @@ import 'package:MARN/features/auth/representation/ui/screens/forgot_password_scr
 import 'package:MARN/features/auth/representation/ui/screens/signup_screen.dart';
 import 'package:MARN/features/auth/representation/ui/screens/verify_email_screen.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/all_social_button.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/app_text_field.dart';
+import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/custom_divider.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/form_container.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/primary_button.dart';
+import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
 
 class SignInForm extends StatefulWidget {
@@ -27,7 +27,7 @@ class _SignInFormState extends State<SignInForm> {
 
   @override
   Widget build(BuildContext context) {
-    return FormContainer(
+    return CustomGeneralContainer(
       child: Form(
         key: _formKey,
         child: Column(
@@ -78,7 +78,7 @@ class _SignInFormState extends State<SignInForm> {
 
             const SizedBox(height: 8),
 
-            AppTextField(
+            CustomTextFormField(
               controller: emailController,
               hintText: "you@example.com",
               prefixIcon: Icons.email_outlined,
@@ -125,7 +125,7 @@ class _SignInFormState extends State<SignInForm> {
             ),
 
             const SizedBox(height: 8),
-            AppTextField(
+            CustomTextFormField(
               controller: passwordController,
               hintText: "Enter your password",
               prefixIcon: Icons.lock_outline,
@@ -182,7 +182,7 @@ class _SignInFormState extends State<SignInForm> {
             const SizedBox(height: 20),
 
             /// SIGN IN BUTTON
-            PrimaryButton(
+            CustomGeneralButton(
               text: "Sign In",
               onPressed: () {
                 if (_formKey.currentState!.validate()) {

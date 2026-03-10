@@ -1,8 +1,9 @@
 import 'package:MARN/core/utilities/app_color.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/form_container.dart';
+import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/widgets/custom_icon.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/otp_fields.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/otp_timer.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/primary_button.dart';
+import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
 
 class VerifyEmailForm extends StatefulWidget {
@@ -16,27 +17,12 @@ class VerifyEmailForm extends StatefulWidget {
 class _VerifyEmailFormState extends State<VerifyEmailForm> {
   @override
   Widget build(BuildContext context) {
-    return FormContainer(
+    return CustomGeneralContainer(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          /// Icon
-          Container(
-            width: 80,
-            height: 80,
-            decoration: BoxDecoration(
-              color: AppColors.kAccentColor,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: const Icon(
-              Icons.mail_outline,
-              color: Colors.white,
-              size: 36,
-            ),
-          ),
-
+          CustomIcon(iconData: Icons.mail_outline),
           const SizedBox(height: 24),
-
           /// Title
           Text(
             "Verify Your Email",
@@ -86,7 +72,7 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           const SizedBox(height: 28),
 
           /// Button
-          PrimaryButton(text: "Verify & Continue", onPressed: () {}),
+          CustomGeneralButton(text: "Verify & Continue", onPressed: () {}),
 
           const SizedBox(height: 24),
 
