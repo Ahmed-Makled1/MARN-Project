@@ -1,0 +1,8 @@
+abstract class AppRoutes {
+  static const faqScreen = '/faqScreen';
+  static const verifyEmailScreen = "/verifyEmailScreen";
+  static const splashScreen = "/splashScreen";
+  static const signUpScreen = "/signUpScreen";
+  static const loginScreen = "/loginScreen";
+  static const forgotPasswordScreen = "/forgotPasswordScreen";
+}

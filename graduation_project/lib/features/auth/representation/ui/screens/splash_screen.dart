@@ -1,5 +1,5 @@
+import 'package:MARN/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/features/auth/representation/ui/screens/login_screen.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -22,10 +22,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> _navigate() async {
     await Future.delayed(const Duration(seconds: 3));
     if (!mounted) return;
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
-    );
+    Navigator.pushReplacementNamed(context, AppRoutes.loginScreen);
   }
 
   @override

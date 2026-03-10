@@ -1,3 +1,4 @@
+import 'package:MARN/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/utilities/app_color.dart';
 
@@ -10,15 +11,10 @@ class BuildFooter extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        vertical: 24,
-        horizontal: 20,
-      ),
-
+      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-
           /// COPYRIGHT
           const Text(
             '© 2026 MARN. All rights reserved.',
@@ -37,24 +33,15 @@ class BuildFooter extends StatelessWidget {
             alignment: WrapAlignment.center,
             spacing: width < 400 ? 12 : 24,
             children: [
-
-              _FooterLink(
-                title: "Privacy",
-                onTap: () {},
-              ),
-
-              _FooterLink(
-                title: "Terms",
-                onTap: () {},
-              ),
-
-              _FooterLink(
-                title: "Contact",
-                onTap: () {},
-              ),
-
+              _FooterLink(title: "About MARN", route: ""),
+              _FooterLink(title: "How it Works", route: ""),
+              _FooterLink(title: "Pricing", route: ""),
+              _FooterLink(title: "FAQ", route: AppRoutes.faqScreen),
+              _FooterLink(title: "Privacy Policy", route: ""),
+              _FooterLink(title: "Terms of Use", route: ""),
+              _FooterLink(title: "Contact", route: ""),
             ],
-          )
+          ),
         ],
       ),
     );
@@ -62,21 +49,19 @@ class BuildFooter extends StatelessWidget {
 }
 
 class _FooterLink extends StatelessWidget {
-
   final String title;
-  final VoidCallback onTap;
+  final String route;
 
-  const _FooterLink({
-    required this.title,
-    required this.onTap,
-  });
+  const _FooterLink({required this.title, required this.route});
 
   @override
   Widget build(BuildContext context) {
-
     return InkWell(
-      onTap: onTap,
-
+      onTap: () {
+        if (ModalRoute.of(context)?.settings.name != route) {
+          Navigator.pushNamed(context, route);
+        }
+      },
       child: Text(
         title,
         style: const TextStyle(

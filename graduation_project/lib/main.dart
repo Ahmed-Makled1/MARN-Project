@@ -1,6 +1,7 @@
+import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/utilities/app_color.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/features/auth/representation/ui/screens/splash_screen.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 void main() {
@@ -14,6 +15,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      routes: routes,
       title: 'MARN',
       debugShowCheckedModeBanner: false,
       builder: (context, child) {
@@ -28,7 +30,7 @@ class MyApp extends StatelessWidget {
           child: child,
         );
       },
-      home: const SplashScreen(),
+      initialRoute: AppRoutes.splashScreen,
     );
   }
 }

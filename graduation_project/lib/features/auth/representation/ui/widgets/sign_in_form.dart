@@ -1,7 +1,6 @@
+import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/utilities/app_color.dart';
-import 'package:MARN/features/auth/representation/ui/screens/forgot_password_screen.dart';
-import 'package:MARN/features/auth/representation/ui/screens/signup_screen.dart';
-import 'package:MARN/features/auth/representation/ui/screens/verify_email_screen.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/custom_divider.dart';
@@ -53,12 +52,7 @@ class _SignInFormState extends State<SignInForm> {
                 ),
                 InkWell(
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const SignUpScreen(),
-                      ),
-                    );
+                    Navigator.pushNamed(context, AppRoutes.signUpScreen);
                   },
                   child: const Text(
                     "Sign up",
@@ -109,11 +103,9 @@ class _SignInFormState extends State<SignInForm> {
 
                 InkWell(
                   onTap: () {
-                    Navigator.push(
+                    Navigator.pushNamed(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => const ForgotPasswordScreen(),
-                      ),
+                      AppRoutes.forgotPasswordScreen,
                     );
                   },
                   child: const Text(
@@ -188,11 +180,11 @@ class _SignInFormState extends State<SignInForm> {
                 if (_formKey.currentState!.validate()) {
                   print(emailController.text);
                   print(passwordController.text);
-                  Navigator.push(
+                  Navigator.pushNamed(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          VerifyEmailScreen(email: emailController.text),
+                    AppRoutes.verifyEmailScreen,
+                    arguments: VerifyEmailArguments(
+                      email: emailController.text,
                     ),
                   );
                 }
