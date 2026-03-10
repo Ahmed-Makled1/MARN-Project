@@ -3,8 +3,14 @@ import 'package:MARN/features/static_screens/representation/widgets/expansion_it
 import 'package:flutter/material.dart';
 
 class ExpansionListItemWidget extends StatelessWidget {
-  const ExpansionListItemWidget({super.key, required this.list});
+  const ExpansionListItemWidget({
+    super.key,
+    required this.list,
+    required this.itemKeys,
+  });
   final List<ExpansionModel> list;
+  final Map<String, GlobalKey> itemKeys;
+
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
@@ -12,10 +18,10 @@ class ExpansionListItemWidget extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       itemCount: list.length,
       itemBuilder: (context, index) {
+        final item = list[index];
         return ExpansionItemWidget(
-          title: list[index].title,
-          result: list[index].result,
-          icon: list[index].icon,
+          key: itemKeys[item.title] ??= GlobalKey(),
+          item: item,
         );
       },
     );

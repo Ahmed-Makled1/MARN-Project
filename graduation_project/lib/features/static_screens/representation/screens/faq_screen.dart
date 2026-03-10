@@ -6,15 +6,32 @@ import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_icon.dart';
 import 'package:MARN/core/widgets/search_widget.dart';
 import 'package:MARN/features/static_screens/data/static_data/faq_data.dart';
+import 'package:MARN/features/static_screens/representation/manage/faq_search_controller.dart';
 import 'package:MARN/features/static_screens/representation/widgets/expansion_list_of_item_widget.dart';
 import 'package:MARN/features/static_screens/representation/widgets/head_line_widget.dart';
 import 'package:flutter/material.dart';
 
-class FAQScreen extends StatelessWidget {
-  FAQScreen({super.key});
+class FAQScreen extends StatefulWidget {
+  const FAQScreen({super.key});
+  @override
+  State<FAQScreen> createState() => _FAQScreenState();
+}
+
+class _FAQScreenState extends State<FAQScreen> {
   final TextEditingController searchController = TextEditingController();
+  final ScrollController scrollController = ScrollController();
+  final Map<String, GlobalKey> itemKeys = {};
   void searchFAQ() {
-    print("Search FAQ");
+    FAQSearchController.searchFAQ(
+      query: searchController.text,
+      itemKeys: itemKeys,
+      allItems: [
+        ...forTenants,
+        ...forPropertyOwners,
+        ...safetyAndSecurity,
+        ...paymentsAndBilling,
+      ],
+    );
   }
 
   @override
@@ -23,6 +40,7 @@ class FAQScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SingleChildScrollView(
+          controller: scrollController,
           child: Column(
             children: [
               buildAppBar(context),
@@ -42,13 +60,25 @@ class FAQScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     HeadLineWidget(title: "For Tenants"),
-                    ExpansionListItemWidget(list: forTenants),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: forTenants,
+                    ),
                     HeadLineWidget(title: "For Property Owners"),
-                    ExpansionListItemWidget(list: forPropertyOwners),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: forPropertyOwners,
+                    ),
                     HeadLineWidget(title: "Safety & Security"),
-                    ExpansionListItemWidget(list: safetyAndSecurity),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: safetyAndSecurity,
+                    ),
                     HeadLineWidget(title: "Payments & Billing"),
-                    ExpansionListItemWidget(list: paymentsAndBilling),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: paymentsAndBilling,
+                    ),
                     SizedBox(height: 16),
                     CustomGeneralContainer(
                       child: Column(

@@ -1,17 +1,11 @@
 import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
 import 'package:flutter/material.dart';
 
 class ExpansionItemWidget extends StatelessWidget {
-  const ExpansionItemWidget({
-    super.key,
-    required this.title,
-    required this.result,
-    this.icon,
-  });
+  const ExpansionItemWidget({super.key, required this.item});
 
-  final String title;
-  final String result;
-  final Icon? icon;
+  final ExpansionModel item;
 
   @override
   Widget build(BuildContext context) {
@@ -60,10 +54,10 @@ class ExpansionItemWidget extends StatelessWidget {
   Widget _buildTitle() {
     return Row(
       children: [
-        if (icon != null) ...[icon!, const SizedBox(width: 12)],
+        if (item.icon != null) ...[item.icon!, const SizedBox(width: 12)],
         Expanded(
           child: Text(
-            title,
+            item.title,
             style: TextStyle(
               color: AppColors.kPrimaryColor,
               fontSize: 16,
@@ -85,7 +79,7 @@ class ExpansionItemWidget extends StatelessWidget {
         ),
       ),
       child: Text(
-        result,
+        item.result,
         style: TextStyle(
           color: AppColors.kSecondaryColor,
           fontSize: 14,
