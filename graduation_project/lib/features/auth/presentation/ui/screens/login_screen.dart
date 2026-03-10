@@ -1,26 +1,28 @@
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
+import 'package:MARN/features/auth/presentation/ui/widgets/sign_in_form.dart';
 import 'package:MARN/core/widgets/build_header.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/verify_email_form.dart';
 import 'package:flutter/material.dart';
 
-class VerifyEmailScreen extends StatelessWidget {
-  final String email;
-  const VerifyEmailScreen({super.key, required this.email});
+class LoginScreen extends StatelessWidget {
+  const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: SingleChildScrollView(
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        child: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               buildAppBar(context),
-              BuildHeader(title: "", subtitle: ""),
-              VerifyEmailForm(email: email),
+              const BuildHeader(
+                title: 'Welcome Back!',
+                subtitle: 'Access your dashboard and manage properties',
+              ),
+              const SignInForm(),
               const BuildFooter(),
             ],
           ),

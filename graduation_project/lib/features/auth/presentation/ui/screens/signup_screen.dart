@@ -1,7 +1,7 @@
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_header.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sign_up_form.dart';
+import 'package:MARN/features/auth/presentation/ui/widgets/sign_up_form.dart';
 import 'package:flutter/material.dart';
 
 class SignUpScreen extends StatelessWidget {

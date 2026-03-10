@@ -6,9 +6,9 @@ import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_icon.dart';
 import 'package:MARN/core/widgets/search_widget.dart';
 import 'package:MARN/features/static_screens/data/static_data/faq_data.dart';
-import 'package:MARN/features/static_screens/representation/manage/faq_search_controller.dart';
-import 'package:MARN/features/static_screens/representation/widgets/expansion_list_of_item_widget.dart';
-import 'package:MARN/features/static_screens/representation/widgets/head_line_widget.dart';
+import 'package:MARN/features/static_screens/presentation/manage/faq_search_controller.dart';
+import 'package:MARN/features/static_screens/presentation/widgets/expansion_list_of_item_widget.dart';
+import 'package:MARN/features/static_screens/presentation/widgets/head_line_widget.dart';
 import 'package:flutter/material.dart';
 
 class FAQScreen extends StatefulWidget {

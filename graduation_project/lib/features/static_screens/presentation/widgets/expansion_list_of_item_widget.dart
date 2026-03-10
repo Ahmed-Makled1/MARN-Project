@@ -1,5 +1,5 @@
 import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
-import 'package:MARN/features/static_screens/representation/widgets/expansion_item_widget.dart';
+import 'package:MARN/features/static_screens/presentation/widgets/expansion_item_widget.dart';
 import 'package:flutter/material.dart';
 
 class ExpansionListItemWidget extends StatelessWidget {

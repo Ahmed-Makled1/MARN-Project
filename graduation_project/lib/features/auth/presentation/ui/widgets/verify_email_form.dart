@@ -1,8 +1,8 @@
 import 'package:MARN/core/utilities/app_color.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_icon.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/otp_fields.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/otp_timer.dart';
+import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/otp_fields.dart';
+import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/otp_timer.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
 

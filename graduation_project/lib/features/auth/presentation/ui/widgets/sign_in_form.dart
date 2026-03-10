@@ -1,9 +1,9 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/utilities/app_color.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/all_social_button.dart';
+import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
-import 'package:MARN/features/auth/representation/ui/widgets/sub_widgets/custom_divider.dart';
+import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/custom_divider.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
