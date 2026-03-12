@@ -1,6 +1,5 @@
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
-import 'package:MARN/core/widgets/build_header.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/verify_email_form.dart';
 import 'package:MARN/core/theme/app_color.dart';
 import 'package:flutter/material.dart';

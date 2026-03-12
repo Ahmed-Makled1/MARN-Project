@@ -24,9 +24,28 @@ class _DatePickerFieldState extends State<DatePickerField> {
     DateTime now = DateTime.now();
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: selectedDate ?? now,
-      firstDate: DateTime(1900),
-      lastDate: now,
+      initialDate: selectedDate ?? DateTime(now.year - 18),
+      firstDate: DateTime(now.year - 100),
+      lastDate: DateTime(now.year - 18),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: ColorScheme.light(
+              primary: AppColor.kPrimaryColor,
+              onPrimary: AppColor.kWhite,
+              onSurface: AppColor.kPrimaryTextColor,
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColor.kPrimaryColor,
+                textStyle: AppStyle.button,
+              ),
+            ),
+            scaffoldBackgroundColor: AppColor.kBackgroundColor,
+          ),
+          child: child!,
+        );
+      },
     );
 
     if (picked != null) {
@@ -53,7 +72,10 @@ class _DatePickerFieldState extends State<DatePickerField> {
         ),
         child: Row(
           children: [
-            const Icon(Icons.calendar_today, color: AppColor.kSecondaryTextColor),
+            const Icon(
+              Icons.calendar_today,
+              color: AppColor.kSecondaryTextColor,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
