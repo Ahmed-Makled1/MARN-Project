@@ -1,4 +1,5 @@
-import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_style.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_icon.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/otp_fields.dart';
@@ -21,15 +22,15 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CustomIcon(iconData: Icons.mail_outline),
+          const CustomIcon(iconData: Icons.mail_outline),
           const SizedBox(height: 24),
+
           /// Title
           Text(
             "Verify Your Email",
-            style: TextStyle(
-              color: AppColors.kPrimaryColor,
+            style: AppStyle.sectionTitle.copyWith(
+              color: AppColor.kPrimaryColor,
               fontSize: 26,
-              fontWeight: FontWeight.bold,
             ),
           ),
 
@@ -38,16 +39,18 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           /// Subtitle
           Text(
             "OTP sent to your email",
-            style: TextStyle(color: AppColors.kSecondaryColor, fontSize: 14),
+            style: AppStyle.body.copyWith(
+              color: AppColor.kSecondaryTextColor,
+              fontSize: 14,
+            ),
           ),
 
           const SizedBox(height: 4),
 
           Text(
             widget.email,
-            style: TextStyle(
-              color: AppColors.kAccentColor,
-              fontSize: 14,
+            style: AppStyle.body.copyWith(
+              color: AppColor.kPrimaryColor,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -57,7 +60,10 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           /// Instruction
           Text(
             "Enter 6-digit code",
-            style: TextStyle(color: AppColors.kPrimaryColor, fontSize: 14),
+            style: AppStyle.bodyDark.copyWith(
+              color: AppColor.kPrimaryColor,
+              fontSize: 14,
+            ),
           ),
 
           const SizedBox(height: 16),
@@ -67,7 +73,7 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           const SizedBox(height: 20),
 
           /// Resend timer
-          OtpTimer(),
+          const OtpTimer(),
 
           const SizedBox(height: 28),
 
@@ -77,18 +83,24 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           const SizedBox(height: 24),
 
           /// Footer
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            direction: Axis.horizontal,
+            alignment: WrapAlignment.center,
             children: [
               Text(
                 "Didn't receive the code? ",
-                style: TextStyle(color: AppColors.kSecondaryColor),
+                style: AppStyle.body.copyWith(
+                  color: AppColor.kSecondaryTextColor,
+                ),
               ),
               InkWell(
                 onTap: () {},
                 child: Text(
                   "Contact support",
-                  style: TextStyle(color: AppColors.kAccentColor),
+                  style: AppStyle.body.copyWith(
+                    color: AppColor.kPrimaryColor,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],

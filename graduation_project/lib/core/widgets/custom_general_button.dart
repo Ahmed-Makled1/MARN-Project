@@ -1,5 +1,5 @@
+import 'package:MARN/core/theme/app_color.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/core/utilities/app_color.dart';
 
 class CustomGeneralButton extends StatelessWidget {
   final String text;
@@ -19,7 +19,7 @@ class CustomGeneralButton extends StatelessWidget {
 
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.kAccentColor,
+          backgroundColor: AppColor.kPrimaryColor,
 
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(50),
@@ -30,7 +30,7 @@ class CustomGeneralButton extends StatelessWidget {
 
         child: Text(
           text,
-          style: const TextStyle(color: AppColors.kWhiteColor, fontSize: 16),
+          style: const TextStyle(color: AppColor.kWhite, fontSize: 16),
         ),
       ),
     );

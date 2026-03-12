@@ -1,5 +1,6 @@
-import 'package:MARN/core/utilities/app_color.dart';
 import 'package:flutter/material.dart';
+import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_style.dart';
 
 class SearchWidget extends StatelessWidget {
   final String hintText;
@@ -15,13 +16,14 @@ class SearchWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
-        color: AppColors.kWhiteColor,
+        color: AppColor.kWhite,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: AppColor.kBlack.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -34,17 +36,14 @@ class SearchWidget extends StatelessWidget {
         controller: controller,
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: const TextStyle(
-            color: AppColors.kSecondaryColor,
-            fontSize: 14,
-          ),
+          hintStyle: AppStyle.body.copyWith(color: AppColor.kGrayColor),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,
           ),
           prefixIcon: IconButton(
             icon: const Icon(Icons.search),
-            color: AppColors.kSecondaryColor,
+            color: AppColor.kSecondaryTextColor,
             onPressed: onPressed,
           ),
         ),

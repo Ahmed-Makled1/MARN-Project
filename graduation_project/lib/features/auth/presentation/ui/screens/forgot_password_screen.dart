@@ -2,6 +2,7 @@ import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_header.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/forgot_password_form.dart';
+import 'package:MARN/core/theme/app_color.dart';
 import 'package:flutter/material.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
@@ -10,7 +11,7 @@ class ForgotPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColor.kTransparent,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_gradient.dart';
+import 'package:MARN/core/theme/app_style.dart';
 
 Widget buildAppBar(context) {
   return SizedBox(
@@ -14,25 +17,21 @@ Widget buildAppBar(context) {
           width: 50,
           height: 50,
           decoration: ShapeDecoration(
-            gradient: LinearGradient(
-              begin: Alignment(0.50, 0.00),
-              end: Alignment(0.50, 1.00),
-              colors: [const Color(0xFFAD8B73), const Color(0xFFCEAB93)],
-            ),
+            gradient: AppGradient.logoGradient,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
             ),
             shadows: [
               BoxShadow(
-                color: Color(0x19000000),
+                color: AppColor.kBlack.withValues(alpha: 0.1),
                 blurRadius: 6,
-                offset: Offset(0, 4),
+                offset: const Offset(0, 4),
                 spreadRadius: -4,
               ),
               BoxShadow(
-                color: Color(0x19000000),
+                color: AppColor.kBlack.withValues(alpha: 0.1),
                 blurRadius: 15,
-                offset: Offset(0, 10),
+                offset: const Offset(0, 10),
                 spreadRadius: -3,
               ),
             ],
@@ -52,13 +51,7 @@ Widget buildAppBar(context) {
                       top: -2.11,
                       child: Text(
                         'M',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontFamily: 'Segoe UI Emoji',
-                          fontWeight: FontWeight.w700,
-                          height: 1.50,
-                        ),
+                        style: AppStyle.logoMarkSmall,
                       ),
                     ),
                   ],
@@ -77,13 +70,7 @@ Widget buildAppBar(context) {
                 top: -3.11,
                 child: Text(
                   'MARN',
-                  style: TextStyle(
-                    color: const Color(0xFF3D3128),
-                    fontSize: 32,
-                    fontFamily: 'Segoe UI Emoji',
-                    fontWeight: FontWeight.w700,
-                    height: 1.50,
-                  ),
+                  style: AppStyle.logoTextSmall,
                 ),
               ),
             ],

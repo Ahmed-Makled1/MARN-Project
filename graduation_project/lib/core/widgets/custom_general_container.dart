@@ -1,4 +1,4 @@
-import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/core/theme/app_color.dart';
 import 'package:flutter/material.dart';
 
 class CustomGeneralContainer extends StatelessWidget {
@@ -15,13 +15,13 @@ class CustomGeneralContainer extends StatelessWidget {
       padding: const EdgeInsets.all(24),
 
       decoration: BoxDecoration(
-        color: AppColors.kWhiteColor,
+        color: AppColor.kWhite,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
             blurRadius: 10,
-            offset: Offset(0, 5),
-            color: Colors.black12,
+            offset: const Offset(0, 5),
+            color: AppColor.kBlack.withValues(alpha: 0.12),
           ),
         ],
       ),

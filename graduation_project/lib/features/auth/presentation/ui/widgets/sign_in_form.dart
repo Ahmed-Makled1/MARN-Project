@@ -1,6 +1,7 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
-import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_style.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/custom_divider.dart';
@@ -33,12 +34,11 @@ class _SignInFormState extends State<SignInForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            const Text(
+            Text(
               "Sign In",
-              style: TextStyle(
+              style: AppStyle.sectionTitle.copyWith(
                 fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: AppColors.kPrimaryColor,
+                color: AppColor.kPrimaryColor,
               ),
             ),
 
@@ -46,17 +46,20 @@ class _SignInFormState extends State<SignInForm> {
 
             Row(
               children: [
-                const Text(
+                Text(
                   "Don't have an account? ",
-                  style: TextStyle(color: AppColors.kSecondaryColor),
+                  style: AppStyle.body.copyWith(color: AppColor.kSecondaryTextColor),
                 ),
                 InkWell(
                   onTap: () {
                     Navigator.pushNamed(context, AppRoutes.signUpScreen);
                   },
-                  child: const Text(
+                  child: Text(
                     "Sign up",
-                    style: TextStyle(color: AppColors.kAccentColor),
+                    style: AppStyle.body.copyWith(
+                      color: AppColor.kPrimaryColor,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],
@@ -65,9 +68,9 @@ class _SignInFormState extends State<SignInForm> {
             const SizedBox(height: 30),
 
             /// EMAIL
-            const Text(
+            Text(
               "Email Address",
-              style: TextStyle(color: AppColors.kPrimaryColor),
+              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
             ),
 
             const SizedBox(height: 8),
@@ -96,9 +99,9 @@ class _SignInFormState extends State<SignInForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   "Password",
-                  style: TextStyle(color: AppColors.kPrimaryColor),
+                  style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
                 ),
 
                 InkWell(
@@ -108,9 +111,9 @@ class _SignInFormState extends State<SignInForm> {
                       AppRoutes.forgotPasswordScreen,
                     );
                   },
-                  child: const Text(
+                  child: Text(
                     "Forgot password?",
-                    style: TextStyle(color: AppColors.kAccentColor),
+                    style: AppStyle.body.copyWith(color: AppColor.kPrimaryColor),
                   ),
                 ),
               ],
@@ -155,7 +158,7 @@ class _SignInFormState extends State<SignInForm> {
                 Checkbox(
                   value: rememberMe,
 
-                  activeColor: AppColors.kAccentColor,
+                  activeColor: AppColor.kPrimaryColor,
 
                   onChanged: (value) {
                     setState(() {
@@ -164,9 +167,9 @@ class _SignInFormState extends State<SignInForm> {
                   },
                 ),
 
-                const Text(
+                Text(
                   "Remember me for 30 days",
-                  style: TextStyle(color: AppColors.kSecondaryColor),
+                  style: AppStyle.body.copyWith(color: AppColor.kSecondaryTextColor),
                 ),
               ],
             ),
@@ -194,12 +197,12 @@ class _SignInFormState extends State<SignInForm> {
             const SizedBox(height: 25),
 
             /// DIVIDER
-            CustomDivider(),
+            const CustomDivider(),
 
             const SizedBox(height: 20),
 
             /// SOCIAL BUTTONS
-            AllSocialButtons(),
+            const AllSocialButtons(),
           ],
         ),
       ),

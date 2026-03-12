@@ -1,4 +1,7 @@
 import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_gradient.dart';
+import 'package:MARN/core/theme/app_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
@@ -30,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColor.kTransparent,
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -39,29 +42,20 @@ class _SplashScreenState extends State<SplashScreen> {
             Container(
               padding: EdgeInsets.all(size.width * 0.05),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFFAD8B73), Color(0xFFCEAB93)],
-                ),
+                gradient: AppGradient.logoGradient,
                 borderRadius: BorderRadius.circular(24),
-                boxShadow: const [
+                boxShadow: [
                   BoxShadow(
-                    color: Color(0x3F000000),
+                    color: AppColor.kBlack.withValues(alpha: 0.25),
                     blurRadius: 50,
-                    offset: Offset(0, 25),
+                    offset: const Offset(0, 25),
                     spreadRadius: -12,
                   ),
                 ],
               ),
               child: const Text(
                 'M',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 64,
-                  fontFamily: 'Segoe UI Emoji',
-                  fontWeight: FontWeight.w700,
-                ),
+                style: AppStyle.logoMark,
               ),
             ),
 
@@ -70,13 +64,7 @@ class _SplashScreenState extends State<SplashScreen> {
             // Text "MARN"
             const Text(
               'MARN',
-              style: TextStyle(
-                color: Color(0xFF3D3128),
-                fontSize: 48,
-                fontFamily: 'Segoe UI Emoji',
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-              ),
+              style: AppStyle.logoText,
             ),
 
             SizedBox(height: size.height * 0.02),
@@ -85,12 +73,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const Text(
               'Find Your Perfect Home',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Color(0xFF8B7355),
-                fontSize: 16,
-                fontFamily: 'Segoe UI Emoji',
-                fontWeight: FontWeight.w500,
-              ),
+              style: AppStyle.logoSubtitle,
             ),
 
             SizedBox(height: size.height * 0.05),
@@ -99,11 +82,11 @@ class _SplashScreenState extends State<SplashScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildDot(Colors.white),
-                SizedBox(width: 8),
-                _buildDot(Colors.white70),
-                SizedBox(width: 8),
-                _buildDot(Colors.white38),
+                _buildDot(AppColor.kWhite),
+                const SizedBox(width: 8),
+                _buildDot(AppColor.kWhite.withValues(alpha: 0.7)),
+                const SizedBox(width: 8),
+                _buildDot(AppColor.kWhite.withValues(alpha: 0.38)),
               ],
             ),
           ],

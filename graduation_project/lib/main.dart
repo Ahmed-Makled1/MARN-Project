@@ -1,6 +1,6 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
-import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/core/theme/app_gradient.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
@@ -21,11 +21,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [AppColors.kLightBrownColor, AppColors.kAccentColor],
-            ),
+            gradient: AppGradient.primaryLightGradient,
           ),
           child: child,
         );

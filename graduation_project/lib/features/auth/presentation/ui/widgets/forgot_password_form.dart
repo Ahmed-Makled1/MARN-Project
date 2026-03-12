@@ -1,4 +1,5 @@
-import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_style.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
@@ -25,28 +26,29 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            const Text(
-              "Reset Your Password",
-              style: TextStyle(
+            Text(
+              "Reset Password",
+              style: AppStyle.sectionTitle.copyWith(
                 fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: AppColors.kPrimaryColor,
+                color: AppColor.kPrimaryColor,
               ),
             ),
 
             const SizedBox(height: 8),
 
-            const Text(
+            Text(
               "Enter your email to receive reset instructions",
-              style: TextStyle(color: AppColors.kSecondaryColor),
+              style: AppStyle.body.copyWith(
+                color: AppColor.kSecondaryTextColor,
+              ),
             ),
 
             const SizedBox(height: 30),
 
             /// EMAIL
-            const Text(
+            Text(
               "Email Address",
-              style: TextStyle(color: AppColors.kPrimaryColor),
+              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
             ),
 
             const SizedBox(height: 8),
@@ -83,15 +85,14 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             const SizedBox(height: 25),
 
             Container(
-              height: 100,
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
               decoration: ShapeDecoration(
-                color: AppColors.kAccentOverlay19,
+                color: AppColor.kPrimarySoftColor,
                 shape: RoundedRectangleBorder(
-                  side: BorderSide(
+                  side: const BorderSide(
                     width: 1.6,
-                    color: AppColors.kAccentOverlay19,
+                    color: AppColor.kPrimarySoftColor,
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -101,15 +102,23 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
                 children: [
                   Text(
                     "● Reset link valid for 24 hours",
-                    style: TextStyle(color: AppColors.kPrimaryColor),
+                    style: AppStyle.bodyDark.copyWith(
+                      color: AppColor.kPrimaryColor,
+                    ),
                   ),
+                  const SizedBox(height: 4),
                   Text(
                     "● Secure password recovery",
-                    style: TextStyle(color: AppColors.kPrimaryColor),
+                    style: AppStyle.bodyDark.copyWith(
+                      color: AppColor.kPrimaryColor,
+                    ),
                   ),
+                  const SizedBox(height: 4),
                   Text(
                     "● Access restored in minutes",
-                    style: TextStyle(color: AppColors.kPrimaryColor),
+                    style: AppStyle.bodyDark.copyWith(
+                      color: AppColor.kPrimaryColor,
+                    ),
                   ),
                 ],
               ),
@@ -120,17 +129,22 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                const Text(
+                Text(
                   "Remember your password? ",
-                  style: TextStyle(color: AppColors.kSecondaryColor),
+                  style: AppStyle.body.copyWith(
+                    color: AppColor.kSecondaryTextColor,
+                  ),
                 ),
                 InkWell(
                   onTap: () {
                     Navigator.pop(context);
                   },
-                  child: const Text(
+                  child: Text(
                     " Sign in",
-                    style: TextStyle(color: AppColors.kAccentColor),
+                    style: AppStyle.body.copyWith(
+                      color: AppColor.kPrimaryColor,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],

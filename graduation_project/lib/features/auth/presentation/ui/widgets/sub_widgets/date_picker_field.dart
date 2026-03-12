@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_style.dart';
 import 'package:intl/intl.dart';
 
 class DatePickerField extends StatefulWidget {
@@ -47,22 +48,22 @@ class _DatePickerFieldState extends State<DatePickerField> {
         height: 60,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
-          color: AppColors.kAccentOverlay19,
+          color: AppColor.kPrimarySoftColor,
           borderRadius: BorderRadius.circular(50),
         ),
         child: Row(
           children: [
-            const Icon(Icons.calendar_today, color: AppColors.kSecondaryColor),
+            const Icon(Icons.calendar_today, color: AppColor.kSecondaryTextColor),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 selectedDate != null
                     ? DateFormat('yyyy-MM-dd').format(selectedDate!)
                     : widget.hintText,
-                style: TextStyle(
+                style: AppStyle.body.copyWith(
                   color: selectedDate != null
-                      ? AppColors.kPrimaryColor
-                      : AppColors.kSecondaryColor,
+                      ? AppColor.kPrimaryColor
+                      : AppColor.kSecondaryTextColor,
                   fontSize: 16,
                 ),
               ),

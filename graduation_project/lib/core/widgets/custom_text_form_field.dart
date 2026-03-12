@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/core/theme/app_color.dart';
 
 class CustomTextFormField extends StatelessWidget {
   final TextEditingController controller;
@@ -32,12 +32,12 @@ class CustomTextFormField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         helper: helper,
-        prefixIcon: Icon(prefixIcon, color: AppColors.kSecondaryColor),
+        prefixIcon: Icon(prefixIcon, color: AppColor.kPrimaryColor),
 
         suffixIcon: suffixIcon,
 
         filled: true,
-        fillColor: AppColors.kAccentOverlay19,
+        fillColor: AppColor.kPrimarySoftColor,
 
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(50),

@@ -13,10 +13,6 @@ class AllSocialButtons extends StatelessWidget {
           text: "Google",
           onPressed: () {},
         ),
-
-        const SizedBox(width: 12),
-
-        SocialButton(icon: Icons.facebook, text: "Facebook", onPressed: () {}),
       ],
     );
   }

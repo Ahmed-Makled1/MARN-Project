@@ -1,4 +1,4 @@
-import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/core/theme/app_color.dart';
 import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
 import 'package:flutter/material.dart';
 
@@ -14,7 +14,7 @@ class ExpansionItemWidget extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
       decoration: BoxDecoration(
-        color: AppColors.kLightBrownColor,
+        color: AppColor.kPrimaryLightColor,
         borderRadius: borderRadius,
         boxShadow: [
           BoxShadow(
@@ -41,8 +41,8 @@ class ExpansionItemWidget extends StatelessWidget {
               vertical: 8,
             ),
             childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            iconColor: AppColors.kPrimaryColor,
-            collapsedIconColor: AppColors.kPrimaryColor,
+            iconColor: AppColor.kPrimaryColor,
+            collapsedIconColor: AppColor.kPrimaryColor,
             title: _buildTitle(),
             children: [_buildAnswer()],
           ),
@@ -59,7 +59,7 @@ class ExpansionItemWidget extends StatelessWidget {
           child: Text(
             item.title,
             style: TextStyle(
-              color: AppColors.kPrimaryColor,
+              color: AppColor.kPrimaryColor,
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
@@ -75,13 +75,13 @@ class ExpansionItemWidget extends StatelessWidget {
       padding: const EdgeInsets.only(top: 12),
       decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(color: AppColors.kSecondaryColor, width: 0.5),
+          top: BorderSide(color: AppColor.kPrimaryLightColor, width: 0.5),
         ),
       ),
       child: Text(
         item.result,
         style: TextStyle(
-          color: AppColors.kSecondaryColor,
+          color: AppColor.kPrimaryColor,
           fontSize: 14,
           height: 1.6,
         ),

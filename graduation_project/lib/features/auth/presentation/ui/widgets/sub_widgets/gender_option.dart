@@ -1,4 +1,5 @@
-import 'package:MARN/core/utilities/app_color.dart';
+import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_style.dart';
 import 'package:flutter/material.dart';
 
 class GenderOption extends StatelessWidget {
@@ -24,13 +25,13 @@ class GenderOption extends StatelessWidget {
           height: 100,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
           decoration: ShapeDecoration(
-            color: AppColors.kAccentOverlay19,
+            color: AppColor.kPrimarySoftColor,
             shape: RoundedRectangleBorder(
               side: BorderSide(
                 width: 1.6,
                 color: isSelected
-                    ? AppColors.kAccentColor
-                    : AppColors.kAccentOverlay19,
+                    ? AppColor.kPrimaryColor
+                    : AppColor.kPrimarySoftColor,
               ),
               borderRadius: BorderRadius.circular(16),
             ),
@@ -40,8 +41,8 @@ class GenderOption extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               icon,
-              SizedBox(height: 10),
-              Text(label, style: TextStyle(color: AppColors.kPrimaryColor)),
+              const SizedBox(height: 10),
+              Text(label, style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor)),
             ],
           ),
         ),

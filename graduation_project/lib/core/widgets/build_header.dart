@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_style.dart';
 
 class BuildHeader extends StatelessWidget {
   final String title;
@@ -14,28 +16,11 @@ class BuildHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       spacing: 8,
       children: [
-        Text(
-          title,
-          
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: const Color(0xFF3D3128),
-            fontSize: 32,
-            fontFamily: 'Segoe UI Emoji',
-            fontWeight: FontWeight.w700,
-            height: 1.50,
-          ),
-        ),
+        Text(title, textAlign: TextAlign.center, style: AppStyle.logoTextSmall),
         Text(
           subtitle,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            color: const Color(0xFF8B7355),
-            fontSize: 16,
-            fontFamily: 'Segoe UI Emoji',
-            fontWeight: FontWeight.w400,
-            height: 1.50,
-          ),
+          style: AppStyle.logoSubtitle.copyWith(color: AppColor.kLogoText),
         ),
       ],
     );

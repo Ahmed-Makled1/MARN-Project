@@ -1,6 +1,6 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/core/utilities/app_color.dart';
+// import 'package:MARN/core/utilities/app_color.dart';
 
 class BuildFooter extends StatelessWidget {
   const BuildFooter({super.key});
@@ -20,7 +20,7 @@ class BuildFooter extends StatelessWidget {
             '© 2026 MARN. All rights reserved.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: AppColors.kSecondaryColor,
+              // color: AppColor.kSecondaryColor,
               fontSize: 12,
               height: 1.5,
             ),
@@ -65,7 +65,7 @@ class _FooterLink extends StatelessWidget {
       child: Text(
         title,
         style: const TextStyle(
-          color: AppColors.kSecondaryColor,
+          // color: AppColor.kSecondaryColor,
           fontSize: 12,
           height: 1.5,
         ),
