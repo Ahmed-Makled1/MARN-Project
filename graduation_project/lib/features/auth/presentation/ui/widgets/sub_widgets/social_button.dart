@@ -22,6 +22,7 @@ class SocialButton extends StatelessWidget {
         label: Text(text),
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColor.kPrimaryColor,
+          side: BorderSide(color: AppColor.kPrimaryColor),
         ),
       ),
     );

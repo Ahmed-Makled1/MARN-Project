@@ -16,11 +16,10 @@ class SearchWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         color: AppColor.kWhite,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(28),
         boxShadow: [
           BoxShadow(
             color: AppColor.kBlack.withValues(alpha: 0.05),
@@ -36,14 +35,16 @@ class SearchWidget extends StatelessWidget {
         controller: controller,
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: AppStyle.body.copyWith(color: AppColor.kGrayColor),
+          hintStyle: AppStyle.bodyDark,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,
           ),
+          filled: true,
+          fillColor: AppColor.kPrimarySoftColor,
           prefixIcon: IconButton(
             icon: const Icon(Icons.search),
-            color: AppColor.kSecondaryTextColor,
+            color: AppColor.kPrimaryColor,
             onPressed: onPressed,
           ),
         ),

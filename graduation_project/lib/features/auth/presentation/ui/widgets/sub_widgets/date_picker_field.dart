@@ -84,7 +84,7 @@ class _DatePickerFieldState extends State<DatePickerField> {
                     : widget.hintText,
                 style: AppStyle.body.copyWith(
                   color: selectedDate != null
-                      ? AppColor.kPrimaryColor
+                      ? AppColor.kPrimaryTextColor
                       : AppColor.kSecondaryTextColor,
                   fontSize: 16,
                 ),

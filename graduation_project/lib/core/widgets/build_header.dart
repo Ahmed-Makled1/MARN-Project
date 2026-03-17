@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/theme/app_color.dart';
 import 'package:MARN/core/theme/app_style.dart';
 
 class BuildHeader extends StatelessWidget {
@@ -16,11 +15,11 @@ class BuildHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       spacing: 8,
       children: [
-        Text(title, textAlign: TextAlign.center, style: AppStyle.logoTextSmall),
+        Text(title, textAlign: TextAlign.center, style: AppStyle.sectionTitle),
         Text(
           subtitle,
           textAlign: TextAlign.center,
-          style: AppStyle.logoSubtitle.copyWith(color: AppColor.kLogoText),
+          style: AppStyle.sectionSubtitle,
         ),
       ],
     );

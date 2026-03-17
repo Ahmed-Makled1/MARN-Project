@@ -1,4 +1,3 @@
-import 'package:MARN/core/theme/app_color.dart';
 import 'package:MARN/core/theme/app_style.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_icon.dart';
@@ -26,45 +25,21 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           const SizedBox(height: 24),
 
           /// Title
-          Text(
-            "Verify Your Email",
-            style: AppStyle.sectionTitle.copyWith(
-              color: AppColor.kPrimaryColor,
-              fontSize: 26,
-            ),
-          ),
+          Text("Verify Your Email", style: AppStyle.sectionTitle),
 
           const SizedBox(height: 8),
 
           /// Subtitle
-          Text(
-            "OTP sent to your email",
-            style: AppStyle.body.copyWith(
-              color: AppColor.kSecondaryTextColor,
-              fontSize: 14,
-            ),
-          ),
+          Text("OTP sent to your email", style: AppStyle.sectionSubtitle),
 
           const SizedBox(height: 4),
 
-          Text(
-            widget.email,
-            style: AppStyle.body.copyWith(
-              color: AppColor.kPrimaryColor,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+          Text(widget.email, style: AppStyle.sectionSubtitle),
 
           const SizedBox(height: 28),
 
           /// Instruction
-          Text(
-            "Enter 6-digit code",
-            style: AppStyle.bodyDark.copyWith(
-              color: AppColor.kPrimaryColor,
-              fontSize: 14,
-            ),
-          ),
+          Text("Enter 6-digit code", style: AppStyle.bodyDark),
 
           const SizedBox(height: 16),
 
@@ -87,21 +62,10 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
             direction: Axis.horizontal,
             alignment: WrapAlignment.center,
             children: [
-              Text(
-                "Didn't receive the code? ",
-                style: AppStyle.body.copyWith(
-                  color: AppColor.kSecondaryTextColor,
-                ),
-              ),
+              Text("Didn't receive the code? ", style: AppStyle.body),
               InkWell(
                 onTap: () {},
-                child: Text(
-                  "Contact support",
-                  style: AppStyle.body.copyWith(
-                    color: AppColor.kPrimaryColor,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                child: Text("Contact support", style: AppStyle.bodyDark),
               ),
             ],
           ),

@@ -40,46 +40,28 @@ class _SignUpFormState extends State<SignUpForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text(
-              "Create Account",
-              style: AppStyle.sectionTitle.copyWith(
-                fontSize: 28,
-                color: AppColor.kPrimaryColor,
-              ),
-            ),
+            Text("Create Account", style: AppStyle.sectionTitle),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
 
             Row(
               children: [
-                Text(
-                  "Already have an account? ",
-                  style: AppStyle.body.copyWith(color: AppColor.kSecondaryTextColor),
-                ),
+                Text("Already have an account? ", style: AppStyle.body),
                 InkWell(
                   onTap: () {
                     Navigator.pop(context);
                   },
-                  child: Text(
-                    "Sign In",
-                    style: AppStyle.body.copyWith(
-                      color: AppColor.kPrimaryColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  child: Text("Sign In", style: AppStyle.bodyDark),
                 ),
               ],
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 6),
 
             /// First name
-            Text(
-              "First Name",
-              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-            ),
+            Text("First Name", style: AppStyle.body),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
 
             CustomTextFormField(
               controller: firstNameController,
@@ -93,15 +75,12 @@ class _SignUpFormState extends State<SignUpForm> {
               },
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 6),
 
             /// Last name
-            Text(
-              "Last Name",
-              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-            ),
+            Text("Last Name", style: AppStyle.body),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
 
             CustomTextFormField(
               controller: lastNameController,
@@ -115,15 +94,12 @@ class _SignUpFormState extends State<SignUpForm> {
               },
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 6),
 
             /// EMAIL
-            Text(
-              "Email Address",
-              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-            ),
+            Text("Email Address", style: AppStyle.body),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
 
             CustomTextFormField(
               controller: emailController,
@@ -142,25 +118,19 @@ class _SignUpFormState extends State<SignUpForm> {
               },
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 6),
 
             /// PASSWORD
-            Text(
-              "Password",
-              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-            ),
+            Text("Password", style: AppStyle.body),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
 
             CustomTextFormField(
               controller: passwordController,
               hintText: "Create a password",
               helper: Text(
                 "Must be at least 8 characters with a mix of letters and numbers",
-                style: AppStyle.metadata.copyWith(
-                  fontSize: 10,
-                  color: AppColor.kSecondaryTextColor,
-                ),
+                style: AppStyle.metadata,
               ),
               prefixIcon: Icons.lock_outline,
               obscureText: obscurePassword,
@@ -189,15 +159,12 @@ class _SignUpFormState extends State<SignUpForm> {
               },
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 6),
 
             /// CONFIRM PASSWORD
-            Text(
-              "Confirm Password",
-              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-            ),
+            Text("Confirm Password", style: AppStyle.body),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
 
             CustomTextFormField(
               controller: confirmPasswordController,
@@ -234,14 +201,11 @@ class _SignUpFormState extends State<SignUpForm> {
               },
             ),
 
-            const SizedBox(height: 15),
+            const SizedBox(height: 6),
 
             // Gender
-            Text(
-              "Gender",
-              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-            ),
-            const SizedBox(height: 8),
+            Text("Gender", style: AppStyle.body),
+            const SizedBox(height: 6),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -280,20 +244,14 @@ class _SignUpFormState extends State<SignUpForm> {
                       const SizedBox(width: 6),
                       Text(
                         "Please select the Gender.",
-                        style: AppStyle.metadata.copyWith(
-                          color: AppColor.kGrayColor,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: AppStyle.metadata,
                       ),
                     ],
                   )
                 : const SizedBox(),
 
-            const SizedBox(height: 15),
-            Text(
-              "BirthDate",
-              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-            ),
+            const SizedBox(height: 6),
+            Text("BirthDate", style: AppStyle.body),
             DatePickerField(
               hintText: 'Select your birthdate',
               onDateSelected: (date) {
@@ -314,16 +272,13 @@ class _SignUpFormState extends State<SignUpForm> {
                       const SizedBox(width: 6),
                       Text(
                         "Please select the birthdate.",
-                        style: AppStyle.metadata.copyWith(
-                          color: AppColor.kGrayColor,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: AppStyle.metadata,
                       ),
                     ],
                   )
                 : const SizedBox(),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 6),
 
             /// Terms and services
             Row(
@@ -340,37 +295,22 @@ class _SignUpFormState extends State<SignUpForm> {
                 Expanded(
                   child: Wrap(
                     children: [
-                      Text(
-                        "I agree to the ",
-                        style: AppStyle.body.copyWith(color: AppColor.kSecondaryTextColor),
-                      ),
+                      Text("I agree to the ", style: AppStyle.body),
                       GestureDetector(
                         onTap: () {
                           // افتح صفحة Terms of Service
                         },
                         child: Text(
                           "Terms of Service",
-                          style: AppStyle.body.copyWith(
-                            color: AppColor.kPrimaryColor,
-                            decoration: TextDecoration.underline,
-                          ),
+                          style: AppStyle.bodyDark,
                         ),
                       ),
-                      Text(
-                        " and ",
-                        style: AppStyle.body.copyWith(color: AppColor.kSecondaryTextColor),
-                      ),
+                      Text(" and ", style: AppStyle.body),
                       GestureDetector(
                         onTap: () {
                           // افتح صفحة Privacy Policy
                         },
-                        child: Text(
-                          "Privacy Policy",
-                          style: AppStyle.body.copyWith(
-                            color: AppColor.kPrimaryColor,
-                            decoration: TextDecoration.underline,
-                          ),
-                        ),
+                        child: Text("Privacy Policy", style: AppStyle.bodyDark),
                       ),
                     ],
                   ),
@@ -383,20 +323,17 @@ class _SignUpFormState extends State<SignUpForm> {
                     children: [
                       const Icon(
                         Icons.info_outline,
-                        color: AppColor.kPrimaryColor,
+                        color: AppColor.kGrayColor,
                         size: 18,
                       ),
                       const SizedBox(width: 6),
                       Text(
                         "Please accept the terms to continue.",
-                        style: AppStyle.metadata.copyWith(
-                          color: AppColor.kPrimaryColor,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: AppStyle.metadata,
                       ),
                     ],
                   ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 6),
 
             /// SIGN UP BUTTON
             CustomGeneralButton(
@@ -417,12 +354,12 @@ class _SignUpFormState extends State<SignUpForm> {
               },
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: 6),
 
             /// DIVIDER
             const CustomDivider(),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 6),
 
             /// SOCIAL BUTTONS
             const AllSocialButtons(),

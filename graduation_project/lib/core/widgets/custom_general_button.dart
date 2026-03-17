@@ -1,4 +1,5 @@
 import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_style.dart';
 import 'package:flutter/material.dart';
 
 class CustomGeneralButton extends StatelessWidget {
@@ -28,10 +29,7 @@ class CustomGeneralButton extends StatelessWidget {
 
         onPressed: onPressed,
 
-        child: Text(
-          text,
-          style: const TextStyle(color: AppColor.kWhite, fontSize: 16),
-        ),
+        child: Text(text, style: AppStyle.button),
       ),
     );
   }

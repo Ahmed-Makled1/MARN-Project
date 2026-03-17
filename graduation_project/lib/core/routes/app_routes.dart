@@ -5,4 +5,5 @@ abstract class AppRoutes {
   static const signUpScreen = "/signUpScreen";
   static const loginScreen = "/loginScreen";
   static const forgotPasswordScreen = "/forgotPasswordScreen";
+  static const error404Screen = "/error404Screen";
 }

@@ -7,16 +7,13 @@ class CustomIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return
-    /// Icon
-    Container(
+    return Container(
       width: 80,
       height: 80,
       decoration: BoxDecoration(
         color: AppColor.kPrimaryColor,
         borderRadius: BorderRadius.circular(20),
       ),
-      // child: const Icon(Icons.mail_outline, color: AppColor.kWhite, size: 36),
       child: Icon(iconData, color: AppColor.kWhite, size: 36),
     );
   }

@@ -42,7 +42,7 @@ class GenderOption extends StatelessWidget {
             children: [
               icon,
               const SizedBox(height: 10),
-              Text(label, style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor)),
+              Text(label, style: AppStyle.bodyDark),
             ],
           ),
         ),

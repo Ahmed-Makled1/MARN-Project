@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:MARN/core/theme/app_color.dart';
 import 'package:MARN/core/theme/app_style.dart';
 
 class OtpTimer extends StatefulWidget {
@@ -41,10 +40,7 @@ class _OtpTimerState extends State<OtpTimer> {
   @override
   Widget build(BuildContext context) {
     return seconds > 0
-        ? Text(
-            "Resend OTP in ${seconds}s",
-            style: AppStyle.body.copyWith(color: AppColor.kSecondaryTextColor),
-          )
+        ? Text("Resend OTP in ${seconds}s", style: AppStyle.body)
         : TextButton(
             child: const Text("Resend Code"),
             onPressed: () {

@@ -34,13 +34,7 @@ class _SignInFormState extends State<SignInForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text(
-              "Sign In",
-              style: AppStyle.sectionTitle.copyWith(
-                fontSize: 28,
-                color: AppColor.kPrimaryColor,
-              ),
-            ),
+            Text("Sign In", style: AppStyle.sectionTitle),
 
             const SizedBox(height: 8),
 
@@ -48,19 +42,13 @@ class _SignInFormState extends State<SignInForm> {
               children: [
                 Text(
                   "Don't have an account? ",
-                  style: AppStyle.body.copyWith(color: AppColor.kSecondaryTextColor),
+                  style: AppStyle.sectionSubtitle,
                 ),
                 InkWell(
                   onTap: () {
                     Navigator.pushNamed(context, AppRoutes.signUpScreen);
                   },
-                  child: Text(
-                    "Sign up",
-                    style: AppStyle.body.copyWith(
-                      color: AppColor.kPrimaryColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  child: Text("Sign up", style: AppStyle.bodyDark),
                 ),
               ],
             ),
@@ -68,10 +56,7 @@ class _SignInFormState extends State<SignInForm> {
             const SizedBox(height: 30),
 
             /// EMAIL
-            Text(
-              "Email Address",
-              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-            ),
+            Text("Email Address", style: AppStyle.body),
 
             const SizedBox(height: 8),
 
@@ -99,10 +84,7 @@ class _SignInFormState extends State<SignInForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  "Password",
-                  style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-                ),
+                Text("Password", style: AppStyle.body),
 
                 InkWell(
                   onTap: () {
@@ -111,10 +93,7 @@ class _SignInFormState extends State<SignInForm> {
                       AppRoutes.forgotPasswordScreen,
                     );
                   },
-                  child: Text(
-                    "Forgot password?",
-                    style: AppStyle.body.copyWith(color: AppColor.kPrimaryColor),
-                  ),
+                  child: Text("Forgot password?", style: AppStyle.bodyDark),
                 ),
               ],
             ),
@@ -167,10 +146,7 @@ class _SignInFormState extends State<SignInForm> {
                   },
                 ),
 
-                Text(
-                  "Remember me for 30 days",
-                  style: AppStyle.body.copyWith(color: AppColor.kSecondaryTextColor),
-                ),
+                Text("Remember me for 30 days", style: AppStyle.bodyDark),
               ],
             ),
 

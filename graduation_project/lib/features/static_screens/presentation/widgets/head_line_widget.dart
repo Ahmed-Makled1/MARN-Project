@@ -6,6 +6,6 @@ class HeadLineWidget extends StatelessWidget {
   final String title;
   @override
   Widget build(BuildContext context) {
-    return Row(children: [Text(title, style: AppStyle.logoTextSmall)]);
+    return Row(children: [Text(title, style: AppStyle.sectionTitle)]);
   }
 }

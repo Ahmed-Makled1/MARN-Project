@@ -74,9 +74,7 @@ class ExpansionItemWidget extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.only(top: 12),
       decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(color: AppColor.kPrimaryLightColor, width: 0.5),
-        ),
+        border: Border(top: BorderSide(color: AppColor.kGrayColor, width: 0.5)),
       ),
       child: Text(
         item.result,

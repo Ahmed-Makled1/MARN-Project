@@ -1,4 +1,3 @@
-import 'package:MARN/core/theme/app_color.dart';
 import 'package:MARN/core/theme/app_style.dart';
 import 'package:flutter/material.dart';
 
@@ -13,10 +12,7 @@ class CustomDivider extends StatelessWidget {
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Text(
-            "Or continue with",
-            style: AppStyle.body.copyWith(color: AppColor.kSecondaryTextColor),
-          ),
+          child: Text("Or continue with", style: AppStyle.body),
         ),
 
         const Expanded(child: Divider()),

@@ -7,17 +7,17 @@ abstract class AppStyle {
   /// =========================
   static const TextStyle sectionTitle = TextStyle(
     fontFamily: 'Inter',
-    fontSize: 36,
+    fontSize: 24,
     fontWeight: FontWeight.w700,
-    height: 40 / 36,
+    height: 1.2,
     color: AppColor.kPrimaryTextColor,
   );
 
   static const TextStyle sectionSubtitle = TextStyle(
     fontFamily: 'Inter',
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: FontWeight.w400,
-    height: 28 / 18,
+    height: 1.2,
     color: AppColor.kSecondaryTextColor,
   );
 
@@ -76,7 +76,7 @@ abstract class AppStyle {
   static const TextStyle bodyDark = TextStyle(
     fontFamily: 'Inter',
     fontSize: 16,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w600,
     height: 24 / 16,
     color: AppColor.kPrimaryTextColor,
   );
@@ -86,9 +86,9 @@ abstract class AppStyle {
   /// =========================
   static const TextStyle metadata = TextStyle(
     fontFamily: 'Inter',
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: FontWeight.w400,
-    height: 20 / 14,
+    height: 18 / 12,
     color: AppColor.kSecondaryTextColor,
   );
 
@@ -105,7 +105,7 @@ abstract class AppStyle {
   /// =========================
   static const TextStyle button = TextStyle(
     fontFamily: 'Inter',
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: FontWeight.w500,
     height: 20 / 14,
     color: AppColor.kWhite,
@@ -114,6 +114,7 @@ abstract class AppStyle {
   /// =========================
   /// Logo Text
   /// =========================
+  //logo text in splash screen
   static const TextStyle logoMark = TextStyle(
     color: AppColor.kWhite,
     fontSize: 64,
@@ -136,6 +137,7 @@ abstract class AppStyle {
     fontWeight: FontWeight.w500,
   );
 
+  // logo text in appbar
   static const TextStyle logoMarkSmall = TextStyle(
     color: AppColor.kWhite,
     fontSize: 24,

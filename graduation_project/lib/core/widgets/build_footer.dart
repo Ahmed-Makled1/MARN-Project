@@ -1,6 +1,6 @@
 import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/theme/app_style.dart';
 import 'package:flutter/material.dart';
-// import 'package:MARN/core/utilities/app_color.dart';
 
 class BuildFooter extends StatelessWidget {
   const BuildFooter({super.key});
@@ -19,11 +19,7 @@ class BuildFooter extends StatelessWidget {
           const Text(
             '© 2026 MARN. All rights reserved.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              // color: AppColor.kSecondaryColor,
-              fontSize: 12,
-              height: 1.5,
-            ),
+            style: AppStyle.metadata,
           ),
 
           const SizedBox(height: 12),
@@ -62,14 +58,7 @@ class _FooterLink extends StatelessWidget {
           Navigator.pushNamed(context, route);
         }
       },
-      child: Text(
-        title,
-        style: const TextStyle(
-          // color: AppColor.kSecondaryColor,
-          fontSize: 12,
-          height: 1.5,
-        ),
-      ),
+      child: Text(title, style: AppStyle.metadata),
     );
   }
 }

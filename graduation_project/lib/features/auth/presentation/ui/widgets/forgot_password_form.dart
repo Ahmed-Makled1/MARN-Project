@@ -26,30 +26,18 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text(
-              "Reset Password",
-              style: AppStyle.sectionTitle.copyWith(
-                fontSize: 28,
-                color: AppColor.kPrimaryColor,
-              ),
-            ),
+            Text("Reset Password", style: AppStyle.sectionTitle),
 
             const SizedBox(height: 8),
 
             Text(
               "Enter your email to receive reset instructions",
-              style: AppStyle.body.copyWith(
-                color: AppColor.kSecondaryTextColor,
-              ),
+              style: AppStyle.sectionSubtitle,
             ),
-
             const SizedBox(height: 30),
 
             /// EMAIL
-            Text(
-              "Email Address",
-              style: AppStyle.bodyDark.copyWith(color: AppColor.kPrimaryColor),
-            ),
+            Text("Email Address", style: AppStyle.bodyDark),
 
             const SizedBox(height: 8),
 
@@ -102,23 +90,14 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
                 children: [
                   Text(
                     "● Reset link valid for 24 hours",
-                    style: AppStyle.bodyDark.copyWith(
-                      color: AppColor.kPrimaryColor,
-                    ),
+                    style: AppStyle.bodyDark,
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    "● Secure password recovery",
-                    style: AppStyle.bodyDark.copyWith(
-                      color: AppColor.kPrimaryColor,
-                    ),
-                  ),
+                  Text("● Secure password recovery", style: AppStyle.bodyDark),
                   const SizedBox(height: 4),
                   Text(
                     "● Access restored in minutes",
-                    style: AppStyle.bodyDark.copyWith(
-                      color: AppColor.kPrimaryColor,
-                    ),
+                    style: AppStyle.bodyDark,
                   ),
                 ],
               ),
@@ -129,23 +108,12 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                Text(
-                  "Remember your password? ",
-                  style: AppStyle.body.copyWith(
-                    color: AppColor.kSecondaryTextColor,
-                  ),
-                ),
+                Text("Remember your password? ", style: AppStyle.body),
                 InkWell(
                   onTap: () {
                     Navigator.pop(context);
                   },
-                  child: Text(
-                    " Sign in",
-                    style: AppStyle.body.copyWith(
-                      color: AppColor.kPrimaryColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  child: Text(" Sign in", style: AppStyle.bodyDark),
                 ),
               ],
             ),
