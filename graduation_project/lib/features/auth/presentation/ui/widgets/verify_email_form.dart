@@ -55,7 +55,7 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
 
           /// Button
           CustomGeneralButton(text: "Verify & Continue", onPressed: () {
-            Navigator.pushNamed(context, AppRoutes.mainPage); 
+            Navigator.pushNamed(context, AppRoutes.mainLayoutScreen); 
           }),
 
           const SizedBox(height: 24),

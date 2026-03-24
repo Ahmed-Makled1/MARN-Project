@@ -14,11 +14,13 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
+      backgroundColor: AppColor.kTransparent,
+      elevation: 0,
       currentIndex: currentIndex,
       onTap: onTap,
       type: BottomNavigationBarType.fixed,
       selectedItemColor: AppColor.kPrimaryDarkColor,
-      unselectedItemColor: AppColor.kPrimaryLightColor,
+      unselectedItemColor: AppColor.kPrimarySoftColor,
       showUnselectedLabels: false,
       items: const [
         BottomNavigationBarItem(icon: Icon(Icons.search), label: "Search"),

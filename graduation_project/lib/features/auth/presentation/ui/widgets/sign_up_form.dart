@@ -340,7 +340,7 @@ class _SignUpFormState extends State<SignUpForm> {
             CustomGeneralButton(
               text: "Sign Up",
               onPressed: () {
-                Navigator.pushNamed(context, AppRoutes.mainPage); 
+                Navigator.pushNamed(context, AppRoutes.mainLayoutScreen); 
                 if (_formKey.currentState!.validate() &&
                     termsAndServices &&
                     selectedGender != "" &&
