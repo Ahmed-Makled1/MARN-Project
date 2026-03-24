@@ -1,3 +1,4 @@
+import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_style.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_icon.dart';
@@ -53,7 +54,9 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           const SizedBox(height: 28),
 
           /// Button
-          CustomGeneralButton(text: "Verify & Continue", onPressed: () {}),
+          CustomGeneralButton(text: "Verify & Continue", onPressed: () {
+            Navigator.pushNamed(context, AppRoutes.mainPage); 
+          }),
 
           const SizedBox(height: 24),
 

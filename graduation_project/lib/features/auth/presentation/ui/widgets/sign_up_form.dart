@@ -1,3 +1,4 @@
+import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_color.dart';
 import 'package:MARN/core/theme/app_style.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
@@ -339,6 +340,7 @@ class _SignUpFormState extends State<SignUpForm> {
             CustomGeneralButton(
               text: "Sign Up",
               onPressed: () {
+                Navigator.pushNamed(context, AppRoutes.mainPage); 
                 if (_formKey.currentState!.validate() &&
                     termsAndServices &&
                     selectedGender != "" &&

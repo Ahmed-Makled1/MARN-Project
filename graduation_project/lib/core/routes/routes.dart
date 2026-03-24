@@ -1,4 +1,5 @@
 import 'package:MARN/features/auth/presentation/ui/screens/splash_screen.dart';
+import 'package:MARN/features/main_layout/presentation/ui/screens/main_page.dart';
 import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/routes/app_routes.dart';
@@ -20,6 +21,7 @@ Map<String, Widget Function(BuildContext)> routes = {
   AppRoutes.forgotPasswordScreen: (context) => ForgotPasswordScreen(),
   AppRoutes.faqScreen: (context) => FAQScreen(),
   AppRoutes.error404Screen: (context) => Error404Screen(),
+  AppRoutes.mainPage: (context) => MainPage(),
 };
 
 class VerifyEmailArguments {
