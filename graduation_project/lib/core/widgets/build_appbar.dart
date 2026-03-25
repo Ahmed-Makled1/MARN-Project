@@ -5,7 +5,6 @@ import 'package:MARN/core/theme/app_style.dart';
 
 Widget buildAppBar(context) {
   return SizedBox(
-    width: double.infinity,
     height: 50,
     child: Row(
       mainAxisSize: MainAxisSize.min,
@@ -49,10 +48,7 @@ Widget buildAppBar(context) {
                     Positioned(
                       left: 0,
                       top: -2.11,
-                      child: Text(
-                        'M',
-                        style: AppStyle.logoMarkSmall,
-                      ),
+                      child: Text('M', style: AppStyle.logoMarkSmall),
                     ),
                   ],
                 ),
@@ -68,10 +64,7 @@ Widget buildAppBar(context) {
               Positioned(
                 left: 0,
                 top: -3.11,
-                child: Text(
-                  'MARN',
-                  style: AppStyle.logoTextSmall,
-                ),
+                child: Text('MARN', style: AppStyle.logoTextSmall),
               ),
             ],
           ),

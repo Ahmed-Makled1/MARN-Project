@@ -1,4 +1,6 @@
 import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/widgets/build_appbar.dart';
+import 'package:MARN/features/chat/presentation/ui/screens/users_list_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
@@ -11,12 +13,12 @@ class MainLayoutScreen extends StatefulWidget {
 }
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
-  int currentIndex = 0;
+  int currentIndex = 1;
 
   final pages = [
     Center(child: Text("Search Page")),
     Center(child: Text("Home Page")),
-    Center(child: Text("Chat Page")),
+    UsersListScreen(),
   ];
 
   @override
@@ -26,6 +28,9 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       drawer: AppDrawer(),
       appBar: AppBar(
         backgroundColor: AppColor.kTransparent,
+        title: buildAppBar(context),
+        centerTitle: true,
+        elevation: 0,
       ),
       body: SafeArea(child: pages[currentIndex]),
       bottomNavigationBar: CustomBottomNavBar(

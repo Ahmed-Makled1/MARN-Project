@@ -63,6 +63,41 @@ abstract class AppStyle {
   );
 
   /// =========================
+  /// Chat
+  /// =========================
+  static const TextStyle chatUserName = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
+    height: 28 / 18,
+    color: AppColor.kPrimaryTextColor,
+  );
+
+  static const TextStyle chatUserSubtitle = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    height: 20 / 14,
+    color: AppColor.kSecondaryTextColor,
+  );
+
+  static const TextStyle chatMessage = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    height: 20 / 14,
+    color: AppColor.kPrimaryTextColor,
+  );
+
+  static const TextStyle chatMessageTime = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 12,
+    fontWeight: FontWeight.w400,
+    height: 18 / 12,
+    color: AppColor.kSecondaryTextColor,
+  );
+
+  /// =========================
   /// Descriptions
   /// =========================
   static const TextStyle body = TextStyle(
@@ -71,6 +106,14 @@ abstract class AppStyle {
     fontWeight: FontWeight.w400,
     height: 24 / 16,
     color: AppColor.kSecondaryTextColor,
+  );
+
+  static const TextStyle bodyHint = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 16,
+    fontWeight: FontWeight.w400,
+    height: 24 / 16,
+    color: Colors.grey,
   );
 
   static const TextStyle bodyDark = TextStyle(

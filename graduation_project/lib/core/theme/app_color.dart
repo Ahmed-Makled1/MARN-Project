@@ -20,6 +20,7 @@ abstract class AppColor {
   // Neutral / Gray
   static const Color kBorderColor = Color(0xFF3A6EA5);
   static const Color kGrayColor = Color(0xFF99A1AF);
+  static const Color kGrayLightColor = Color(0xFFE8E8E8);
   static const Color kDarkGrayColor = Color(0xFF364153);
   static const Color kSurfaceDarkColor = Color(0xFF2A2A2A);
 
