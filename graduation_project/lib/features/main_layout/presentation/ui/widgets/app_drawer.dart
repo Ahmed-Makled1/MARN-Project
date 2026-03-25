@@ -24,8 +24,8 @@ class AppDrawer extends StatelessWidget {
               style: AppTextStyles.bodyMedium,
             ),
             currentAccountPicture: const CircleAvatar(
-              backgroundColor: AppColors.white,
-              child: Icon(Icons.person, size: 30),
+              backgroundColor: AppColors.primarySoft,
+              child: Icon(Icons.person, color: AppColors.primary, size: 40),
             ),
           ),
 

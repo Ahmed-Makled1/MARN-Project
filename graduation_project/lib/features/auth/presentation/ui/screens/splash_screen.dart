@@ -53,18 +53,18 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                 ],
               ),
-              child:  Text('M', style: AppTextStyles.logoMark),
+              child: Text('M', style: AppTextStyles.logoMark),
             ),
 
             SizedBox(height: size.height * 0.05),
 
             // Text "MARN"
-           Text('MARN', style: AppTextStyles.logoText),
+            Text('MARN', style: AppTextStyles.logoText),
 
             SizedBox(height: size.height * 0.02),
 
             // Subtitle
-             Text(
+            Text(
               'Find Your Perfect Home',
               textAlign: TextAlign.center,
               style: AppTextStyles.logoSubtitle,
@@ -76,11 +76,11 @@ class _SplashScreenState extends State<SplashScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildDot(AppColors.white),
+                _buildDot(AppColors.primary),
                 const SizedBox(width: 8),
-                _buildDot(AppColors.white.withAlpha(178)), // 0.7 alpha
+                _buildDot(AppColors.primaryLight),
                 const SizedBox(width: 8),
-                _buildDot(AppColors.white.withAlpha(97)), // 0.38 alpha
+                _buildDot(AppColors.primarySoft),
               ],
             ),
           ],

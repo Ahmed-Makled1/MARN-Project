@@ -31,7 +31,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return Container(
           decoration: const BoxDecoration(
-            gradient: AppGradient.backgroundGradient,
+            gradient: AppGradient.secondaryGradient,
           ),
           child: child,
         );

@@ -26,10 +26,19 @@ abstract class AppGradient {
   // );
 
   /// Light primary gradient (simpler)
-  static const LinearGradient primaryLightGradient = LinearGradient(
+  static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [AppColors.primary, AppColors.primaryLight],
+  );
+
+
+  /// Background gradient (legacy)
+  static const LinearGradient secondaryGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [AppColors.background, AppColors.surface, AppColors.background],
+    stops: [0.0, 0.5, 1.0],
   );
 
   /// Soft primary gradient (legacy)
@@ -38,15 +47,6 @@ abstract class AppGradient {
     end: Alignment.bottomCenter,
     colors: [AppColors.primary, AppColors.primarySoft],
   );
-
-  /// Background gradient (legacy)
-  static const LinearGradient backgroundGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColors.background, AppColors.surface, AppColors.background],
-    stops: [0.0, 0.5, 1.0],
-  );
-
   /// Logo gradient (legacy)
   static const LinearGradient logoGradient = LinearGradient(
     begin: Alignment.topCenter,

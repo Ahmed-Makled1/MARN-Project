@@ -46,7 +46,8 @@ class UsersListScreen extends StatelessWidget {
                     contentPadding: const EdgeInsets.only(left: 8),
                     leading: const CircleAvatar(
                       radius: 25,
-                      child: Icon(Icons.person),
+                      backgroundColor: AppColors.primarySoft,
+                      child: Icon(Icons.person, color: AppColors.primary),
                     ),
                     title: Text(
                       users[index],

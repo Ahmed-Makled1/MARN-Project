@@ -30,7 +30,11 @@ class _ChatUserScreenState extends State<ChatUserScreen> {
       appBar: AppBar(
         title: Row(
           children: [
-            const CircleAvatar(radius: 20, child: Icon(Icons.person)),
+            const CircleAvatar(
+              radius: 20,
+              backgroundColor: AppColors.primarySoft,
+              child: Icon(Icons.person, color: AppColors.primary, size: 35),
+            ),
             const SizedBox(width: 8),
             Text(widget.userName, style: AppTextStyles.chatName),
           ],
