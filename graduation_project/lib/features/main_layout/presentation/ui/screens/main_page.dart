@@ -1,4 +1,4 @@
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/users_list_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
@@ -24,10 +24,11 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.kTransparent,
+      extendBody: true,
+      backgroundColor: AppColors.transparent,
       drawer: AppDrawer(),
       appBar: AppBar(
-        backgroundColor: AppColor.kTransparent,
+        backgroundColor: AppColors.transparent,
         title: buildAppBar(context),
         centerTitle: true,
         elevation: 0,

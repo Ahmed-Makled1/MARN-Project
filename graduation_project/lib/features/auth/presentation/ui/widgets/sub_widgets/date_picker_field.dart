@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:intl/intl.dart';
 
 class DatePickerField extends StatefulWidget {
@@ -30,18 +30,17 @@ class _DatePickerFieldState extends State<DatePickerField> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: ColorScheme.light(
-              primary: AppColor.kPrimaryColor,
-              onPrimary: AppColor.kWhite,
-              onSurface: AppColor.kPrimaryTextColor,
+            colorScheme: const ColorScheme.light(
+              primary: AppColors.primary,
+              onPrimary: AppColors.white,
+              onSurface: AppColors.textPrimary,
             ),
             textButtonTheme: TextButtonThemeData(
               style: TextButton.styleFrom(
-                foregroundColor: AppColor.kPrimaryColor,
-                textStyle: AppStyle.button,
+                foregroundColor: AppColors.primary,
+                textStyle: AppTextStyles.buttonLarge,
               ),
             ),
-            scaffoldBackgroundColor: AppColor.kBackgroundColor,
           ),
           child: child!,
         );
@@ -62,33 +61,26 @@ class _DatePickerFieldState extends State<DatePickerField> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: _pickDate,
-      borderRadius: BorderRadius.circular(50),
+      borderRadius: BorderRadius.circular(24),
       child: Container(
-        height: 60,
+        height: 56,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
-          color: AppColor.kPrimarySoftColor,
-          borderRadius: BorderRadius.circular(50),
+          color: AppColors.surfaceVariant,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: AppColors.border),
         ),
         child: Row(
           children: [
-            const Icon(
-              Icons.calendar_today,
-              color: AppColor.kSecondaryTextColor,
-            ),
+            const Icon(Icons.calendar_today, color: AppColors.border),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                selectedDate != null
-                    ? DateFormat('yyyy-MM-dd').format(selectedDate!)
-                    : widget.hintText,
-                style: AppStyle.body.copyWith(
-                  color: selectedDate != null
-                      ? AppColor.kPrimaryTextColor
-                      : AppColor.kSecondaryTextColor,
-                  fontSize: 16,
-                ),
-              ),
+              child: selectedDate != null
+                  ? Text(
+                      DateFormat('yyyy-MM-dd').format(selectedDate!),
+                      style: AppTextStyles.bodyLarge,
+                    )
+                  : Text(widget.hintText, style: AppTextStyles.bodyHint),
             ),
           ],
         ),

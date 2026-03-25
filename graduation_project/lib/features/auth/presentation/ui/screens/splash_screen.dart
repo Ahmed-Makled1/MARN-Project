@@ -1,7 +1,7 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_gradient.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: AppColor.kTransparent,
+      backgroundColor: AppColors.transparent,
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -46,34 +46,28 @@ class _SplashScreenState extends State<SplashScreen> {
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColor.kBlack.withValues(alpha: 0.25),
+                    color: AppColors.black.withAlpha(64), // 0.25 alpha
                     blurRadius: 50,
                     offset: const Offset(0, 25),
                     spreadRadius: -12,
                   ),
                 ],
               ),
-              child: const Text(
-                'M',
-                style: AppStyle.logoMark,
-              ),
+              child:  Text('M', style: AppTextStyles.logoMark),
             ),
 
             SizedBox(height: size.height * 0.05),
 
             // Text "MARN"
-            const Text(
-              'MARN',
-              style: AppStyle.logoText,
-            ),
+           Text('MARN', style: AppTextStyles.logoText),
 
             SizedBox(height: size.height * 0.02),
 
             // Subtitle
-            const Text(
+             Text(
               'Find Your Perfect Home',
               textAlign: TextAlign.center,
-              style: AppStyle.logoSubtitle,
+              style: AppTextStyles.logoSubtitle,
             ),
 
             SizedBox(height: size.height * 0.05),
@@ -82,11 +76,11 @@ class _SplashScreenState extends State<SplashScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildDot(AppColor.kWhite),
+                _buildDot(AppColors.white),
                 const SizedBox(width: 8),
-                _buildDot(AppColor.kWhite.withValues(alpha: 0.7)),
+                _buildDot(AppColors.white.withAlpha(178)), // 0.7 alpha
                 const SizedBox(width: 8),
-                _buildDot(AppColor.kWhite.withValues(alpha: 0.38)),
+                _buildDot(AppColors.white.withAlpha(97)), // 0.38 alpha
               ],
             ),
           ],

@@ -1,6 +1,6 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -14,17 +14,17 @@ class AppDrawer extends StatelessWidget {
         children: [
           // Header
           UserAccountsDrawerHeader(
-            decoration: const BoxDecoration(color: AppColor.kPrimaryLightColor),
-            accountName: const Text(
+            decoration: const BoxDecoration(color: AppColors.primary),
+            accountName: Text(
               "Ahmed Makled",
-              style: AppStyle.sectionTitle,
+              style: AppTextStyles.headlineSmall,
             ),
-            accountEmail: const Text(
+            accountEmail: Text(
               "ahmed@gmail.com",
-              style: AppStyle.sectionSubtitle,
+              style: AppTextStyles.bodyMedium,
             ),
             currentAccountPicture: const CircleAvatar(
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.white,
               child: Icon(Icons.person, size: 30),
             ),
           ),

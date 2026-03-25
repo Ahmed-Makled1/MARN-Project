@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
 
 class SocialButton extends StatelessWidget {
   final IconData icon;
@@ -21,8 +21,8 @@ class SocialButton extends StatelessWidget {
         icon: Icon(icon),
         label: Text(text),
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColor.kPrimaryColor,
-          side: BorderSide(color: AppColor.kPrimaryColor),
+          foregroundColor: AppColors.primary,
+          side: const BorderSide(color: AppColors.primary),
         ),
       ),
     );

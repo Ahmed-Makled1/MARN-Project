@@ -1,6 +1,6 @@
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
 
 class CustomTextFormField extends StatelessWidget {
   final TextEditingController controller;
@@ -29,25 +29,28 @@ class CustomTextFormField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       obscureText: obscureText,
+      onTapOutside: (event) {
+        FocusScope.of(context).unfocus();
+      },
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: AppStyle.bodyDark,
+        hintStyle: AppTextStyles.bodyHint,
         helper: helper,
-        prefixIcon: Icon(prefixIcon, color: AppColor.kBorderColor),
+        prefixIcon: Icon(prefixIcon, color: AppColors.border),
         suffixIcon: suffixIcon,
         filled: true,
-        fillColor: AppColor.kPrimarySoftColor,
+        fillColor: AppColors.surfaceVariant,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
-          borderSide: BorderSide(color: AppColor.kBorderColor),
+          borderRadius: BorderRadius.circular(24),
+          borderSide: const BorderSide(color: AppColors.border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
-          borderSide: BorderSide(color: AppColor.kBorderColor),
+          borderRadius: BorderRadius.circular(24),
+          borderSide: const BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(50),
-          borderSide: BorderSide(color: AppColor.kBorderColor),
+          borderRadius: BorderRadius.circular(24),
+          borderSide: const BorderSide(color: AppColors.primary),
         ),
       ),
       validator: validator,

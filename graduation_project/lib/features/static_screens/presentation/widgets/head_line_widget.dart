@@ -1,4 +1,4 @@
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class HeadLineWidget extends StatelessWidget {
@@ -6,6 +6,6 @@ class HeadLineWidget extends StatelessWidget {
   final String title;
   @override
   Widget build(BuildContext context) {
-    return Row(children: [Text(title, style: AppStyle.sectionTitle)]);
+    return Row(children: [Text(title, style: AppTextStyles.headlineSmall)]);
   }
 }

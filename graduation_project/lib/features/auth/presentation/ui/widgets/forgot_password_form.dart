@@ -1,5 +1,5 @@
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
@@ -26,18 +26,18 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text("Reset Password", style: AppStyle.sectionTitle),
+            Text("Reset Password", style: AppTextStyles.headlineMedium),
 
             const SizedBox(height: 8),
 
             Text(
               "Enter your email to receive reset instructions",
-              style: AppStyle.sectionSubtitle,
+              style: AppTextStyles.bodySmall,
             ),
             const SizedBox(height: 30),
 
             /// EMAIL
-            Text("Email Address", style: AppStyle.bodyDark),
+            Text("Email Address", style: AppTextStyles.bodyBold),
 
             const SizedBox(height: 8),
 
@@ -65,7 +65,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
               text: "Send Rest Link",
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
-                  print(emailController.text);
+                  debugPrint(emailController.text);
                 }
               },
             ),
@@ -76,11 +76,11 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
               decoration: ShapeDecoration(
-                color: AppColor.kPrimarySoftColor,
+                color: AppColors.primary.withAlpha(30),
                 shape: RoundedRectangleBorder(
-                  side: const BorderSide(
+                  side: BorderSide(
                     width: 1.6,
-                    color: AppColor.kPrimarySoftColor,
+                    color: AppColors.primary.withAlpha(60),
                   ),
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -90,14 +90,17 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
                 children: [
                   Text(
                     "● Reset link valid for 24 hours",
-                    style: AppStyle.bodyDark,
+                    style: AppTextStyles.bodyBold,
                   ),
                   const SizedBox(height: 4),
-                  Text("● Secure password recovery", style: AppStyle.bodyDark),
+                  Text(
+                    "● Secure password recovery",
+                    style: AppTextStyles.bodyBold,
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     "● Access restored in minutes",
-                    style: AppStyle.bodyDark,
+                    style: AppTextStyles.bodyBold,
                   ),
                 ],
               ),
@@ -108,12 +111,15 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                Text("Remember your password? ", style: AppStyle.body),
+                Text(
+                  "Remember your password? ",
+                  style: AppTextStyles.bodyLarge,
+                ),
                 InkWell(
                   onTap: () {
                     Navigator.pop(context);
                   },
-                  child: Text(" Sign in", style: AppStyle.bodyDark),
+                  child: Text(" Sign in", style: AppTextStyles.bodyBold),
                 ),
               ],
             ),

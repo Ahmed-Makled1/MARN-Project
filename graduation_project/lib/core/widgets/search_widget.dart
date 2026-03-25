@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 
 class SearchWidget extends StatelessWidget {
   final String hintText;
@@ -18,15 +18,14 @@ class SearchWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
-        color: AppColor.kPrimarySoftColor,
-        borderRadius: BorderRadius.circular(30),
-        boxShadow: [
+        color: AppColors.surfaceVariant,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: const [
           BoxShadow(
-            color: AppColor.kBlack.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            color: AppColors.shadow,
+            blurRadius: 10,
+            offset: Offset(0, 2),
           ),
         ],
       ),
@@ -36,15 +35,16 @@ class SearchWidget extends StatelessWidget {
           return TextField(
             controller: controller,
             onSubmitted: (_) => onPressed(),
-            style: AppStyle.bodyDark,
-            cursorColor: AppColor.kPrimaryColor,
+            style: AppTextStyles.bodyBold,
+            cursorColor: AppColors.primary,
+            onTapOutside: (event) {
+              FocusScope.of(context).unfocus();
+            },
             decoration: InputDecoration(
               hintText: hintText,
-              hintStyle: AppStyle.bodyHint,
+              hintStyle: AppTextStyles.bodyHint,
               border: InputBorder.none,
-
-              prefixIcon: Icon(Icons.search, color: AppColor.kPrimaryColor),
-
+              prefixIcon: const Icon(Icons.search, color: AppColors.primary),
               suffixIcon: value.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.close),
@@ -54,9 +54,8 @@ class SearchWidget extends StatelessWidget {
                       },
                     )
                   : null,
-
               contentPadding: const EdgeInsets.symmetric(
-                vertical: 14,
+                vertical: 12,
                 horizontal: 10,
               ),
             ),

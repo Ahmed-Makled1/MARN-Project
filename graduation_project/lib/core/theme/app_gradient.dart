@@ -1,37 +1,56 @@
 import 'package:flutter/material.dart';
-import 'app_color.dart';
+import 'app_colors.dart';
 
 abstract class AppGradient {
-  /// Primary Gradient
-  static const LinearGradient primaryGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColor.kPrimaryColor, AppColor.kPrimarySoftColor],
-  );
+  // /// Primary gradient (full spectrum)
+  // static const LinearGradient primaryGradient = LinearGradient(
+  //   begin: Alignment.topLeft,
+  //   end: Alignment.bottomRight,
+  //   colors: [
+  //     Color(0xFF3A6EA5),
+  //     Color(0xFF4173A9),
+  //     Color(0xFF4879AD),
+  //     Color(0xFF4F7EB1),
+  //     Color(0xFF5684B5),
+  //     Color(0xFF5D89B9),
+  //     Color(0xFF648FBD),
+  //     Color(0xFF6B94C1),
+  //     Color(0xFF729AC5),
+  //     Color(0xFF799FC8),
+  //     Color(0xFF80A5CC),
+  //     Color(0xFF87AAD0),
+  //     Color(0xFF8EB0D4),
+  //     Color(0xFF95B5D8),
+  //     Color(0xFF9CBBDC),
+  //   ],
+  // );
 
-  /// Primary Light Gradient
+  /// Light primary gradient (simpler)
   static const LinearGradient primaryLightGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [AppColor.kPrimaryColor, AppColor.kPrimaryLightColor],
+    colors: [AppColors.primary, AppColors.primaryLight],
   );
 
-  /// Background Gradient
+  /// Soft primary gradient (legacy)
+  static const LinearGradient primarySoftGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [AppColors.primary, AppColors.primarySoft],
+  );
+
+  /// Background gradient (legacy)
   static const LinearGradient backgroundGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [
-      AppColor.kBackgroundColor,
-      AppColor.kWhite,
-      AppColor.kBackgroundColor,
-    ],
+    colors: [AppColors.background, AppColors.surface, AppColors.background],
     stops: [0.0, 0.5, 1.0],
   );
 
-  /// Logo Gradient
+  /// Logo gradient (legacy)
   static const LinearGradient logoGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [AppColor.kLogoDarker, AppColor.kLogoLighter],
+    colors: [AppColors.logoDarker, AppColors.logoLighter],
   );
 }

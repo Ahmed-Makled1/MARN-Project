@@ -1,5 +1,5 @@
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomGeneralButton extends StatelessWidget {
@@ -17,19 +17,15 @@ class CustomGeneralButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       height: 48,
-
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColor.kPrimaryColor,
-
+          backgroundColor: AppColors.primary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(50),
+            borderRadius: BorderRadius.circular(24),
           ),
         ),
-
         onPressed: onPressed,
-
-        child: Text(text, style: AppStyle.button),
+        child: Text(text, style: AppTextStyles.button),
       ),
     );
   }

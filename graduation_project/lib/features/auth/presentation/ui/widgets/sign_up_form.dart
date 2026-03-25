@@ -1,6 +1,6 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/custom_divider.dart';
@@ -41,18 +41,18 @@ class _SignUpFormState extends State<SignUpForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text("Create Account", style: AppStyle.sectionTitle),
+            Text("Create Account", style: AppTextStyles.headlineMedium),
 
             const SizedBox(height: 6),
 
             Row(
               children: [
-                Text("Already have an account? ", style: AppStyle.body),
+                Text("Already have an account? ", style: AppTextStyles.bodyLarge),
                 InkWell(
                   onTap: () {
                     Navigator.pop(context);
                   },
-                  child: Text("Sign In", style: AppStyle.bodyDark),
+                  child: Text("Sign In", style: AppTextStyles.bodyBold),
                 ),
               ],
             ),
@@ -60,7 +60,7 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             /// First name
-            Text("First Name", style: AppStyle.body),
+            Text("First Name", style: AppTextStyles.bodyLarge),
 
             const SizedBox(height: 6),
 
@@ -79,7 +79,7 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             /// Last name
-            Text("Last Name", style: AppStyle.body),
+            Text("Last Name", style: AppTextStyles.bodyLarge),
 
             const SizedBox(height: 6),
 
@@ -98,7 +98,7 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             /// EMAIL
-            Text("Email Address", style: AppStyle.body),
+            Text("Email Address", style: AppTextStyles.bodyLarge),
 
             const SizedBox(height: 6),
 
@@ -122,7 +122,7 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             /// PASSWORD
-            Text("Password", style: AppStyle.body),
+            Text("Password", style: AppTextStyles.bodyLarge),
 
             const SizedBox(height: 6),
 
@@ -131,11 +131,10 @@ class _SignUpFormState extends State<SignUpForm> {
               hintText: "Create a password",
               helper: Text(
                 "Must be at least 8 characters with a mix of letters and numbers",
-                style: AppStyle.metadata,
+                style: AppTextStyles.metadata,
               ),
               prefixIcon: Icons.lock_outline,
               obscureText: obscurePassword,
-
               suffixIcon: IconButton(
                 icon: Icon(
                   obscurePassword ? Icons.visibility_off : Icons.visibility,
@@ -146,7 +145,6 @@ class _SignUpFormState extends State<SignUpForm> {
                   });
                 },
               ),
-
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Password is required";
@@ -163,7 +161,7 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             /// CONFIRM PASSWORD
-            Text("Confirm Password", style: AppStyle.body),
+            Text("Confirm Password", style: AppTextStyles.bodyLarge),
 
             const SizedBox(height: 6),
 
@@ -172,7 +170,6 @@ class _SignUpFormState extends State<SignUpForm> {
               hintText: "Confirm your password",
               prefixIcon: Icons.lock_outline,
               obscureText: obscureConfirmPassword,
-
               suffixIcon: IconButton(
                 icon: Icon(
                   obscureConfirmPassword
@@ -185,7 +182,6 @@ class _SignUpFormState extends State<SignUpForm> {
                   });
                 },
               ),
-
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Confirm Password is required";
@@ -205,7 +201,7 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             // Gender
-            Text("Gender", style: AppStyle.body),
+            Text("Gender", style: AppTextStyles.bodyLarge),
             const SizedBox(height: 6),
 
             Row(
@@ -239,20 +235,20 @@ class _SignUpFormState extends State<SignUpForm> {
                     children: [
                       const Icon(
                         Icons.info_outline,
-                        color: AppColor.kGrayColor,
+                        color: AppColors.error,
                         size: 18,
                       ),
                       const SizedBox(width: 6),
                       Text(
                         "Please select the Gender.",
-                        style: AppStyle.metadata,
+                        style: AppTextStyles.metadata,
                       ),
                     ],
                   )
                 : const SizedBox(),
 
             const SizedBox(height: 6),
-            Text("BirthDate", style: AppStyle.body),
+            Text("BirthDate", style: AppTextStyles.bodyLarge),
             DatePickerField(
               hintText: 'Select your birthdate',
               onDateSelected: (date) {
@@ -267,13 +263,13 @@ class _SignUpFormState extends State<SignUpForm> {
                     children: [
                       const Icon(
                         Icons.info_outline,
-                        color: AppColor.kGrayColor,
+                        color: AppColors.error,
                         size: 18,
                       ),
                       const SizedBox(width: 6),
                       Text(
                         "Please select the birthdate.",
-                        style: AppStyle.metadata,
+                        style: AppTextStyles.metadata,
                       ),
                     ],
                   )
@@ -286,7 +282,7 @@ class _SignUpFormState extends State<SignUpForm> {
               children: [
                 Checkbox(
                   value: termsAndServices,
-                  activeColor: AppColor.kPrimaryColor,
+                  activeColor: AppColors.primary,
                   onChanged: (value) {
                     setState(() {
                       termsAndServices = value!;
@@ -296,22 +292,22 @@ class _SignUpFormState extends State<SignUpForm> {
                 Expanded(
                   child: Wrap(
                     children: [
-                      Text("I agree to the ", style: AppStyle.body),
+                      Text("I agree to the ", style: AppTextStyles.bodyLarge),
                       GestureDetector(
                         onTap: () {
                           // افتح صفحة Terms of Service
                         },
                         child: Text(
                           "Terms of Service",
-                          style: AppStyle.bodyDark,
+                          style: AppTextStyles.bodyBold,
                         ),
                       ),
-                      Text(" and ", style: AppStyle.body),
+                      Text(" and ", style: AppTextStyles.bodyLarge),
                       GestureDetector(
                         onTap: () {
                           // افتح صفحة Privacy Policy
                         },
-                        child: Text("Privacy Policy", style: AppStyle.bodyDark),
+                        child: Text("Privacy Policy", style: AppTextStyles.bodyBold),
                       ),
                     ],
                   ),
@@ -324,13 +320,13 @@ class _SignUpFormState extends State<SignUpForm> {
                     children: [
                       const Icon(
                         Icons.info_outline,
-                        color: AppColor.kGrayColor,
+                        color: AppColors.error,
                         size: 18,
                       ),
                       const SizedBox(width: 6),
                       Text(
                         "Please accept the terms to continue.",
-                        style: AppStyle.metadata,
+                        style: AppTextStyles.metadata,
                       ),
                     ],
                   ),
@@ -340,18 +336,18 @@ class _SignUpFormState extends State<SignUpForm> {
             CustomGeneralButton(
               text: "Sign Up",
               onPressed: () {
-                Navigator.pushNamed(context, AppRoutes.mainLayoutScreen); 
+                Navigator.pushNamed(context, AppRoutes.mainLayoutScreen);
                 if (_formKey.currentState!.validate() &&
                     termsAndServices &&
                     selectedGender != "" &&
                     selectedBirthdate != "") {
-                  print(firstNameController.text);
-                  print(lastNameController.text);
-                  print(emailController.text);
-                  print(passwordController.text);
-                  print(confirmPasswordController.text);
-                  print(selectedGender);
-                  print(selectedBirthdate);
+                  debugPrint(firstNameController.text);
+                  debugPrint(lastNameController.text);
+                  debugPrint(emailController.text);
+                  debugPrint(passwordController.text);
+                  debugPrint(confirmPasswordController.text);
+                  debugPrint(selectedGender);
+                  debugPrint(selectedBirthdate);
                 }
               },
             ),

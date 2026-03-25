@@ -1,4 +1,4 @@
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class OtpFields extends StatefulWidget {
@@ -38,19 +38,22 @@ class _OtpFieldsState extends State<OtpFields> {
                 FocusScope.of(context).requestFocus(focusNodes[index + 1]);
               }
             },
+            onTapOutside: (event) {
+              FocusScope.of(context).unfocus();
+            },
             decoration: InputDecoration(
               counterText: "",
               filled: true,
-              fillColor: AppColor.kPrimarySoftColor,
+              fillColor: AppColors.primary.withAlpha(30),
               border: OutlineInputBorder(
                 gapPadding: 0,
                 borderRadius: BorderRadius.circular(30),
-                borderSide: const BorderSide(color: AppColor.kGrayColor),
+                borderSide: const BorderSide(color: AppColors.border),
               ),
               enabledBorder: OutlineInputBorder(
                 gapPadding: 0,
                 borderRadius: BorderRadius.circular(30),
-                borderSide: const BorderSide(color: AppColor.kGrayColor),
+                borderSide: const BorderSide(color: AppColors.border),
               ),
             ),
           ),

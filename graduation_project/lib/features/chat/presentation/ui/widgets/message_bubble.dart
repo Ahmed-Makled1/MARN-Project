@@ -1,4 +1,5 @@
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class MessageBubble extends StatelessWidget {
@@ -19,7 +20,7 @@ class MessageBubble extends StatelessWidget {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: isMe ? AppColor.kPrimaryColor : Colors.grey.shade200,
+            color: isMe ? AppColors.primary : AppColors.primaryContainer,
             borderRadius: BorderRadius.only(
               topLeft: const Radius.circular(16),
               topRight: const Radius.circular(16),
@@ -36,18 +37,12 @@ class MessageBubble extends StatelessWidget {
             children: [
               Text(
                 message,
-                style: TextStyle(
-                  color: isMe ? Colors.white : Colors.black87,
-                  fontSize: 14,
-                ),
+                style: isMe ? AppTextStyles.chatMessageMe : AppTextStyles.chatMessageOther,
               ),
               const SizedBox(height: 4),
               Text(
                 "12:30 PM",
-                style: TextStyle(
-                  fontSize: 10,
-                  color: isMe ? Colors.white70 : Colors.grey,
-                ),
+                style: isMe ? AppTextStyles.chatTimeMe : AppTextStyles.chatTimeOther,
               ),
             ],
           ),

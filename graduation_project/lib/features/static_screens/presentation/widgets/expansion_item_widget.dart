@@ -1,4 +1,5 @@
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
 import 'package:flutter/material.dart';
 
@@ -14,11 +15,11 @@ class ExpansionItemWidget extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
       decoration: BoxDecoration(
-        color: AppColor.kPrimaryLightColor,
+        color: AppColors.primaryContainer,
         borderRadius: borderRadius,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: AppColors.textPrimary.withAlpha(10),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -26,26 +27,20 @@ class ExpansionItemWidget extends StatelessWidget {
       ),
 
       child: Material(
-        color: Colors.transparent,
+        color: AppColors.secondaryContainer,
+        shadowColor: AppColors.shadowDark,
+        elevation: 1.5,
         clipBehavior: Clip.antiAlias,
         borderRadius: borderRadius,
-        child: Theme(
-          data: Theme.of(context).copyWith(
-            dividerColor: Colors.transparent,
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-          ),
-          child: ExpansionTile(
-            tilePadding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 8,
-            ),
-            childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            iconColor: AppColor.kPrimaryColor,
-            collapsedIconColor: AppColor.kPrimaryColor,
-            title: _buildTitle(),
-            children: [_buildAnswer()],
-          ),
+        child: ExpansionTile(
+          shape: const Border(),
+          collapsedShape: const Border(),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          iconColor: AppColors.primary,
+          collapsedIconColor: AppColors.primary,
+          title: _buildTitle(),
+          children: [_buildAnswer()],
         ),
       ),
     );
@@ -55,16 +50,7 @@ class ExpansionItemWidget extends StatelessWidget {
     return Row(
       children: [
         if (item.icon != null) ...[item.icon!, const SizedBox(width: 12)],
-        Expanded(
-          child: Text(
-            item.title,
-            style: TextStyle(
-              color: AppColor.kPrimaryColor,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
+        Expanded(child: Text(item.title, style: AppTextStyles.bodyBold)),
       ],
     );
   }
@@ -73,17 +59,10 @@ class ExpansionItemWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.only(top: 12),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: AppColor.kGrayColor, width: 0.5)),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.border, width: 0.5)),
       ),
-      child: Text(
-        item.result,
-        style: TextStyle(
-          color: AppColor.kPrimaryColor,
-          fontSize: 14,
-          height: 1.6,
-        ),
-      ),
+      child: Text(item.result, style: AppTextStyles.bodyMedium),
     );
   }
 }

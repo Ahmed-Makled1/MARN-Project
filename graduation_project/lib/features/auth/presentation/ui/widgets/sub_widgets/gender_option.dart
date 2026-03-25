@@ -1,5 +1,5 @@
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class GenderOption extends StatelessWidget {
@@ -23,17 +23,17 @@ class GenderOption extends StatelessWidget {
         onTap: onTap,
         child: Container(
           height: 100,
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
           decoration: ShapeDecoration(
-            color: AppColor.kPrimarySoftColor,
+            color: isSelected
+                ? AppColors.primarySoft
+                : AppColors.surfaceVariant,
             shape: RoundedRectangleBorder(
               side: BorderSide(
                 width: 1.6,
-                color: isSelected
-                    ? AppColor.kPrimaryColor
-                    : AppColor.kPrimarySoftColor,
+                color: isSelected ? AppColors.primary : AppColors.transparent,
               ),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(24),
             ),
           ),
           child: Column(
@@ -42,7 +42,7 @@ class GenderOption extends StatelessWidget {
             children: [
               icon,
               const SizedBox(height: 10),
-              Text(label, style: AppStyle.bodyDark),
+              Text(label, style: AppTextStyles.bodyBold),
             ],
           ),
         ),

@@ -1,4 +1,4 @@
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomIcon extends StatelessWidget {
@@ -11,10 +11,10 @@ class CustomIcon extends StatelessWidget {
       width: 80,
       height: 80,
       decoration: BoxDecoration(
-        color: AppColor.kPrimaryColor,
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Icon(iconData, color: AppColor.kWhite, size: 36),
+      child: Icon(iconData, color: AppColors.white, size: 36),
     );
   }
 }

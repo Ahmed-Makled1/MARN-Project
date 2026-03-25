@@ -1,7 +1,7 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/custom_divider.dart';
@@ -34,7 +34,7 @@ class _SignInFormState extends State<SignInForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text("Sign In", style: AppStyle.sectionTitle),
+            Text("Sign In", style: AppTextStyles.headlineMedium),
 
             const SizedBox(height: 8),
 
@@ -42,21 +42,21 @@ class _SignInFormState extends State<SignInForm> {
               children: [
                 Text(
                   "Don't have an account? ",
-                  style: AppStyle.sectionSubtitle,
+                  style: AppTextStyles.bodySmall,
                 ),
                 InkWell(
                   onTap: () {
                     Navigator.pushNamed(context, AppRoutes.signUpScreen);
                   },
-                  child: Text("Sign up", style: AppStyle.bodyDark),
+                  child: Text("Sign up", style: AppTextStyles.bodyBold),
                 ),
               ],
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 24),
 
             /// EMAIL
-            Text("Email Address", style: AppStyle.body),
+            Text("Email Address", style: AppTextStyles.bodyLarge),
 
             const SizedBox(height: 8),
 
@@ -84,7 +84,7 @@ class _SignInFormState extends State<SignInForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("Password", style: AppStyle.body),
+                Text("Password", style: AppTextStyles.bodyLarge),
 
                 InkWell(
                   onTap: () {
@@ -93,7 +93,7 @@ class _SignInFormState extends State<SignInForm> {
                       AppRoutes.forgotPasswordScreen,
                     );
                   },
-                  child: Text("Forgot password?", style: AppStyle.bodyDark),
+                  child: Text("Forgot password?", style: AppTextStyles.bodyBold),
                 ),
               ],
             ),
@@ -104,7 +104,6 @@ class _SignInFormState extends State<SignInForm> {
               hintText: "Enter your password",
               prefixIcon: Icons.lock_outline,
               obscureText: obscurePassword,
-
               suffixIcon: IconButton(
                 icon: Icon(
                   obscurePassword ? Icons.visibility_off : Icons.visibility,
@@ -115,7 +114,6 @@ class _SignInFormState extends State<SignInForm> {
                   });
                 },
               ),
-
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Password is required";
@@ -136,17 +134,14 @@ class _SignInFormState extends State<SignInForm> {
               children: [
                 Checkbox(
                   value: rememberMe,
-
-                  activeColor: AppColor.kPrimaryColor,
-
+                  activeColor: AppColors.primary,
                   onChanged: (value) {
                     setState(() {
                       rememberMe = value!;
                     });
                   },
                 ),
-
-                Text("Remember me for 30 days", style: AppStyle.bodyDark),
+                Text("Remember me for 30 days", style: AppTextStyles.bodyBold),
               ],
             ),
 
@@ -157,8 +152,8 @@ class _SignInFormState extends State<SignInForm> {
               text: "Sign In",
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
-                  print(emailController.text);
-                  print(passwordController.text);
+                  debugPrint(emailController.text);
+                  debugPrint(passwordController.text);
                   Navigator.pushNamed(
                     context,
                     AppRoutes.verifyEmailScreen,

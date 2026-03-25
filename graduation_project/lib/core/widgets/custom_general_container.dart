@@ -1,4 +1,4 @@
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomGeneralContainer extends StatelessWidget {
@@ -11,21 +11,19 @@ class CustomGeneralContainer extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     return Container(
       width: width > 500 ? 420 : double.infinity,
-      margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(24),
-
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColor.kWhite,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
             blurRadius: 10,
-            offset: const Offset(0, 5),
-            color: AppColor.kBlack.withValues(alpha: 0.12),
+            offset: const Offset(0, 4),
+            color: AppColors.shadow,
           ),
         ],
       ),
-
       child: child,
     );
   }

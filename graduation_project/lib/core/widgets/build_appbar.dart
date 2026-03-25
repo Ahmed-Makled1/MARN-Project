@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/theme/app_color.dart';
+import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_gradient.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 
-Widget buildAppBar(context) {
+Widget buildAppBar(BuildContext context) {
   return SizedBox(
     height: 50,
     child: Row(
@@ -22,13 +22,13 @@ Widget buildAppBar(context) {
             ),
             shadows: [
               BoxShadow(
-                color: AppColor.kBlack.withValues(alpha: 0.1),
+                color: AppColors.black.withAlpha(25), // 0.1 alpha
                 blurRadius: 6,
                 offset: const Offset(0, 4),
                 spreadRadius: -4,
               ),
               BoxShadow(
-                color: AppColor.kBlack.withValues(alpha: 0.1),
+                color: AppColors.black.withAlpha(25), // 0.1 alpha
                 blurRadius: 15,
                 offset: const Offset(0, 10),
                 spreadRadius: -3,
@@ -48,7 +48,7 @@ Widget buildAppBar(context) {
                     Positioned(
                       left: 0,
                       top: -2.11,
-                      child: Text('M', style: AppStyle.logoMarkSmall),
+                      child: Text('M', style: AppTextStyles.logoMarkSmall),
                     ),
                   ],
                 ),
@@ -64,7 +64,7 @@ Widget buildAppBar(context) {
               Positioned(
                 left: 0,
                 top: -3.11,
-                child: Text('MARN', style: AppStyle.logoTextSmall),
+                child: Text('MARN', style: AppTextStyles.logoTextSmall),
               ),
             ],
           ),

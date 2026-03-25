@@ -1,5 +1,5 @@
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/message_bubble.dart';
 import 'package:flutter/material.dart';
 
@@ -26,19 +26,19 @@ class _ChatUserScreenState extends State<ChatUserScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: AppColor.kTransparent,
+      backgroundColor: AppColors.transparent,
       appBar: AppBar(
         title: Row(
           children: [
             const CircleAvatar(radius: 20, child: Icon(Icons.person)),
             const SizedBox(width: 8),
-            Text(widget.userName, style: AppStyle.chatUserName),
+            Text(widget.userName, style: AppTextStyles.chatName),
           ],
         ),
         actions: [
           IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
         ],
-        backgroundColor: AppColor.kPrimaryColor,
+        backgroundColor: AppColors.primary,
       ),
       body: SafeArea(
         child: Column(
@@ -67,30 +67,26 @@ class _ChatUserScreenState extends State<ChatUserScreen> {
                       minLines: 1,
                       maxLines: 5,
                       textInputAction: TextInputAction.newline,
-                      cursorColor: AppColor.kPrimaryColor,
+                      cursorColor: AppColors.primary,
                       decoration: InputDecoration(
                         hintText: "Type a message",
-                        hintStyle: AppStyle.bodyHint,
+                        hintStyle: AppTextStyles.bodyHint,
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: AppColor.kPrimaryColor,
-                          ),
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: const BorderSide(color: AppColors.border),
                         ),
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: AppColor.kPrimaryColor,
-                          ),
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: const BorderSide(color: AppColors.border),
                         ),
                         focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(24),
                           borderSide: const BorderSide(
-                            color: AppColor.kPrimaryDarkColor,
+                            color: AppColors.primary,
                           ),
                         ),
                         filled: true,
-                        fillColor: AppColor.kPrimarySoftColor,
+                        fillColor: AppColors.surfaceVariant,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 12,
@@ -100,7 +96,7 @@ class _ChatUserScreenState extends State<ChatUserScreen> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.send),
-                    color: AppColor.kPrimaryColor,
+                    color: AppColors.primary,
                     onPressed: () {
                       if (_controller.text.isEmpty) return;
 

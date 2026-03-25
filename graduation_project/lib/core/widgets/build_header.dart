@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 
 class BuildHeader extends StatelessWidget {
   final String title;
@@ -15,11 +15,15 @@ class BuildHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       spacing: 8,
       children: [
-        Text(title, textAlign: TextAlign.center, style: AppStyle.sectionTitle),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: AppTextStyles.headlineLarge,
+        ),
         Text(
           subtitle,
           textAlign: TextAlign.center,
-          style: AppStyle.sectionSubtitle,
+          style: AppTextStyles.bodyMedium,
         ),
       ],
     );

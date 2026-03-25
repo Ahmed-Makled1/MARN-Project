@@ -1,5 +1,5 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_icon.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/otp_fields.dart';
@@ -26,21 +26,21 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           const SizedBox(height: 24),
 
           /// Title
-          Text("Verify Your Email", style: AppStyle.sectionTitle),
+          Text("Verify Your Email", style: AppTextStyles.headlineMedium),
 
           const SizedBox(height: 8),
 
           /// Subtitle
-          Text("OTP sent to your email", style: AppStyle.sectionSubtitle),
+          Text("OTP sent to your email", style: AppTextStyles.bodySmall),
 
           const SizedBox(height: 4),
 
-          Text(widget.email, style: AppStyle.sectionSubtitle),
+          Text(widget.email, style: AppTextStyles.bodyMedium),
 
           const SizedBox(height: 28),
 
           /// Instruction
-          Text("Enter 6-digit code", style: AppStyle.bodyDark),
+          Text("Enter 6-digit code", style: AppTextStyles.bodyBold),
 
           const SizedBox(height: 16),
 
@@ -54,9 +54,12 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           const SizedBox(height: 28),
 
           /// Button
-          CustomGeneralButton(text: "Verify & Continue", onPressed: () {
-            Navigator.pushNamed(context, AppRoutes.mainLayoutScreen); 
-          }),
+          CustomGeneralButton(
+            text: "Verify & Continue",
+            onPressed: () {
+              Navigator.pushNamed(context, AppRoutes.mainLayoutScreen);
+            },
+          ),
 
           const SizedBox(height: 24),
 
@@ -65,10 +68,10 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
             direction: Axis.horizontal,
             alignment: WrapAlignment.center,
             children: [
-              Text("Didn't receive the code? ", style: AppStyle.body),
+              Text("Didn't receive the code? ", style: AppTextStyles.bodyLarge),
               InkWell(
                 onTap: () {},
-                child: Text("Contact support", style: AppStyle.bodyDark),
+                child: Text("Contact support", style: AppTextStyles.bodyBold),
               ),
             ],
           ),

@@ -1,5 +1,5 @@
-import 'package:MARN/core/theme/app_color.dart';
-import 'package:MARN/core/theme/app_style.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/search_widget.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/chat_user_screen.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +29,7 @@ class UsersListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.kTransparent,
+      backgroundColor: AppColors.transparent,
       body: SafeArea(
         child: Column(
           children: [
@@ -48,19 +48,23 @@ class UsersListScreen extends StatelessWidget {
                       radius: 25,
                       child: Icon(Icons.person),
                     ),
-                    title: Text(users[index], style: AppStyle.chatUserName),
+                    title: Text(
+                      users[index],
+                      style: AppTextStyles.chatUserName,
+                    ),
                     subtitle: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
                           child: Text(
                             "Last message here you are welcome in MARN...",
-                            style: AppStyle.chatUserSubtitle,
+                            style: AppTextStyles.chatUserSubtitle,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 2,
                           ),
                         ),
-                        Text("10:00 AM", style: AppStyle.chatMessageTime),
+                        Text("10:00 AM", style: AppTextStyles.chatMessageTime),
                       ],
                     ),
                     horizontalTitleGap: 10,
