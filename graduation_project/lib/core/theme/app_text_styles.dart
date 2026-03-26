@@ -32,7 +32,7 @@ abstract class AppTextStyles {
   // ==================== Headline ====================
   static TextStyle get headlineLarge => _style(
     fontSize: 32,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w600,
     height: 1.11,
     color: AppColors.textPrimary,
   );

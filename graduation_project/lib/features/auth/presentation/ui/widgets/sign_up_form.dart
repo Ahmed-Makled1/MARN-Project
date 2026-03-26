@@ -3,7 +3,7 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
-import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/custom_divider.dart';
+import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/date_picker_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/gender_option.dart';
@@ -355,7 +355,7 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             /// DIVIDER
-            const CustomDivider(),
+            const CustomDivider(text: "Or continue with"),
 
             const SizedBox(height: 6),
 

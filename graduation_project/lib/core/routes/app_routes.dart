@@ -1,4 +1,6 @@
 abstract class AppRoutes {
+  // blank screens
+  static const blankScreen = "/";
   // static screens
   static const aboutMarnScreen = "/aboutMarnScreen";
   static const contactScreen = "/contactScreen";
@@ -15,4 +17,6 @@ abstract class AppRoutes {
   static const forgotPasswordScreen = "/forgotPasswordScreen";
   // main screens
   static const mainLayoutScreen = "/mainLayoutScreen";
+  // setting screens
+  static const settingScreen = "/settingScreen";
 }

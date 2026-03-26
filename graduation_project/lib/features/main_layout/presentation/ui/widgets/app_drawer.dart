@@ -1,6 +1,7 @@
+import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
-import 'package:MARN/features/setting/presentation/ui/screens/setting_screen.dart';
+import 'package:MARN/core/widgets/build_setting_drawer_item.dart';
 import 'package:flutter/material.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -30,82 +31,40 @@ class AppDrawer extends StatelessWidget {
           ),
 
           // Items
-          ListTile(
-            leading: const Icon(Icons.person),
-            title: const Text("Profile"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const Scaffold()),
-              );
-            },
+          BuildSettingDrawerItem(
+            icon: Icons.person,
+            title: "Profile",
+            route: AppRoutes.blankScreen,
           ),
-          ListTile(
-            leading: const Icon(Icons.dashboard),
-            title: const Text("Dashboard"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const Scaffold()),
-              );
-            },
+          BuildSettingDrawerItem(
+            icon: Icons.dashboard,
+            title: "Dashboard",
+            route: AppRoutes.blankScreen,
           ),
-          ListTile(
-            leading: const Icon(Icons.list),
-            title: const Text("My Properties"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const Scaffold()),
-              );
-            },
+          BuildSettingDrawerItem(
+            icon: Icons.list,
+            title: "My Properties",
+            route: AppRoutes.blankScreen,
           ),
-          ListTile(
-            leading: const Icon(Icons.favorite),
-            title: const Text("Favorites"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const Scaffold()),
-              );
-            },
+          BuildSettingDrawerItem(
+            icon: Icons.favorite,
+            title: "Favorites",
+            route: AppRoutes.blankScreen,
           ),
-          ListTile(
-            leading: const Icon(Icons.add),
-            title: const Text("Add Property"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const Scaffold()),
-              );
-            },
+          BuildSettingDrawerItem(
+            icon: Icons.add,
+            title: "Add Property",
+            route: AppRoutes.blankScreen,
           ),
-          ListTile(
-            leading: const Icon(Icons.description),
-            title: const Text("Contracts"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const Scaffold()),
-              );
-            },
+          BuildSettingDrawerItem(
+            icon: Icons.description,
+            title: "Contracts",
+            route: AppRoutes.blankScreen,
           ),
-          ListTile(
-            leading: const Icon(Icons.settings),
-            title: const Text("Settings"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const SettingScreen()),
-              );
-            },
+          BuildSettingDrawerItem(
+            icon: Icons.settings,
+            title: "Settings",
+            route: AppRoutes.settingScreen,
           ),
         ],
       ),

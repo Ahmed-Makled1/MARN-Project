@@ -1,3 +1,5 @@
+import 'package:MARN/core/routes/blankScreen.dart';
+import 'package:MARN/features/setting/presentation/ui/screens/setting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
@@ -15,6 +17,9 @@ import 'package:MARN/features/auth/presentation/ui/screens/splash_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/screens/main_page.dart';
 
 Map<String, Widget Function(BuildContext)> routes = {
+  // blank screens
+  AppRoutes.blankScreen: (context) => BlankScreen(),
+
   // static screens
   AppRoutes.aboutMarnScreen: (context) => AboutMarnScreen(),
   AppRoutes.contactScreen: (context) => ContactScreen(),
@@ -37,6 +42,9 @@ Map<String, Widget Function(BuildContext)> routes = {
 
   // main screens
   AppRoutes.mainLayoutScreen: (context) => MainLayoutScreen(),
+
+  // setting screens
+  AppRoutes.settingScreen: (context) => SettingScreen(),
 };
 
 class VerifyEmailArguments {
