@@ -29,12 +29,23 @@ class BuildFooter extends StatelessWidget {
             alignment: WrapAlignment.center,
             spacing: width < 400 ? 12 : 24,
             children: [
-              _FooterLink(title: "About MARN", route: AppRoutes.aboutMarnScreen),
-              _FooterLink(title: "How it Works", route: AppRoutes.howItWorksScreen),
-              _FooterLink(title: "Pricing", route: AppRoutes.pricingScreen),
+              _FooterLink(
+                title: "About MARN",
+                route: AppRoutes.aboutMarnScreen,
+              ),
+              _FooterLink(
+                title: "How it Works",
+                route: AppRoutes.howItWorksScreen,
+              ),
               _FooterLink(title: "FAQ", route: AppRoutes.faqScreen),
-              _FooterLink(title: "Privacy Policy", route: AppRoutes.privacyPolicyScreen),
-              _FooterLink(title: "Terms of Use", route: AppRoutes.termsOfUseScreen),
+              _FooterLink(
+                title: "Privacy Policy",
+                route: AppRoutes.privacyPolicyScreen,
+              ),
+              _FooterLink(
+                title: "Terms of Use",
+                route: AppRoutes.termsOfUseScreen,
+              ),
               _FooterLink(title: "Contact", route: AppRoutes.contactScreen),
             ],
           ),
@@ -49,12 +60,21 @@ class _FooterLink extends StatelessWidget {
   final String route;
 
   const _FooterLink({required this.title, required this.route});
-
+  static const List<String> staticRoutes = [
+    AppRoutes.aboutMarnScreen,
+    AppRoutes.howItWorksScreen,
+    AppRoutes.faqScreen,
+    AppRoutes.privacyPolicyScreen,
+    AppRoutes.termsOfUseScreen,
+    AppRoutes.contactScreen,
+  ];
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        if (ModalRoute.of(context)?.settings.name != route) {
+        if (staticRoutes.contains(ModalRoute.of(context)?.settings.name)) {
+          Navigator.pushReplacementNamed(context, route);
+        } else {
           Navigator.pushNamed(context, route);
         }
       },

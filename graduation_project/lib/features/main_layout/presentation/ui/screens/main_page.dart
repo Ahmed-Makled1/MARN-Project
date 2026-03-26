@@ -32,6 +32,9 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         title: buildAppBar(context),
         centerTitle: true,
         elevation: 0,
+        actions: [
+          IconButton(onPressed: () {}, icon: Icon(Icons.notifications_none)),
+        ],
       ),
       body: SafeArea(child: pages[currentIndex]),
       bottomNavigationBar: CustomBottomNavBar(

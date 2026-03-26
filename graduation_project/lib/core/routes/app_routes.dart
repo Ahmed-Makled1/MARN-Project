@@ -5,7 +5,6 @@ abstract class AppRoutes {
   static const error404Screen = "/error404Screen";
   static const faqScreen = '/faqScreen';
   static const howItWorksScreen = "/howItWorksScreen";
-  static const pricingScreen = "/pricingScreen";
   static const privacyPolicyScreen = "/privacyPolicyScreen";
   static const termsOfUseScreen = "/termsOfUseScreen";
   // auth screens

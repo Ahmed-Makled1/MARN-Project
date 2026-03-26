@@ -1,6 +1,6 @@
-import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/features/setting/presentation/ui/screens/setting_screen.dart';
 import 'package:flutter/material.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -53,8 +53,8 @@ class AppDrawer extends StatelessWidget {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.settings),
-            title: const Text("Settings"),
+            leading: const Icon(Icons.list),
+            title: const Text("My Properties"),
             onTap: () {
               Navigator.pop(context);
               Navigator.push(
@@ -63,73 +63,48 @@ class AppDrawer extends StatelessWidget {
               );
             },
           ),
-
-          const Divider(),
-
           ListTile(
-            leading: const Icon(Icons.info),
-            title: const Text("About MARN"),
+            leading: const Icon(Icons.favorite),
+            title: const Text("Favorites"),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, AppRoutes.aboutMarnScreen);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const Scaffold()),
+              );
             },
           ),
           ListTile(
-            leading: const Icon(Icons.help),
-            title: const Text("How it Works"),
+            leading: const Icon(Icons.add),
+            title: const Text("Add Property"),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, AppRoutes.howItWorksScreen);
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.attach_money),
-            title: const Text("Pricing"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.pushNamed(context, AppRoutes.pricingScreen);
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.question_answer),
-            title: const Text("FAQ"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.pushNamed(context, AppRoutes.faqScreen);
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.privacy_tip),
-            title: const Text("Privacy Policy"),
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.pushNamed(context, AppRoutes.privacyPolicyScreen);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const Scaffold()),
+              );
             },
           ),
           ListTile(
             leading: const Icon(Icons.description),
-            title: const Text("Terms of Use"),
+            title: const Text("Contracts"),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, AppRoutes.termsOfUseScreen);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const Scaffold()),
+              );
             },
           ),
           ListTile(
-            leading: const Icon(Icons.contact_mail),
-            title: const Text("Contact"),
+            leading: const Icon(Icons.settings),
+            title: const Text("Settings"),
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, AppRoutes.contactScreen);
-            },
-          ),
-
-          const Divider(),
-
-          ListTile(
-            leading: const Icon(Icons.logout),
-            title: const Text("Logout"),
-            onTap: () {
-              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SettingScreen()),
+              );
             },
           ),
         ],

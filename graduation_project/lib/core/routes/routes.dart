@@ -4,7 +4,6 @@ import 'package:MARN/features/static_screens/presentation/screens/about_marn_scr
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/how_it_works_screen.dart';
-import 'package:MARN/features/static_screens/presentation/screens/pricing_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/privacy_policy_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/terms_of_use_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/faq_screen.dart';
@@ -22,7 +21,6 @@ Map<String, Widget Function(BuildContext)> routes = {
   AppRoutes.error404Screen: (context) => Error404Screen(),
   AppRoutes.faqScreen: (context) => FAQScreen(),
   AppRoutes.howItWorksScreen: (context) => HowItWorksScreen(),
-  AppRoutes.pricingScreen: (context) => PricingScreen(),
   AppRoutes.privacyPolicyScreen: (context) => PrivacyPolicyScreen(),
   AppRoutes.termsOfUseScreen: (context) => TermsOfUseScreen(),
 
