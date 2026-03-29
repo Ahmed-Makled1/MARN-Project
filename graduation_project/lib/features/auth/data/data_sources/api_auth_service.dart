@@ -1,0 +1,30 @@
+import 'package:MARN/core/errors/failure.dart';
+import 'package:MARN/core/utilities/api_endpoints.dart';
+import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
+import 'package:MARN/core/services/api_service.dart';
+import 'package:MARN/features/auth/data/models/user_model.dart';
+import 'package:dio/dio.dart';
+
+class ApiAuthService implements AuthService {
+  @override
+  Future<String> register(UserModel user) async {
+    try {
+      var response = await ApiService(
+        Dio(),
+      ).post(endPoint: ApiEndPoints.register, body: user.toJson());
+
+      if (response.statusCode == 201) {
+        return response.data["message"] ??
+            "Registration successful. Please check your email.";
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    } on ServerFailure catch (e) {
+      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
+    } on DioException catch (e) {
+      throw ServerFailure.fromDioException(e);
+    } catch (e) {
+      throw ServerFailure(errMessage: e.toString(), errors: []);
+    }
+  }
+}
