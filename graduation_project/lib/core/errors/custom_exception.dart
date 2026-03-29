@@ -1,10 +1,14 @@
-class CustomException implements Exception {
-  final String message;
+// class CustomException implements Exception {
+//   final String message;
+//   List<String>? errors;
 
-  CustomException({required this.message});
+//   CustomException({required this.message, this.errors});
 
-  @override
-  String toString() {
-    return message;
-  }
-}
+//   List<String> returnErrors() {
+//     return errors ?? [message];
+//   }
+
+//   String returnMessage() {
+//     return message;
+//   }
+// }
