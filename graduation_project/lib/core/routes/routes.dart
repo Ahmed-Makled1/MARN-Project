@@ -1,4 +1,4 @@
-import 'package:MARN/core/routes/blankScreen.dart';
+import 'package:MARN/core/routes/blank_screen.dart';
 import 'package:MARN/features/setting/presentation/ui/screens/setting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/routes/app_routes.dart';
@@ -46,6 +46,7 @@ Map<String, Widget Function(BuildContext)> routes = {
   // setting screens
   AppRoutes.settingScreen: (context) => SettingScreen(),
 };
+
 
 class VerifyEmailArguments {
   final String email;

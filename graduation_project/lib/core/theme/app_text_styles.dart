@@ -12,7 +12,7 @@ abstract class AppTextStyles {
     double? letterSpacing,
   }) {
     return TextStyle(
-      fontFamily: fontFamily ?? 'Inter',
+      fontFamily: fontFamily ?? "Alexandria",
       fontSize: fontSize,
       fontWeight: fontWeight,
       height: height,
