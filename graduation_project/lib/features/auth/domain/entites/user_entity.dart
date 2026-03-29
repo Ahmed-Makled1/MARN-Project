@@ -1,19 +1,23 @@
 abstract class UserEntity {
-  final String firstName;
-  final String lastName;
-  final String email;
-  final String dateOfBirth;
-  final String password;
-  final String confirmPassword;
-  final String gender;
+  final String? firstName;
+  final String? lastName;
+  final String? email;
+  final String? dateOfBirth;
+  final String? password;
+  final String? confirmPassword;
+  final String? gender;
+  final bool? rememberMe;
+  final String? token;
 
   UserEntity({
-    required this.firstName,
-    required this.lastName,
-    required this.email,
-    required this.dateOfBirth,
-    required this.password,
-    required this.confirmPassword,
-    required this.gender,
+    this.firstName,
+    this.lastName,
+    this.email,
+    this.dateOfBirth,
+    this.password,
+    this.confirmPassword,
+    this.gender,
+    this.rememberMe,
+    this.token,
   });
 }

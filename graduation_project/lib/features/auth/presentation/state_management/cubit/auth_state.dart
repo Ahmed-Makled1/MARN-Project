@@ -5,16 +5,21 @@ sealed class AuthState {}
 
 final class AuthInitial extends AuthState {}
 
-final class RegisterLoading extends AuthState {}
+final class AuthLoading extends AuthState {}
 
 final class RegisterSuccess extends AuthState {
   final String response;
   RegisterSuccess({required this.response});
 }
 
-final class RegisterError extends AuthState {
+final class LoginSuccess extends AuthState {
+  final String token;
+  LoginSuccess({required this.token});
+}
+
+final class AuthError extends AuthState {
   final String errorMessage;
   final List<dynamic> errors;
-  RegisterError({required this.errorMessage, this.errors = const []});
+  AuthError({required this.errorMessage, this.errors = const []});
 }
 

@@ -1,13 +1,14 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignInForm extends StatefulWidget {
   const SignInForm({super.key});
@@ -40,10 +41,7 @@ class _SignInFormState extends State<SignInForm> {
 
             Row(
               children: [
-                Text(
-                  "Don't have an account? ",
-                  style: AppTextStyles.bodySmall,
-                ),
+                Text("Don't have an account? ", style: AppTextStyles.bodySmall),
                 InkWell(
                   onTap: () {
                     Navigator.pushNamed(context, AppRoutes.signUpScreen);
@@ -93,7 +91,10 @@ class _SignInFormState extends State<SignInForm> {
                       AppRoutes.forgotPasswordScreen,
                     );
                   },
-                  child: Text("Forgot password?", style: AppTextStyles.bodyBold),
+                  child: Text(
+                    "Forgot password?",
+                    style: AppTextStyles.bodyBold,
+                  ),
                 ),
               ],
             ),
@@ -152,14 +153,10 @@ class _SignInFormState extends State<SignInForm> {
               text: "Sign In",
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
-                  debugPrint(emailController.text);
-                  debugPrint(passwordController.text);
-                  Navigator.pushNamed(
-                    context,
-                    AppRoutes.verifyEmailScreen,
-                    arguments: VerifyEmailArguments(
-                      email: emailController.text,
-                    ),
+                  context.read<AuthCubit>().login(
+                    email: emailController.text,
+                    password: passwordController.text,
+                    rememberMe: rememberMe,
                   );
                 }
               },

@@ -19,41 +19,26 @@ class DatePickerField extends StatefulWidget {
 
 class _DatePickerFieldState extends State<DatePickerField> {
   DateTime? selectedDate;
-
+  String? formattedDate;
   Future<void> _pickDate() async {
+    if (!mounted) return;
+
     DateTime now = DateTime.now();
-    final DateTime? picked = await showDatePicker(
+
+    final picked = await showDatePicker(
       context: context,
+      useRootNavigator: true,
       initialDate: selectedDate ?? DateTime(now.year - 18),
       firstDate: DateTime(now.year - 100),
       lastDate: DateTime(now.year - 18),
-      builder: (context, child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: AppColors.primary,
-              onPrimary: AppColors.white,
-              onSurface: AppColors.textPrimary,
-            ),
-            textButtonTheme: TextButtonThemeData(
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primary,
-                textStyle: AppTextStyles.buttonLarge,
-              ),
-            ),
-          ),
-          child: child!,
-        );
-      },
     );
 
     if (picked != null) {
+      formattedDate = DateFormat('yyyy-MM-dd').format(picked);
       setState(() {
         selectedDate = picked;
       });
-      if (widget.onDateSelected != null) {
-        widget.onDateSelected!(picked);
-      }
+      widget.onDateSelected?.call(picked);
     }
   }
 
@@ -75,11 +60,8 @@ class _DatePickerFieldState extends State<DatePickerField> {
             const Icon(Icons.calendar_today, color: AppColors.border),
             const SizedBox(width: 12),
             Expanded(
-              child: selectedDate != null
-                  ? Text(
-                      DateFormat('yyyy-MM-dd').format(selectedDate!),
-                      style: AppTextStyles.bodyLarge,
-                    )
+              child: formattedDate != null
+                  ? Text(formattedDate!, style: AppTextStyles.bodyLarge)
                   : Text(widget.hintText, style: AppTextStyles.bodyHint),
             ),
           ],

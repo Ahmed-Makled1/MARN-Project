@@ -1,7 +1,6 @@
 import 'package:MARN/core/enums/gender.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
-import 'package:MARN/features/auth/data/models/user_model.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
@@ -364,15 +363,13 @@ class _SignUpFormState extends State<SignUpForm> {
                     selectedGender != "" &&
                     selectedBirthdate != "") {
                   context.read<AuthCubit>().register(
-                    UserModel(
-                      firstName: firstNameController.text.trim(),
-                      lastName: lastNameController.text.trim(),
-                      email: emailController.text.trim(),
-                      password: passwordController.text.trim(),
-                      confirmPassword: confirmPasswordController.text.trim(),
-                      gender: selectedGender,
-                      dateOfBirth: selectedBirthdate,
-                    ),
+                    firstName: firstNameController.text.trim(),
+                    lastName: lastNameController.text.trim(),
+                    email: emailController.text.trim(),
+                    password: passwordController.text.trim(),
+                    confirmPassword: confirmPasswordController.text.trim(),
+                    gender: selectedGender,
+                    dateOfBirth: selectedBirthdate,
                   );
                 }
               },

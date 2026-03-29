@@ -1,7 +1,16 @@
 import 'package:MARN/core/errors/failure.dart';
-import 'package:MARN/features/auth/data/models/user_model.dart';
+import 'package:MARN/features/auth/domain/entites/user_entity.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class AuthRepo{
-  Future<Either<Failure, String>> register(UserModel user);
+  Future<Either<Failure, String>> register(
+    String firstName,
+    String lastName,
+    String email,
+    String dateOfBirth,
+    String password,
+    String confirmPassword,
+    String gender,
+  );
+  Future<Either<Failure, UserEntity>> login(String email, String password, bool rememberMe);
 }

@@ -11,11 +11,32 @@ class ApiAuthService implements AuthService {
     try {
       var response = await ApiService(
         Dio(),
-      ).post(endPoint: ApiEndPoints.register, body: user.toJson());
+      ).post(endPoint: ApiEndPoints.register, body: user.toJsonRegister());
 
       if (response.statusCode == 201) {
         return response.data["message"] ??
             "Registration successful. Please check your email.";
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    } on ServerFailure catch (e) {
+      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
+    } on DioException catch (e) {
+      throw ServerFailure.fromDioException(e);
+    } catch (e) {
+      throw ServerFailure(errMessage: e.toString(), errors: []);
+    }
+  }
+
+  @override
+  Future<UserModel> login(UserModel user) async {
+    try {
+      var response = await ApiService(
+        Dio(),
+      ).post(endPoint: ApiEndPoints.login, body: user.toJsonLogin());
+
+      if (response.statusCode == 200) {
+        return UserModel.fromJson(response.data);
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

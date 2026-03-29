@@ -5,7 +5,7 @@ void buildSnackBar(
   required String message,
   bool isError = false,
   IconData? icon,
-  Duration duration = const Duration(seconds: 5),
+  Duration duration = const Duration(seconds: 2),
 }) {
   final Color bgColor = isError ? Colors.red.shade600 : Colors.green.shade600;
   final IconData snackIcon =

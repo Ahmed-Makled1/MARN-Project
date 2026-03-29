@@ -1,15 +1,24 @@
+import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
+import 'package:MARN/core/widgets/build_loading.dart';
+import 'package:MARN/core/widgets/build_snakbar.dart';
+import 'package:MARN/features/auth/data/data_sources/api_auth_service.dart';
+import 'package:MARN/features/auth/data/repositories/auth_repo_imple.dart';
+import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sign_in_form.dart';
 import 'package:MARN/core/widgets/build_header.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    bool isLoading = false;
     return Scaffold(
       backgroundColor: AppColors.transparent,
       body: SafeArea(
@@ -23,7 +32,53 @@ class LoginScreen extends StatelessWidget {
                 title: 'Welcome Back!',
                 subtitle: 'Access your dashboard and manage properties',
               ),
-              const SignInForm(),
+              BlocProvider(
+                create: (_) => AuthCubit(
+                  authRepo: AuthRepoImpl(authService: ApiAuthService()),
+                ),
+                child: BlocConsumer<AuthCubit, AuthState>(
+                  listener: (context, state) {
+                    if (state is AuthLoading) {
+                      isLoading = true;
+                    }else if (state is LoginSuccess) {
+                      isLoading = false;
+                      Navigator.pushNamedAndRemoveUntil(
+                        context,
+                        AppRoutes.mainLayoutScreen,
+                        (route) => false,
+                        arguments: MainLayoutArguments(token: state.token),
+                      );
+                    } else if (state is AuthError) {
+                      isLoading = false;
+                      buildSnackBar(
+                        context,
+                        message: state.errorMessage,
+                        isError: true,
+                      );
+                      if (state.errors.isNotEmpty) {
+                        buildSnackBar(
+                          context,
+                          message: state.errors[0].toString(),
+                          isError: true,
+                        );
+                      }
+                    }
+                  },
+                  builder: (BuildContext context, AuthState state) {
+                    return Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        const SignInForm(),
+                        Center(
+                          child: isLoading
+                              ? buildLoading()
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
               const BuildFooter(),
             ],
           ),

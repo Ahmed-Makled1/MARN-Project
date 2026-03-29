@@ -6,7 +6,8 @@ import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar
 import 'package:flutter/material.dart';
 
 class MainLayoutScreen extends StatefulWidget {
-  const MainLayoutScreen({super.key});
+  final String token;
+  const MainLayoutScreen({super.key, required this.token});
 
   @override
   State<MainLayoutScreen> createState() => _MainLayoutScreenState();
@@ -14,12 +15,21 @@ class MainLayoutScreen extends StatefulWidget {
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int currentIndex = 1;
-
-  final pages = [
-    Center(child: Text("Search Page")),
-    Center(child: Text("Home Page")),
-    UsersListScreen(),
-  ];
+  late List<Widget> pages;
+  @override
+  void initState() {
+    super.initState();
+    pages = [
+      Center(child: Text("Search Page")),
+      Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [Text("Home Page"), Text("Token:"), Text(widget.token)],
+        ),
+      ),
+      UsersListScreen(),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {

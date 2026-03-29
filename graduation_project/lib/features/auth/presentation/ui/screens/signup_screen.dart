@@ -16,6 +16,7 @@ class SignUpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isLoading = false;
     return Scaffold(
       backgroundColor: AppColors.transparent,
       body: SafeArea(
@@ -35,13 +36,17 @@ class SignUpScreen extends StatelessWidget {
                 ),
                 child: BlocConsumer<AuthCubit, AuthState>(
                   listener: (context, state) {
-                    if (state is RegisterSuccess) {
+                    if (state is AuthLoading) {
+                      isLoading = true;
+                    } else if (state is RegisterSuccess) {
+                      isLoading = false;
                       Navigator.pop(context);
                       buildSnackBar(
                         context,
                         message: state.response.toString(),
                       );
-                    } else if (state is RegisterError) {
+                    } else if (state is AuthError) {
+                      isLoading = false;
                       buildSnackBar(
                         context,
                         message: state.errorMessage,
@@ -57,11 +62,17 @@ class SignUpScreen extends StatelessWidget {
                     }
                   },
                   builder: (BuildContext context, AuthState state) {
-                    if (state is RegisterLoading) {
-                      return buildLoading();
-                    } else {
-                      return const SignUpForm();
-                    }
+                    return Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        const SignUpForm(),
+                        Center(
+                          child: isLoading
+                              ? buildLoading()
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    );
                   },
                 ),
               ),
