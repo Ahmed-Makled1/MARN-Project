@@ -1,6 +1,8 @@
-import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/enums/gender.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/features/auth/data/models/user_model.dart';
+import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
@@ -9,6 +11,8 @@ import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/gender_option.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 
 class SignUpForm extends StatefulWidget {
   const SignUpForm({super.key});
@@ -47,7 +51,10 @@ class _SignUpFormState extends State<SignUpForm> {
 
             Row(
               children: [
-                Text("Already have an account? ", style: AppTextStyles.bodyLarge),
+                Text(
+                  "Already have an account? ",
+                  style: AppTextStyles.bodySmall,
+                ),
                 InkWell(
                   onTap: () {
                     Navigator.pop(context);
@@ -72,6 +79,9 @@ class _SignUpFormState extends State<SignUpForm> {
                 if (value == null || value.isEmpty) {
                   return "First Name is required";
                 }
+                if (value.length < 2 || value.length > 50) {
+                  return "First name must be between 2 and 50 characters.";
+                }
                 return null;
               },
             ),
@@ -90,6 +100,9 @@ class _SignUpFormState extends State<SignUpForm> {
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Last Name is required";
+                }
+                if (value.length < 2 || value.length > 50) {
+                  return "Last name must be between 2 and 50 characters.";
                 }
                 return null;
               },
@@ -149,6 +162,17 @@ class _SignUpFormState extends State<SignUpForm> {
                 if (value == null || value.isEmpty) {
                   return "Password is required";
                 }
+                if (!value.contains(RegExp(r"[A-Z]"))) {
+                  return "Password Must Contains at least one Upper Case";
+                }
+
+                if (!value.contains(RegExp(r"[a-z]"))) {
+                  return "Password Must Contains at least one Lower Case";
+                }
+
+                if (!value.contains(RegExp(r"[0-9]"))) {
+                  return "Password Must Contains at least one Number";
+                }
 
                 if (value.length < 6) {
                   return "Password must be at least 6 characters";
@@ -187,10 +211,6 @@ class _SignUpFormState extends State<SignUpForm> {
                   return "Confirm Password is required";
                 }
 
-                if (value.length < 6) {
-                  return "Confirm Password must be at least 6 characters";
-                }
-
                 if (value != passwordController.text) {
                   return "Confirm Password do not match";
                 }
@@ -210,10 +230,10 @@ class _SignUpFormState extends State<SignUpForm> {
                 GenderOption(
                   label: 'Male',
                   icon: const Icon(Icons.male),
-                  isSelected: selectedGender == 'Male',
+                  isSelected: selectedGender == Gender.male.value,
                   onTap: () {
                     setState(() {
-                      selectedGender = 'Male';
+                      selectedGender = Gender.male.value;
                     });
                   },
                 ),
@@ -221,10 +241,10 @@ class _SignUpFormState extends State<SignUpForm> {
                 GenderOption(
                   label: 'Female',
                   icon: const Icon(Icons.female),
-                  isSelected: selectedGender == 'Female',
+                  isSelected: selectedGender == Gender.female.value,
                   onTap: () {
                     setState(() {
-                      selectedGender = 'Female';
+                      selectedGender = Gender.female.value;
                     });
                   },
                 ),
@@ -253,7 +273,7 @@ class _SignUpFormState extends State<SignUpForm> {
               hintText: 'Select your birthdate',
               onDateSelected: (date) {
                 setState(() {
-                  selectedBirthdate = date.toString();
+                  selectedBirthdate = DateFormat('yyyy-MM-dd').format(date);
                 });
               },
             ),
@@ -307,7 +327,10 @@ class _SignUpFormState extends State<SignUpForm> {
                         onTap: () {
                           // افتح صفحة Privacy Policy
                         },
-                        child: Text("Privacy Policy", style: AppTextStyles.bodyBold),
+                        child: Text(
+                          "Privacy Policy",
+                          style: AppTextStyles.bodyBold,
+                        ),
                       ),
                     ],
                   ),
@@ -336,18 +359,21 @@ class _SignUpFormState extends State<SignUpForm> {
             CustomGeneralButton(
               text: "Sign Up",
               onPressed: () {
-                Navigator.pushNamed(context, AppRoutes.mainLayoutScreen);
                 if (_formKey.currentState!.validate() &&
                     termsAndServices &&
                     selectedGender != "" &&
                     selectedBirthdate != "") {
-                  debugPrint(firstNameController.text);
-                  debugPrint(lastNameController.text);
-                  debugPrint(emailController.text);
-                  debugPrint(passwordController.text);
-                  debugPrint(confirmPasswordController.text);
-                  debugPrint(selectedGender);
-                  debugPrint(selectedBirthdate);
+                  context.read<AuthCubit>().register(
+                    UserModel(
+                      firstName: firstNameController.text.trim(),
+                      lastName: lastNameController.text.trim(),
+                      email: emailController.text.trim(),
+                      password: passwordController.text.trim(),
+                      confirmPassword: confirmPasswordController.text.trim(),
+                      gender: selectedGender,
+                      dateOfBirth: selectedBirthdate,
+                    ),
+                  );
                 }
               },
             ),
