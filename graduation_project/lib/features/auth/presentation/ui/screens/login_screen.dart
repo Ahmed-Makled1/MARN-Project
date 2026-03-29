@@ -10,6 +10,7 @@ import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubi
 import 'package:MARN/features/auth/presentation/ui/widgets/sign_in_form.dart';
 import 'package:MARN/core/widgets/build_header.dart';
 import 'package:MARN/core/theme/app_colors.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -37,26 +38,29 @@ class LoginScreen extends StatelessWidget {
                   authRepo: AuthRepoImpl(authService: ApiAuthService()),
                 ),
                 child: BlocConsumer<AuthCubit, AuthState>(
-                  listener: (context, state) {
+                  listener: (context, state) async {
                     if (state is AuthLoading) {
                       isLoading = true;
                     }else if (state is LoginSuccess) {
-                      isLoading = false;
                       Navigator.pushNamedAndRemoveUntil(
                         context,
                         AppRoutes.mainLayoutScreen,
                         (route) => false,
                         arguments: MainLayoutArguments(token: state.token),
                       );
+                      await FirebaseMessaging.instance.getToken().then((token) {
+                        print("FCM Token: $token");
+                      });
+                      isLoading = false;
                     } else if (state is AuthError) {
                       isLoading = false;
-                      buildSnackBar(
+                      await buildSnackBar(
                         context,
                         message: state.errorMessage,
                         isError: true,
                       );
                       if (state.errors.isNotEmpty) {
-                        buildSnackBar(
+                        await buildSnackBar(
                           context,
                           message: state.errors[0].toString(),
                           isError: true,

@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
-void buildSnackBar(
+Future<void> buildSnackBar(
   BuildContext context, {
   required String message,
   bool isError = false,
   IconData? icon,
   Duration duration = const Duration(seconds: 2),
-}) {
+}) async {
   final Color bgColor = isError ? Colors.red.shade600 : Colors.green.shade600;
   final IconData snackIcon =
       icon ?? (isError ? Icons.error_outline : Icons.check_circle);
 
-  ScaffoldMessenger.of(context).showSnackBar(
+  await ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Row(
         children: [

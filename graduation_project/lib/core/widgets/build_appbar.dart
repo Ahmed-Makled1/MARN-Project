@@ -35,26 +35,15 @@ Widget buildAppBar(BuildContext context) {
               ),
             ],
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(
-                width: 22.98,
-                height: 35.98,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      left: 0,
-                      top: -2.11,
-                      child: Text('M', style: AppTextStyles.logoMarkSmall),
-                    ),
-                  ],
+          child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.asset(
+                  "assets/images/logo_outline.png",
+                  fit: BoxFit.cover,
+                  height: 100,
+                  width: 100,
                 ),
               ),
-            ],
-          ),
         ),
         SizedBox(
           width: 100,

@@ -40,7 +40,7 @@ class _SplashScreenState extends State<SplashScreen> {
           children: [
             // Logo "M"
             Container(
-              padding: EdgeInsets.all(size.width * 0.05),
+              padding: EdgeInsets.all(size.width * 0.02),
               decoration: BoxDecoration(
                 gradient: AppGradient.logoGradient,
                 borderRadius: BorderRadius.circular(24),
@@ -53,7 +53,15 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                 ],
               ),
-              child: Text('M', style: AppTextStyles.logoMark),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.asset(
+                  "assets/images/logo_outline.png",
+                  fit: BoxFit.cover,
+                  height: 100,
+                  width: 100,
+                ),
+              ),
             ),
 
             SizedBox(height: size.height * 0.05),

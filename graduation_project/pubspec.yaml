@@ -107,11 +107,11 @@ flutter:
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/images/logo.png"
+  image_path: "assets/images/logo_main.png"
 
 flutter_native_splash:
   color: "#F5F1ED"
-  image: assets/images/logo.png
+  image: assets/images/logo_main.png
   android_gravity: center
   fullscreen: true
   android: true

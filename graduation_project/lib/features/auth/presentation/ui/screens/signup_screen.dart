@@ -35,25 +35,25 @@ class SignUpScreen extends StatelessWidget {
                   authRepo: AuthRepoImpl(authService: ApiAuthService()),
                 ),
                 child: BlocConsumer<AuthCubit, AuthState>(
-                  listener: (context, state) {
+                  listener: (context, state) async {
                     if (state is AuthLoading) {
                       isLoading = true;
                     } else if (state is RegisterSuccess) {
-                      isLoading = false;
-                      Navigator.pop(context);
-                      buildSnackBar(
+                      await buildSnackBar(
                         context,
                         message: state.response.toString(),
                       );
+                      isLoading = false;
+                      Navigator.pop(context);
                     } else if (state is AuthError) {
                       isLoading = false;
-                      buildSnackBar(
+                      await buildSnackBar(
                         context,
                         message: state.errorMessage,
                         isError: true,
                       );
                       if (state.errors.isNotEmpty) {
-                        buildSnackBar(
+                        await buildSnackBar(
                           context,
                           message: state.errors[0].toString(),
                           isError: true,
