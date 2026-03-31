@@ -3,7 +3,9 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
+import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ForgotPasswordForm extends StatefulWidget {
   const ForgotPasswordForm({super.key});
@@ -65,7 +67,9 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
               text: "Send Rest Link",
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
-                  debugPrint(emailController.text);
+                  context.read<AuthCubit>().forgotPassword(
+                    email: emailController.text,
+                  );
                 }
               },
             ),

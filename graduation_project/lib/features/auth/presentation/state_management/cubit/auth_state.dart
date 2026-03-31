@@ -7,6 +7,14 @@ final class AuthInitial extends AuthState {}
 
 final class AuthLoading extends AuthState {}
 
+final class StopLoading extends AuthState {}
+
+final class AuthError extends AuthState {
+  final String errorMessage;
+  final List<dynamic> errors;
+  AuthError({required this.errorMessage, this.errors = const []});
+}
+
 final class RegisterSuccess extends AuthState {
   final String response;
   RegisterSuccess({required this.response});
@@ -18,15 +26,13 @@ final class LoginSuccess extends AuthState {
   LoginSuccess({required this.token, required this.expiration});
 }
 
-final class AuthError extends AuthState {
-  final String errorMessage;
-  final List<dynamic> errors;
-  AuthError({required this.errorMessage, this.errors = const []});
-}
-
-final class StopLoading extends AuthState {}
-
 final class ResendConfirmationEmailSuccess extends AuthState {
   final String response;
   ResendConfirmationEmailSuccess({required this.response});
 }
+
+final class ForgotPasswordSuccess extends AuthState {
+  final String response;
+  ForgotPasswordSuccess({required this.response});
+}
+

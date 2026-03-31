@@ -96,4 +96,19 @@ class AuthCubit extends Cubit<AuthState> {
       },
     );
   }
+
+  Future<void> forgotPassword({required String email}) async {
+    emit(AuthLoading());
+    var result = await authRepo.forgotPassword(email);
+    result.fold(
+      (failure) {
+        emit(
+          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
+        );
+      },
+      (response) {
+        emit(ForgotPasswordSuccess(response: response));
+      },
+    );
+  }
 }
