@@ -1,4 +1,3 @@
 graduation_project/lib/core/utilities/api_keys.dart
 graduation_project/lib/core/utilities/api_endpoints.dart
 graduation_project/lib/core/services/gitit.dart
-graduation_project/lib/core/services/shardpreferance_singlton.dart

@@ -41,10 +41,7 @@ Map<String, Widget Function(BuildContext)> routes = {
   AppRoutes.forgotPasswordScreen: (context) => ForgotPasswordScreen(),
 
   // main screens
-  AppRoutes.mainLayoutScreen: (context) {
-    final args = ModalRoute.of(context)!.settings.arguments as MainLayoutArguments;
-    return MainLayoutScreen(token: args.token);
-  },
+  AppRoutes.mainLayoutScreen: (context) => MainLayoutScreen(),
 
   // setting screens
   AppRoutes.settingScreen: (context) => SettingScreen(),
@@ -54,8 +51,4 @@ Map<String, Widget Function(BuildContext)> routes = {
 class VerifyEmailArguments {
   final String email;
   VerifyEmailArguments({required this.email});
-}
-class MainLayoutArguments {
-  final String token;
-  MainLayoutArguments({required this.token});
 }

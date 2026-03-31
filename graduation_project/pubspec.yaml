@@ -34,7 +34,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   dio: ^5.9.2
   flutter_bloc: ^9.1.1
-  shared_preferences: ^2.5.4
+  shared_preferences: ^2.5.5
   cached_network_image: ^3.4.1
   modal_progress_hud_nsn: ^0.5.1
   flutter_native_splash: ^2.4.7
@@ -43,6 +43,7 @@ dependencies:
   firebase_messaging: ^16.1.2
   dartz: ^0.10.1
   loading_animation_widget: ^1.3.0
+  shared_preferences_listener: ^0.1.0
 
 dev_dependencies:
   flutter_test:
@@ -110,7 +111,6 @@ flutter_icons:
   image_path: "assets/images/logo_main.png"
 
 flutter_native_splash:
-  color: "#F5F1ED"
   image: assets/images/logo_main.png
   android_gravity: center
   fullscreen: true

@@ -1,5 +1,5 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/routes/routes.dart';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
@@ -41,16 +41,23 @@ class LoginScreen extends StatelessWidget {
                   listener: (context, state) async {
                     if (state is AuthLoading) {
                       isLoading = true;
-                    }else if (state is LoginSuccess) {
+                    } else if (state is LoginSuccess) {
+                      await SharedPreferencesHelper.setString(
+                        "token",
+                        state.token,
+                      );
+                      await SharedPreferencesHelper.setString(
+                        "expiration",
+                        state.expiration,
+                      );
+                      await FirebaseMessaging.instance.getToken().then((token) {
+                        SharedPreferencesHelper.setString("fcmToken", token!);
+                      });
                       Navigator.pushNamedAndRemoveUntil(
                         context,
                         AppRoutes.mainLayoutScreen,
                         (route) => false,
-                        arguments: MainLayoutArguments(token: state.token),
                       );
-                      await FirebaseMessaging.instance.getToken().then((token) {
-                        print("FCM Token: $token");
-                      });
                       isLoading = false;
                     } else if (state is AuthError) {
                       isLoading = false;

@@ -1,9 +1,10 @@
+import 'dart:async';
 import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_gradient.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,16 +17,34 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      FlutterNativeSplash.remove();
-    });
     _navigate();
   }
 
   Future<void> _navigate() async {
-    await Future.delayed(const Duration(seconds: 3));
+    final expiration = SharedPreferencesHelper.getString("expiration");
+
+    if (expiration != null &&
+        DateTime.parse(expiration).isBefore(DateTime.now())) {
+      await SharedPreferencesHelper.clear();
+    }
+
+    final token = SharedPreferencesHelper.getString("token");
+
     if (!mounted) return;
-    Navigator.pushReplacementNamed(context, AppRoutes.loginScreen);
+
+    if (token != null) {
+      Future.delayed(Duration.zero, () {
+        if (mounted) {
+          Navigator.pushReplacementNamed(context, AppRoutes.mainLayoutScreen);
+        }
+      });
+    } else {
+      Future.delayed(Duration.zero, () {
+        if (mounted) {
+          Navigator.pushReplacementNamed(context, AppRoutes.loginScreen);
+        }
+      });
+    }
   }
 
   @override

@@ -53,7 +53,12 @@ class AuthCubit extends Cubit<AuthState> {
         );
       },
       (user) {
-        emit(LoginSuccess(token: user.token ?? "Unauthorized User"));
+        emit(
+          LoginSuccess(
+            token: user.token ?? "Unauthorized User",
+            expiration: user.expiration ?? "Unauthorized User",
+          ),
+        );
       },
     );
   }

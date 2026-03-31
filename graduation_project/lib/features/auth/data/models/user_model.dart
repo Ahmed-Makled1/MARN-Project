@@ -2,7 +2,6 @@ import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/features/auth/domain/entites/user_entity.dart';
 
 class UserModel extends UserEntity {
-  String? expiration;
   bool? requiresTwoFactor;
   String? twoFactorProvider;
   bool? isExternalLogin;
@@ -18,7 +17,7 @@ class UserModel extends UserEntity {
     super.gender = "Unknown",
     super.rememberMe = false,
     super.token = "",
-    this.expiration = "",
+    super.expiration = "",
     this.requiresTwoFactor = false,
     this.twoFactorProvider = "",
     this.isExternalLogin = false,
@@ -44,18 +43,20 @@ class UserModel extends UserEntity {
     );
   }
 
-  factory UserModel.fromEntity(UserEntity user) {
-    return UserModel(
-      firstName: user.firstName ?? "",
-      lastName: user.lastName ?? "",
-      email: user.email ?? "",
-      dateOfBirth: user.dateOfBirth ?? "",
-      password: user.password ?? "",
-      confirmPassword: user.confirmPassword ?? "",
-      gender: user.gender ?? Gender.unknown.value,
-      rememberMe: user.rememberMe ?? false,
-    );
-  }
+  // factory UserModel.fromEntity(UserEntity user) {
+  //   return UserModel(
+  //     firstName: user.firstName ?? "",
+  //     lastName: user.lastName ?? "",
+  //     email: user.email ?? "",
+  //     dateOfBirth: user.dateOfBirth ?? "",
+  //     password: user.password ?? "",
+  //     confirmPassword: user.confirmPassword ?? "",
+  //     gender: user.gender ?? Gender.unknown.value,
+  //     rememberMe: user.rememberMe ?? false,
+  //     token: user.token ?? "",
+  //     expiration: user.expiration ?? "",
+  //   );
+  // }
 
   Map<String, dynamic> toJsonRegister() {
     return {

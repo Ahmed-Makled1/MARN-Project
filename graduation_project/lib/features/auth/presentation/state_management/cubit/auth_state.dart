@@ -14,7 +14,8 @@ final class RegisterSuccess extends AuthState {
 
 final class LoginSuccess extends AuthState {
   final String token;
-  LoginSuccess({required this.token});
+  final String expiration;
+  LoginSuccess({required this.token, required this.expiration});
 }
 
 final class AuthError extends AuthState {
