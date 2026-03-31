@@ -10,7 +10,7 @@ class CustomGeneralContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     return Container(
-      width: width > 500 ? 420 : double.infinity,
+      width: width * 0.9 > 1000 ? 1000 : width * 0.9,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(

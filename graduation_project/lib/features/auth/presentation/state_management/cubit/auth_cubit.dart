@@ -1,3 +1,5 @@
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/features/auth/domain/repositories/auth_repo.dart';
@@ -43,14 +45,46 @@ class AuthCubit extends Cubit<AuthState> {
     required String email,
     required String password,
     required bool rememberMe,
+    required BuildContext context,
   }) async {
     emit(AuthLoading());
     var result = await authRepo.login(email, password, rememberMe);
     result.fold(
       (failure) {
-        emit(
-          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
-        );
+        if (failure.errMessage ==
+            "Email not confirmed. Please check your email for confirmation instructions.") {
+          emit(StopLoading());
+          buildSnackBar(
+            context,
+            message:
+                "Check your email to confirm your account. Didn’t receive it?",
+            actionText: "Resend",
+            duration: const Duration(seconds: 5),
+            icon: Icons.info_outline,
+            bgColor: AppColors.primary,
+            actionOnPressed: () async {
+              emit(AuthLoading());
+              var result = await authRepo.resendConfirmationEmail(email);
+              result.fold(
+                (failure) {
+                  emit(
+                    AuthError(
+                      errorMessage: failure.errMessage,
+                      errors: failure.errors,
+                    ),
+                  );
+                },
+                (response) {
+                  emit(ResendConfirmationEmailSuccess(response: response));
+                },
+              );
+            },
+          );
+        } else {
+          emit(
+            AuthError(errorMessage: failure.errMessage, errors: failure.errors),
+          );
+        }
       },
       (user) {
         emit(

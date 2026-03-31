@@ -24,3 +24,9 @@ final class AuthError extends AuthState {
   AuthError({required this.errorMessage, this.errors = const []});
 }
 
+final class StopLoading extends AuthState {}
+
+final class ResendConfirmationEmailSuccess extends AuthState {
+  final String response;
+  ResendConfirmationEmailSuccess({required this.response});
+}

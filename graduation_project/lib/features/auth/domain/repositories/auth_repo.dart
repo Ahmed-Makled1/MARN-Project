@@ -13,4 +13,6 @@ abstract class AuthRepo{
     String gender,
   );
   Future<Either<Failure, UserEntity>> login(String email, String password, bool rememberMe);
+
+  Future<Either<Failure, String>> resendConfirmationEmail(String email);
 }

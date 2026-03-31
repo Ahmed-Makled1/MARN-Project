@@ -109,11 +109,10 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             const SizedBox(height: 25),
 
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Text(
                   "Remember your password? ",
-                  style: AppTextStyles.bodyLarge,
+                  style: AppTextStyles.bodySmall,
                 ),
                 InkWell(
                   onTap: () {

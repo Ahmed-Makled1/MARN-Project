@@ -1,23 +1,36 @@
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart' show AppTextStyles;
 import 'package:flutter/material.dart';
 
-Future<void> buildSnackBar(
+void buildSnackBar(
   BuildContext context, {
   required String message,
   bool isError = false,
   IconData? icon,
-  Duration duration = const Duration(seconds: 2),
-}) async {
-  final Color bgColor = isError ? Colors.red.shade600 : Colors.green.shade600;
+  VoidCallback? actionOnPressed,
+  String actionText = "Resend",
+  Duration duration = const Duration(seconds: 4),
+  Color? bgColor,
+}) {
+  bgColor = bgColor ?? (isError ? AppColors.error : AppColors.success);
   final IconData snackIcon =
       icon ?? (isError ? Icons.error_outline : Icons.check_circle);
 
-  await ScaffoldMessenger.of(context).showSnackBar(
+  ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Row(
         children: [
-          Icon(snackIcon, color: Colors.white),
+          Icon(snackIcon, color: AppColors.white),
           const SizedBox(width: 8),
           Expanded(child: Text(message)),
+          if (actionOnPressed != null)
+            TextButton(
+              onPressed: actionOnPressed,
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.white,
+              ),
+              child: Text(actionText, style: AppTextStyles.button),
+            ),
         ],
       ),
       backgroundColor: bgColor,

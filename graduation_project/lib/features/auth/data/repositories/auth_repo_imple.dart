@@ -51,5 +51,19 @@ class AuthRepoImpl implements AuthRepo {
       );
     }
   }
+
+  @override
+  Future<Either<Failure, String>> resendConfirmationEmail(String email) async {
+    try {
+      var response = await authService.resendConfirmationEmail(email);
+      return right(response);
+    } on ServerFailure catch (e) {  
+      return left(e);
+    } catch (e) {
+      return left(
+        ServerFailure(errMessage: e.toString(), errors: ["Unexpected error ,please try again!"]),
+      );
+    }
+  }
   
 }

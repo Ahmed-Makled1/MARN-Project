@@ -48,4 +48,25 @@ class ApiAuthService implements AuthService {
       throw ServerFailure(errMessage: e.toString(), errors: []);
     }
   }
+
+  @override
+  Future<String> resendConfirmationEmail(String email) async {
+    try {
+      var response = await ApiService(
+        Dio(),
+      ).post(endPoint: ApiEndPoints.resendConfirmationEmail, body: {"email": email});
+
+      if (response.statusCode == 200) {
+        return response.data["message"] ?? "Confirmation email resent successfully.";
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    } on ServerFailure catch (e) {
+      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
+    } on DioException catch (e) {
+      throw ServerFailure.fromDioException(e);
+    } catch (e) {
+      throw ServerFailure(errMessage: e.toString(), errors: []);
+    }
+  }
 }

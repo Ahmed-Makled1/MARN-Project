@@ -157,6 +157,7 @@ class _SignInFormState extends State<SignInForm> {
                     email: emailController.text,
                     password: passwordController.text,
                     rememberMe: rememberMe,
+                    context: context,
                   );
                 }
               },

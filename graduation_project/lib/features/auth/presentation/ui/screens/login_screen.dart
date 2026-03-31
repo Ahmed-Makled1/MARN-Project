@@ -61,18 +61,22 @@ class LoginScreen extends StatelessWidget {
                       isLoading = false;
                     } else if (state is AuthError) {
                       isLoading = false;
-                      await buildSnackBar(
-                        context,
-                        message: state.errorMessage,
-                        isError: true,
-                      );
                       if (state.errors.isNotEmpty) {
-                        await buildSnackBar(
+                        buildSnackBar(
                           context,
                           message: state.errors[0].toString(),
                           isError: true,
                         );
                       }
+                    } else if (state is ResendConfirmationEmailSuccess) {
+                      isLoading = false;
+                      buildSnackBar(
+                        context,
+                        message: state.response,
+                        bgColor: AppColors.primary,
+                      );
+                    } else if (state is StopLoading) {
+                      isLoading = false;
                     }
                   },
                   builder: (BuildContext context, AuthState state) {
