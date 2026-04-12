@@ -6,12 +6,17 @@ import 'package:MARN/features/auth/data/models/user_model.dart';
 import 'package:dio/dio.dart';
 
 class ApiAuthService implements AuthService {
+  final ApiService apiService;
+
+  ApiAuthService(this.apiService);
+
   @override
   Future<String> register(UserModel user) async {
     try {
-      var response = await ApiService(
-        Dio(),
-      ).post(endPoint: ApiEndPoints.register, body: user.toJsonRegister());
+      var response = await apiService.post(
+        endPoint: ApiEndPoints.register,
+        body: user.toJsonRegister(),
+      );
 
       if (response.statusCode == 201) {
         return response.data["message"] ??
@@ -31,9 +36,10 @@ class ApiAuthService implements AuthService {
   @override
   Future<UserModel> login(UserModel user) async {
     try {
-      var response = await ApiService(
-        Dio(),
-      ).post(endPoint: ApiEndPoints.login, body: user.toJsonLogin());
+      var response = await apiService.post(
+        endPoint: ApiEndPoints.login,
+        body: user.toJsonLogin(),
+      );
 
       if (response.statusCode == 200) {
         return UserModel.fromJson(response.data);
@@ -52,9 +58,10 @@ class ApiAuthService implements AuthService {
   @override
   Future<String> resendConfirmationEmail(String email) async {
     try {
-      var response = await ApiService(
-        Dio(),
-      ).post(endPoint: ApiEndPoints.resendConfirmationEmail, body: {"email": email});
+      var response = await apiService.post(
+        endPoint: ApiEndPoints.resendConfirmationEmail,
+        body: {"email": email},
+      );
 
       if (response.statusCode == 200) {
         return response.data["message"] ?? "Confirmation email resent successfully.";
@@ -73,9 +80,10 @@ class ApiAuthService implements AuthService {
   @override
   Future<String> forgotPassword(String email) async {
     try {
-      var response = await ApiService(
-        Dio(),
-      ).post(endPoint: ApiEndPoints.forgotPassword, body: {"email": email});
+      var response = await apiService.post(
+        endPoint: ApiEndPoints.forgotPassword,
+        body: {"email": email},
+      );
 
       if (response.statusCode == 200) {
         return response.data["message"] ?? "Password reset email sent successfully.";

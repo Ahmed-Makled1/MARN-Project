@@ -13,7 +13,7 @@ class ApiService {
     Map<String, String> headers = {};
     if (token != null) {
       headers.addAll({
-        'Authorization': 'Bearer$token',
+        'Authorization': 'Bearer $token',
       });
     }
     var response = await _dio.get('$_baseUrl$endPoint',
