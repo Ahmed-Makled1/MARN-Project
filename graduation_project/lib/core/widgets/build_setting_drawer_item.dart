@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class BuildSettingDrawerItem extends StatelessWidget {
   final IconData icon;
@@ -18,7 +19,7 @@ class BuildSettingDrawerItem extends StatelessWidget {
       leading: Icon(icon),
       title: Text(title),
       onTap: () {
-        Navigator.pushNamed(context, route);
+        context.push(route);
       },
     );
   }

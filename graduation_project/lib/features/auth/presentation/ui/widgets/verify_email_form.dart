@@ -6,6 +6,7 @@ import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/otp_field
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/otp_timer.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class VerifyEmailForm extends StatefulWidget {
   final String email;
@@ -57,7 +58,7 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           CustomGeneralButton(
             text: "Verify & Continue",
             onPressed: () {
-              Navigator.pushNamed(context, AppRoutes.mainLayoutScreen);
+              context.push(AppRoutes.mainLayoutScreen);
             },
           ),
 

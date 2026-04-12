@@ -9,6 +9,7 @@ import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class SignUpScreen extends StatelessWidget {
   const SignUpScreen({super.key});
@@ -41,7 +42,7 @@ class SignUpScreen extends StatelessWidget {
                         message: state.response.toString(),
                       );
                       isLoading = false;
-                      Navigator.pop(context);
+                      context.pop();
                     } else if (state is AuthError) {
                       isLoading = false;
                       buildSnackBar(

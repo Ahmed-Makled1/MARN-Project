@@ -9,6 +9,7 @@ import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class SignInForm extends StatefulWidget {
   const SignInForm({super.key});
@@ -44,7 +45,7 @@ class _SignInFormState extends State<SignInForm> {
                 Text("Don't have an account? ", style: AppTextStyles.bodySmall),
                 InkWell(
                   onTap: () {
-                    Navigator.pushNamed(context, AppRoutes.signUpScreen);
+                    context.push(AppRoutes.signUpScreen);
                   },
                   child: Text("Sign up", style: AppTextStyles.bodyBold),
                 ),
@@ -86,10 +87,7 @@ class _SignInFormState extends State<SignInForm> {
 
                 InkWell(
                   onTap: () {
-                    Navigator.pushNamed(
-                      context,
-                      AppRoutes.forgotPasswordScreen,
-                    );
+                    context.push(AppRoutes.forgotPasswordScreen);
                   },
                   child: Text(
                     "Forgot password?",

@@ -5,6 +5,7 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_gradient.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -35,13 +36,13 @@ class _SplashScreenState extends State<SplashScreen> {
     if (token != null) {
       Future.delayed(Duration.zero, () {
         if (mounted) {
-          Navigator.pushReplacementNamed(context, AppRoutes.mainLayoutScreen);
+          context.go(AppRoutes.mainLayoutScreen);
         }
       });
     } else {
       Future.delayed(Duration.zero, () {
         if (mounted) {
-          Navigator.pushReplacementNamed(context, AppRoutes.loginScreen);
+          context.go(AppRoutes.loginScreen);
         }
       });
     }

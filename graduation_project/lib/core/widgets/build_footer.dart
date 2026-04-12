@@ -1,6 +1,7 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class BuildFooter extends StatelessWidget {
   const BuildFooter({super.key});
@@ -73,9 +74,11 @@ class _FooterLink extends StatelessWidget {
     return InkWell(
       onTap: () {
         if (staticRoutes.contains(ModalRoute.of(context)?.settings.name)) {
-          Navigator.pushReplacementNamed(context, route);
+          // Navigator.pushReplacementNamed(context, route);
+          context.pushReplacement(route);
         } else {
-          Navigator.pushNamed(context, route);
+          // Navigator.pushNamed(context, route);
+          context.push(route);
         }
       },
       child: Text(title, style: AppTextStyles.metadata),

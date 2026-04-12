@@ -8,6 +8,7 @@ import 'package:MARN/features/chat/presentation/ui/screens/users_list_screen.dar
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
@@ -43,11 +44,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     if (!mounted) return;
     Future.delayed(Duration.zero, () {
       if (mounted) {
-        Navigator.pushNamedAndRemoveUntil(
-          context,
-          AppRoutes.loginScreen,
-          (route) => false,
-        );
+        context.go(AppRoutes.loginScreen);
       }
     });
   }

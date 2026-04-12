@@ -6,6 +6,7 @@ import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ForgotPasswordForm extends StatefulWidget {
   const ForgotPasswordForm({super.key});
@@ -120,7 +121,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
                 ),
                 InkWell(
                   onTap: () {
-                    Navigator.pop(context);
+                    context.pop();
                   },
                   child: Text(" Sign in", style: AppTextStyles.bodyBold),
                 ),

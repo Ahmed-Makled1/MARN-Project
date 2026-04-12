@@ -19,4 +19,6 @@ abstract class AppRoutes {
   static const mainLayoutScreen = "/mainLayoutScreen";
   // setting screens
   static const settingScreen = "/settingScreen";
+  // chat screens
+  static const chatUserScreen = "/chatUserScreen";
 }

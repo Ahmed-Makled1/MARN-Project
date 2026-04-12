@@ -12,6 +12,7 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -50,11 +51,7 @@ class LoginScreen extends StatelessWidget {
                       await FirebaseMessaging.instance.getToken().then((token) {
                         SharedPreferencesHelper.setString("fcmToken", token!);
                       });
-                      Navigator.pushNamedAndRemoveUntil(
-                        context,
-                        AppRoutes.mainLayoutScreen,
-                        (route) => false,
-                      );
+                      context.go(AppRoutes.mainLayoutScreen);
                       isLoading = false;
                     } else if (state is AuthError) {
                       isLoading = false;

@@ -1,5 +1,4 @@
-import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/routes/routes.dart';
+import 'package:MARN/core/routes/app_router.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_gradient.dart';
 import 'package:MARN/core/services/service_locator.dart';
@@ -20,10 +19,11 @@ void main() async {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      routes: routes,
+    return MaterialApp.router(
+      routerConfig: AppRouter.router,
       title: 'MARN',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
@@ -35,7 +35,6 @@ class MyApp extends StatelessWidget {
           child: child,
         );
       },
-      initialRoute: AppRoutes.splashScreen,
     );
   }
 }

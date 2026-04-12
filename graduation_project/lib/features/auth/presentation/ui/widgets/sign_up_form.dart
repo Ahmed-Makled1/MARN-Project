@@ -11,6 +11,7 @@ import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/gender_op
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 class SignUpForm extends StatefulWidget {
@@ -56,7 +57,7 @@ class _SignUpFormState extends State<SignUpForm> {
                 ),
                 InkWell(
                   onTap: () {
-                    Navigator.pop(context);
+                    context.pop();
                   },
                   child: Text("Sign In", style: AppTextStyles.bodyBold),
                 ),

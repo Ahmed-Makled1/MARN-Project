@@ -1,8 +1,10 @@
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/search_widget.dart';
-import 'package:MARN/features/chat/presentation/ui/screens/chat_user_screen.dart';
+import 'package:MARN/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class UsersListScreen extends StatelessWidget {
   const UsersListScreen({super.key});
@@ -74,28 +76,9 @@ class UsersListScreen extends StatelessWidget {
                       onPressed: () {},
                     ),
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        PageRouteBuilder(
-                          pageBuilder:
-                              (context, animation, secondaryAnimation) =>
-                                  ChatUserScreen(userName: users[index]),
-
-                          transitionsBuilder:
-                              (context, animation, secondaryAnimation, child) {
-                                const begin = Offset(1.0, 0.0);
-                                const end = Offset.zero;
-                                final tween = Tween(begin: begin, end: end);
-                                final curvedAnimation = CurvedAnimation(
-                                  parent: animation,
-                                  curve: Curves.easeInOut,
-                                );
-                                return SlideTransition(
-                                  position: tween.animate(curvedAnimation),
-                                  child: child,
-                                );
-                              },
-                        ),
+                      context.push(
+                        AppRoutes.chatUserScreen,
+                        extra: ChatUserArguments(userName: users[index]),
                       );
                     },
                   );

@@ -1,7 +1,5 @@
-import 'package:MARN/core/routes/blank_screen.dart';
-import 'package:MARN/features/setting/presentation/ui/screens/setting_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/blank_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
@@ -15,40 +13,105 @@ import 'package:MARN/features/auth/presentation/ui/screens/signup_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/verify_email_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/splash_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/screens/main_page.dart';
+import 'package:MARN/features/setting/presentation/ui/screens/setting_screen.dart';
+import 'package:MARN/features/chat/presentation/ui/screens/chat_user_screen.dart';
+import 'package:go_router/go_router.dart';
 
-Map<String, Widget Function(BuildContext)> routes = {
+List<GoRoute> routes = [
   // blank screens
-  AppRoutes.blankScreen: (context) => BlankScreen(),
-
+  GoRoute(
+    path: AppRoutes.blankScreen,
+    builder: (context, state) => BlankScreen(),
+  ),
   // static screens
-  AppRoutes.aboutMarnScreen: (context) => AboutMarnScreen(),
-  AppRoutes.contactScreen: (context) => ContactScreen(),
-  AppRoutes.error404Screen: (context) => Error404Screen(),
-  AppRoutes.faqScreen: (context) => FAQScreen(),
-  AppRoutes.howItWorksScreen: (context) => HowItWorksScreen(),
-  AppRoutes.privacyPolicyScreen: (context) => PrivacyPolicyScreen(),
-  AppRoutes.termsOfUseScreen: (context) => TermsOfUseScreen(),
+  GoRoute(
+    path: AppRoutes.aboutMarnScreen,
+    builder: (context, state) => AboutMarnScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.contactScreen,
+    builder: (context, state) => ContactScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.error404Screen,
+    builder: (context, state) => Error404Screen(),
+  ),
+  GoRoute(path: AppRoutes.faqScreen, builder: (context, state) => FAQScreen()),
+  GoRoute(
+    path: AppRoutes.howItWorksScreen,
+    builder: (context, state) => HowItWorksScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.privacyPolicyScreen,
+    builder: (context, state) => PrivacyPolicyScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.termsOfUseScreen,
+    builder: (context, state) => TermsOfUseScreen(),
+  ),
 
   // auth screens
-  AppRoutes.splashScreen: (context) => SplashScreen(),
-  AppRoutes.loginScreen: (context) => LoginScreen(),
-  AppRoutes.signUpScreen: (context) => SignUpScreen(),
-  AppRoutes.verifyEmailScreen: (context) {
-    final args =
-        ModalRoute.of(context)!.settings.arguments as VerifyEmailArguments;
-    return VerifyEmailScreen(email: args.email);
-  },
-  AppRoutes.forgotPasswordScreen: (context) => ForgotPasswordScreen(),
+  GoRoute(
+    path: AppRoutes.splashScreen,
+    builder: (context, state) => SplashScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.loginScreen,
+    builder: (context, state) => LoginScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.signUpScreen,
+    builder: (context, state) => SignUpScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.verifyEmailScreen,
+    builder: (context, state) {
+      if (state.extra is! VerifyEmailArguments) {
+        // Fallback or Error handling
+        return const BlankScreen();
+      }
+      final args = state.extra as VerifyEmailArguments;
+      return VerifyEmailScreen(email: args.email);
+    },
+  ),
+  GoRoute(
+    path: AppRoutes.forgotPasswordScreen,
+    builder: (context, state) => ForgotPasswordScreen(),
+  ),
 
   // main screens
-  AppRoutes.mainLayoutScreen: (context) => MainLayoutScreen(),
+  GoRoute(
+    path: AppRoutes.mainLayoutScreen,
+    builder: (context, state) => MainLayoutScreen(),
+  ),
 
   // setting screens
-  AppRoutes.settingScreen: (context) => SettingScreen(),
-};
+  GoRoute(
+    path: AppRoutes.settingScreen,
+    builder: (context, state) => SettingScreen(),
+  ),
+
+  // chat screens
+  GoRoute(
+    path: AppRoutes.chatUserScreen,
+    builder: (context, state) {
+      if (state.extra is! ChatUserArguments) {
+        // Fallback or Error handling
+        return const BlankScreen();
+      }
+      final args = state.extra as ChatUserArguments;
+      return ChatUserScreen(userName: args.userName);
+    },
+  ),
+];
 
 // arguments classes
 class VerifyEmailArguments {
   final String email;
   VerifyEmailArguments({required this.email});
+}
+
+class ChatUserArguments {
+  final String userName;
+  ChatUserArguments({required this.userName});
 }
