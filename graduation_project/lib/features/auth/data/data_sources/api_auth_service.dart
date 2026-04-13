@@ -64,7 +64,8 @@ class ApiAuthService implements AuthService {
       );
 
       if (response.statusCode == 200) {
-        return response.data["message"] ?? "Confirmation email resent successfully.";
+        return response.data["message"] ??
+            "Confirmation email resent successfully.";
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -86,7 +87,30 @@ class ApiAuthService implements AuthService {
       );
 
       if (response.statusCode == 200) {
-        return response.data["message"] ?? "Password reset email sent successfully.";
+        return response.data["message"] ??
+            "Password reset email sent successfully.";
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    } on ServerFailure catch (e) {
+      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
+    } on DioException catch (e) {
+      throw ServerFailure.fromDioException(e);
+    } catch (e) {
+      throw ServerFailure(errMessage: e.toString(), errors: []);
+    }
+  }
+
+  @override
+  Future<String> confirmEmail(String userId, String token) async {
+    try {
+      var response = await apiService.get(
+        endPoint: ApiEndPoints.confirmEmail,
+        queryParameters: {"userId": userId, "token": token},
+      );
+
+      if (response.statusCode == 200) {
+        return response.data["message"] ?? "Email confirmed successfully.";
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

@@ -8,80 +8,91 @@ class ApiService {
 
   final String _baseUrl = ApiKeys.baseUrl;
 
-  Future<dynamic> get(
-      {required String endPoint, @required String? token}) async {
+  Future<Response> get({
+    required String endPoint,
+    String? token,
+    Map<String, dynamic>? queryParameters,
+  }) async {
     Map<String, String> headers = {};
     if (token != null) {
-      headers.addAll({
-        'Authorization': 'Bearer $token',
-      });
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
-    var response = await _dio.get('$_baseUrl$endPoint',
-        options: Options(headers: headers));
-
-    return response.data;
+    var response = await _dio.get(
+      '$_baseUrl$endPoint',
+      options: Options(headers: headers),
+      queryParameters: queryParameters,
+    );
+    return response;
   }
 
-  Future<Response<dynamic>> post(
-      {required String endPoint,
-      String? token,
-      Map<String, dynamic>? body}) async {
+  Future<Response<dynamic>> post({
+    required String endPoint,
+    String? token,
+    Map<String, dynamic>? body,
+  }) async {
     Map<String, String> headers = {};
     if (token != null) {
-      headers.addAll({
-        'Authorization': 'Bearer $token',
-      });
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
-    var response = await _dio.post('$_baseUrl$endPoint',
-        data: body, options: Options(headers: headers));
+    var response = await _dio.post(
+      '$_baseUrl$endPoint',
+      data: body,
+      options: Options(headers: headers),
+    );
 
     return response;
   }
 
-  Future<dynamic> put(
-      {required String endPoint,
-      @required String? token,
-      Map<String, dynamic>? body}) async {
+  Future<dynamic> put({
+    required String endPoint,
+    @required String? token,
+    Map<String, dynamic>? body,
+  }) async {
     Map<String, String> headers = {};
     if (token != null) {
-      headers.addAll({
-        'Authorization': 'Bearer $token',
-      });
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
-    var response = await _dio.put('$_baseUrl$endPoint',
-        data: body, options: Options(headers: headers));
+    var response = await _dio.put(
+      '$_baseUrl$endPoint',
+      data: body,
+      options: Options(headers: headers),
+    );
 
     return response.data;
   }
 
-  Future<dynamic> patch(
-      {required String endPoint,
-      @required String? token,
-      Map<String, dynamic>? body}) async {
+  Future<dynamic> patch({
+    required String endPoint,
+    @required String? token,
+    Map<String, dynamic>? body,
+  }) async {
     Map<String, String> headers = {};
     if (token != null) {
-      headers.addAll({
-        'Authorization': 'Bearer $token',
-      });
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
-    var response = await _dio.patch('$_baseUrl$endPoint',
-        data: body, options: Options(headers: headers));
+    var response = await _dio.patch(
+      '$_baseUrl$endPoint',
+      data: body,
+      options: Options(headers: headers),
+    );
 
     return response.data;
   }
 
-  Future<dynamic> delete(
-      {required String endPoint,
-      @required String? token,
-      Map<String, dynamic>? body}) async {
+  Future<dynamic> delete({
+    required String endPoint,
+    @required String? token,
+    Map<String, dynamic>? body,
+  }) async {
     Map<String, String> headers = {};
     if (token != null) {
-      headers.addAll({
-        'Authorization': 'Bearer $token',
-      });
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
-    var response = await _dio.delete('$_baseUrl$endPoint',
-        data: body, options: Options(headers: headers));
+    var response = await _dio.delete(
+      '$_baseUrl$endPoint',
+      data: body,
+      options: Options(headers: headers),
+    );
 
     return response.data;
   }

@@ -5,4 +5,5 @@ abstract class AuthService {
   Future<UserModel> login(UserModel user);
   Future<String> resendConfirmationEmail(String email);
   Future<String> forgotPassword(String email);
+  Future<String> confirmEmail(String userId, String token);
 }

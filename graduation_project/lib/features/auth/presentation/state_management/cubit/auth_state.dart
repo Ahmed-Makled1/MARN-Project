@@ -36,3 +36,7 @@ final class ForgotPasswordSuccess extends AuthState {
   ForgotPasswordSuccess({required this.response});
 }
 
+final class ConfirmEmailSuccess extends AuthState {
+  final String response;
+  ConfirmEmailSuccess({required this.response});
+}

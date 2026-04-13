@@ -31,7 +31,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="web.marn.app" /> 
+                <data android:scheme="https" android:host="marn.runasp.net" />
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

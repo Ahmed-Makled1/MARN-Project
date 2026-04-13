@@ -111,4 +111,22 @@ class AuthCubit extends Cubit<AuthState> {
       },
     );
   }
+
+  Future<void> confirmEmail({
+    required String userId,
+    required String token,
+  }) async {
+    emit(AuthLoading());
+    var result = await authRepo.confirmEmail(userId, token);
+    result.fold(
+      (failure) {
+        emit(
+          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
+        );
+      },
+      (response) {
+        emit(ConfirmEmailSuccess(response: response));
+      },
+    );
+  }
 }
