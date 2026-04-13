@@ -129,4 +129,25 @@ class AuthCubit extends Cubit<AuthState> {
       },
     );
   }
+
+  Future<void> googleSignIn() async {
+    emit(AuthLoading());
+    var result = await authRepo.googleSignIn();
+    result.fold(
+      (failure) {
+        emit(
+          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
+        );
+      },
+      (user) {
+        emit(
+          GoogleSignInSuccess(
+            token: user.token ?? "Unauthorized User",
+            expiration: user.expiration ?? "Unauthorized User",
+          ),
+        );
+      },
+    );
+  }
+
 }

@@ -1,5 +1,7 @@
+import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/social_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AllSocialButtons extends StatelessWidget {
   const AllSocialButtons({super.key});
@@ -11,7 +13,9 @@ class AllSocialButtons extends StatelessWidget {
         SocialButton(
           icon: Icons.g_mobiledata,
           text: "Google",
-          onPressed: () {},
+          onPressed: () {
+            context.read<AuthCubit>().googleSignIn();
+          },
         ),
       ],
     );

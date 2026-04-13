@@ -1,9 +1,11 @@
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/core/utilities/api_endpoints.dart';
+import 'package:MARN/core/utilities/api_keys.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/features/auth/data/models/user_model.dart';
 import 'package:dio/dio.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class ApiAuthService implements AuthService {
   final ApiService apiService;
@@ -111,6 +113,42 @@ class ApiAuthService implements AuthService {
 
       if (response.statusCode == 200) {
         return response.data["message"] ?? "Email confirmed successfully.";
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    } on ServerFailure catch (e) {
+      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
+    } on DioException catch (e) {
+      throw ServerFailure.fromDioException(e);
+    } catch (e) {
+      throw ServerFailure(errMessage: e.toString(), errors: []);
+    }
+  }
+
+  @override
+  Future<UserModel> googleSignIn() async {
+    final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+
+    try {
+      await googleSignIn.initialize(serverClientId: ApiKeys.googleClientId);
+
+      final account = await googleSignIn.authenticate();
+
+      final auth = account.authentication;
+
+      final idToken = auth.idToken;
+
+      if (idToken == null) {
+        throw ServerFailure(errMessage: "No idToken", errors: []);
+      }
+
+      final response = await apiService.post(
+        endPoint: ApiEndPoints.googleLogin,
+        body: {"idToken": idToken},
+      );
+
+      if (response.statusCode == 200) {
+        return UserModel.fromJson(response.data);
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

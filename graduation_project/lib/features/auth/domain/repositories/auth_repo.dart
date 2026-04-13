@@ -19,4 +19,6 @@ abstract class AuthRepo{
   Future<Either<Failure, String>> forgotPassword(String email);
 
   Future<Either<Failure, String>> confirmEmail(String userId, String token);
+
+  Future<Either<Failure, UserEntity>> googleSignIn();
 }

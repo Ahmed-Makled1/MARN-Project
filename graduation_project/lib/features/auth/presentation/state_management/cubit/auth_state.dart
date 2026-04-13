@@ -40,3 +40,10 @@ final class ConfirmEmailSuccess extends AuthState {
   final String response;
   ConfirmEmailSuccess({required this.response});
 }
+
+final class GoogleSignInSuccess extends AuthState {
+  final String token;
+  final String expiration;
+  GoogleSignInSuccess({required this.token, required this.expiration});
+}
+

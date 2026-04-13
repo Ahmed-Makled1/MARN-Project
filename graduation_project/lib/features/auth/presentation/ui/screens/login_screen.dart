@@ -53,6 +53,20 @@ class LoginScreen extends StatelessWidget {
                       });
                       context.go(AppRoutes.mainLayoutScreen);
                       isLoading = false;
+                    } else if (state is GoogleSignInSuccess) {
+                      await SharedPreferencesHelper.setString(
+                        "token",
+                        state.token,
+                      );
+                      await SharedPreferencesHelper.setString(
+                        "expiration",
+                        state.expiration,
+                      );
+                      await FirebaseMessaging.instance.getToken().then((token) {
+                        SharedPreferencesHelper.setString("fcmToken", token!);
+                      });
+                      context.go(AppRoutes.mainLayoutScreen);
+                      isLoading = false;
                     } else if (state is AuthError) {
                       isLoading = false;
                       buildSnackBar(

@@ -93,4 +93,18 @@ class AuthRepoImpl implements AuthRepo {
       );
     }
   }
+
+  @override
+  Future<Either<Failure, UserEntity>> googleSignIn() async {
+    try {
+      var response = await authService.googleSignIn();
+      return right(response);
+    } on ServerFailure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(
+        ServerFailure(errMessage: e.toString(), errors: ["Unexpected error ,please try again!"]),
+      );
+    }
+  }
 }

@@ -1,3 +1,5 @@
+import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_header.dart';
@@ -7,6 +9,7 @@ import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubi
 import 'package:MARN/features/auth/presentation/ui/widgets/sign_up_form.dart';
 import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_colors.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -33,16 +36,27 @@ class SignUpScreen extends StatelessWidget {
               BlocProvider(
                 create: (_) => getIt<AuthCubit>(),
                 child: BlocConsumer<AuthCubit, AuthState>(
-                  listener: (context, state) {
+                  listener: (context, state) async {
                     if (state is AuthLoading) {
                       isLoading = true;
                     } else if (state is RegisterSuccess) {
-                      buildSnackBar(
-                        context,
-                        message: state.response.toString(),
-                      );
+                      buildSnackBar(context, message: state.response);
                       isLoading = false;
                       context.pop();
+                    } else if (state is GoogleSignInSuccess) {
+                      await SharedPreferencesHelper.setString(
+                        "token",
+                        state.token,
+                      );
+                      await SharedPreferencesHelper.setString(
+                        "expiration",
+                        state.expiration,
+                      );
+                      await FirebaseMessaging.instance.getToken().then((token) {
+                        SharedPreferencesHelper.setString("fcmToken", token!);
+                      });
+                      context.go(AppRoutes.mainLayoutScreen);
+                      isLoading = false;
                     } else if (state is AuthError) {
                       isLoading = false;
                       buildSnackBar(
