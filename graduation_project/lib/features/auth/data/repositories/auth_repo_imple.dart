@@ -1,7 +1,7 @@
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
-import 'package:MARN/features/auth/data/models/user_model.dart';
-import 'package:MARN/features/auth/domain/entites/user_entity.dart';
+import 'package:MARN/features/auth/data/models/auth_user_model.dart';
+import 'package:MARN/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:MARN/features/auth/domain/repositories/auth_repo.dart';
 import 'package:dartz/dartz.dart';
 
@@ -19,35 +19,49 @@ class AuthRepoImpl implements AuthRepo {
     String gender,
   ) async {
     try {
-      var response = await authService.register(UserModel(
-        firstName: firstName,
-        lastName: lastName,
-        email: email,
-        dateOfBirth: dateOfBirth,
-        password: password,
-        confirmPassword: confirmPassword,
-        gender: gender,
-      ));
+      var response = await authService.register(
+        AuthUserModel(
+          firstName: firstName,
+          lastName: lastName,
+          email: email,
+          dateOfBirth: dateOfBirth,
+          password: password,
+          confirmPassword: confirmPassword,
+          gender: gender,
+        ),
+      );
       return right(response);
     } on ServerFailure catch (e) {
       return left(e);
     } catch (e) {
       return left(
-        ServerFailure(errMessage: e.toString(), errors: ["Unexpected error ,please try again!"]),
+        ServerFailure(
+          errMessage: e.toString(),
+          errors: ["Unexpected error ,please try again!"],
+        ),
       );
     }
   }
-  
+
   @override
-  Future<Either<Failure, UserEntity>> login(String email, String password, bool rememberMe) async {
+  Future<Either<Failure, AuthUserEntity>> login(
+    String email,
+    String password,
+    bool rememberMe,
+  ) async {
     try {
-      var response = await authService.login(UserModel(email: email, password: password, rememberMe: rememberMe));
+      var response = await authService.login(
+        AuthUserModel(email: email, password: password, rememberMe: rememberMe),
+      );
       return right(response);
     } on ServerFailure catch (e) {
       return left(e);
     } catch (e) {
       return left(
-        ServerFailure(errMessage: e.toString(), errors: ["Unexpected error ,please try again!"]),
+        ServerFailure(
+          errMessage: e.toString(),
+          errors: ["Unexpected error ,please try again!"],
+        ),
       );
     }
   }
@@ -57,11 +71,14 @@ class AuthRepoImpl implements AuthRepo {
     try {
       var response = await authService.resendConfirmationEmail(email);
       return right(response);
-    } on ServerFailure catch (e) {  
+    } on ServerFailure catch (e) {
       return left(e);
     } catch (e) {
       return left(
-        ServerFailure(errMessage: e.toString(), errors: ["Unexpected error ,please try again!"]),
+        ServerFailure(
+          errMessage: e.toString(),
+          errors: ["Unexpected error ,please try again!"],
+        ),
       );
     }
   }
@@ -75,13 +92,19 @@ class AuthRepoImpl implements AuthRepo {
       return left(e);
     } catch (e) {
       return left(
-        ServerFailure(errMessage: e.toString(), errors: ["Unexpected error ,please try again!"]),
+        ServerFailure(
+          errMessage: e.toString(),
+          errors: ["Unexpected error ,please try again!"],
+        ),
       );
     }
   }
 
   @override
-  Future<Either<Failure, String>> confirmEmail(String userId, String token) async {
+  Future<Either<Failure, String>> confirmEmail(
+    String userId,
+    String token,
+  ) async {
     try {
       var response = await authService.confirmEmail(userId, token);
       return right(response);
@@ -89,13 +112,16 @@ class AuthRepoImpl implements AuthRepo {
       return left(e);
     } catch (e) {
       return left(
-        ServerFailure(errMessage: e.toString(), errors: ["Unexpected error ,please try again!"]),
+        ServerFailure(
+          errMessage: e.toString(),
+          errors: ["Unexpected error ,please try again!"],
+        ),
       );
     }
   }
 
   @override
-  Future<Either<Failure, UserEntity>> googleSignIn() async {
+  Future<Either<Failure, AuthUserEntity>> googleSignIn() async {
     try {
       var response = await authService.googleSignIn();
       return right(response);
@@ -103,7 +129,10 @@ class AuthRepoImpl implements AuthRepo {
       return left(e);
     } catch (e) {
       return left(
-        ServerFailure(errMessage: e.toString(), errors: ["Unexpected error ,please try again!"]),
+        ServerFailure(
+          errMessage: e.toString(),
+          errors: ["Unexpected error ,please try again!"],
+        ),
       );
     }
   }

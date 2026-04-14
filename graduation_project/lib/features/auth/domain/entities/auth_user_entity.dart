@@ -1,4 +1,4 @@
-abstract class UserEntity {
+abstract class AuthUserEntity {
   final String? firstName;
   final String? lastName;
   final String? email;
@@ -10,7 +10,7 @@ abstract class UserEntity {
   final String? token;
   String? expiration;
 
-  UserEntity({
+  AuthUserEntity({
     this.firstName,
     this.lastName,
     this.email,

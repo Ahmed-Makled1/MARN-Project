@@ -1,13 +1,13 @@
 import 'package:MARN/core/enums/all_enums.dart';
-import 'package:MARN/features/auth/domain/entites/user_entity.dart';
+import 'package:MARN/features/auth/domain/entities/auth_user_entity.dart';
 
-class UserModel extends UserEntity {
+class AuthUserModel extends AuthUserEntity {
   bool? requiresTwoFactor;
   String? twoFactorProvider;
   bool? isExternalLogin;
   String? externalProvider;
 
-  UserModel({
+  AuthUserModel({
     super.firstName = "",
     super.lastName = "",
     super.email = "",
@@ -24,8 +24,8 @@ class UserModel extends UserEntity {
     this.externalProvider = "",
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) {
-    return UserModel(
+  factory AuthUserModel.fromJson(Map<String, dynamic> json) {
+    return AuthUserModel(
       firstName: json['firstName'] ?? "",
       lastName: json['lastName'] ?? "",
       email: json['email'] ?? "",

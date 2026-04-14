@@ -3,7 +3,7 @@ import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/core/utilities/api_keys.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:MARN/core/services/api_service.dart';
-import 'package:MARN/features/auth/data/models/user_model.dart';
+import 'package:MARN/features/auth/data/models/auth_user_model.dart';
 import 'package:dio/dio.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -13,7 +13,7 @@ class ApiAuthService implements AuthService {
   ApiAuthService(this.apiService);
 
   @override
-  Future<String> register(UserModel user) async {
+  Future<String> register(AuthUserModel user) async {
     try {
       var response = await apiService.post(
         endPoint: ApiEndPoints.register,
@@ -36,7 +36,7 @@ class ApiAuthService implements AuthService {
   }
 
   @override
-  Future<UserModel> login(UserModel user) async {
+  Future<AuthUserModel> login(AuthUserModel user) async {
     try {
       var response = await apiService.post(
         endPoint: ApiEndPoints.login,
@@ -44,7 +44,7 @@ class ApiAuthService implements AuthService {
       );
 
       if (response.statusCode == 200) {
-        return UserModel.fromJson(response.data);
+        return AuthUserModel.fromJson(response.data);
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -126,7 +126,7 @@ class ApiAuthService implements AuthService {
   }
 
   @override
-  Future<UserModel> googleSignIn() async {
+  Future<AuthUserModel> googleSignIn() async {
     final GoogleSignIn googleSignIn = GoogleSignIn.instance;
 
     try {
@@ -148,7 +148,7 @@ class ApiAuthService implements AuthService {
       );
 
       if (response.statusCode == 200) {
-        return UserModel.fromJson(response.data);
+        return AuthUserModel.fromJson(response.data);
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
