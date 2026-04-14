@@ -1,21 +1,24 @@
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/utilities/api_keys.dart';
+import 'package:MARN/core/utilities/local_storage_variables.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 
 class ApiService {
   final Dio _dio;
   ApiService(this._dio);
 
   final String _baseUrl = ApiKeys.baseUrl;
+  final String? _token = SharedPreferencesHelper.getString(
+    LocalStorageVariables.token,
+  );
 
   Future<Response> get({
     required String endPoint,
-    String? token,
     Map<String, dynamic>? queryParameters,
   }) async {
     Map<String, String> headers = {};
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
+    if (_token != null) {
+      headers.addAll({'Authorization': 'Bearer $_token'});
     }
     var response = await _dio.get(
       '$_baseUrl$endPoint',
@@ -25,14 +28,13 @@ class ApiService {
     return response;
   }
 
-  Future<Response<dynamic>> post({
+  Future<Response> post({
     required String endPoint,
-    String? token,
     Map<String, dynamic>? body,
   }) async {
     Map<String, String> headers = {};
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
+    if (_token != null) {
+      headers.addAll({'Authorization': 'Bearer $_token'});
     }
     var response = await _dio.post(
       '$_baseUrl$endPoint',
@@ -43,14 +45,13 @@ class ApiService {
     return response;
   }
 
-  Future<dynamic> put({
+  Future<Response> put({
     required String endPoint,
-    @required String? token,
     Map<String, dynamic>? body,
   }) async {
     Map<String, String> headers = {};
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
+    if (_token != null) {
+      headers.addAll({'Authorization': 'Bearer $_token'});
     }
     var response = await _dio.put(
       '$_baseUrl$endPoint',
@@ -58,17 +59,16 @@ class ApiService {
       options: Options(headers: headers),
     );
 
-    return response.data;
+    return response;
   }
 
-  Future<dynamic> patch({
+  Future<Response> patch({
     required String endPoint,
-    @required String? token,
     Map<String, dynamic>? body,
   }) async {
     Map<String, String> headers = {};
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
+    if (_token != null) {
+      headers.addAll({'Authorization': 'Bearer $_token'});
     }
     var response = await _dio.patch(
       '$_baseUrl$endPoint',
@@ -76,17 +76,16 @@ class ApiService {
       options: Options(headers: headers),
     );
 
-    return response.data;
+    return response;
   }
 
-  Future<dynamic> delete({
+  Future<Response> delete({
     required String endPoint,
-    @required String? token,
     Map<String, dynamic>? body,
   }) async {
     Map<String, String> headers = {};
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
+    if (_token != null) {
+      headers.addAll({'Authorization': 'Bearer $_token'});
     }
     var response = await _dio.delete(
       '$_baseUrl$endPoint',
@@ -94,6 +93,6 @@ class ApiService {
       options: Options(headers: headers),
     );
 
-    return response.data;
+    return response;
   }
 }

@@ -4,6 +4,7 @@ import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_gradient.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/core/utilities/local_storage_variables.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,14 +23,18 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _navigate() async {
-    final expiration = SharedPreferencesHelper.getString("expiration");
+    final expiration = SharedPreferencesHelper.getString(
+      LocalStorageVariables.expiration,
+    );
 
     if (expiration != null &&
         DateTime.parse(expiration).isBefore(DateTime.now())) {
       await SharedPreferencesHelper.clear();
     }
 
-    final token = SharedPreferencesHelper.getString("token");
+    final token = SharedPreferencesHelper.getString(
+      LocalStorageVariables.token,
+    );
 
     if (!mounted) return;
 

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/utilities/local_storage_variables.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/users_list_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
@@ -23,15 +24,18 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   late StreamSubscription sub;
   late Timer timer;
 
-  void checkToken() async{
+  void checkToken() async {
     sub = SharedPreferencesHelper.stream.listen((event) {
-      if (event.containsKey('token') && event['token'] == null) {
+      if (event.containsKey(LocalStorageVariables.token) &&
+          event[LocalStorageVariables.token] == null) {
         _logout();
       }
     });
 
     timer = Timer.periodic(const Duration(seconds: 30), (_) async {
-      final expiration = SharedPreferencesHelper.getString("expiration");
+      final expiration = SharedPreferencesHelper.getString(
+        LocalStorageVariables.expiration,
+      );
 
       if (expiration != null &&
           DateTime.parse(expiration).isBefore(DateTime.now())) {
@@ -54,7 +58,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     sub.cancel();
     timer.cancel();
     super.dispose();
-  } 
+  }
 
   @override
   void initState() {

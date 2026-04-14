@@ -10,7 +10,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 class ApiAuthService implements AuthService {
   final ApiService apiService;
 
-  ApiAuthService(this.apiService);
+  ApiAuthService({required this.apiService});
 
   @override
   Future<String> register(AuthUserModel user) async {
@@ -161,3 +161,15 @@ class ApiAuthService implements AuthService {
     }
   }
 }
+
+
+// void saveData() async {
+//   await SharedPreferencesHelper.setString(
+//     LocalStorageVariable.token,
+//     state.token,
+//   );
+//   await SharedPreferencesHelper.setString(
+//     LocalStorageVariable.expiration,
+//     state.expiration,
+//   );
+// }

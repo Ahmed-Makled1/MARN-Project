@@ -10,10 +10,10 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  setupServiceLocator();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await FirebaseMessaging.instance.requestPermission();
   await SharedPreferencesHelper.init();
+  setupServiceLocator();
   runApp(const MyApp());
 }
 

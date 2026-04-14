@@ -34,7 +34,11 @@ class SearchWidget extends StatelessWidget {
         builder: (context, value, child) {
           return TextField(
             controller: controller,
-            onSubmitted: (_) => onPressed(),
+            onSubmitted: (_) {
+              if (controller.text.isNotEmpty) {
+                onPressed();
+              }
+            },
             style: AppTextStyles.bodyBold,
             cursorColor: AppColors.primary,
             onTapOutside: (event) {
@@ -44,13 +48,20 @@ class SearchWidget extends StatelessWidget {
               hintText: hintText,
               hintStyle: AppTextStyles.bodyHint,
               border: InputBorder.none,
-              prefixIcon: const Icon(Icons.search, color: AppColors.primary),
+              prefixIcon: IconButton(
+                icon: const Icon(Icons.search, color: AppColors.primary),
+                onPressed: () {
+                  if (controller.text.isNotEmpty) {
+                    onPressed();
+                    controller.clear();
+                  }
+                },
+              ),
               suffixIcon: value.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.close),
                       onPressed: () {
                         controller.clear();
-                        onPressed();
                       },
                     )
                   : null,

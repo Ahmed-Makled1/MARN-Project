@@ -1,5 +1,6 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
+import 'package:MARN/core/utilities/local_storage_variables.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_header.dart';
@@ -45,15 +46,18 @@ class SignUpScreen extends StatelessWidget {
                       context.pop();
                     } else if (state is GoogleSignInSuccess) {
                       await SharedPreferencesHelper.setString(
-                        "token",
+                        LocalStorageVariables.token,
                         state.token,
                       );
                       await SharedPreferencesHelper.setString(
-                        "expiration",
+                        LocalStorageVariables.expiration,
                         state.expiration,
                       );
                       await FirebaseMessaging.instance.getToken().then((token) {
-                        SharedPreferencesHelper.setString("fcmToken", token!);
+                        SharedPreferencesHelper.setString(
+                          LocalStorageVariables.fcmToken,
+                          token!,
+                        );
                       });
                       context.go(AppRoutes.mainLayoutScreen);
                       isLoading = false;
