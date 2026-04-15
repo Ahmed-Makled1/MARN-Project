@@ -1,6 +1,5 @@
 import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/utilities/api_keys.dart';
-import 'package:MARN/core/utilities/local_storage_variables.dart';
 import 'package:dio/dio.dart';
 
 class ApiService {

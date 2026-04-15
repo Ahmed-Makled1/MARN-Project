@@ -21,9 +21,8 @@ final class RegisterSuccess extends AuthState {
 }
 
 final class LoginSuccess extends AuthState {
-  final String token;
-  final String expiration;
-  LoginSuccess({required this.token, required this.expiration});
+  final String response;
+  LoginSuccess({required this.response});
 }
 
 final class ResendConfirmationEmailSuccess extends AuthState {
@@ -42,8 +41,11 @@ final class ConfirmEmailSuccess extends AuthState {
 }
 
 final class GoogleSignInSuccess extends AuthState {
-  final String token;
-  final String expiration;
-  GoogleSignInSuccess({required this.token, required this.expiration});
+  final String response;
+  GoogleSignInSuccess({required this.response});
 }
 
+final class CheckSessionValiditySuccess extends AuthState {
+  final bool isValid;
+  CheckSessionValiditySuccess({required this.isValid});
+}

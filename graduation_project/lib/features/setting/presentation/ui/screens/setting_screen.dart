@@ -1,11 +1,12 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/services/shared_preferences_helper.dart';
+import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_colors.dart';
-import 'package:MARN/core/utilities/local_storage_variables.dart';
 import 'package:MARN/core/widgets/build_setting_drawer_item.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
+import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class SettingScreen extends StatelessWidget {
   const SettingScreen({super.key});
@@ -102,13 +103,8 @@ class SettingScreen extends StatelessWidget {
                 leading: const Icon(Icons.logout),
                 title: const Text("Logout"),
                 onTap: () {
-                  SharedPreferencesHelper.remove(LocalStorageVariables.token);
-                  SharedPreferencesHelper.remove(
-                    LocalStorageVariables.expiration,
-                  );
-                  SharedPreferencesHelper.remove(
-                    LocalStorageVariables.fcmToken,
-                  );
+                  getIt<AuthService>().logout();
+                  context.go(AppRoutes.loginScreen);
                 },
               ),
             ],

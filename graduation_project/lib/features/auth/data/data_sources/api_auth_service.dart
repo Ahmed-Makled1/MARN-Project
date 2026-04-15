@@ -1,4 +1,5 @@
 import 'package:MARN/core/errors/failure.dart';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/core/utilities/api_keys.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
@@ -36,7 +37,7 @@ class ApiAuthService implements AuthService {
   }
 
   @override
-  Future<AuthUserModel> login(AuthUserModel user) async {
+  Future<String> login(AuthUserModel user) async {
     try {
       var response = await apiService.post(
         endPoint: ApiEndPoints.login,
@@ -44,7 +45,9 @@ class ApiAuthService implements AuthService {
       );
 
       if (response.statusCode == 200) {
-        return AuthUserModel.fromJson(response.data);
+        AuthUserModel user = AuthUserModel.fromJson(response.data);
+        saveLocalData(user.token!, user.expiration!);
+        return response.data["message"] ?? "Login successful.";
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -126,7 +129,7 @@ class ApiAuthService implements AuthService {
   }
 
   @override
-  Future<AuthUserModel> googleSignIn() async {
+  Future<String> googleSignIn() async {
     final GoogleSignIn googleSignIn = GoogleSignIn.instance;
 
     try {
@@ -148,7 +151,9 @@ class ApiAuthService implements AuthService {
       );
 
       if (response.statusCode == 200) {
-        return AuthUserModel.fromJson(response.data);
+        AuthUserModel user = AuthUserModel.fromJson(response.data);
+        saveLocalData(user.token!, user.expiration!);
+        return response.data["message"] ?? "Signed in with Google successful.";
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -160,16 +165,42 @@ class ApiAuthService implements AuthService {
       throw ServerFailure(errMessage: e.toString(), errors: []);
     }
   }
+
+  @override
+  Future<String> logout() async {
+    try {
+      deleteLocalData();
+      return "Logged out successfully.";
+    } catch (e) {
+      throw ServerFailure(errMessage: e.toString(), errors: []);
+    }
+  }
+
+  @override
+  Future<bool> checkSessionValidity() async {
+    try {
+      final expiration = SharedPreferencesHelper.getString(
+        LocalStorageVariables.expiration,
+      );
+      if (expiration != null &&
+          DateTime.now().isAfter(
+            DateTime.parse(expiration).subtract(const Duration(hours: 8)),
+          )) {
+        await logout();
+        return false;
+      }
+      final token = SharedPreferencesHelper.getString(
+        LocalStorageVariables.token,
+      );
+
+      if (token == null) {
+        await logout();
+        return false;
+      }
+
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
 }
-
-
-// void saveData() async {
-//   await SharedPreferencesHelper.setString(
-//     LocalStorageVariable.token,
-//     state.token,
-//   );
-//   await SharedPreferencesHelper.setString(
-//     LocalStorageVariable.expiration,
-//     state.expiration,
-//   );
-// }

@@ -86,13 +86,8 @@ class AuthCubit extends Cubit<AuthState> {
           );
         }
       },
-      (user) {
-        emit(
-          LoginSuccess(
-            token: user.token ?? "Unauthorized User",
-            expiration: user.expiration ?? "Unauthorized User",
-          ),
-        );
+      (response) {
+        emit(LoginSuccess(response: response));
       },
     );
   }
@@ -139,15 +134,24 @@ class AuthCubit extends Cubit<AuthState> {
           AuthError(errorMessage: failure.errMessage, errors: failure.errors),
         );
       },
-      (user) {
-        emit(
-          GoogleSignInSuccess(
-            token: user.token ?? "Unauthorized User",
-            expiration: user.expiration ?? "Unauthorized User",
-          ),
-        );
+      (response) {
+        emit(GoogleSignInSuccess(response: response));
       },
     );
   }
 
+  Future<void> checkSessionValidity() async {
+    emit(AuthLoading());
+    var result = await authRepo.checkSessionValidity();
+    result.fold(
+      (failure) {
+        emit(
+          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
+        );
+      },
+      (response) {
+        emit(CheckSessionValiditySuccess(isValid: response));
+      },
+    );
+  }
 }

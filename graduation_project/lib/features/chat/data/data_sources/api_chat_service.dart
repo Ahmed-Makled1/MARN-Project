@@ -1,7 +1,8 @@
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/core/services/api_service.dart';
-import 'package:MARN/core/services/shared_preferences_helper.dart';
+import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/utilities/api_endpoints.dart';
+import 'package:MARN/features/auth/data/data_sources/api_auth_service.dart';
 import 'package:MARN/features/chat/data/data_sources/chat_service.dart';
 import 'package:MARN/features/chat/data/models/chat_user_model.dart';
 import 'package:dio/dio.dart';
@@ -29,7 +30,7 @@ class ApiChatService implements ChatService {
             .toList();
         return users;
       } else if (response.statusCode == 401) {
-        SharedPreferencesHelper.clear();
+        getIt<ApiAuthService>().logout();
         throw ServerFailure(
           errMessage: "Unauthorized access please login again",
         );

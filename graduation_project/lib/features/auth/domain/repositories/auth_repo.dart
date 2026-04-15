@@ -1,5 +1,4 @@
 import 'package:MARN/core/errors/failure.dart';
-import 'package:MARN/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class AuthRepo {
@@ -12,7 +11,7 @@ abstract class AuthRepo {
     String confirmPassword,
     String gender,
   );
-  Future<Either<Failure, AuthUserEntity>> login(
+  Future<Either<Failure, String>> login(
     String email,
     String password,
     bool rememberMe,
@@ -24,5 +23,7 @@ abstract class AuthRepo {
 
   Future<Either<Failure, String>> confirmEmail(String userId, String token);
 
-  Future<Either<Failure, AuthUserEntity>> googleSignIn();
+  Future<Either<Failure, String>> googleSignIn();
+
+  Future<Either<Failure, bool>> checkSessionValidity();
 }

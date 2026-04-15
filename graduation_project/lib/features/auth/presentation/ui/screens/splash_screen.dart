@@ -1,10 +1,8 @@
 import 'dart:async';
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_gradient.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
-import 'package:MARN/core/utilities/local_storage_variables.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -19,38 +17,11 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    _navigate();
-  }
-
-  Future<void> _navigate() async {
-    final expiration = SharedPreferencesHelper.getString(
-      LocalStorageVariables.expiration,
-    );
-
-    if (expiration != null &&
-        DateTime.parse(expiration).isBefore(DateTime.now())) {
-      await SharedPreferencesHelper.clear();
-    }
-
-    final token = SharedPreferencesHelper.getString(
-      LocalStorageVariables.token,
-    );
-
-    if (!mounted) return;
-
-    if (token != null) {
-      Future.delayed(Duration.zero, () {
-        if (mounted) {
-          context.go(AppRoutes.mainLayoutScreen);
-        }
-      });
-    } else {
-      Future.delayed(Duration.zero, () {
-        if (mounted) {
-          context.go(AppRoutes.loginScreen);
-        }
-      });
-    }
+    Future.delayed(const Duration(seconds: 1), () {
+      if (mounted) {
+        context.go(AppRoutes.loginScreen);
+      }
+    });
   }
 
   @override

@@ -1,7 +1,6 @@
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:MARN/features/auth/data/models/auth_user_model.dart';
-import 'package:MARN/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:MARN/features/auth/domain/repositories/auth_repo.dart';
 import 'package:dartz/dartz.dart';
 
@@ -44,7 +43,7 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, AuthUserEntity>> login(
+  Future<Either<Failure, String>> login(
     String email,
     String password,
     bool rememberMe,
@@ -121,12 +120,27 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, AuthUserEntity>> googleSignIn() async {
+  Future<Either<Failure, String>> googleSignIn() async {
     try {
       var response = await authService.googleSignIn();
       return right(response);
     } on ServerFailure catch (e) {
       return left(e);
+    } catch (e) {
+      return left(
+        ServerFailure(
+          errMessage: e.toString(),
+          errors: ["Unexpected error ,please try again!"],
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<Failure, bool>> checkSessionValidity() async {
+    try {
+      var response = await authService.checkSessionValidity();
+      return right(response);
     } catch (e) {
       return left(
         ServerFailure(

@@ -37,6 +37,7 @@ class SearchWidget extends StatelessWidget {
             onSubmitted: (_) {
               if (controller.text.isNotEmpty) {
                 onPressed();
+                FocusScope.of(context).unfocus();
               }
             },
             style: AppTextStyles.bodyBold,
@@ -54,6 +55,7 @@ class SearchWidget extends StatelessWidget {
                   if (controller.text.isNotEmpty) {
                     onPressed();
                     controller.clear();
+                    FocusScope.of(context).unfocus();
                   }
                 },
               ),

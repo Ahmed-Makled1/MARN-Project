@@ -60,8 +60,7 @@ class SharedPreferencesHelper {
 
   static double? getDouble(String key) => _prefs.getDouble(key);
 
-  static List<String>? getStringList(String key) =>
-      _prefs.getStringList(key);
+  static List<String>? getStringList(String key) => _prefs.getStringList(key);
 
   /// ================== REMOVE ==================
 
@@ -76,4 +75,27 @@ class SharedPreferencesHelper {
     _notify("clear_all", true);
     return result;
   }
+}
+
+class LocalStorageVariables {
+  static const String token = "token";
+  static const String expiration = "expiration";
+  static const String fcmToken = "fcmToken";
+  // static const String userId = "userId";
+  // static const String userName = "userName";
+  // static const String userEmail = "userEmail";
+  // static const String userImage = "userImage";
+}
+
+void saveLocalData(String token, String expiration) async {
+  await SharedPreferencesHelper.setString(LocalStorageVariables.token, token);
+  await SharedPreferencesHelper.setString(
+    LocalStorageVariables.expiration,
+    expiration,
+  );
+}
+
+void deleteLocalData() async {
+  await SharedPreferencesHelper.remove(LocalStorageVariables.token);
+  await SharedPreferencesHelper.remove(LocalStorageVariables.expiration);
 }
