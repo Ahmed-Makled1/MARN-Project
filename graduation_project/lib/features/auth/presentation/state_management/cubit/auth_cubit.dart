@@ -51,7 +51,7 @@ class AuthCubit extends Cubit<AuthState> {
     var result = await authRepo.login(email, password, rememberMe);
     result.fold(
       (failure) {
-        if (failure.errMessage.contains("Email not confirmed")) {
+        if (failure.action == "ResendEmailConfirmation") {
           emit(StopLoading());
           buildSnackBar(
             context,

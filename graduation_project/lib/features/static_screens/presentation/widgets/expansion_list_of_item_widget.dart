@@ -6,10 +6,10 @@ class ExpansionListItemWidget extends StatelessWidget {
   const ExpansionListItemWidget({
     super.key,
     required this.list,
-    required this.itemKeys,
+    this.itemKeys,
   });
   final List<ExpansionModel> list;
-  final Map<String, GlobalKey> itemKeys;
+  final Map<String, GlobalKey>? itemKeys;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class ExpansionListItemWidget extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = list[index];
         return ExpansionItemWidget(
-          key: itemKeys[item.title] ??= GlobalKey(),
+          key: itemKeys?[item.title] ??= GlobalKey(),
           item: item,
         );
       },

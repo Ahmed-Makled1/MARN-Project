@@ -3,11 +3,12 @@ import 'package:dio/dio.dart';
 class Failure {
   final String errMessage;
   final List<dynamic> errors;
-  Failure({required this.errMessage, this.errors = const []});
+  final String? action;
+  Failure({required this.errMessage, this.errors = const [], this.action});
 }
 
 class ServerFailure extends Failure {
-  ServerFailure({required super.errMessage, super.errors});
+  ServerFailure({required super.errMessage, super.errors, super.action});
 
   factory ServerFailure.fromDioException(DioException dioException) {
     switch (dioException.type) {
@@ -46,21 +47,25 @@ class ServerFailure extends Failure {
         errMessage:
             responseData['message'] ?? 'Unexpected error ,please try again!',
         errors: responseData['errors'] is List ? responseData['errors'] : [],
+        action: responseData['action'],
       );
     } else if (statusCode == 404) {
       return ServerFailure(
         errMessage: 'You request not found,please try later!',
         errors: responseData['errors'] is List ? responseData['errors'] : [],
+        action: responseData['action'],
       );
     } else if (statusCode == 500) {
       return ServerFailure(
         errMessage: 'the Server has an error ,please try later!',
         errors: responseData['errors'] is List ? responseData['errors'] : [],
+        action: responseData['action'],
       );
     } else {
       return ServerFailure(
         errMessage: 'Unexpected error ,please try again!',
         errors: responseData['errors'] is List ? responseData['errors'] : [],
+        action: responseData['action'],
       );
     }
   }

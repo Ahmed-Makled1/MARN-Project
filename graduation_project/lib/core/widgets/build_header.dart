@@ -4,8 +4,9 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 class BuildHeader extends StatelessWidget {
   final String title;
   final String subtitle;
+  final String? date;
 
-  const BuildHeader({super.key, required this.title, required this.subtitle});
+  const BuildHeader({super.key, required this.title, required this.subtitle, this.date});
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +26,12 @@ class BuildHeader extends StatelessWidget {
           textAlign: TextAlign.center,
           style: AppTextStyles.bodyMedium,
         ),
+        if (date != null)
+          Text(
+            date!,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.bodySmall,
+          ),
       ],
     );
   }

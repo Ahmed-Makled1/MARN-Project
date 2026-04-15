@@ -52,7 +52,11 @@ class ApiAuthService implements AuthService {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
     } on ServerFailure catch (e) {
-      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
+      throw ServerFailure(
+        errMessage: e.errMessage,
+        errors: e.errors,
+        action: e.action,
+      );
     } on DioException catch (e) {
       throw ServerFailure.fromDioException(e);
     } catch (e) {
