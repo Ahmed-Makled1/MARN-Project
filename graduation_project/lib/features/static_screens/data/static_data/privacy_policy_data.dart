@@ -1,7 +1,7 @@
 import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
 import 'package:flutter/material.dart';
 
-const String lastUpdated = "April 15, 2026";
+const String privacyPolicyLastUpdated = "April 15, 2026";
 
 final List<ExpansionModel> privacyPolicyData = const [
   ExpansionModel(

@@ -24,7 +24,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               BuildHeader(
                 title: "Privacy Policy",
                 subtitle: "Your privacy is important to us.",
-                date: "Last updated: $lastUpdated",
+                date: "Last updated: $privacyPolicyLastUpdated",
               ),
               Container(
                 width: double.infinity,
