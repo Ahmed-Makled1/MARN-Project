@@ -3,7 +3,6 @@ import 'package:MARN/core/routes/blank_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
-import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/how_it_works_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/privacy_policy_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/terms_of_use_screen.dart';
@@ -32,10 +31,6 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.contactScreen,
     builder: (context, state) => ContactScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.error404Screen,
-    builder: (context, state) => Error404Screen(),
   ),
   GoRoute(path: AppRoutes.faqScreen, builder: (context, state) => FAQScreen()),
   GoRoute(
