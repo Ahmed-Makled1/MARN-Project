@@ -4,6 +4,7 @@ import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_header.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/features/static_screens/presentation/widgets/build_static_card.dart';
 import 'package:flutter/material.dart';
 
 class AboutMarnScreen extends StatelessWidget {
@@ -57,22 +58,22 @@ class AboutMarnScreen extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  _buildCard(
+                  BuildStaticCard(
                     title: "Transparency",
                     description: "Honest communication",
                     icon: Icons.visibility,
                   ),
-                  _buildCard(
+                  BuildStaticCard(
                     title: "Trust",
                     description: "Building lasting relationships",
                     icon: Icons.favorite,
                   ),
-                  _buildCard(
+                  BuildStaticCard(
                     title: "Community",
                     description: "Connecting people with places",
                     icon: Icons.people,
                   ),
-                  _buildCard(
+                  BuildStaticCard(
                     title: "Innovation",
                     description: "Using modern technology",
                     icon: Icons.lightbulb,
@@ -90,25 +91,25 @@ class AboutMarnScreen extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  _buildCard(
+                  BuildStaticCard(
                     title: "Mobile Developer",
                     description: "Ahmed Makled",
                     icon: Icons.phone_android,
                     height: 200,
                   ),
-                  _buildCard(
+                  BuildStaticCard(
                     title: "Back-End Developer",
                     description: "- Fares Eldagen \n- Mazen Rabiaa",
                     icon: Icons.storage,
                     height: 200,
                   ),
-                  _buildCard(
+                  BuildStaticCard(
                     title: "AI Developers",
                     description: "- Abdelrahman Eissa",
                     icon: Icons.smart_toy,
                     height: 200,
                   ),
-                  _buildCard(
+                  BuildStaticCard(
                     title: "Front-End Developers",
                     description: "- Kaream Foda \n- Mahmoud Elshiha",
                     icon: Icons.code,
@@ -116,46 +117,10 @@ class AboutMarnScreen extends StatelessWidget {
                   ),
                 ],
               ),
-
               BuildFooter(),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildCard({
-    required String title,
-    required String description,
-    required IconData icon,
-    double? height,
-  }) {
-    return Container(
-      height: height ?? 150,
-      width: 150,
-      decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      padding: EdgeInsets.all(16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: AppColors.white, size: 40),
-          SizedBox(height: 8),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.labelLarge,
-          ),
-          SizedBox(height: 8),
-          Text(
-            description,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.bodySmall,
-          ),
-        ],
       ),
     );
   }
