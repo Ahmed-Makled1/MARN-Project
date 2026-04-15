@@ -7,17 +7,17 @@ class ApiService {
   ApiService(this._dio);
 
   final String _baseUrl = ApiKeys.baseUrl;
-  final String? _token = SharedPreferencesHelper.getString(
-    LocalStorageVariables.token,
-  );
 
   Future<Response> get({
     required String endPoint,
     Map<String, dynamic>? queryParameters,
   }) async {
     Map<String, String> headers = {};
-    if (_token != null) {
-      headers.addAll({'Authorization': 'Bearer $_token'});
+    final String? token = SharedPreferencesHelper.getString(
+      LocalStorageVariables.token,
+    );
+    if (token != null) {
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
     var response = await _dio.get(
       '$_baseUrl$endPoint',
@@ -32,8 +32,11 @@ class ApiService {
     Map<String, dynamic>? body,
   }) async {
     Map<String, String> headers = {};
-    if (_token != null) {
-      headers.addAll({'Authorization': 'Bearer $_token'});
+    final String? token = SharedPreferencesHelper.getString(
+      LocalStorageVariables.token,
+    );
+    if (token != null) {
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
     var response = await _dio.post(
       '$_baseUrl$endPoint',
@@ -49,8 +52,11 @@ class ApiService {
     Map<String, dynamic>? body,
   }) async {
     Map<String, String> headers = {};
-    if (_token != null) {
-      headers.addAll({'Authorization': 'Bearer $_token'});
+    final String? token = SharedPreferencesHelper.getString(
+      LocalStorageVariables.token,
+    );
+    if (token != null) {
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
     var response = await _dio.put(
       '$_baseUrl$endPoint',
@@ -66,8 +72,11 @@ class ApiService {
     Map<String, dynamic>? body,
   }) async {
     Map<String, String> headers = {};
-    if (_token != null) {
-      headers.addAll({'Authorization': 'Bearer $_token'});
+    final String? token = SharedPreferencesHelper.getString(
+      LocalStorageVariables.token,
+    );
+    if (token != null) {
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
     var response = await _dio.patch(
       '$_baseUrl$endPoint',
@@ -83,8 +92,11 @@ class ApiService {
     Map<String, dynamic>? body,
   }) async {
     Map<String, String> headers = {};
-    if (_token != null) {
-      headers.addAll({'Authorization': 'Bearer $_token'});
+    final String? token = SharedPreferencesHelper.getString(
+      LocalStorageVariables.token,
+    );
+    if (token != null) {
+      headers.addAll({'Authorization': 'Bearer $token'});
     }
     var response = await _dio.delete(
       '$_baseUrl$endPoint',

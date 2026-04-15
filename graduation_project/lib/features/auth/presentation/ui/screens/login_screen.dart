@@ -32,16 +32,11 @@ class LoginScreen extends StatelessWidget {
                 subtitle: 'Access your dashboard and manage properties',
               ),
               BlocProvider(
-                create: (_) => getIt<AuthCubit>()..checkSessionValidity(),
+                create: (_) => getIt<AuthCubit>(),
                 child: BlocConsumer<AuthCubit, AuthState>(
                   listener: (context, state) async {
                     if (state is AuthLoading) {
                       isLoading = true;
-                    } else if (state is CheckSessionValiditySuccess) {
-                      if (state.isValid) {
-                        context.go(AppRoutes.mainLayoutScreen);
-                      }
-                      isLoading = false;
                     } else if (state is LoginSuccess) {
                       // buildSnackBar(context, message: state.response);
                       context.go(AppRoutes.mainLayoutScreen);

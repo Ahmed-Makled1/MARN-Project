@@ -29,7 +29,7 @@ class SearchWidget extends StatelessWidget {
           ),
         ],
       ),
-      child: ValueListenableBuilder(
+      child: ValueListenableBuilder<TextEditingValue>(
         valueListenable: controller,
         builder: (context, value, child) {
           return TextField(
@@ -37,6 +37,7 @@ class SearchWidget extends StatelessWidget {
             onSubmitted: (_) {
               if (controller.text.isNotEmpty) {
                 onPressed();
+                controller.clear();
                 FocusScope.of(context).unfocus();
               }
             },

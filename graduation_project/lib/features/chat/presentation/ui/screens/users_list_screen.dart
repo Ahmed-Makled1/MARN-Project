@@ -21,7 +21,11 @@ class UsersListScreen extends StatelessWidget {
           child: BlocConsumer<ChatCubit, ChatState>(
             listener: (context, state) {
               if (state is ChatSearchFailure) {
-                buildSnackBar(context, message: state.failure.errMessage);
+                buildSnackBar(
+                  context,
+                  isError: true,
+                  message: state.failure.errMessage,
+                );
               }
             },
             builder: (context, state) {
