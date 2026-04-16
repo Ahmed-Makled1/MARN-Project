@@ -15,7 +15,10 @@ class ChatRepoImpl implements ChatRepo {
       final response = await chatService.searchUsers(query);
       return Right(response);
     } catch (e) {
-      return Left(ServerFailure(errMessage: e.toString()));
+      if (e is Failure) {
+        return Left(e);
+      }
+      return Left(ServerFailure(errorMessage: e.toString()));
     }
   }
 }

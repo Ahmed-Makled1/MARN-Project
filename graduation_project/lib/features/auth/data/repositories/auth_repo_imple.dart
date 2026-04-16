@@ -30,15 +30,11 @@ class AuthRepoImpl implements AuthRepo {
         ),
       );
       return right(response);
-    } on ServerFailure catch (e) {
-      return left(e);
     } catch (e) {
-      return left(
-        ServerFailure(
-          errMessage: e.toString(),
-          errors: ["Unexpected error ,please try again!"],
-        ),
-      );
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
     }
   }
 
@@ -53,15 +49,11 @@ class AuthRepoImpl implements AuthRepo {
         AuthUserModel(email: email, password: password, rememberMe: rememberMe),
       );
       return right(response);
-    } on ServerFailure catch (e) {
-      return left(e);
     } catch (e) {
-      return left(
-        ServerFailure(
-          errMessage: e.toString(),
-          errors: ["Unexpected error ,please try again!"],
-        ),
-      );
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
     }
   }
 
@@ -70,15 +62,11 @@ class AuthRepoImpl implements AuthRepo {
     try {
       var response = await authService.resendConfirmationEmail(email);
       return right(response);
-    } on ServerFailure catch (e) {
-      return left(e);
     } catch (e) {
-      return left(
-        ServerFailure(
-          errMessage: e.toString(),
-          errors: ["Unexpected error ,please try again!"],
-        ),
-      );
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
     }
   }
 
@@ -87,15 +75,11 @@ class AuthRepoImpl implements AuthRepo {
     try {
       var response = await authService.forgotPassword(email);
       return right(response);
-    } on ServerFailure catch (e) {
-      return left(e);
     } catch (e) {
-      return left(
-        ServerFailure(
-          errMessage: e.toString(),
-          errors: ["Unexpected error ,please try again!"],
-        ),
-      );
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
     }
   }
 
@@ -107,15 +91,11 @@ class AuthRepoImpl implements AuthRepo {
     try {
       var response = await authService.confirmEmail(userId, token);
       return right(response);
-    } on ServerFailure catch (e) {
-      return left(e);
     } catch (e) {
-      return left(
-        ServerFailure(
-          errMessage: e.toString(),
-          errors: ["Unexpected error ,please try again!"],
-        ),
-      );
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
     }
   }
 
@@ -124,15 +104,11 @@ class AuthRepoImpl implements AuthRepo {
     try {
       var response = await authService.googleSignIn();
       return right(response);
-    } on ServerFailure catch (e) {
-      return left(e);
     } catch (e) {
-      return left(
-        ServerFailure(
-          errMessage: e.toString(),
-          errors: ["Unexpected error ,please try again!"],
-        ),
-      );
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
     }
   }
 
@@ -142,12 +118,10 @@ class AuthRepoImpl implements AuthRepo {
       var response = await authService.checkSessionValidity();
       return right(response);
     } catch (e) {
-      return left(
-        ServerFailure(
-          errMessage: e.toString(),
-          errors: ["Unexpected error ,please try again!"],
-        ),
-      );
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
     }
   }
 }

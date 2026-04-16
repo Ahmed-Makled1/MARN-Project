@@ -31,9 +31,7 @@ class AuthCubit extends Cubit<AuthState> {
     );
     result.fold(
       (failure) {
-        emit(
-          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
-        );
+        emit(AuthError(errorMessage: failure.errorMessage));
       },
       (response) {
         emit(RegisterSuccess(response: response));
@@ -66,12 +64,7 @@ class AuthCubit extends Cubit<AuthState> {
               var result = await authRepo.resendConfirmationEmail(email);
               result.fold(
                 (failure) {
-                  emit(
-                    AuthError(
-                      errorMessage: failure.errMessage,
-                      errors: failure.errors,
-                    ),
-                  );
+                  emit(AuthError(errorMessage: failure.errorMessage));
                 },
                 (response) {
                   emit(ResendConfirmationEmailSuccess(response: response));
@@ -80,9 +73,7 @@ class AuthCubit extends Cubit<AuthState> {
             },
           );
         } else {
-          emit(
-            AuthError(errorMessage: failure.errMessage, errors: failure.errors),
-          );
+          emit(AuthError(errorMessage: failure.errorMessage));
         }
       },
       (response) {
@@ -96,9 +87,7 @@ class AuthCubit extends Cubit<AuthState> {
     var result = await authRepo.forgotPassword(email);
     result.fold(
       (failure) {
-        emit(
-          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
-        );
+        emit(AuthError(errorMessage: failure.errorMessage));
       },
       (response) {
         emit(ForgotPasswordSuccess(response: response));
@@ -114,9 +103,7 @@ class AuthCubit extends Cubit<AuthState> {
     var result = await authRepo.confirmEmail(userId, token);
     result.fold(
       (failure) {
-        emit(
-          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
-        );
+        emit(AuthError(errorMessage: failure.errorMessage));
       },
       (response) {
         emit(ConfirmEmailSuccess(response: response));
@@ -129,9 +116,7 @@ class AuthCubit extends Cubit<AuthState> {
     var result = await authRepo.googleSignIn();
     result.fold(
       (failure) {
-        emit(
-          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
-        );
+        emit(AuthError(errorMessage: failure.errorMessage));
       },
       (response) {
         emit(GoogleSignInSuccess(response: response));
@@ -144,9 +129,7 @@ class AuthCubit extends Cubit<AuthState> {
     var result = await authRepo.checkSessionValidity();
     result.fold(
       (failure) {
-        emit(
-          AuthError(errorMessage: failure.errMessage, errors: failure.errors),
-        );
+        emit(AuthError(errorMessage: failure.errorMessage));
       },
       (response) {
         emit(CheckSessionValiditySuccess(isValid: response));

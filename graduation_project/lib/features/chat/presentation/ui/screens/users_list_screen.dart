@@ -24,7 +24,7 @@ class UsersListScreen extends StatelessWidget {
                 buildSnackBar(
                   context,
                   isError: true,
-                  message: state.failure.errMessage,
+                  message: state.errMessage,
                 );
               }
             },

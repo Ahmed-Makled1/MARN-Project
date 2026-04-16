@@ -52,13 +52,6 @@ class SignUpScreen extends StatelessWidget {
                         message: state.errorMessage,
                         isError: true,
                       );
-                      if (state.errors.isNotEmpty) {
-                        buildSnackBar(
-                          context,
-                          message: state.errors[0].toString(),
-                          isError: true,
-                        );
-                      }
                     }
                   },
                   builder: (BuildContext context, AuthState state) {

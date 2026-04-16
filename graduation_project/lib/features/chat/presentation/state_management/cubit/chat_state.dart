@@ -13,8 +13,8 @@ final class ChatSearchSuccess extends ChatState {
 }
 
 final class ChatSearchFailure extends ChatState {
-  final Failure failure;
-  ChatSearchFailure({required this.failure});
+  final String errMessage;
+  ChatSearchFailure({required this.errMessage});
 }
 
   

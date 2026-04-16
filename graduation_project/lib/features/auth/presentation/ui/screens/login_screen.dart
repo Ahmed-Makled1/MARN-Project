@@ -52,13 +52,6 @@ class LoginScreen extends StatelessWidget {
                         message: state.errorMessage,
                         isError: true,
                       );
-                      if (state.errors.isNotEmpty) {
-                        buildSnackBar(
-                          context,
-                          message: state.errors[0].toString(),
-                          isError: true,
-                        );
-                      }
                     } else if (state is ResendConfirmationEmailSuccess) {
                       isLoading = false;
                       buildSnackBar(

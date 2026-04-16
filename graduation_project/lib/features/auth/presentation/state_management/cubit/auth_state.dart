@@ -9,10 +9,9 @@ final class AuthLoading extends AuthState {}
 
 final class StopLoading extends AuthState {}
 
-final class AuthError extends AuthState {
+class AuthError extends AuthState {
   final String errorMessage;
-  final List<dynamic> errors;
-  AuthError({required this.errorMessage, this.errors = const []});
+  AuthError({required this.errorMessage});
 }
 
 final class RegisterSuccess extends AuthState {

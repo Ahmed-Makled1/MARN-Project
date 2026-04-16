@@ -28,9 +28,9 @@ class _DatePickerFieldState extends State<DatePickerField> {
     final picked = await showDatePicker(
       context: context,
       useRootNavigator: true,
-      initialDate: selectedDate ?? DateTime(now.year - 18),
-      firstDate: DateTime(now.year - 100),
-      lastDate: DateTime(now.year - 18),
+      initialDate: DateTime(now.year - 20, now.month, now.day),
+      firstDate: DateTime(now.year - 120, now.month, now.day),
+      lastDate: DateTime(now.year - 13, now.month, now.day),
     );
 
     if (picked != null) {

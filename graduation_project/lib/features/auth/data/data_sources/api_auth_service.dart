@@ -5,7 +5,6 @@ import 'package:MARN/core/utilities/api_keys.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/features/auth/data/models/auth_user_model.dart';
-import 'package:dio/dio.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class ApiAuthService implements AuthService {
@@ -14,31 +13,24 @@ class ApiAuthService implements AuthService {
   ApiAuthService({required this.apiService});
 
   @override
-  Future<String> register(AuthUserModel user) async {
-    try {
+  Future<String> register(AuthUserModel user) {
+    return handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.register,
         body: user.toJsonRegister(),
       );
-
       if (response.statusCode == 201) {
         return response.data["message"] ??
             "Registration successful. Please check your email.";
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
-    } on ServerFailure catch (e) {
-      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
-    } on DioException catch (e) {
-      throw ServerFailure.fromDioException(e);
-    } catch (e) {
-      throw ServerFailure(errMessage: e.toString(), errors: []);
-    }
+    });
   }
 
   @override
   Future<String> login(AuthUserModel user) async {
-    try {
+    return handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.login,
         body: user.toJsonLogin(),
@@ -51,22 +43,12 @@ class ApiAuthService implements AuthService {
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
-    } on ServerFailure catch (e) {
-      throw ServerFailure(
-        errMessage: e.errMessage,
-        errors: e.errors,
-        action: e.action,
-      );
-    } on DioException catch (e) {
-      throw ServerFailure.fromDioException(e);
-    } catch (e) {
-      throw ServerFailure(errMessage: e.toString(), errors: []);
-    }
+    });
   }
 
   @override
   Future<String> resendConfirmationEmail(String email) async {
-    try {
+    return handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.resendConfirmationEmail,
         body: {"email": email},
@@ -78,18 +60,12 @@ class ApiAuthService implements AuthService {
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
-    } on ServerFailure catch (e) {
-      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
-    } on DioException catch (e) {
-      throw ServerFailure.fromDioException(e);
-    } catch (e) {
-      throw ServerFailure(errMessage: e.toString(), errors: []);
-    }
+    });
   }
 
   @override
   Future<String> forgotPassword(String email) async {
-    try {
+    return handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.forgotPassword,
         body: {"email": email},
@@ -101,18 +77,12 @@ class ApiAuthService implements AuthService {
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
-    } on ServerFailure catch (e) {
-      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
-    } on DioException catch (e) {
-      throw ServerFailure.fromDioException(e);
-    } catch (e) {
-      throw ServerFailure(errMessage: e.toString(), errors: []);
-    }
+    });
   }
 
   @override
   Future<String> confirmEmail(String userId, String token) async {
-    try {
+    return handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.confirmEmail,
         queryParameters: {"userId": userId, "token": token},
@@ -123,66 +93,54 @@ class ApiAuthService implements AuthService {
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
-    } on ServerFailure catch (e) {
-      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
-    } on DioException catch (e) {
-      throw ServerFailure.fromDioException(e);
-    } catch (e) {
-      throw ServerFailure(errMessage: e.toString(), errors: []);
-    }
+    });
   }
 
   @override
   Future<String> googleSignIn() async {
     final GoogleSignIn googleSignIn = GoogleSignIn.instance;
-
-    try {
+    return handleRequest(() async {
       await googleSignIn.initialize(serverClientId: ApiKeys.googleClientId);
 
-      final account = await googleSignIn.authenticate();
+      try {
+        final account = await googleSignIn.authenticate();
+        final auth = account.authentication;
+        final idToken = auth.idToken;
 
-      final auth = account.authentication;
+        if (idToken == null) {
+          throw ServerFailure(errorMessage: "Failed to sign in with Google");
+        }
 
-      final idToken = auth.idToken;
+        final response = await apiService.post(
+          endPoint: ApiEndPoints.googleLogin,
+          body: {"idToken": idToken},
+        );
 
-      if (idToken == null) {
-        throw ServerFailure(errMessage: "No idToken", errors: []);
+        if (response.statusCode == 200) {
+          AuthUserModel user = AuthUserModel.fromJson(response.data);
+          saveLocalData(user.token!, user.expiration!);
+          return response.data["message"] ??
+              "Signed in with Google successful.";
+        } else {
+          throw ServerFailure.fromResponse(response.statusCode!, response.data);
+        }
+      } catch (e) {
+        throw ServerFailure(errorMessage: "Sign in with Google Cancelled");
       }
-
-      final response = await apiService.post(
-        endPoint: ApiEndPoints.googleLogin,
-        body: {"idToken": idToken},
-      );
-
-      if (response.statusCode == 200) {
-        AuthUserModel user = AuthUserModel.fromJson(response.data);
-        saveLocalData(user.token!, user.expiration!);
-        return response.data["message"] ?? "Signed in with Google successful.";
-      } else {
-        throw ServerFailure.fromResponse(response.statusCode!, response.data);
-      }
-    } on ServerFailure catch (e) {
-      throw ServerFailure(errMessage: e.errMessage, errors: e.errors);
-    } on DioException catch (e) {
-      throw ServerFailure.fromDioException(e);
-    } catch (e) {
-      throw ServerFailure(errMessage: e.toString(), errors: []);
-    }
+    });
   }
 
   @override
   Future<String> logout() async {
-    try {
+    return handleRequest(() async {
       deleteLocalData();
       return "Logged out successfully.";
-    } catch (e) {
-      throw ServerFailure(errMessage: e.toString(), errors: []);
-    }
+    });
   }
 
   @override
   Future<bool> checkSessionValidity() async {
-    try {
+    return handleRequest(() async {
       final expiration = SharedPreferencesHelper.getString(
         LocalStorageVariables.expiration,
       );
@@ -203,8 +161,6 @@ class ApiAuthService implements AuthService {
       }
 
       return true;
-    } catch (e) {
-      return false;
-    }
+    });
   }
 }
