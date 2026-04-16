@@ -48,3 +48,8 @@ final class CheckSessionValiditySuccess extends AuthState {
   final bool isValid;
   CheckSessionValiditySuccess({required this.isValid});
 }
+
+final class ResetPasswordSuccess extends AuthState {
+  final String response;
+  ResetPasswordSuccess({required this.response});
+}

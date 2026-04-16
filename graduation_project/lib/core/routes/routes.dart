@@ -1,6 +1,7 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/blank_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
+import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/how_it_works_screen.dart';
@@ -80,6 +81,15 @@ List<GoRoute> routes = [
       final userId = state.uri.queryParameters['userId'];
       final token = state.uri.queryParameters['token'];
       return ConfirmEmailScreen(userId: userId!, token: token!);
+    },
+  ),
+
+  GoRoute(
+    path: AppRoutes.resetPasswordScreen,
+    builder: (context, state) {
+      final email = state.uri.queryParameters['email'];
+      final token = state.uri.queryParameters['token'];
+      return ResetPasswordScreen(email: email!, token: token!);
     },
   ),
 

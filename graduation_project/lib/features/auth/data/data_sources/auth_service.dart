@@ -9,4 +9,10 @@ abstract class AuthService {
   Future<String> googleSignIn();
   Future<String> logout();
   Future<bool> checkSessionValidity();
+  Future<String> resetPassword({
+    required String email,
+    required String token,
+    required String newPassword,
+    required String confirmPassword,
+  });
 }

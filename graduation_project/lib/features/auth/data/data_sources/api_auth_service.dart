@@ -163,4 +163,30 @@ class ApiAuthService implements AuthService {
       return true;
     });
   }
+
+  @override
+  Future<String> resetPassword({
+    required String email,
+    required String token,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    return handleRequest(() async {
+      var response = await apiService.put(
+        endPoint: ApiEndPoints.resetPassword,
+        body: {
+          "email": email,
+          "token": token,
+          "newPassword": newPassword,
+          "confirmPassword": confirmPassword,
+        },
+      );
+
+      if (response.statusCode == 200) {
+        return response.data["message"] ?? "Password reset successful.";
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

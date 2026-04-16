@@ -10,12 +10,13 @@ abstract class AppRoutes {
   static const privacyPolicyScreen = "/privacyPolicyScreen";
   static const termsOfUseScreen = "/termsOfUseScreen";
   // auth screens
-  static const verifyEmailScreen = "/verifyEmailScreen";
+  static const resetPasswordScreen = "/reset-password";
+  static const confirmEmailScreen = "/Account/confirm-email";
   static const splashScreen = "/";
   static const signUpScreen = "/signUpScreen";
   static const loginScreen = "/Account/Login";
   static const forgotPasswordScreen = "/forgotPasswordScreen";
-  static const confirmEmailScreen = "/Account/confirm-email";
+  static const verifyEmailScreen = "/verifyEmailScreen";
   // main screens
   static const mainLayoutScreen = "/mainLayoutScreen";
   // setting screens

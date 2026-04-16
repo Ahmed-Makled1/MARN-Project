@@ -136,4 +136,27 @@ class AuthCubit extends Cubit<AuthState> {
       },
     );
   }
+
+  Future<void> resetPassword({
+    required String email,
+    required String token,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    emit(AuthLoading());
+    var result = await authRepo.resetPassword(
+      email: email,
+      token: token,
+      newPassword: newPassword,
+      confirmPassword: confirmPassword,
+    );
+    result.fold(
+      (failure) {
+        emit(AuthError(errorMessage: failure.errorMessage));
+      },
+      (response) {
+        emit(ResetPasswordSuccess(response: response));
+      },
+    );
+  }
 }

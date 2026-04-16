@@ -124,4 +124,27 @@ class AuthRepoImpl implements AuthRepo {
       return left(ServerFailure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, String>> resetPassword({
+    required String email,
+    required String token,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    try {
+      var response = await authService.resetPassword(
+        email: email,
+        token: token,
+        newPassword: newPassword,
+        confirmPassword: confirmPassword,
+      );
+      return right(response);
+    } catch (e) {
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 }
