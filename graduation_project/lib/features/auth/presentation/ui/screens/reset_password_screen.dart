@@ -4,7 +4,6 @@ import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
-import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/reset_password_form.dart';
 import 'package:flutter/material.dart';
@@ -32,47 +31,44 @@ class ResetPasswordScreen extends StatelessWidget {
             children: [
               buildAppBar(context),
               SizedBox(height: MediaQuery.of(context).size.height * 0.1),
-              BlocProvider(
-                create: (_) => getIt<AuthCubit>(),
-                child: BlocConsumer<AuthCubit, AuthState>(
-                  listener: (context, state) {
-                    if (state is AuthLoading) {
-                      isLoading = true;
-                    } else if (state is StopLoading) {
-                      isLoading = false;
-                    } else if (state is ResetPasswordSuccess) {
-                      isLoading = false;
-                      buildSnackBar(
-                        context,
-                        message: state.response,
-                        icon: Icons.check_circle_outline,
-                        bgColor: AppColors.primary,
-                      );
-                      context.go(AppRoutes.loginScreen);
-                    } else if (state is AuthError) {
-                      isLoading = false;
-                      buildSnackBar(
-                        context,
-                        message: state.errorMessage,
-                        icon: Icons.error_outline,
-                        isError: true,
-                      );
-                    }
-                  },
-                  builder: (context, state) {
-                    return Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        ResetPasswordForm(email: email, token: token),
-                        Center(
-                          child: isLoading
-                              ? buildLoading()
-                              : const SizedBox.shrink(),
-                        ),
-                      ],
+              BlocConsumer<AuthCubit, AuthState>(
+                listener: (context, state) {
+                  if (state is AuthLoading) {
+                    isLoading = true;
+                  } else if (state is StopLoading) {
+                    isLoading = false;
+                  } else if (state is ResetPasswordSuccess) {
+                    isLoading = false;
+                    buildSnackBar(
+                      context,
+                      message: state.response,
+                      icon: Icons.check_circle_outline,
+                      bgColor: AppColors.primary,
                     );
-                  },
-                ),
+                    context.go(AppRoutes.loginScreen);
+                  } else if (state is AuthError) {
+                    isLoading = false;
+                    buildSnackBar(
+                      context,
+                      message: state.errorMessage,
+                      icon: Icons.error_outline,
+                      isError: true,
+                    );
+                  }
+                },
+                builder: (context, state) {
+                  return Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      ResetPasswordForm(email: email, token: token),
+                      Center(
+                        child: isLoading
+                            ? buildLoading()
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
+                  );
+                },
               ),
               SizedBox(height: MediaQuery.of(context).size.height * 0.1),
               const BuildFooter(),

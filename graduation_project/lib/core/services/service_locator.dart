@@ -9,6 +9,11 @@ import 'package:MARN/features/chat/data/data_sources/chat_service.dart';
 import 'package:MARN/features/chat/data/repositories/chat_repo_imple.dart';
 import 'package:MARN/features/chat/domain/repositories/chat_repo.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/chat_cubit.dart';
+import 'package:MARN/features/profile/data/data_sources/api_profile_service.dart';
+import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
+import 'package:MARN/features/profile/data/repositories/profile_repo_impl.dart';
+import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -39,5 +44,16 @@ void setupServiceLocator() {
   );
   getIt.registerFactory<ChatCubit>(
     () => ChatCubit(chatRepo: getIt<ChatRepo>()),
+  );
+
+  // Profile Feature
+  getIt.registerLazySingleton<ProfileService>(
+    () => ApiProfileService(apiService: getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<ProfileRepo>(
+    () => ProfileRepoImpl(profileService: getIt<ProfileService>()),
+  );
+  getIt.registerFactory<ProfileCubit>(
+    () => ProfileCubit(profileRepo: getIt<ProfileRepo>()),
   );
 }

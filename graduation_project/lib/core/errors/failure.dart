@@ -107,6 +107,12 @@ class ServerFailure extends Failure {
         errors: errors,
         action: action,
       );
+    } else if (statusCode == 409) {
+      return ServerFailure(
+        errorMessage: 'Rate limit exceeded, please try again later',
+        errors: errors,
+        action: action,
+      );
     } else if (statusCode == 500) {
       return ServerFailure(
         errorMessage: 'Server error, please try again later',

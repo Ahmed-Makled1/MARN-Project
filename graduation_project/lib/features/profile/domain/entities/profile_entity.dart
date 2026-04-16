@@ -1,0 +1,59 @@
+abstract class ProfileEntity {
+  final String id;
+  final String fullName;
+  final String email;
+  final String? profileImage;
+  final String accountStatus;
+  final String dateOfBirth;
+  final String gender;
+  final String country;
+  final String memberSince;
+  final String? bio;
+  final bool isOwner;
+  final double? averageRating;
+  final int? ratingsCount;
+  final int? ownedPropertiesCount;
+  final List<dynamic>? ownedProperties;
+  final bool roommatePreferencesEnabled;
+  final String? smoking;
+  final String? pets;
+  final String? sleepSchedule;
+  final String? educationLevel;
+  final String? fieldOfStudy;
+  final String? noiseTolerance;
+  final String? guestsFrequency;
+  final String? workSchedule;
+  final String? sharingLevel;
+  final double? budgetRangeMin;
+  final double? budgetRangeMax;
+
+  ProfileEntity({
+    required this.id,
+    required this.fullName,
+    required this.email,
+    required this.profileImage,
+    required this.accountStatus,
+    required this.dateOfBirth,
+    required this.gender,
+    required this.country,
+    required this.memberSince,
+    required this.bio,
+    required this.isOwner,
+    required this.averageRating,
+    required this.ratingsCount,
+    required this.ownedPropertiesCount,
+    required this.ownedProperties,
+    required this.roommatePreferencesEnabled,
+    required this.smoking,
+    required this.pets,
+    required this.sleepSchedule,
+    required this.educationLevel,
+    required this.fieldOfStudy,
+    required this.noiseTolerance,
+    required this.guestsFrequency,
+    required this.workSchedule,
+    required this.sharingLevel,
+    required this.budgetRangeMin,
+    required this.budgetRangeMax,
+  });
+}

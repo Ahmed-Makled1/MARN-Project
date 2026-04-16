@@ -3,7 +3,9 @@ import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/users_list_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
@@ -19,6 +21,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   @override
   void initState() {
     super.initState();
+    context.read<ProfileCubit>().getMyProfile();
     pages = [
       Center(child: Text("Search Page")),
       Center(

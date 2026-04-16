@@ -3,8 +3,11 @@ import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_gradient.dart';
 import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_theme.dart';
+import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'firebase_options.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
@@ -14,7 +17,19 @@ void main() async {
   await FirebaseMessaging.instance.requestPermission();
   await SharedPreferencesHelper.init();
   setupServiceLocator();
-  runApp(const MyApp());
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => getIt<AuthCubit>(),
+        ),
+        BlocProvider(
+          create: (_) => getIt<ProfileCubit>(),
+        ),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
