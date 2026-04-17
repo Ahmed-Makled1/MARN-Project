@@ -3,6 +3,7 @@ import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
+import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -30,16 +31,7 @@ class _UserListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 8),
-      leading: CircleAvatar(
-        radius: 25,
-        backgroundColor: AppColors.primarySoft,
-        child: user.profileImage != null
-            ? ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: Image.network(user.profileImage!),
-              )
-            : const Icon(Icons.person, color: AppColors.primary),
-      ),
+      leading: ProfileImageWidget(imagePath: user.profileImage),
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

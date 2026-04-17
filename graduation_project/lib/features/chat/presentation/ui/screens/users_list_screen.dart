@@ -13,18 +13,18 @@ class UsersListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final TextEditingController searchController = TextEditingController();
-    return Scaffold(
-      backgroundColor: AppColors.transparent,
-      body: SafeArea(
-        child: BlocProvider(
-          create: (context) => getIt<ChatCubit>(),
+    return BlocProvider(
+      create: (context) => getIt<ChatCubit>(),
+      child: Scaffold(
+        backgroundColor: AppColors.transparent,
+        body: SafeArea(
           child: BlocConsumer<ChatCubit, ChatState>(
             listener: (context, state) {
               if (state is ChatSearchFailure) {
                 buildSnackBar(
                   context,
                   isError: true,
-                  message: state.errMessage,
+                  message: state.errorMessage,
                 );
               }
             },

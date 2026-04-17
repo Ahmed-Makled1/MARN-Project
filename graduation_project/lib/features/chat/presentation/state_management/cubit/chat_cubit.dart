@@ -14,7 +14,7 @@ class ChatCubit extends Cubit<ChatState> {
     var result = await chatRepo.searchUsers(query);
     result.fold(
       (failure) {
-        emit(ChatSearchFailure(errMessage: failure.errorMessage));
+        emit(ChatSearchFailure(errorMessage: failure.errorMessage));
       },
       (users) {
         emit(ChatSearchSuccess(users: users));

@@ -3,6 +3,7 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_setting_drawer_item.dart';
+import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,47 +22,23 @@ class AppDrawer extends StatelessWidget {
             builder: (context, state) {
               if (state is ProfileLoading) {
                 return buildLoading();
-              } else {
+              } else if (state is ProfileSuccess) {
                 return UserAccountsDrawerHeader(
                   decoration: const BoxDecoration(color: AppColors.primary),
                   accountName: Text(
-                    state is ProfileSuccess
-                        ? state.profileEntity.fullName
-                        : "your name",
+                    state.profileEntity.fullName,
                     style: AppTextStyles.headlineSmall,
                   ),
                   accountEmail: Text(
-                    state is ProfileSuccess
-                        ? state.profileEntity.email
-                        : "your email",
+                    state.profileEntity.email,
                     style: AppTextStyles.bodyMedium,
                   ),
-                  currentAccountPicture: CircleAvatar(
-                    backgroundColor: AppColors.primarySoft,
-                    child:
-                        state is ProfileSuccess &&
-                            state.profileEntity.profileImage != null
-                        ? ClipRRect(
-                            borderRadius: BorderRadius.circular(100),
-                            child: Image.network(
-                              state.profileEntity.profileImage!,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Icon(
-                                  Icons.person,
-                                  color: AppColors.primary,
-                                  size: 40,
-                                );
-                              },
-                            ),
-                          )
-                        : Icon(
-                            Icons.person,
-                            color: AppColors.primary,
-                            size: 40,
-                          ),
+                  currentAccountPicture: ProfileImageWidget(
+                    imagePath: state.profileEntity.profileImage,
                   ),
                 );
+              } else {
+                return const SizedBox(height: 100);
               }
             },
           ),
