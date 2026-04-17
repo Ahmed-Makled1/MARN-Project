@@ -1,15 +1,29 @@
 abstract class ChatUserEntity {
   final String id;
   final String userName;
+  final String? profileImage;
   final bool isOnline;
   final int unreadCount;
-  // final String? lastMessage;
+  final LastMessageEntity? lastMessage;
 
   ChatUserEntity({
     required this.id,
     required this.userName,
+    required this.profileImage,
     required this.isOnline,
     required this.unreadCount,
-    // this.lastMessage,
+    required this.lastMessage,
+  });
+}
+
+class LastMessageEntity {
+  final String content;
+  final String sentAt;
+  final bool isMine;
+
+  LastMessageEntity({
+    required this.content,
+    required this.sentAt,
+    required this.isMine,
   });
 }

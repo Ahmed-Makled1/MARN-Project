@@ -31,10 +31,4 @@ class ApiChatService implements ChatService {
       }
     });
   }
-
-  @override
-  Future<void> handelFCMToken() {
-    // TODO: implement handelFCMToken
-    throw UnimplementedError();
-  }
 }

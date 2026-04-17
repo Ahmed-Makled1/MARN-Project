@@ -4,7 +4,7 @@ abstract class ProfileEntity {
   final String email;
   final String? profileImage;
   final String accountStatus;
-  final String dateOfBirth;
+  final String? dateOfBirth;
   final String gender;
   final String country;
   final String memberSince;

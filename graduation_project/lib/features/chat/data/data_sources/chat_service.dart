@@ -4,5 +4,4 @@ abstract class ChatService {
   Future<List<UserChatModel>> getUsers();
   Future<List<UserChatModel>> searchUsers(String query);
   // Future<List<MessageEntity>> getChatHistory(String otherUserId) ;
-  Future<void> handelFCMToken();
 }

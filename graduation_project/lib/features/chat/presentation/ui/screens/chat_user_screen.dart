@@ -1,11 +1,12 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/message_bubble.dart';
 import 'package:flutter/material.dart';
 
 class ChatUserScreen extends StatefulWidget {
-  final String userName;
-  const ChatUserScreen({super.key, required this.userName});
+  final ChatUserEntity user;
+  const ChatUserScreen({super.key, required this.user});
   @override
   State<ChatUserScreen> createState() => _ChatUserScreenState();
 }
@@ -36,7 +37,7 @@ class _ChatUserScreenState extends State<ChatUserScreen> {
               child: Icon(Icons.person, color: AppColors.primary, size: 35),
             ),
             const SizedBox(width: 8),
-            Text(widget.userName, style: AppTextStyles.chatName),
+            Text(widget.user.userName, style: AppTextStyles.chatName),
           ],
         ),
         actions: [

@@ -12,38 +12,87 @@ class ChatUserCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (user.lastMessage != null) {
+      final time = DateTime.parse(user.lastMessage!.sentAt);
+      return _UserListTile(user: user, time: time);
+    } else {
+      return _UserListTile(user: user);
+    }
+  }
+}
+
+class _UserListTile extends StatelessWidget {
+  const _UserListTile({required this.user, this.time});
+  final ChatUserEntity user;
+  final DateTime? time;
+
+  @override
+  Widget build(BuildContext context) {
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 8),
-      leading: const CircleAvatar(
+      leading: CircleAvatar(
         radius: 25,
         backgroundColor: AppColors.primarySoft,
-        child: Icon(Icons.person, color: AppColors.primary),
+        child: user.profileImage != null
+            ? ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: Image.network(user.profileImage!),
+              )
+            : const Icon(Icons.person, color: AppColors.primary),
       ),
-      title: Text(user.userName, style: AppTextStyles.chatUserName),
-      subtitle: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+      title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(
-            child: Text(
-              "Last message here you are welcome in MARN...",
-              style: AppTextStyles.chatUserSubtitle,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
+          Text(user.userName, style: AppTextStyles.chatUserName),
+          if (time != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 8.0, left: 4),
+              child: Text(
+                "${time!.hour}:${time!.minute}",
+                style: AppTextStyles.chatMessageTime,
+              ),
             ),
-          ),
-          Text("10:00 AM", style: AppTextStyles.chatMessageTime),
+        ],
+      ),
+      subtitle: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          if (user.lastMessage != null) ...[
+            if (user.lastMessage!.isMine) ...[
+              Text("You : ", style: AppTextStyles.chatUserSubtitle),
+            ],
+            Expanded(
+              child: Text(
+                user.lastMessage!.content,
+                style: AppTextStyles.chatUserSubtitle,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+              ),
+            ),
+          ],
+          if (user.unreadCount > 0) ...[
+            Spacer(),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              margin: const EdgeInsets.only(right: 8.0),
+              decoration: BoxDecoration(
+                color: AppColors.primarySoft,
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Text(
+                user.unreadCount.toString(),
+                style: AppTextStyles.chatMessageTime,
+              ),
+            ),
+          ],
         ],
       ),
       horizontalTitleGap: 10,
-      trailing: IconButton(
-        icon: const Icon(Icons.notifications_active),
-        onPressed: () {},
-      ),
       onTap: () {
         context.push(
           AppRoutes.chatUserScreen,
-          extra: ChatUserArguments(userName: user.userName),
+          extra: ChatUserArguments(user: user),
         );
       },
     );

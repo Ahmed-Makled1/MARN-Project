@@ -2,6 +2,7 @@ import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/blank_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
+import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/how_it_works_screen.dart';
@@ -114,7 +115,7 @@ List<GoRoute> routes = [
         return const BlankScreen();
       }
       final args = state.extra as ChatUserArguments;
-      return ChatUserScreen(userName: args.userName);
+      return ChatUserScreen(user: args.user);
     },
   ),
 ];
@@ -126,6 +127,6 @@ class VerifyEmailArguments {
 }
 
 class ChatUserArguments {
-  final String userName;
-  ChatUserArguments({required this.userName});
+  final ChatUserEntity user;
+  ChatUserArguments({required this.user});
 }
