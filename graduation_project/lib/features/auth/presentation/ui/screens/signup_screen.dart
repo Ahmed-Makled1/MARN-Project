@@ -7,6 +7,7 @@ import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sign_up_form.dart';
 import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -39,7 +40,7 @@ class SignUpScreen extends StatelessWidget {
                     isLoading = false;
                     context.pop();
                   } else if (state is GoogleSignInSuccess) {
-                    // buildSnackBar(context, message: state.response);
+                    context.read<ProfileCubit>().getMyProfile();
                     context.go(AppRoutes.mainLayoutScreen);
                     isLoading = false;
                   } else if (state is AuthError) {

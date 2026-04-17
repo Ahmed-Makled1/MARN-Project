@@ -53,3 +53,8 @@ final class ResetPasswordSuccess extends AuthState {
   final String response;
   ResetPasswordSuccess({required this.response});
 }
+
+final class LogoutSuccess extends AuthState {
+  final String response;
+  LogoutSuccess({required this.response});
+}

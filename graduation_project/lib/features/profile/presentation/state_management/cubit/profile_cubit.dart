@@ -15,7 +15,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     var result = await profileRepo.getMyProfile();
     result.fold(
       (failure) {
-        emit(ProfileFailure(errorMessage: failure.errorMessage));
+        emit(ProfileError(errorMessage: failure.errorMessage));
       },
       (profileEntity) {
         emit(ProfileSuccess(profileEntity: profileEntity));

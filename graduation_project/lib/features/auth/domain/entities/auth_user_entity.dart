@@ -7,8 +7,6 @@ abstract class AuthUserEntity {
   final String? confirmPassword;
   final String? gender;
   final bool? rememberMe;
-  final String? token;
-  String? expiration;
 
   AuthUserEntity({
     this.firstName,
@@ -19,7 +17,5 @@ abstract class AuthUserEntity {
     this.confirmPassword,
     this.gender,
     this.rememberMe,
-    this.token,
-    this.expiration,
   });
 }

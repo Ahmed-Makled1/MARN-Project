@@ -147,4 +147,17 @@ class AuthRepoImpl implements AuthRepo {
       return left(ServerFailure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, String>> logout() async {
+    try {
+      var response = await authService.logout();
+      return right(response);
+    } catch (e) {
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 }

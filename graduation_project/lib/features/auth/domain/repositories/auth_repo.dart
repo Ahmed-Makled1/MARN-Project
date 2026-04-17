@@ -25,6 +25,8 @@ abstract class AuthRepo {
 
   Future<Either<Failure, String>> googleSignIn();
 
+  Future<Either<Failure, String>> logout();
+
   Future<Either<Failure, bool>> checkSessionValidity();
 
   Future<Either<Failure, String>> resetPassword({

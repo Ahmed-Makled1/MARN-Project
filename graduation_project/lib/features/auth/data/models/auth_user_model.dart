@@ -6,6 +6,8 @@ class AuthUserModel extends AuthUserEntity {
   String? twoFactorProvider;
   bool? isExternalLogin;
   String? externalProvider;
+  final String? token;
+  String? expiration;
 
   AuthUserModel({
     super.firstName = "",
@@ -16,8 +18,8 @@ class AuthUserModel extends AuthUserEntity {
     super.confirmPassword = "",
     super.gender = "Unknown",
     super.rememberMe = false,
-    super.token = "",
-    super.expiration = "",
+    this.token = "",
+    this.expiration = "",
     this.requiresTwoFactor = false,
     this.twoFactorProvider = "",
     this.isExternalLogin = false,

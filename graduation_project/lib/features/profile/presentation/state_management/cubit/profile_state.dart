@@ -12,8 +12,8 @@ final class ProfileSuccess extends ProfileState {
   ProfileSuccess({required this.profileEntity});
 }
 
-final class ProfileFailure extends ProfileState {
+final class ProfileError extends ProfileState {
   final String errorMessage;
 
-  ProfileFailure({required this.errorMessage});
+  ProfileError({required this.errorMessage});
 }

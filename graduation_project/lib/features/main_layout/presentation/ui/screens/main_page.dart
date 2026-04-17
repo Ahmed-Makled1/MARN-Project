@@ -1,5 +1,6 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
+import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/users_list_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar.dart';
@@ -21,7 +22,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<ProfileCubit>().getMyProfile();
     pages = [
       Center(child: Text("Search Page")),
       Center(
@@ -49,7 +49,17 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
           IconButton(onPressed: () {}, icon: Icon(Icons.notifications_none)),
         ],
       ),
-      body: SafeArea(child: pages[currentIndex]),
+      body: BlocBuilder<ProfileCubit, ProfileState>(
+        builder: (context, state) {
+          if (state is ProfileLoading) {
+            return buildLoading();
+          } else if (state is ProfileError) {
+            return Center(child: Text(state.errorMessage));
+          } else {
+            return SafeArea(child: pages[currentIndex]);
+          }
+        },
+      ),
       bottomNavigationBar: CustomBottomNavBar(
         currentIndex: currentIndex,
         onTap: (index) => setState(() => currentIndex = index),

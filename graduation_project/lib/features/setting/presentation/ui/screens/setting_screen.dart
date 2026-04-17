@@ -1,11 +1,13 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_setting_drawer_item.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
+import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
-import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
+import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class SettingScreen extends StatelessWidget {
@@ -99,12 +101,34 @@ class SettingScreen extends StatelessWidget {
                 route: AppRoutes.contactScreen,
               ),
               const Divider(),
-              ListTile(
-                leading: const Icon(Icons.logout),
-                title: const Text("Logout"),
-                onTap: () {
-                  getIt<AuthService>().logout();
-                  context.go(AppRoutes.loginScreen);
+              BlocConsumer<AuthCubit, AuthState>(
+                listener: (context, state) {
+                  if (state is LogoutSuccess) {
+                    context.go(AppRoutes.loginScreen);
+                    buildSnackBar(
+                      context,
+                      message: state.response,
+                      isError: false,
+                      bgColor: AppColors.primary,
+                    );
+                  } else if (state is AuthError) {
+                    buildSnackBar(
+                      context,
+                      message: state.errorMessage,
+                      isError: true,
+                    );
+                  }
+                },
+                builder: (context, state) {
+                  return state is AuthLoading
+                      ? buildLoading()
+                      : ListTile(
+                          leading: const Icon(Icons.logout),
+                          title: const Text("Logout"),
+                          onTap: () {
+                            context.read<AuthCubit>().logout();
+                          },
+                        );
                 },
               ),
             ],

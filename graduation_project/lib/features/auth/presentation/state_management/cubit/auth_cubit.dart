@@ -159,4 +159,17 @@ class AuthCubit extends Cubit<AuthState> {
       },
     );
   }
+
+  Future<void> logout() async {
+    emit(AuthLoading());
+    var result = await authRepo.logout();
+    result.fold(
+      (failure) {
+        emit(AuthError(errorMessage: failure.errorMessage));
+      },
+      (response) {
+        emit(LogoutSuccess(response: response));
+      },
+    );
+  }
 }

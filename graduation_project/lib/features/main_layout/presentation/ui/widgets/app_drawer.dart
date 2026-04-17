@@ -21,28 +21,47 @@ class AppDrawer extends StatelessWidget {
             builder: (context, state) {
               if (state is ProfileLoading) {
                 return buildLoading();
-              } else if (state is ProfileSuccess) {
+              } else {
                 return UserAccountsDrawerHeader(
                   decoration: const BoxDecoration(color: AppColors.primary),
                   accountName: Text(
-                    state.profileEntity.email,
+                    state is ProfileSuccess
+                        ? state.profileEntity.fullName
+                        : "your name",
                     style: AppTextStyles.headlineSmall,
                   ),
                   accountEmail: Text(
-                    state.profileEntity.email,
+                    state is ProfileSuccess
+                        ? state.profileEntity.email
+                        : "your email",
                     style: AppTextStyles.bodyMedium,
                   ),
-                  currentAccountPicture: const CircleAvatar(
+                  currentAccountPicture: CircleAvatar(
                     backgroundColor: AppColors.primarySoft,
-                    child: Icon(
-                      Icons.person,
-                      color: AppColors.primary,
-                      size: 40,
-                    ),
+                    child:
+                        state is ProfileSuccess &&
+                            state.profileEntity.profileImage != null
+                        ? ClipRRect(
+                            borderRadius: BorderRadius.circular(100),
+                            child: Image.network(
+                              state.profileEntity.profileImage!,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Icon(
+                                  Icons.person,
+                                  color: AppColors.primary,
+                                  size: 40,
+                                );
+                              },
+                            ),
+                          )
+                        : Icon(
+                            Icons.person,
+                            color: AppColors.primary,
+                            size: 40,
+                          ),
                   ),
                 );
-              } else {
-                return Text("Error");
               }
             },
           ),
