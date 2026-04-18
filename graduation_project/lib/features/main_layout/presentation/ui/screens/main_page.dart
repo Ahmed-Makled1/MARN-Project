@@ -22,14 +22,11 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   @override
   void initState() {
     super.initState();
+    context.read<ProfileCubit>().getMyProfileFromLocalStorage();
+    context.read<ProfileCubit>().getMyProfile();
     pages = [
       Center(child: Text("Search Page")),
-      Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [Text("Home Page")],
-        ),
-      ),
+      Center(child: Text("Home Page")),
       UsersListScreen(),
     ];
   }
@@ -53,6 +50,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         builder: (context, state) {
           if (state is ProfileLoading) {
             return buildLoading();
+          } else if (state is ProfileLoaded) {
+            return SafeArea(child: pages[currentIndex]);
           } else if (state is ProfileError) {
             return Center(child: Text(state.errorMessage));
           } else {

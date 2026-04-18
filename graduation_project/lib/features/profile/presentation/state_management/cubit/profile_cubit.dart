@@ -18,7 +18,20 @@ class ProfileCubit extends Cubit<ProfileState> {
         emit(ProfileError(errorMessage: failure.errorMessage));
       },
       (profileEntity) {
-        emit(ProfileSuccess(profileEntity: profileEntity));
+        emit(ProfileLoaded(profileEntity: profileEntity));
+      },
+    );
+  }
+
+  Future<void> getMyProfileFromLocalStorage() async {
+    emit(ProfileLoading());
+    var result = await profileRepo.getMyProfileFromLocalStorage();
+    result.fold(
+      (failure) {
+        emit(ProfileError(errorMessage: failure.errorMessage));
+      },
+      (profileEntity) {
+        emit(ProfileLoaded(profileEntity: profileEntity));
       },
     );
   }

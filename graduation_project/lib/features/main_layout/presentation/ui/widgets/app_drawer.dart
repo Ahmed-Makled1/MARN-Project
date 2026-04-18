@@ -22,7 +22,7 @@ class AppDrawer extends StatelessWidget {
             builder: (context, state) {
               if (state is ProfileLoading) {
                 return buildLoading();
-              } else if (state is ProfileSuccess) {
+              } else if (state is ProfileLoaded) {
                 return UserAccountsDrawerHeader(
                   decoration: const BoxDecoration(color: AppColors.primary),
                   accountName: Text(

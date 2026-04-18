@@ -4,4 +4,5 @@ import 'package:dartz/dartz.dart';
 
 abstract class ProfileRepo {
   Future<Either<Failure, ProfileEntity>> getMyProfile();
+  Future<Either<Failure, ProfileEntity>> getMyProfileFromLocalStorage();
 }

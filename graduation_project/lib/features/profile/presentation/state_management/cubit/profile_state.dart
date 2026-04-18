@@ -7,9 +7,9 @@ final class ProfileInitial extends ProfileState {}
 
 final class ProfileLoading extends ProfileState {}
 
-final class ProfileSuccess extends ProfileState {
+final class ProfileLoaded extends ProfileState {
   final ProfileEntity profileEntity;
-  ProfileSuccess({required this.profileEntity});
+  ProfileLoaded({required this.profileEntity});
 }
 
 final class ProfileError extends ProfileState {
