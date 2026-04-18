@@ -5,6 +5,7 @@ import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
+import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/how_it_works_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/privacy_policy_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/terms_of_use_screen.dart';
@@ -25,6 +26,13 @@ List<GoRoute> routes = [
     path: AppRoutes.blankScreen,
     builder: (context, state) => BlankScreen(),
   ),
+
+  // error screen
+  GoRoute(
+    path: AppRoutes.error404Screen,
+    builder: (context, state) => const Error404Screen(),
+  ),
+
   // static screens
   GoRoute(
     path: AppRoutes.aboutMarnScreen,
