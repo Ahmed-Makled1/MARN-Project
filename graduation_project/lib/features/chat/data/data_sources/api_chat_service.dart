@@ -10,8 +10,17 @@ class ApiChatService implements ChatService {
 
   @override
   Future<List<UserChatModel>> getUsers() {
-    // TODO: implement getUsers
-    throw UnimplementedError();
+    return handleRequest(() async {
+      var response = await apiService.get(endPoint: ApiEndPoints.chatUsers);
+      if (response.statusCode == 200) {
+        List<UserChatModel> users = (response.data["data"] as List<dynamic>)
+            .map((e) => UserChatModel.fromJson(e))
+            .toList();
+        return users;
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
   }
 
   @override

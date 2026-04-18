@@ -22,9 +22,9 @@ class _FAQScreenState extends State<FAQScreen> {
   final TextEditingController searchController = TextEditingController();
   final ScrollController scrollController = ScrollController();
   final Map<String, GlobalKey> itemKeys = {};
-  void searchFAQ() {
+  void searchFAQ(String value) {
     FAQSearchController.searchFAQ(
-      query: searchController.text,
+      query: value.trim(),
       itemKeys: itemKeys,
       allItems: [
         ...forTenants,

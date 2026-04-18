@@ -10,14 +10,27 @@ class ChatCubit extends Cubit<ChatState> {
   ChatCubit({required this.chatRepo}) : super(ChatInitial());
 
   Future<void> searchUsers(String query) async {
-    emit(ChatSearchLoading());
+    emit(ChatLoading());
     var result = await chatRepo.searchUsers(query);
     result.fold(
       (failure) {
-        emit(ChatSearchFailure(errorMessage: failure.errorMessage));
+        emit(ChatFailure(errorMessage: failure.errorMessage));
       },
       (users) {
-        emit(ChatSearchSuccess(users: users));
+        emit(ChatSearchLoaded(users: users));
+      },
+    );
+  }
+
+  Future<void> getUsers() async {
+    emit(ChatLoading());
+    var result = await chatRepo.getUsers();
+    result.fold(
+      (failure) {
+        emit(ChatFailure(errorMessage: failure.errorMessage));
+      },
+      (users) {
+        emit(ChatGetUsersLoaded(users: users));
       },
     );
   }

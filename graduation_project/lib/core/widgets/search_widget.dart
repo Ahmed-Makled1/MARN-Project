@@ -4,7 +4,8 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 
 class SearchWidget extends StatelessWidget {
   final String hintText;
-  final VoidCallback onPressed;
+  final Function(String) onPressed;
+  final VoidCallback? onPressedClose;
   final TextEditingController controller;
 
   const SearchWidget({
@@ -12,6 +13,7 @@ class SearchWidget extends StatelessWidget {
     required this.hintText,
     required this.onPressed,
     required this.controller,
+    this.onPressedClose,
   });
 
   @override
@@ -34,10 +36,9 @@ class SearchWidget extends StatelessWidget {
         builder: (context, value, child) {
           return TextField(
             controller: controller,
-            onSubmitted: (_) {
-              if (controller.text.isNotEmpty) {
-                onPressed();
-                controller.clear();
+            onSubmitted: (value) {
+              if (value.trim().isNotEmpty) {
+                onPressed(value.trim());
                 FocusScope.of(context).unfocus();
               }
             },
@@ -54,8 +55,7 @@ class SearchWidget extends StatelessWidget {
                 icon: const Icon(Icons.search, color: AppColors.primary),
                 onPressed: () {
                   if (controller.text.isNotEmpty) {
-                    onPressed();
-                    controller.clear();
+                    onPressed(controller.text.trim());
                     FocusScope.of(context).unfocus();
                   }
                 },
@@ -64,6 +64,9 @@ class SearchWidget extends StatelessWidget {
                   ? IconButton(
                       icon: const Icon(Icons.close),
                       onPressed: () {
+                        if (onPressedClose != null) {
+                          onPressedClose!();
+                        }
                         controller.clear();
                       },
                     )

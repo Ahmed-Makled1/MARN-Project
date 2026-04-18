@@ -64,7 +64,6 @@ class _UserListTile extends StatelessWidget {
             ),
           ],
           if (user.unreadCount > 0) ...[
-            Spacer(),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               margin: const EdgeInsets.only(right: 8.0),

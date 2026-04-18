@@ -15,17 +15,17 @@ abstract class ProfileEntity {
   final int? ownedPropertiesCount;
   final List<dynamic>? ownedProperties;
   final bool roommatePreferencesEnabled;
-  final String? smoking;
-  final String? pets;
+  final bool? smoking;
+  final bool? pets;
   final String? sleepSchedule;
   final String? educationLevel;
   final String? fieldOfStudy;
-  final String? noiseTolerance;
+  final int? noiseTolerance;
   final String? guestsFrequency;
   final String? workSchedule;
   final String? sharingLevel;
-  final double? budgetRangeMin;
-  final double? budgetRangeMax;
+  final num? budgetRangeMin;
+  final num? budgetRangeMax;
 
   ProfileEntity({
     required this.id,

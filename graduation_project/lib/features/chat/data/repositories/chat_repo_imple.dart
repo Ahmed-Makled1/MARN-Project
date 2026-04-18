@@ -21,4 +21,17 @@ class ChatRepoImpl implements ChatRepo {
       return Left(ServerFailure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, List<ChatUserEntity>>> getUsers() async {
+    try {
+      final response = await chatService.getUsers();
+      return Right(response);
+    } catch (e) {
+      if (e is Failure) {
+        return Left(e);
+      }
+      return Left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 }

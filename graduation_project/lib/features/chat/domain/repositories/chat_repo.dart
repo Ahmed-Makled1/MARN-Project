@@ -4,4 +4,5 @@ import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 
 abstract class ChatRepo {
   Future<Either<Failure, List<ChatUserEntity>>> searchUsers(String query);
+  Future<Either<Failure, List<ChatUserEntity>>> getUsers();
 } 
