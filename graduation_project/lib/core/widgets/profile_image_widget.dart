@@ -6,11 +6,13 @@ import 'package:flutter/material.dart';
 class ProfileImageWidget extends StatelessWidget {
   final String? imagePath;
   final double radius;
+  final bool isDeleted;
 
   const ProfileImageWidget({
     super.key,
     required this.imagePath,
     this.radius = 25,
+    this.isDeleted = false,
   });
 
   @override
@@ -26,7 +28,20 @@ class ProfileImageWidget extends StatelessWidget {
       child: CircleAvatar(
         radius: radius,
         backgroundColor: AppColors.primarySoft,
-        child: ClipOval(child: _buildImage()),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            ClipOval(child: _buildImage()),
+            if (isDeleted)
+              ClipOval(
+                child: Container(
+                  color: Colors.black.withOpacity(0.3),
+                  width: double.infinity,
+                  height: double.infinity,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

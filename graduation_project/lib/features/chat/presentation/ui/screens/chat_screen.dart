@@ -46,7 +46,11 @@ class _ChatScreenState extends State<ChatScreen> {
         backgroundColor: AppColors.primary,
         title: Row(
           children: [
-            ProfileImageWidget(imagePath: widget.user.profileImage, radius: 20),
+            ProfileImageWidget(
+              imagePath: widget.user.profileImage,
+              radius: 20,
+              isDeleted: widget.user.isDeleted,
+            ),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -138,10 +142,30 @@ class _ChatScreenState extends State<ChatScreen> {
                 }
               },
             ),
-            SendMessageWidget(
-              scrollController: _scrollController,
-              receiverId: widget.user.id,
-            ),
+            if (widget.user.isDeleted)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                margin: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.errorContainer,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.error.withOpacity(0.3)),
+                ),
+                child: Text(
+                  "This user has been deleted. You can only view the chat history.",
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.chatUserSubtitle.copyWith(
+                    color: AppColors.error,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              )
+            else
+              SendMessageWidget(
+                scrollController: _scrollController,
+                receiverId: widget.user.id,
+              ),
           ],
         ),
       ),

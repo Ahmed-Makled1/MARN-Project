@@ -35,22 +35,24 @@ class _UserListTile extends StatelessWidget {
       contentPadding: const EdgeInsets.only(left: 8),
       leading: Stack(
         children: [
-          ProfileImageWidget(imagePath: user.profileImage),
-          Positioned(
-            bottom: 0,
-            right: 0,
-            child: Container(
-              width: 12,
-              height: 12,
-              decoration: BoxDecoration(
-                color: user.isOnline
-                    ? AppColors.success
-                    : AppColors.gray,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.white, width: 2),
+          ProfileImageWidget(
+            imagePath: user.profileImage,
+            isDeleted: user.isDeleted,
+          ),
+          if (!user.isDeleted)
+            Positioned(
+              bottom: 0,
+              right: 0,
+              child: Container(
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: user.isOnline ? AppColors.success : AppColors.gray,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.white, width: 2),
+                ),
               ),
             ),
-          ),
         ],
       ),
       title: Row(
