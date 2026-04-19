@@ -17,14 +17,22 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
+  late MessageCubit _messageCubit;
+  late bool _isOnline;
+
   @override
   void initState() {
-    context.read<MessageCubit>().getChatHistory(widget.user.id);
     super.initState();
+    _isOnline = widget.user.isOnline;
+    _messageCubit = context.read<MessageCubit>();
+    _messageCubit.getChatHistory(widget.user.id);
+    _messageCubit.inActiveChatWith(otherUserId: widget.user.id);
+    _messageCubit.markChatAsRead(otherUserId: widget.user.id);
   }
 
   @override
   void dispose() {
+    _messageCubit.leaveActiveChat(otherUserId: widget.user.id);
     _scrollController.dispose();
     super.dispose();
   }
@@ -41,11 +49,24 @@ class _ChatScreenState extends State<ChatScreen> {
             ProfileImageWidget(imagePath: widget.user.profileImage, radius: 20),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                widget.user.userName,
-                style: AppTextStyles.chatName,
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    widget.user.userName,
+                    style: AppTextStyles.chatName,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
+                  Text(
+                    _isOnline ? "Online" : "Offline",
+                    style: AppTextStyles.chatMessageTime.copyWith(
+                      color: _isOnline ? Colors.greenAccent : Colors.white70,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -55,10 +76,7 @@ class _ChatScreenState extends State<ChatScreen> {
             icon: const Icon(Icons.more_vert),
             onSelected: (value) {
               if (value == "ShowProfile") {
-                print("Show Profile");
-              } else if (value == "Report") {
-                print("Report");
-              }
+              } else if (value == "Report") {}
             },
             itemBuilder: (context) => const [
               PopupMenuItem(value: "ShowProfile", child: Text("Show Profile")),
@@ -70,7 +88,28 @@ class _ChatScreenState extends State<ChatScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            BlocBuilder<MessageCubit, MessageState>(
+            BlocConsumer<MessageCubit, MessageState>(
+              listener: (context, state) {
+                if (state is GlobalUserStatusChanged) {
+                  if (state.userId == widget.user.id) {
+                    setState(() {
+                      _isOnline = state.isOnline;
+                    });
+                  }
+                }
+                if (state is MessageSentFailed) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text("Failed to send message"),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                }
+              },
+              buildWhen: (previous, current) =>
+                  current is HistoryLoaded ||
+                  current is MessageFailure ||
+                  current is MessageLoading,
               builder: (context, state) {
                 if (state is HistoryLoaded) {
                   return Expanded(
@@ -93,8 +132,8 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Center(child: Text(state.errorMessage)),
                   );
                 } else {
-                  return Expanded(
-                    child: const Center(child: CircularProgressIndicator()),
+                  return const Expanded(
+                    child: Center(child: CircularProgressIndicator()),
                   );
                 }
               },

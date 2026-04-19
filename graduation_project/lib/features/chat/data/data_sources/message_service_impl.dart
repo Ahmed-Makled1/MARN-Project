@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
@@ -12,7 +14,11 @@ class MessageServiceImpl implements MessageService {
   final ApiService apiService;
   MessageServiceImpl({required this.apiService});
   late HubConnection _connection;
-  
+
+  final _controller = StreamController<ChatMessageModel>.broadcast();
+  @override
+  Stream<ChatMessageModel> get stream => _controller.stream;
+
   // ================= CONNECT =================
   @override
   Future<void> connect() async {
@@ -43,6 +49,30 @@ class MessageServiceImpl implements MessageService {
     } catch (e) {
       throw Failure(errorMessage: e.toString());
     }
+  }
+
+  // ================= API CALLS =================
+  @override
+  Future<List<ChatMessageModel>> getChatHistory(String otherUserId) {
+    return handleRequest(() async {
+      var response = await apiService.get(
+        endPoint: "${ApiEndPoints.chatHistory}/$otherUserId",
+      );
+      if (response.statusCode == 200) {
+        List<ChatMessageModel> messages =
+            (response.data["data"] as List<dynamic>)
+                .map(
+                  (e) => ChatMessageModel.fromJson(
+                    e,
+                    status: MessageSentSuccess(),
+                  ),
+                )
+                .toList();
+        return messages.reversed.toList();
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
   }
 
   // ================= SEND =================
@@ -87,58 +117,54 @@ class MessageServiceImpl implements MessageService {
 
   // // ================= LISTENERS =================
 
-  // @override
-  // void onReceiveMessage(Function(dynamic message) callback) {
-  //   _connection.on("ReceiveMessage", (arguments) {
-  //     final data = arguments?[0] as Map<String, dynamic>;
-  //     final message = ChatMessageModel.fromJson(data);
-  //     callback(message);
-  //   });
-  // }
-
-  // @override
-  // void onSendMessage(Function(dynamic message) callback) {
-  //   _connection.on("SendMessage", (arguments) {
-  //     final data = arguments?[0] as Map<String, dynamic>;
-  //     final message = ChatMessageModel.fromJson(data);
-  //     callback(message);
-  //   });
-  // }
-
-  // @override
-  // void onUserOnline(Function(String userId) callback) {
-  //   // _connection.on("UserOnline", (arguments) {
-  //   //   callback(arguments?[0]);
-  //   // });
-  // }
-
-  // @override
-  // void onUserOffline(Function(String userId) callback) {
-  //   // _connection.on("UserOffline", (arguments) {
-  //   //   callback(arguments?[0]);
-  //   // });
-  // }
-
-  // api calls
   @override
-  Future<List<ChatMessageModel>> getChatHistory(String otherUserId) {
-    return handleRequest(() async {
-      var response = await apiService.get(
-        endPoint: "${ApiEndPoints.chatHistory}/$otherUserId",
-      );
-      if (response.statusCode == 200) {
-        List<ChatMessageModel> messages =
-            (response.data["data"] as List<dynamic>)
-                .map(
-                  (e) => ChatMessageModel.fromJson(
-                    e,
-                    status: MessageSentSuccess(),
-                  ),
-                )
-                .toList();
-        return messages.reversed.toList();
-      } else {
-        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+  void onReceiveMessage() {
+    try {
+      _connection.on("ReceiveMessage", (data) {
+        if (data != null && data.isNotEmpty) {
+          final message = ChatMessageModel.fromJson(
+            data[0] as Map<String, dynamic>,
+            status: MessageSentSuccess(),
+          );
+          _controller.add(message);
+        }
+      });
+    } catch (e) {
+      throw Failure(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  void onSendMessage() {
+    try {
+      _connection.on("SendMessage", (data) {
+        if (data != null && data.isNotEmpty) {
+          final message = ChatMessageModel.fromJson(
+            data[0] as Map<String, dynamic>,
+            status: MessageSentSuccess(),
+          );
+          _controller.add(message);
+        }
+      });
+    } catch (e) {
+      throw Failure(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  void onUserOnline(void Function(String userId) callback) {
+    _connection.on("UserOnline", (data) {
+      if (data != null && data.isNotEmpty) {
+        callback(data[0].toString());
+      }
+    });
+  }
+
+  @override
+  void onUserOffline(void Function(String userId) callback) {
+    _connection.on("UserOffline", (data) {
+      if (data != null && data.isNotEmpty) {
+        callback(data[0].toString());
       }
     });
   }

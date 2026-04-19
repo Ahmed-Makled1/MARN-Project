@@ -44,10 +44,10 @@ class _UserListTile extends StatelessWidget {
               height: 12,
               decoration: BoxDecoration(
                 color: user.isOnline
-                    ? AppColors.primary
-                    : AppColors.primarySoft,
+                    ? AppColors.success
+                    : AppColors.gray,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.primarySoft, width: 2),
+                border: Border.all(color: AppColors.white, width: 2),
               ),
             ),
           ),

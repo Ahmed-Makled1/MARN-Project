@@ -20,7 +20,6 @@ class ApiProfileService implements ProfileService {
         LocalStorageVariables.user,
         jsonEncode(response.data),
       );
-      print("data saved");
       if (response.statusCode == 200) {
         return ProfileModel.fromJson(response.data);
       } else {
@@ -36,10 +35,8 @@ class ApiProfileService implements ProfileService {
         LocalStorageVariables.user,
       );
       if (response != null) {
-        print("data retrieved");
         return ProfileModel.fromJson(jsonDecode(response));
       } else {
-        print("no data retrieved");
         throw ServerFailure(errorMessage: "No user data found");
       }
     });

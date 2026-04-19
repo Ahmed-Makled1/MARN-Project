@@ -19,17 +19,11 @@ class ApiService {
     if (token != null) {
       headers.addAll({'Authorization': 'Bearer $token'});
     }
-    print('endPoint: $_baseUrl$endPoint');
-    print("queryParameters: $queryParameters");
-    print("headers: $headers");
-
     var response = await _dio.get(
       '$_baseUrl$endPoint',
       options: Options(headers: headers),
       queryParameters: queryParameters,
     );
-    print("response: ${response.data}");
-    print("response status code: ${response.statusCode}");
     return response;
   }
 

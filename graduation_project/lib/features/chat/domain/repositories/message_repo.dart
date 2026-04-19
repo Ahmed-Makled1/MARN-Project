@@ -15,6 +15,10 @@ abstract class MessageRepo {
   Future<Either<Failure, void>> markChatAsRead({required String otherUserId});
   Future<Either<Failure, void>> inActiveChatWith({required String otherUserId});
   Future<Either<Failure, void>> leaveActiveChat({required String otherUserId});
-  // Stream<ChatMessageEntity> getMessagesStream();
-  // void startListening();
+  // listeners
+  void onReceiveMessage();
+  void onSendMessage();
+  void onUserOnline(void Function(String userId) callback);
+  void onUserOffline(void Function(String userId) callback);
+  Stream<ChatMessageEntity> get stream;
 }

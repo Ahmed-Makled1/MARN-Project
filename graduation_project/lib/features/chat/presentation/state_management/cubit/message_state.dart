@@ -20,3 +20,24 @@ final class HistoryLoaded extends MessageState {
   final List<ChatMessageEntity> messages;
   HistoryLoaded({required this.messages});
 }
+
+final class MessageReceived extends MessageState {
+  final ChatMessageEntity message;
+  MessageReceived({required this.message});
+}
+
+final class MessageSent extends MessageState {
+  final ChatMessageEntity message;
+  MessageSent({required this.message});
+}
+
+final class GlobalMessageReceived extends MessageState {
+  final ChatMessageEntity message;
+  GlobalMessageReceived({required this.message});
+}
+
+final class GlobalUserStatusChanged extends MessageState {
+  final String userId;
+  final bool isOnline;
+  GlobalUserStatusChanged({required this.userId, required this.isOnline});
+}

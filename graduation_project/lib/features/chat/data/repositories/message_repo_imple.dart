@@ -91,4 +91,27 @@ class MessageRepoImpl implements MessageRepo {
       return Left(e);
     }
   }
+
+  @override
+  void onReceiveMessage() {
+    messageService.onReceiveMessage();
+  }
+
+  @override
+  void onSendMessage() {
+    messageService.onSendMessage();
+  }
+
+  @override
+  void onUserOnline(void Function(String userId) callback) {
+    messageService.onUserOnline(callback);
+  }
+
+  @override
+  void onUserOffline(void Function(String userId) callback) {
+    messageService.onUserOffline(callback);
+  }
+
+  @override
+  Stream<ChatMessageEntity> get stream => messageService.stream;
 }

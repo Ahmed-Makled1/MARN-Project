@@ -7,6 +7,7 @@ part 'chat_state.dart';
 
 class ChatCubit extends Cubit<ChatState> {
   final ChatRepo chatRepo;
+  final List<ChatUserEntity> _users = [];
   ChatCubit({required this.chatRepo}) : super(ChatInitial());
 
   Future<void> searchUsers({required String query}) async {
@@ -22,15 +23,17 @@ class ChatCubit extends Cubit<ChatState> {
     );
   }
 
-  Future<void> getUsers() async {
-    emit(ChatLoading());
+  Future<void> getUsers({bool silent = false}) async {
+    if (!silent) emit(ChatLoading());
     var result = await chatRepo.getUsers();
     result.fold(
       (failure) {
         emit(ChatFailure(errorMessage: failure.errorMessage));
       },
       (users) {
-        emit(GetUsersLoaded(users: users));
+        _users.clear();
+        _users.addAll(users);
+        emit(GetUsersLoaded(users: List.from(_users)));
       },
     );
   }
