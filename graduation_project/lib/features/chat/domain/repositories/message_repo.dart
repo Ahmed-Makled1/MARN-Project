@@ -12,7 +12,7 @@ abstract class MessageRepo {
   Future<Either<Failure, List<ChatMessageEntity>>> getChatHistory(
     String otherUserId,
   );
-  // Future<Either<Failure, void>> markChatAsRead({required String senderId});
+  Future<Either<Failure, void>> markChatAsRead({required String otherUserId});
   Future<Either<Failure, void>> inActiveChatWith({required String otherUserId});
   Future<Either<Failure, void>> leaveActiveChat({required String otherUserId});
   // Stream<ChatMessageEntity> getMessagesStream();

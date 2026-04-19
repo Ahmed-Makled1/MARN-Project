@@ -34,20 +34,20 @@ class MessageRepoImpl implements MessageRepo {
     }
   }
 
-  // @override
-  // Future<Either<Failure, void>> markChatAsRead({
-  //   required String senderId,
-  // }) async {
-  //   try {
-  //     await signalRService.markChatAsRead(senderId: senderId);
-  //     return right(null);
-  //   } catch (e) {
-  //     if (e is Failure) {
-  //       return Left(e);
-  //     }
-  //     return Left(ServerFailure(errorMessage: e.toString()));
-  //   }
-  // }
+  @override
+  Future<Either<Failure, void>> markChatAsRead({
+    required String otherUserId,
+  }) async {
+    try {
+      await messageService.markChatAsRead(otherUserId: otherUserId);
+      return right(null);
+    } catch (e) {
+      if (e is Failure) {
+        return Left(e);
+      }
+      return Left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 
   @override
   Future<Either<Failure, void>> inActiveChatWith({

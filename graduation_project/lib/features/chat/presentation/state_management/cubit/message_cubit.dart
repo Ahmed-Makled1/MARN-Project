@@ -57,4 +57,12 @@ class MessageCubit extends Cubit<MessageState> {
       emit(MessageFailure(errorMessage: failure.errorMessage));
     }, (_) {});
   }
+
+  Future<void> markChatAsRead({required String otherUserId}) async {
+    emit(MessageLoading());
+    var result = await messageRepo.markChatAsRead(otherUserId: otherUserId);
+    result.fold((failure) {
+      emit(MessageFailure(errorMessage: failure.errorMessage));
+    }, (_) {});
+  }
 }

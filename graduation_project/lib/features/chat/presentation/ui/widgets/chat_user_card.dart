@@ -107,6 +107,7 @@ class _UserListTile extends StatelessWidget {
       horizontalTitleGap: 10,
       onTap: () async {
         context.read<MessageCubit>().inActiveChatWith(otherUserId: user.id);
+        context.read<MessageCubit>().markChatAsRead(otherUserId: user.id);
         context
             .push(AppRoutes.chatScreen, extra: ChatScreenArguments(user: user))
             .then((value) {

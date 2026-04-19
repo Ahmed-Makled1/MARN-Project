@@ -12,7 +12,8 @@ class MessageServiceImpl implements MessageService {
   final ApiService apiService;
   MessageServiceImpl({required this.apiService});
   late HubConnection _connection;
-
+  
+  // ================= CONNECT =================
   @override
   Future<void> connect() async {
     try {
@@ -57,10 +58,14 @@ class MessageServiceImpl implements MessageService {
     }
   }
 
-  // @override
-  // Future<void> markChatAsRead({required String senderId}) async {
-  //   await _connection.invoke("MarkChatAsRead", args: [senderId]);
-  // }
+  @override
+  Future<void> markChatAsRead({required String otherUserId}) async {
+    try {
+      await _connection.invoke("MarkChatAsRead", args: [otherUserId]);
+    } catch (e) {
+      throw Failure(errorMessage: e.toString());
+    }
+  }
 
   @override
   Future<void> inActiveChatWith({required String otherUserId}) async {
