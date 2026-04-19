@@ -1,5 +1,6 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class ProfileImageWidget extends StatelessWidget {
@@ -61,14 +62,13 @@ class ProfileImageWidget extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: InteractiveViewer(
-              child: Image.network(
-                imagePath!,
+              child: CachedNetworkImage(
+                imageUrl: imagePath!,
                 fit: BoxFit.contain,
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
+                progressIndicatorBuilder: (context, child, progress) {
                   return buildLoading();
                 },
-                errorBuilder: (context, error, stackTrace) {
+                errorWidget: (context, error, stackTrace) {
                   return const Icon(Icons.error, color: Colors.white);
                 },
               ),

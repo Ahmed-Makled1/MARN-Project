@@ -9,9 +9,9 @@ class ChatCubit extends Cubit<ChatState> {
   final ChatRepo chatRepo;
   ChatCubit({required this.chatRepo}) : super(ChatInitial());
 
-  Future<void> searchUsers(String query) async {
+  Future<void> searchUsers({required String query}) async {
     emit(ChatLoading());
-    var result = await chatRepo.searchUsers(query);
+    var result = await chatRepo.searchUsers(query: query);
     result.fold(
       (failure) {
         emit(ChatFailure(errorMessage: failure.errorMessage));

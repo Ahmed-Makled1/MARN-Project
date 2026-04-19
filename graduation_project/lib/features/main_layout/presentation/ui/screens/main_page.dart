@@ -1,9 +1,7 @@
-import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
-import 'package:MARN/features/chat/presentation/state_management/cubit/chat_cubit.dart';
-import 'package:MARN/features/chat/presentation/ui/screens/users_list_screen.dart';
+import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
@@ -29,10 +27,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     pages = [
       Center(child: Text("Search Page")),
       Center(child: Text("Home Page")),
-      BlocProvider(
-        create: (context) => getIt<ChatCubit>(),
-        child: UsersListScreen(),
-      ),
+      ListChatsScreen(),
     ];
   }
 

@@ -20,5 +20,3 @@ final class ChatFailure extends ChatState {
   final String errorMessage;
   ChatFailure({required this.errorMessage});
 }
-
-  

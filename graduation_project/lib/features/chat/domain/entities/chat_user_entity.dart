@@ -1,5 +1,6 @@
 abstract class ChatUserEntity {
   final String id;
+  final bool isDeleted;
   final String userName;
   final String? profileImage;
   final bool isOnline;
@@ -8,6 +9,7 @@ abstract class ChatUserEntity {
 
   ChatUserEntity({
     required this.id,
+    required this.isDeleted,
     required this.userName,
     required this.profileImage,
     required this.isOnline,

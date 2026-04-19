@@ -4,22 +4,24 @@ import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/core/widgets/search_widget.dart';
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
+import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/chat_user_card.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/chat_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class UsersListScreen extends StatefulWidget {
-  const UsersListScreen({super.key});
+class ListChatsScreen extends StatefulWidget {
+  const ListChatsScreen({super.key});
   @override
-  State<UsersListScreen> createState() => _UsersListScreenState();
+  State<ListChatsScreen> createState() => _ListChatsScreenState();
 }
 
-class _UsersListScreenState extends State<UsersListScreen> {
+class _ListChatsScreenState extends State<ListChatsScreen> {
   @override
   void initState() {
     super.initState();
     context.read<ChatCubit>().getUsers();
+    context.read<MessageCubit>().connect();
   }
 
   @override
@@ -58,7 +60,7 @@ class _UsersListScreenState extends State<UsersListScreen> {
                   hintText: "Search Users",
                   controller: searchController,
                   onPressed: (value) {
-                    context.read<ChatCubit>().searchUsers(value);
+                    context.read<ChatCubit>().searchUsers(query: value);
                   },
                   onPressedClose: () {
                     context.read<ChatCubit>().getUsers();

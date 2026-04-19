@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/chat/data/data_sources/chat_service.dart';
 import 'package:dartz/dartz.dart';
@@ -8,17 +9,14 @@ class ChatRepoImpl implements ChatRepo {
   final ChatService chatService;
   ChatRepoImpl({required this.chatService});
   @override
-  Future<Either<Failure, List<ChatUserEntity>>> searchUsers(
-    String query,
-  ) async {
+  Future<Either<Failure, List<ChatUserEntity>>> searchUsers({
+    required String query,
+  }) async {
     try {
-      final response = await chatService.searchUsers(query);
+      final response = await chatService.searchUsers(query: query);
       return Right(response);
-    } catch (e) {
-      if (e is Failure) {
-        return Left(e);
-      }
-      return Left(ServerFailure(errorMessage: e.toString()));
+    } on Failure catch (e) {
+      return Left(e);
     }
   }
 
@@ -27,11 +25,8 @@ class ChatRepoImpl implements ChatRepo {
     try {
       final response = await chatService.getUsers();
       return Right(response);
-    } catch (e) {
-      if (e is Failure) {
-        return Left(e);
-      }
-      return Left(ServerFailure(errorMessage: e.toString()));
+    } on Failure catch (e) {
+      return Left(e);
     }
   }
 }

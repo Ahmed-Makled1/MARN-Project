@@ -1,11 +1,18 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SendMessageWidget extends StatefulWidget {
-  const SendMessageWidget({super.key, required this.scrollController});
+  const SendMessageWidget({
+    super.key,
+    required this.scrollController,
+    required this.receiverId,
+  });
 
   final ScrollController scrollController;
+  final String receiverId;
 
   @override
   State<SendMessageWidget> createState() => _SendMessageWidgetState();
@@ -57,11 +64,16 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
               ),
             ),
           ),
+
           IconButton(
             icon: const Icon(Icons.send),
             color: AppColors.primary,
             onPressed: () {
               if (_controller.text.isEmpty) return;
+              context.read<MessageCubit>().sendMessage(
+                receiverId: widget.receiverId,
+                content: _controller.text.trim(),
+              );
               setState(() {
                 _controller.clear();
               });

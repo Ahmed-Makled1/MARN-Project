@@ -4,6 +4,8 @@ import 'package:MARN/core/theme/app_gradient.dart';
 import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_theme.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
+import 'package:MARN/features/chat/presentation/state_management/cubit/chat_cubit.dart';
+import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -20,12 +22,10 @@ void main() async {
   runApp(
     MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (_) => getIt<AuthCubit>(),
-        ),
-        BlocProvider(
-          create: (_) => getIt<ProfileCubit>(),
-        ),
+        BlocProvider(create: (_) => getIt<AuthCubit>()),
+        BlocProvider(create: (_) => getIt<ProfileCubit>()),
+        BlocProvider(create: (_) => getIt<ChatCubit>()),
+        BlocProvider(create: (_) => getIt<MessageCubit>()),
       ],
       child: const MyApp(),
     ),

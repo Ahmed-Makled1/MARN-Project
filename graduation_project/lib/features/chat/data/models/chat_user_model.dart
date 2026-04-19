@@ -1,8 +1,10 @@
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
+import 'package:intl/intl.dart';
 
 class UserChatModel extends ChatUserEntity {
   UserChatModel({
     required super.id,
+    required super.isDeleted,
     required super.userName,
     required super.profileImage,
     required super.isOnline,
@@ -13,6 +15,7 @@ class UserChatModel extends ChatUserEntity {
   factory UserChatModel.fromJson(Map<String, dynamic> json) {
     return UserChatModel(
       id: json['id'],
+      isDeleted: json['isDeleted'],
       userName: json['userName'],
       profileImage: json['profileImage'],
       isOnline: json['isOnline'],
@@ -34,7 +37,9 @@ class LastMessageModel extends LastMessageEntity {
   factory LastMessageModel.fromJson(Map<String, dynamic> json) {
     return LastMessageModel(
       content: json['content'],
-      sentAt: json['sentAt'],
+      sentAt: DateFormat('hh:mm a').format(
+        DateTime.parse(json['sentAt']).toLocal(),
+      ),
       isMine: json['isMine'],
     );
   }

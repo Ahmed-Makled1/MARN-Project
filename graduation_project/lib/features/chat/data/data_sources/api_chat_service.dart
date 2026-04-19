@@ -24,7 +24,7 @@ class ApiChatService implements ChatService {
   }
 
   @override
-  Future<List<UserChatModel>> searchUsers(String query) async {
+  Future<List<UserChatModel>> searchUsers({required String query}) async {
     return handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.chatSearch,

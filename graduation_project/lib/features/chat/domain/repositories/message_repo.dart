@@ -1,0 +1,17 @@
+import 'package:MARN/core/errors/failure.dart';
+import 'package:dartz/dartz.dart';
+
+abstract class MessageRepo {
+  // signalr calls
+  Future<Either<Failure, void>> connect();
+  Future<bool> sendMessage({
+    required String receiverId,
+    required String content,
+  });
+  // Future<Either<Failure, void>> markChatAsRead({required String senderId});
+  // Future<Either<Failure, void>> inActiveChatWith({required String senderId});
+  // Future<Either<Failure, void>> leaveActiveChat({required String senderId});
+  // Stream<ChatMessageEntity> getMessagesStream();
+  // void startListening();
+
+}

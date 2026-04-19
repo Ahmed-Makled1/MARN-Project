@@ -1,21 +1,22 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
+import 'package:MARN/features/chat/data/models/chat_message_model.dart';
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
+import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/message_bubble.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/send_message_widget.dart';
 import 'package:flutter/material.dart';
 
-class ChatUserScreen extends StatefulWidget {
+class ChatScreen extends StatefulWidget {
   final ChatUserEntity user;
-  const ChatUserScreen({super.key, required this.user});
+  const ChatScreen({super.key, required this.user});
   @override
-  State<ChatUserScreen> createState() => _ChatUserScreenState();
+  State<ChatScreen> createState() => _ChatScreenState();
 }
 
-class _ChatUserScreenState extends State<ChatUserScreen> {
+class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
-
   @override
   void dispose() {
     _scrollController.dispose();
@@ -49,10 +50,13 @@ class _ChatUserScreenState extends State<ChatUserScreen> {
             onSelected: (value) {
               if (value == "ShowProfile") {
                 print("Show Profile");
+              } else if (value == "Report") {
+                print("Report");
               }
             },
             itemBuilder: (context) => const [
               PopupMenuItem(value: "ShowProfile", child: Text("Show Profile")),
+              PopupMenuItem(value: "Report", child: Text("Report")),
             ],
           ),
         ],
@@ -66,13 +70,29 @@ class _ChatUserScreenState extends State<ChatUserScreen> {
                 reverse: true,
                 physics: const BouncingScrollPhysics(),
                 padding: const EdgeInsets.all(8),
-                itemCount: 10,
+                itemCount: 15,
                 itemBuilder: (context, index) {
-                  return MessageBubble(message: "message", isMe: true);
+                  return MessageBubble(
+                    otherUserId: widget.user.id,
+                    message: ChatMessageModel(
+                      id: "1",
+                      senderId: "1",
+                      senderName: "Ahmed",
+                      receiverId: "2",
+                      receiverName: "Ali",
+                      content: "Hello",
+                      sentAt: "12:00 AM",
+                      isRead: false,
+                      status: MessageLoading(),
+                    ),
+                  );
                 },
               ),
             ),
-            SendMessageWidget(scrollController: _scrollController),
+            SendMessageWidget(
+              scrollController: _scrollController,
+              receiverId: widget.user.id,
+            ),
           ],
         ),
       ),

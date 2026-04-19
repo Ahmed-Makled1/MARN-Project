@@ -1,15 +1,22 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/features/chat/domain/entities/chat_message_entity.dart';
+import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:flutter/material.dart';
 
 class MessageBubble extends StatelessWidget {
-  final String message;
-  final bool isMe;
+  final ChatMessageEntity message;
+  final String otherUserId;
 
-  const MessageBubble({super.key, required this.message, required this.isMe});
+  const MessageBubble({
+    super.key,
+    required this.message,
+    required this.otherUserId,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final bool isMe = message.senderId != otherUserId;
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Padding(
@@ -36,13 +43,32 @@ class MessageBubble extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                message,
-                style: isMe ? AppTextStyles.chatMessageMe : AppTextStyles.chatMessageOther,
+                message.content,
+                style: isMe
+                    ? AppTextStyles.chatMessageMe
+                    : AppTextStyles.chatMessageOther,
               ),
               const SizedBox(height: 4),
-              Text(
-                "12:30 PM",
-                style: isMe ? AppTextStyles.chatTimeMe : AppTextStyles.chatTimeOther,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    message.sentAt.toString(),
+                    style: isMe
+                        ? AppTextStyles.chatTimeMe
+                        : AppTextStyles.chatTimeOther,
+                  ),
+                  const SizedBox(width: 4),
+                  if (isMe) ...[
+                    if (message.status is MessageSentSuccess) ...[
+                      Text("✓", style: AppTextStyles.chatTimeMe),
+                    ] else if (message.status is MessageSentFailed) ...[
+                      Text("X", style: AppTextStyles.chatTimeMe),
+                    ] else ...[
+                      const Text("sending..."),
+                    ],
+                  ],
+                ],
               ),
             ],
           ),

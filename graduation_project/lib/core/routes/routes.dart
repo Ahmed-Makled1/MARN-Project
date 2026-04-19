@@ -3,6 +3,7 @@ import 'package:MARN/core/routes/blank_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
+import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
@@ -17,7 +18,7 @@ import 'package:MARN/features/auth/presentation/ui/screens/verify_email_screen.d
 import 'package:MARN/features/auth/presentation/ui/screens/splash_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/screens/main_page.dart';
 import 'package:MARN/features/setting/presentation/ui/screens/setting_screen.dart';
-import 'package:MARN/features/chat/presentation/ui/screens/chat_user_screen.dart';
+import 'package:MARN/features/chat/presentation/ui/screens/chat_screen.dart';
 import 'package:go_router/go_router.dart';
 
 List<GoRoute> routes = [
@@ -116,14 +117,17 @@ List<GoRoute> routes = [
 
   // chat screens
   GoRoute(
-    path: AppRoutes.chatUserScreen,
+    path: AppRoutes.listChatsScreen,
+    builder: (context, state) => ListChatsScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.chatScreen,
     builder: (context, state) {
-      if (state.extra is! ChatUserArguments) {
-        // Fallback or Error handling
+      if (state.extra is! ChatScreenArguments) {
         return const BlankScreen();
       }
-      final args = state.extra as ChatUserArguments;
-      return ChatUserScreen(user: args.user);
+      final args = state.extra as ChatScreenArguments;
+      return ChatScreen(user: args.user);
     },
   ),
 ];
@@ -134,7 +138,7 @@ class VerifyEmailArguments {
   VerifyEmailArguments({required this.email});
 }
 
-class ChatUserArguments {
+class ChatScreenArguments {
   final ChatUserEntity user;
-  ChatUserArguments({required this.user});
+  ChatScreenArguments({required this.user});
 }

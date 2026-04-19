@@ -14,7 +14,7 @@ class ChatUserCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (user.lastMessage != null) {
-      final time = DateTime.parse(user.lastMessage!.sentAt);
+      final time = user.lastMessage!.sentAt;
       return _UserListTile(user: user, time: time);
     } else {
       return _UserListTile(user: user);
@@ -25,7 +25,7 @@ class ChatUserCard extends StatelessWidget {
 class _UserListTile extends StatelessWidget {
   const _UserListTile({required this.user, this.time});
   final ChatUserEntity user;
-  final DateTime? time;
+  final String? time;
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +35,18 @@ class _UserListTile extends StatelessWidget {
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(user.userName, style: AppTextStyles.chatUserName),
+          Expanded(
+            child: Text(
+              user.userName,
+              style: AppTextStyles.chatUserName,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+            ),
+          ),
           if (time != null)
             Padding(
               padding: const EdgeInsets.only(right: 8.0, left: 4),
-              child: Text(
-                "${time!.hour}:${time!.minute}",
-                style: AppTextStyles.chatMessageTime,
-              ),
+              child: Text(time!, style: AppTextStyles.chatMessageTime),
             ),
         ],
       ),
@@ -82,8 +86,8 @@ class _UserListTile extends StatelessWidget {
       horizontalTitleGap: 10,
       onTap: () {
         context.push(
-          AppRoutes.chatUserScreen,
-          extra: ChatUserArguments(user: user),
+          AppRoutes.chatScreen,
+          extra: ChatScreenArguments(user: user),
         );
       },
     );
