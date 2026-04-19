@@ -41,4 +41,20 @@ class MessageCubit extends Cubit<MessageState> {
       emit(MessageSentFailed());
     }
   }
+
+  Future<void> inActiveChatWith({required String otherUserId}) async {
+    emit(MessageLoading());
+    var result = await messageRepo.inActiveChatWith(otherUserId: otherUserId);
+    result.fold((failure) {
+      emit(MessageFailure(errorMessage: failure.errorMessage));
+    }, (_) {});
+  }
+
+  Future<void> leaveActiveChat({required String otherUserId}) async {
+    emit(MessageLoading());
+    var result = await messageRepo.leaveActiveChat(otherUserId: otherUserId);
+    result.fold((failure) {
+      emit(MessageFailure(errorMessage: failure.errorMessage));
+    }, (_) {});
+  }
 }

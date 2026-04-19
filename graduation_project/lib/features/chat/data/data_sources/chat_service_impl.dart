@@ -4,9 +4,9 @@ import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/features/chat/data/data_sources/chat_service.dart';
 import 'package:MARN/features/chat/data/models/chat_user_model.dart';
 
-class ApiChatService implements ChatService {
+class ChatServiceImpl implements ChatService {
   final ApiService apiService;
-  ApiChatService({required this.apiService});
+  ChatServiceImpl({required this.apiService});
 
   @override
   Future<List<UserChatModel>> getUsers() {

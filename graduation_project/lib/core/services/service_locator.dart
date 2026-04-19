@@ -4,8 +4,8 @@ import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:MARN/features/auth/data/repositories/auth_repo_imple.dart';
 import 'package:MARN/features/auth/domain/repositories/auth_repo.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
-import 'package:MARN/features/chat/data/data_sources/api_chat_service.dart';
 import 'package:MARN/features/chat/data/data_sources/chat_service.dart';
+import 'package:MARN/features/chat/data/data_sources/chat_service_impl.dart';
 import 'package:MARN/features/chat/data/data_sources/message_service.dart';
 import 'package:MARN/features/chat/data/data_sources/message_service_impl.dart';
 import 'package:MARN/features/chat/data/repositories/chat_repo_imple.dart';
@@ -43,7 +43,7 @@ void setupServiceLocator() {
   /// Chat Feature
   // api service
   getIt.registerLazySingleton<ChatService>(
-    () => ApiChatService(apiService: getIt<ApiService>()),
+    () => ChatServiceImpl(apiService: getIt<ApiService>()),
   );
   getIt.registerLazySingleton<ChatRepo>(
     () => ChatRepoImpl(chatService: getIt<ChatService>()),
@@ -52,11 +52,11 @@ void setupServiceLocator() {
     () => ChatCubit(chatRepo: getIt<ChatRepo>()),
   );
   // signalr service
-  getIt.registerLazySingleton<SignalRService>(
-    () => SignalRServiceImpl(apiService: getIt<ApiService>()),
+  getIt.registerLazySingleton<MessageService>(
+    () => MessageServiceImpl(apiService: getIt<ApiService>()),
   );
   getIt.registerLazySingleton<MessageRepo>(
-    () => MessageRepoImpl(signalRService: getIt<SignalRService>()),
+    () => MessageRepoImpl(messageService: getIt<MessageService>()),
   );
   getIt.registerLazySingleton<MessageCubit>(
     () => MessageCubit(messageRepo: getIt<MessageRepo>()),

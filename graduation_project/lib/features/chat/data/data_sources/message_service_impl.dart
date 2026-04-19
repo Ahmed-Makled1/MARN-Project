@@ -8,9 +8,9 @@ import 'package:MARN/features/chat/data/models/chat_message_model.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:signalr_netcore/signalr_client.dart';
 
-class SignalRServiceImpl implements SignalRService {
+class MessageServiceImpl implements MessageService {
   final ApiService apiService;
-  SignalRServiceImpl({required this.apiService});
+  MessageServiceImpl({required this.apiService});
   late HubConnection _connection;
 
   @override
@@ -62,15 +62,23 @@ class SignalRServiceImpl implements SignalRService {
   //   await _connection.invoke("MarkChatAsRead", args: [senderId]);
   // }
 
-  // @override
-  // Future<void> inActiveChatWith({required String senderId}) async {
-  //   await _connection.invoke("InActiveChatWith", args: [senderId]);
-  // }
+  @override
+  Future<void> inActiveChatWith({required String otherUserId}) async {
+    try {
+      await _connection.invoke("InActiveChatWith", args: [otherUserId]);
+    } catch (e) {
+      throw Failure(errorMessage: e.toString());
+    }
+  }
 
-  // @override
-  // Future<void> leaveActiveChat({required String senderId}) async {
-  //   await _connection.invoke("LeaveActiveChat", args: [senderId]);
-  // }
+  @override
+  Future<void> leaveActiveChat({required String otherUserId}) async {
+    try {
+      await _connection.invoke("LeaveActiveChat", args: [otherUserId]);
+    } catch (e) {
+      throw Failure(errorMessage: e.toString());
+    }
+  }
 
   // // ================= LISTENERS =================
 

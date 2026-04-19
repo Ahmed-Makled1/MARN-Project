@@ -9,13 +9,12 @@ abstract class MessageRepo {
     required String receiverId,
     required String content,
   });
-    Future<Either<Failure, List<ChatMessageEntity>>> getChatHistory(
+  Future<Either<Failure, List<ChatMessageEntity>>> getChatHistory(
     String otherUserId,
   );
   // Future<Either<Failure, void>> markChatAsRead({required String senderId});
-  // Future<Either<Failure, void>> inActiveChatWith({required String senderId});
-  // Future<Either<Failure, void>> leaveActiveChat({required String senderId});
+  Future<Either<Failure, void>> inActiveChatWith({required String otherUserId});
+  Future<Either<Failure, void>> leaveActiveChat({required String otherUserId});
   // Stream<ChatMessageEntity> getMessagesStream();
   // void startListening();
-
 }
