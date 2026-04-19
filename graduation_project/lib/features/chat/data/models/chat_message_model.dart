@@ -15,8 +15,8 @@ class ChatMessageModel extends ChatMessageEntity {
     required super.status,
   });
 
-  factory ChatMessageModel.fromJson({
-    required Map<String, dynamic> json,
+  factory ChatMessageModel.fromJson(
+    Map<String, dynamic> json, {
     MessageState? status,
   }) {
     return ChatMessageModel(

@@ -17,7 +17,7 @@ class ChatCubit extends Cubit<ChatState> {
         emit(ChatFailure(errorMessage: failure.errorMessage));
       },
       (users) {
-        emit(ChatSearchLoaded(users: users));
+        emit(SearchLoaded(users: users));
       },
     );
   }
@@ -30,7 +30,7 @@ class ChatCubit extends Cubit<ChatState> {
         emit(ChatFailure(errorMessage: failure.errorMessage));
       },
       (users) {
-        emit(ChatGetUsersLoaded(users: users));
+        emit(GetUsersLoaded(users: users));
       },
     );
   }

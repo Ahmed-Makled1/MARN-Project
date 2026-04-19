@@ -1,10 +1,16 @@
 import 'package:MARN/core/errors/failure.dart';
+import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
+import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/core/utilities/api_keys.dart';
-import 'package:MARN/features/chat/data/data_sources/signalr_service.dart';
+import 'package:MARN/features/chat/data/data_sources/message_service.dart';
+import 'package:MARN/features/chat/data/models/chat_message_model.dart';
+import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:signalr_netcore/signalr_client.dart';
 
 class SignalRServiceImpl implements SignalRService {
+  final ApiService apiService;
+  SignalRServiceImpl({required this.apiService});
   late HubConnection _connection;
 
   @override
@@ -99,4 +105,28 @@ class SignalRServiceImpl implements SignalRService {
   //   //   callback(arguments?[0]);
   //   // });
   // }
+
+  // api calls
+  @override
+  Future<List<ChatMessageModel>> getChatHistory(String otherUserId) {
+    return handleRequest(() async {
+      var response = await apiService.get(
+        endPoint: "${ApiEndPoints.chatHistory}/$otherUserId",
+      );
+      if (response.statusCode == 200) {
+        List<ChatMessageModel> messages =
+            (response.data["data"] as List<dynamic>)
+                .map(
+                  (e) => ChatMessageModel.fromJson(
+                    e,
+                    status: MessageSentSuccess(),
+                  ),
+                )
+                .toList();
+        return messages.reversed.toList();
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

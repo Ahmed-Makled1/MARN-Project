@@ -43,7 +43,7 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                 message: state.errorMessage,
               );
             }
-            if (state is ChatSearchLoaded) {
+            if (state is SearchLoaded) {
               for (var user in state.users) {
                 if (user.lastMessage != null) {
                   recentChats.add(user);
@@ -67,7 +67,7 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                   },
                 ),
                 if (state is ChatLoading) buildLoading(),
-                if (state is ChatGetUsersLoaded) ...[
+                if (state is GetUsersLoaded) ...[
                   Expanded(
                     child: state.users.isEmpty
                         ? Center(child: Text("No chats yet"))
@@ -81,7 +81,7 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                           ),
                   ),
                 ],
-                if (state is ChatSearchLoaded) ...[
+                if (state is SearchLoaded) ...[
                   Expanded(
                     child: ListView(
                       children: [

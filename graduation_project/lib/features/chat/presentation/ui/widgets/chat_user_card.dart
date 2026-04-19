@@ -31,7 +31,26 @@ class _UserListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 8),
-      leading: ProfileImageWidget(imagePath: user.profileImage),
+      leading: Stack(
+        children: [
+          ProfileImageWidget(imagePath: user.profileImage),
+          Positioned(
+            bottom: 0,
+            right: 0,
+            child: Container(
+              width: 12,
+              height: 12,
+              decoration: BoxDecoration(
+                color: user.isOnline
+                    ? AppColors.primary
+                    : AppColors.primarySoft,
+                shape: BoxShape.circle,
+                border: Border.all(color: AppColors.primarySoft, width: 2),
+              ),
+            ),
+          ),
+        ],
+      ),
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

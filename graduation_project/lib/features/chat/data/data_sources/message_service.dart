@@ -1,3 +1,5 @@
+import 'package:MARN/features/chat/data/models/chat_message_model.dart';
+
 abstract class SignalRService {
   Future<void> connect();
   // send actions
@@ -5,6 +7,7 @@ abstract class SignalRService {
     required String receiverId,
     required String content,
   });
+  Future<List<ChatMessageModel>> getChatHistory(String otherUserId);
 
   // Future<void> markChatAsRead({required String senderId});
   // Future<void> inActiveChatWith({required String senderId});

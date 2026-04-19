@@ -1,3 +1,4 @@
+import 'package:MARN/features/chat/domain/entities/chat_message_entity.dart';
 import 'package:MARN/features/chat/domain/repositories/message_repo.dart';
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
@@ -14,6 +15,15 @@ class MessageCubit extends Cubit<MessageState> {
     result.fold((failure) {
       emit(MessageFailure(errorMessage: failure.errorMessage));
     }, (_) {});
+  }
+    Future<void> getChatHistory(String otherUserId) async {
+    emit(MessageLoading());
+    var result = await messageRepo.getChatHistory(otherUserId);
+    result.fold((failure) {
+      emit(MessageFailure(errorMessage: failure.errorMessage));
+    }, (messages) {
+      emit(HistoryLoaded(messages: messages));
+    });
   }
 
   Future<void> sendMessage({

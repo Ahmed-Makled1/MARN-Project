@@ -7,13 +7,14 @@ final class ChatInitial extends ChatState {}
 
 final class ChatLoading extends ChatState {}
 
-final class ChatSearchLoaded extends ChatState {
+final class SearchLoaded extends ChatState {
   final List<ChatUserEntity> users;
-  ChatSearchLoaded({required this.users});
+  SearchLoaded({required this.users});
 }
-final class ChatGetUsersLoaded extends ChatState {
+
+final class GetUsersLoaded extends ChatState {
   final List<ChatUserEntity> users;
-  ChatGetUsersLoaded({required this.users});
+  GetUsersLoaded({required this.users});
 }
 
 final class ChatFailure extends ChatState {

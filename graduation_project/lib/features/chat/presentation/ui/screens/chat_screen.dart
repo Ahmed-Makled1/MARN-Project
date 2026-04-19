@@ -1,12 +1,12 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
-import 'package:MARN/features/chat/data/models/chat_message_model.dart';
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/message_bubble.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/send_message_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ChatScreen extends StatefulWidget {
   final ChatUserEntity user;
@@ -17,6 +17,12 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
+  @override
+  void initState() {
+    context.read<MessageCubit>().getChatHistory(widget.user.id);
+    super.initState();
+  }
+
   @override
   void dispose() {
     _scrollController.dispose();
@@ -64,30 +70,34 @@ class _ChatScreenState extends State<ChatScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Expanded(
-              child: ListView.builder(
-                controller: _scrollController,
-                reverse: true,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.all(8),
-                itemCount: 15,
-                itemBuilder: (context, index) {
-                  return MessageBubble(
-                    otherUserId: widget.user.id,
-                    message: ChatMessageModel(
-                      id: "1",
-                      senderId: "1",
-                      senderName: "Ahmed",
-                      receiverId: "2",
-                      receiverName: "Ali",
-                      content: "Hello",
-                      sentAt: "12:00 AM",
-                      isRead: false,
-                      status: MessageLoading(),
+            BlocBuilder<MessageCubit, MessageState>(
+              builder: (context, state) {
+                if (state is HistoryLoaded) {
+                  return Expanded(
+                    child: ListView.builder(
+                      controller: _scrollController,
+                      reverse: true,
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.all(8),
+                      itemCount: state.messages.length,
+                      itemBuilder: (context, index) {
+                        return MessageBubble(
+                          otherUserId: widget.user.id,
+                          message: state.messages[index],
+                        );
+                      },
                     ),
                   );
-                },
-              ),
+                } else if (state is MessageFailure) {
+                  return Expanded(
+                    child: Center(child: Text(state.errorMessage)),
+                  );
+                } else {
+                  return Expanded(
+                    child: const Center(child: CircularProgressIndicator()),
+                  );
+                }
+              },
             ),
             SendMessageWidget(
               scrollController: _scrollController,

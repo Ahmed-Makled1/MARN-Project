@@ -1,5 +1,6 @@
 import 'package:MARN/core/errors/failure.dart';
-import 'package:MARN/features/chat/data/data_sources/signalr_service.dart';
+import 'package:MARN/features/chat/data/data_sources/message_service.dart';
+import 'package:MARN/features/chat/domain/entities/chat_message_entity.dart';
 import 'package:dartz/dartz.dart';
 import 'package:MARN/features/chat/domain/repositories/message_repo.dart';
 
@@ -77,4 +78,18 @@ class MessageRepoImpl implements MessageRepo {
   //     return Left(ServerFailure(errorMessage: e.toString()));
   //   }
   // }
+
+
+  // api calls
+  @override
+  Future<Either<Failure, List<ChatMessageEntity>>> getChatHistory(
+    String otherUserId,
+  ) async {
+    try {
+      final response = await signalRService.getChatHistory(otherUserId);
+      return Right(response);
+    } on Failure catch (e) {
+      return Left(e);
+    }
+  }
 }

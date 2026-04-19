@@ -15,3 +15,8 @@ final class MessageFailure extends MessageState {
 final class MessageSentSuccess extends MessageState {}
 
 final class MessageSentFailed extends MessageState {}
+
+final class HistoryLoaded extends MessageState {
+  final List<ChatMessageEntity> messages;
+  HistoryLoaded({required this.messages});
+}
