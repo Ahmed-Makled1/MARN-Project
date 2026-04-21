@@ -28,3 +28,20 @@ final class ListenToMessages extends MessageState {
   final ChatMessageEntity message;
   ListenToMessages({required this.message});
 }
+
+final class ChatLoading extends MessageState {}
+
+final class SearchLoaded extends MessageState {
+  final List<ChatUserEntity> users;
+  SearchLoaded({required this.users});
+}
+
+final class GetUsersLoaded extends MessageState {
+  final List<ChatUserEntity> users;
+  GetUsersLoaded({required this.users});
+}
+
+final class ChatFailure extends MessageState {
+  final String errorMessage;
+  ChatFailure({required this.errorMessage});
+}

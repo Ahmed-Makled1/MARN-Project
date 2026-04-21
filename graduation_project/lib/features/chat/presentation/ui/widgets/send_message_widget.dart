@@ -91,7 +91,7 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
                   onPressed: () {
                     if (_controller.text.isEmpty) return;
                     context.read<MessageCubit>().sendMessage(
-                      receiverId: widget.receiverUser.id,
+                      receiverId: widget.receiverUser.id.toLowerCase(),
                       content: _controller.text.trim(),
                     );
                     setState(() {

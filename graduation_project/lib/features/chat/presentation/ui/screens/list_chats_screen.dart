@@ -7,7 +7,6 @@ import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/chat_user_card.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/features/chat/presentation/state_management/cubit/chat_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ListChatsScreen extends StatefulWidget {
@@ -17,10 +16,11 @@ class ListChatsScreen extends StatefulWidget {
 }
 
 class _ListChatsScreenState extends State<ListChatsScreen> {
+  List<ChatUserEntity> users = [];
   @override
   void initState() {
     super.initState();
-    context.read<ChatCubit>().getUsers();
+    context.read<MessageCubit>().getUsers();
     context.read<MessageCubit>().connect();
     context.read<MessageCubit>().listenToNewMessages();
   }
@@ -37,7 +37,7 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
     return Scaffold(
       backgroundColor: AppColors.transparent,
       body: SafeArea(
-        child: BlocConsumer<ChatCubit, ChatState>(
+        child: BlocConsumer<MessageCubit, MessageState>(
           listener: (context, state) {
             if (state is ChatFailure) {
               buildSnackBar(
@@ -46,6 +46,28 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                 message: state.errorMessage,
               );
             }
+            if (state is ListenToMessages) {
+              final newMessage = state.message;
+              final index = users.indexWhere(
+                (u) => u.id.toLowerCase() == newMessage.senderId.toLowerCase(),
+              );
+              if (index != -1) {
+                final user = users[index];
+                user.lastMessage?.content = newMessage.content;
+                user.lastMessage?.sentAt = newMessage.sentAt;
+                user.lastMessage?.isMine = newMessage.senderId != user.id;
+                user.unreadCount = user.unreadCount + 1;
+              }
+            }
+            if (state is GetUsersLoaded) {
+              users = state.users;
+            }
+          },
+          buildWhen: (previous, current) {
+            return current is ChatLoading ||
+                current is GetUsersLoaded ||
+                current is SearchLoaded ||
+                current is ListenToMessages;
           },
           builder: (context, state) {
             return Column(
@@ -54,27 +76,36 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                   hintText: "Search Users",
                   controller: searchController,
                   onPressed: (value) {
-                    context.read<ChatCubit>().searchUsers(query: value);
+                    context.read<MessageCubit>().searchUsers(query: value);
                   },
                   onPressedClose: () {
-                    context.read<ChatCubit>().getUsers();
+                    context.read<MessageCubit>().getUsers();
                   },
                 ),
                 if (state is ChatLoading)
                   Expanded(child: Center(child: buildLoading())),
                 if (state is GetUsersLoaded)
                   Expanded(
-                    child: state.users.isEmpty
+                    child: users.isEmpty
                         ? const Center(child: Text("No chats yet"))
                         : ListView.builder(
-                            itemCount: state.users.length,
+                            itemCount: users.length,
                             itemBuilder: (context, index) {
-                              return ChatUserCard(user: state.users[index]);
+                              return ChatUserCard(user: users[index]);
                             },
                           ),
                   ),
                 if (state is SearchLoaded)
                   Expanded(child: _buildSearchResults(state.users)),
+                if (state is ListenToMessages)
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: users.length,
+                      itemBuilder: (context, index) {
+                        return ChatUserCard(user: users[index]);
+                      },
+                    ),
+                  ),
               ],
             );
           },

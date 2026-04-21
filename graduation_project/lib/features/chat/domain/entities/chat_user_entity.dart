@@ -3,9 +3,9 @@ class ChatUserEntity {
   final bool isDeleted;
   final String userName;
   final String? profileImage;
-  final bool isOnline;
-  final int unreadCount;
-  final LastMessageEntity? lastMessage;
+  bool isOnline;
+  int unreadCount;
+  LastMessageEntity? lastMessage;
 
   ChatUserEntity({
     required this.id,
@@ -19,9 +19,9 @@ class ChatUserEntity {
 }
 
 class LastMessageEntity {
-  final String content;
-  final String sentAt;
-  final bool isMine;
+  String content;
+  String sentAt;
+  bool isMine;
 
   LastMessageEntity({
     required this.content,

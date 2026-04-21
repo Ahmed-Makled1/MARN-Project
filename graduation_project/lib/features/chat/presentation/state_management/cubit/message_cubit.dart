@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:MARN/features/chat/domain/entities/chat_message_entity.dart';
+import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
+import 'package:MARN/features/chat/domain/repositories/chat_repo.dart';
 import 'package:MARN/features/chat/domain/repositories/message_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:meta/meta.dart';
@@ -8,7 +10,9 @@ part 'message_state.dart';
 
 class MessageCubit extends Cubit<MessageState> {
   final MessageRepo messageRepo;
-  MessageCubit({required this.messageRepo}) : super(MessageInitial());
+  final ChatRepo chatRepo;
+  MessageCubit({required this.messageRepo, required this.chatRepo})
+    : super(MessageInitial());
   Future<void> connect() async {
     var result = await messageRepo.connect();
     result.fold(
@@ -24,6 +28,31 @@ class MessageCubit extends Cubit<MessageState> {
       (failure) => emit(MessageFailure(errorMessage: failure.errorMessage)),
       (messages) {
         emit(HistoryLoaded(messages: messages));
+      },
+    );
+  }
+
+  Future<void> searchUsers({required String query}) async {
+    emit(ChatLoading());
+    var result = await chatRepo.searchUsers(query: query);
+    result.fold(
+      (failure) {
+        emit(ChatFailure(errorMessage: failure.errorMessage));
+      },
+      (users) {
+        emit(SearchLoaded(users: users));
+      },
+    );
+  }
+
+  Future<void> getUsers() async {
+    var result = await chatRepo.getUsers();
+    result.fold(
+      (failure) {
+        emit(ChatFailure(errorMessage: failure.errorMessage));
+      },
+      (users) {
+        emit(GetUsersLoaded(users: users));
       },
     );
   }
