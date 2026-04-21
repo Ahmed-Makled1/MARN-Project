@@ -1,5 +1,5 @@
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
-import 'package:intl/intl.dart';
+import 'package:MARN/features/chat/presentation/state_management/chat_date_formatter.dart';
 
 class UserChatModel extends ChatUserEntity {
   UserChatModel({
@@ -20,9 +20,9 @@ class UserChatModel extends ChatUserEntity {
       profileImage: json['profileImage'],
       isOnline: json['isOnline'],
       unreadCount: json['unreadCount'],
-      lastMessage: json['lastMessage'] == null
-          ? null
-          : LastMessageModel.fromJson(json['lastMessage']),
+      lastMessage: json['lastMessage'] != null
+          ? LastMessageModel.fromJson(json['lastMessage'])
+          : null,
     );
   }
 }
@@ -37,9 +37,7 @@ class LastMessageModel extends LastMessageEntity {
   factory LastMessageModel.fromJson(Map<String, dynamic> json) {
     return LastMessageModel(
       content: json['content'],
-      sentAt: DateFormat('hh:mm a').format(
-        DateTime.parse(json['sentAt']).toLocal(),
-      ),
+      sentAt: ChatDateFormatter.formatString(json['sentAt']),
       isMine: json['isMine'],
     );
   }

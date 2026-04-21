@@ -1,6 +1,4 @@
-import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
-
-abstract class ChatMessageEntity {
+class ChatMessageEntity {
   final String id;
   final String senderId;
   final String senderName;
@@ -9,7 +7,6 @@ abstract class ChatMessageEntity {
   final String content;
   final String sentAt;
   final bool isRead;
-  final MessageState status;
 
   ChatMessageEntity({
     required this.id,
@@ -20,6 +17,5 @@ abstract class ChatMessageEntity {
     required this.content,
     required this.sentAt,
     required this.isRead,
-    required this.status,
   });
 }

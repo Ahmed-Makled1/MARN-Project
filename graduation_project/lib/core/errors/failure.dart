@@ -71,37 +71,38 @@ class ServerFailure extends Failure {
   }
 
   factory ServerFailure.fromResponse(int statusCode, dynamic responseData) {
-    if (responseData is! Map<String, dynamic>) {
-      return ServerFailure(errorMessage: 'Unexpected response format');
+    if (responseData is Map<String, dynamic>) {
+      final errors = responseData['errors'] is List
+          ? responseData['errors']
+          : responseData['errors'] is Map
+          ? (responseData['errors'] as Map<String, dynamic>).values
+                .expand((e) => e is List ? e : [e])
+                .toList()
+          : [];
+
+      final action = responseData['action'] is String
+          ? responseData['action']
+          : null;
+
+      final message = responseData['message'] is String
+          ? responseData['message']
+          : errors.isNotEmpty
+          ? errors.first.toString()
+          : responseData['title'] is String
+          ? responseData['title']
+          : 'Unexpected error, please try again';
+
+      if (statusCode == 400 || statusCode == 401 || statusCode == 403) {
+        return ServerFailure(
+          errorMessage: message,
+          errors: errors,
+          action: action,
+        );
+      }
     }
-
-    final errors = responseData['errors'] is List
-        ? responseData['errors']
-        : responseData['errors'] is Map
-        ? (responseData['errors'] as Map<String, dynamic>).values
-              .expand((e) => e is List ? e : [e])
-              .toList()
-        : [];
-
-    final action = responseData['action'] is String
-        ? responseData['action']
-        : null;
-
-    final message = responseData['message'] is String
-        ? responseData['message']
-        : errors.isNotEmpty
-        ? errors.first.toString()
-        : responseData['title'] is String
-        ? responseData['title']
-        : 'Unexpected error, please try again';
-
-    if (statusCode == 400 || statusCode == 401 || statusCode == 403) {
-      return ServerFailure(
-        errorMessage: message,
-        errors: errors,
-        action: action,
-      );
-    } else if (statusCode == 404) {
+    final action = "";
+    final errors = [];
+    if (statusCode == 404) {
       return ServerFailure(
         errorMessage: 'Request not found, please try later',
         errors: errors,
@@ -119,9 +120,15 @@ class ServerFailure extends Failure {
         errors: errors,
         action: action,
       );
+    } else if (statusCode == 503) {
+      return ServerFailure(
+        errorMessage: 'Server Update now, please try again later',
+        errors: errors,
+        action: action,
+      );
     } else {
       return ServerFailure(
-        errorMessage: message,
+        errorMessage: "Unexpected Failure",
         errors: errors,
         action: action,
       );

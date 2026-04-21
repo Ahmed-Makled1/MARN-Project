@@ -1,6 +1,6 @@
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:meta/meta.dart';
 
 part 'profile_state.dart';

@@ -16,9 +16,9 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await FirebaseMessaging.instance.requestPermission();
   await SharedPreferencesHelper.init();
   setupServiceLocator();
+  await FirebaseMessaging.instance.requestPermission();
   runApp(
     MultiBlocProvider(
       providers: [

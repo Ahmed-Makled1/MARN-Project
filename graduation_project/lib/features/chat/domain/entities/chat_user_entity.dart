@@ -1,4 +1,4 @@
-abstract class ChatUserEntity {
+class ChatUserEntity {
   final String id;
   final bool isDeleted;
   final String userName;

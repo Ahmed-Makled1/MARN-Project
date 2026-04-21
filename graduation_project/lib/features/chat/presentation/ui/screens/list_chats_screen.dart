@@ -21,102 +21,95 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
   void initState() {
     super.initState();
     context.read<ChatCubit>().getUsers();
-    context.read<MessageCubit>().connect().then((_) {
-      context.read<MessageCubit>().listenToMessages();
-    });
+    context.read<MessageCubit>().connect();
+    context.read<MessageCubit>().listenToNewMessages();
+  }
+
+  @override
+  void dispose() {
+    context.read<MessageCubit>().close();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    late List<ChatUserEntity> recentChats;
-    late List<ChatUserEntity> otherUsers;
     final TextEditingController searchController = TextEditingController();
     return Scaffold(
       backgroundColor: AppColors.transparent,
       body: SafeArea(
-        child: BlocListener<MessageCubit, MessageState>(
+        child: BlocConsumer<ChatCubit, ChatState>(
           listener: (context, state) {
-            if (state is GlobalMessageReceived ||
-                state is GlobalUserStatusChanged) {
-              context.read<ChatCubit>().getUsers(silent: true);
+            if (state is ChatFailure) {
+              buildSnackBar(
+                context,
+                isError: true,
+                message: state.errorMessage,
+              );
             }
           },
-          child: BlocConsumer<ChatCubit, ChatState>(
-            listener: (context, state) {
-              recentChats = [];
-              otherUsers = [];
-              if (state is ChatFailure) {
-                buildSnackBar(
-                  context,
-                  isError: true,
-                  message: state.errorMessage,
-                );
-              }
-              if (state is SearchLoaded) {
-                for (var user in state.users) {
-                  if (user.lastMessage != null) {
-                    recentChats.add(user);
-                  } else {
-                    otherUsers.add(user);
-                  }
-                }
-              }
-            },
-            builder: (context, state) {
-              return Column(
-                children: [
-                  SearchWidget(
-                    hintText: "Search Users",
-                    controller: searchController,
-                    onPressed: (value) {
-                      context.read<ChatCubit>().searchUsers(query: value);
-                    },
-                    onPressedClose: () {
-                      context.read<ChatCubit>().getUsers();
-                    },
+          builder: (context, state) {
+            return Column(
+              children: [
+                SearchWidget(
+                  hintText: "Search Users",
+                  controller: searchController,
+                  onPressed: (value) {
+                    context.read<ChatCubit>().searchUsers(query: value);
+                  },
+                  onPressedClose: () {
+                    context.read<ChatCubit>().getUsers();
+                  },
+                ),
+                if (state is ChatLoading)
+                  Expanded(child: Center(child: buildLoading())),
+                if (state is GetUsersLoaded)
+                  Expanded(
+                    child: state.users.isEmpty
+                        ? const Center(child: Text("No chats yet"))
+                        : ListView.builder(
+                            itemCount: state.users.length,
+                            itemBuilder: (context, index) {
+                              return ChatUserCard(user: state.users[index]);
+                            },
+                          ),
                   ),
-                  if (state is ChatLoading) buildLoading(),
-                  if (state is GetUsersLoaded) ...[
-                    Expanded(
-                      child: state.users.isEmpty
-                          ? Center(child: Text("No chats yet"))
-                          : ListView.builder(
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              itemCount: state.users.length,
-                              itemBuilder: (context, index) {
-                                return ChatUserCard(user: state.users[index]);
-                              },
-                            ),
-                    ),
-                  ],
-                  if (state is SearchLoaded) ...[
-                    Expanded(
-                      child: ListView(
-                        children: [
-                          CustomDivider(text: "Recent Chats"),
-                          if (recentChats.isEmpty)
-                            Center(child: Text("No recent chats"))
-                          else
-                            ...recentChats.map(
-                              (user) => ChatUserCard(user: user),
-                            ),
-                          CustomDivider(text: "Other Users"),
-                          if (otherUsers.isEmpty)
-                            Center(child: Text("No other users"))
-                          else
-                            ...otherUsers.map(
-                                (user) => ChatUserCard(user: user)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ],
-              );
-            },
-          ),
+                if (state is SearchLoaded)
+                  Expanded(child: _buildSearchResults(state.users)),
+              ],
+            );
+          },
         ),
       ),
+    );
+  }
+
+  Widget _buildSearchResults(List<ChatUserEntity> users) {
+    final recentChats = users.where((u) => u.lastMessage != null).toList();
+    final otherUsers = users.where((u) => u.lastMessage == null).toList();
+
+    return ListView(
+      children: [
+        const CustomDivider(text: "Recent Chats"),
+        if (recentChats.isEmpty)
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Text("No recent chats"),
+            ),
+          )
+        else
+          ...recentChats.map((user) => ChatUserCard(user: user)),
+        const CustomDivider(text: "Other Users"),
+        if (otherUsers.isEmpty)
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Text("No other users"),
+            ),
+          )
+        else
+          ...otherUsers.map((user) => ChatUserCard(user: user)),
+      ],
     );
   }
 }

@@ -7,6 +7,14 @@ import 'package:MARN/features/chat/domain/repositories/message_repo.dart';
 class MessageRepoImpl implements MessageRepo {
   final MessageService messageService;
   MessageRepoImpl({required this.messageService});
+
+  @override
+  Stream<ChatMessageEntity> get messageStream =>
+      messageService.stream.map((m) => m.toEntity());
+
+  @override
+  // Stream<String> get userOnlineStream => messageService.userOnlineStream;
+
   // signalr calls
   @override
   Future<Either<Failure, void>> connect() async {
@@ -19,7 +27,17 @@ class MessageRepoImpl implements MessageRepo {
   }
 
   @override
-  Future<bool> sendMessage({
+  Future<Either<Failure, void>> dispose() async {
+    try {
+      await messageService.dispose();
+      return right(null);
+    } on Failure catch (e) {
+      return Left(e);
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> sendMessage({
     required String receiverId,
     required String content,
   }) async {
@@ -28,9 +46,9 @@ class MessageRepoImpl implements MessageRepo {
         receiverId: receiverId,
         content: content,
       );
-      return true;
-    } on Failure {
-      return false;
+      return right(null);
+    } on Failure catch (e) {
+      return Left(e);
     }
   }
 
@@ -50,11 +68,11 @@ class MessageRepoImpl implements MessageRepo {
   }
 
   @override
-  Future<Either<Failure, void>> inActiveChatWith({
+  Future<Either<Failure, void>> activeChatWith({
     required String otherUserId,
   }) async {
     try {
-      await messageService.inActiveChatWith(otherUserId: otherUserId);
+      await messageService.activeChatWith(otherUserId: otherUserId);
       return right(null);
     } catch (e) {
       if (e is Failure) {
@@ -91,27 +109,4 @@ class MessageRepoImpl implements MessageRepo {
       return Left(e);
     }
   }
-
-  @override
-  void onReceiveMessage() {
-    messageService.onReceiveMessage();
-  }
-
-  @override
-  void onSendMessage() {
-    messageService.onSendMessage();
-  }
-
-  @override
-  void onUserOnline(void Function(String userId) callback) {
-    messageService.onUserOnline(callback);
-  }
-
-  @override
-  void onUserOffline(void Function(String userId) callback) {
-    messageService.onUserOffline(callback);
-  }
-
-  @override
-  Stream<ChatMessageEntity> get stream => messageService.stream;
 }

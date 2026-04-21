@@ -1,6 +1,5 @@
 import 'package:MARN/features/chat/domain/entities/chat_message_entity.dart';
-import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
-import 'package:intl/intl.dart';
+import 'package:MARN/features/chat/presentation/state_management/chat_date_formatter.dart';
 
 class ChatMessageModel extends ChatMessageEntity {
   ChatMessageModel({
@@ -12,13 +11,9 @@ class ChatMessageModel extends ChatMessageEntity {
     required super.content,
     required super.sentAt,
     required super.isRead,
-    required super.status,
   });
 
-  factory ChatMessageModel.fromJson(
-    Map<String, dynamic> json, {
-    MessageState? status,
-  }) {
+  factory ChatMessageModel.fromJson(Map<String, dynamic> json) {
     return ChatMessageModel(
       id: json['id'],
       senderId: json['senderId'],
@@ -26,11 +21,21 @@ class ChatMessageModel extends ChatMessageEntity {
       receiverId: json['receiverId'],
       receiverName: json['receiverName'],
       content: json['content'],
-      sentAt: DateFormat(
-        'hh:mm a',
-      ).format(DateTime.parse(json['sentAt']).toLocal()),
+      sentAt: ChatDateFormatter.formatString(json['sentAt']),
       isRead: json['isRead'],
-      status: status ?? MessageLoading(),
+    );
+  }
+
+  ChatMessageEntity toEntity() {
+    return ChatMessageEntity(
+      id: id,
+      senderId: senderId,
+      senderName: senderName,
+      receiverId: receiverId,
+      receiverName: receiverName,
+      content: content,
+      sentAt: sentAt,
+      isRead: isRead,
     );
   }
 }

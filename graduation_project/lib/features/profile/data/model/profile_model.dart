@@ -33,7 +33,6 @@ class ProfileModel extends ProfileEntity {
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
     final data = json['data'];
-    print(data);
     return ProfileModel(
       id: data['id'],
       fullName: data['fullName'],
