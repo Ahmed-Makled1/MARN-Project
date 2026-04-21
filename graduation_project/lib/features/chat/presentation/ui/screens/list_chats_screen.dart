@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
@@ -6,6 +9,7 @@ import 'package:MARN/core/widgets/search_widget.dart';
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/chat_user_card.dart';
+import 'package:MARN/features/profile/data/model/profile_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,17 +21,25 @@ class ListChatsScreen extends StatefulWidget {
 
 class _ListChatsScreenState extends State<ListChatsScreen> {
   List<ChatUserEntity> users = [];
+  final myId = ProfileModel.fromJson(
+    jsonDecode(SharedPreferencesHelper.getString(LocalStorageVariables.user)!),
+  ).id;
+
+  late MessageCubit cubit;
+
   @override
   void initState() {
     super.initState();
-    context.read<MessageCubit>().getUsers();
-    context.read<MessageCubit>().connect();
-    context.read<MessageCubit>().listenToNewMessages();
+    cubit = context.read<MessageCubit>();
+    cubit.connect();
+    cubit.getUsers();
+    cubit.listenToNewMessages();
+    cubit.listenToUserOnline();
   }
 
   @override
   void dispose() {
-    context.read<MessageCubit>().close();
+    cubit.disconnect();
     super.dispose();
   }
 
@@ -49,14 +61,41 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
             if (state is ListenToMessages) {
               final newMessage = state.message;
               final index = users.indexWhere(
-                (u) => u.id.toLowerCase() == newMessage.senderId.toLowerCase(),
+                (u) =>
+                    u.id.toLowerCase() ==
+                    (newMessage.senderId == myId
+                        ? newMessage.receiverId.toLowerCase()
+                        : newMessage.senderId.toLowerCase()),
               );
               if (index != -1) {
                 final user = users[index];
                 user.lastMessage?.content = newMessage.content;
                 user.lastMessage?.sentAt = newMessage.sentAt;
-                user.lastMessage?.isMine = newMessage.senderId != user.id;
-                user.unreadCount = user.unreadCount + 1;
+                user.lastMessage?.isMine = newMessage.senderId == myId;
+                if (newMessage.receiverId == myId) {
+                  user.unreadCount += 1;
+                }
+              }
+            }
+            if (state is MarMessageAsReadSuccess) {
+              final index = users.indexWhere(
+                (u) => u.id.toLowerCase() == state.otherUserId.toLowerCase(),
+              );
+              if (index != -1) {
+                final user = users[index];
+                user.unreadCount = 0;
+              }
+            }
+            if (state is ListenToUserOnline) {
+              final userStatus = state.userStatus;
+              final index = users.indexWhere(
+                (u) =>
+                    u.id.toLowerCase() == userStatus.keys.first.toLowerCase(),
+              );
+              if (index != -1) {
+                setState(() {
+                  users[index].isOnline = userStatus.values.first == "online";
+                });
               }
             }
             if (state is GetUsersLoaded) {
@@ -67,7 +106,9 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
             return current is ChatLoading ||
                 current is GetUsersLoaded ||
                 current is SearchLoaded ||
-                current is ListenToMessages;
+                current is ListenToMessages ||
+                current is ListenToUserOnline ||
+                current is MarMessageAsReadSuccess;
           },
           builder: (context, state) {
             return Column(
@@ -97,7 +138,9 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                   ),
                 if (state is SearchLoaded)
                   Expanded(child: _buildSearchResults(state.users)),
-                if (state is ListenToMessages)
+                if (state is ListenToMessages ||
+                    state is MarMessageAsReadSuccess ||
+                    state is ListenToUserOnline)
                   Expanded(
                     child: ListView.builder(
                       itemCount: users.length,

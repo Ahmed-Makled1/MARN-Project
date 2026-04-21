@@ -10,10 +10,10 @@ class MessageRepoImpl implements MessageRepo {
 
   @override
   Stream<ChatMessageEntity> get messageStream =>
-      messageService.stream.map((m) => m.toEntity());
+      messageService.messageStream.map((m) => m.toEntity());
 
   @override
-  // Stream<String> get userOnlineStream => messageService.userOnlineStream;
+  Stream<Map<String, String>> get userOnlineStream => messageService.userOnlineStream;
 
   // signalr calls
   @override
@@ -27,9 +27,9 @@ class MessageRepoImpl implements MessageRepo {
   }
 
   @override
-  Future<Either<Failure, void>> dispose() async {
+  Future<Either<Failure, void>> disconnect() async {
     try {
-      await messageService.dispose();
+      await messageService.disconnect();
       return right(null);
     } on Failure catch (e) {
       return Left(e);

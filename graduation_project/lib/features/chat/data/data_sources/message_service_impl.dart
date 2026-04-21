@@ -15,11 +15,13 @@ class MessageServiceImpl implements MessageService {
 
   final _messageController = StreamController<ChatMessageModel>.broadcast();
   @override
-  Stream<ChatMessageModel> get stream => _messageController.stream;
+  Stream<ChatMessageModel> get messageStream => _messageController.stream;
 
-  // final _userOnlineController = StreamController<String>.broadcast();
-  // @override
-  // Stream<String> get userOnlineStream => _userOnlineController.stream;
+  final _userOnlineController =
+      StreamController<Map<String, String>>.broadcast();
+  @override
+  Stream<Map<String, String>> get userOnlineStream =>
+      _userOnlineController.stream;
 
   // ================= CONNECT =================
   @override
@@ -53,10 +55,8 @@ class MessageServiceImpl implements MessageService {
         print("ReceiveMessage: $data");
         if (_messageController.isClosed) return;
         if (data == null || data.isEmpty) return;
-
         final json = data.first as Map<String, dynamic>;
         final message = ChatMessageModel.fromJson(json);
-
         if (!_messageController.isClosed) {
           _messageController.add(message);
         }
@@ -66,12 +66,30 @@ class MessageServiceImpl implements MessageService {
         print("SendMessage: $data");
         if (_messageController.isClosed) return;
         if (data == null || data.isEmpty) return;
-
         final json = data.first as Map<String, dynamic>;
         final message = ChatMessageModel.fromJson(json);
-
         if (!_messageController.isClosed) {
           _messageController.add(message);
+        }
+      });
+
+      connection!.on("UserOnline", (data) {
+        print("UserOnline: $data");
+        if (_userOnlineController.isClosed) return;
+        if (data == null || data.isEmpty) return;
+        final userId = data.first as String;
+        if (!_userOnlineController.isClosed) {
+          _userOnlineController.add({userId: "online"});
+        }
+      });
+
+      connection!.on("UserOffline", (data) {
+        print("UserOffline: $data");
+        if (_userOnlineController.isClosed) return;
+        if (data == null || data.isEmpty) return;
+        final userId = data.first as String;
+        if (!_userOnlineController.isClosed) {
+          _userOnlineController.add({userId: "offline"});
         }
       });
     } on Failure {
@@ -82,9 +100,9 @@ class MessageServiceImpl implements MessageService {
   }
 
   @override
-  Future<void> dispose() async {
+  Future<void> disconnect() async {
     await _messageController.close();
-    // await _userOnlineController.close();
+    await _userOnlineController.close();
     await connection?.stop();
   }
 

@@ -3,7 +3,7 @@ import 'package:MARN/features/chat/data/models/chat_message_model.dart';
 abstract class MessageService {
   // hub connection
   Future<void> connect();
-  Future<void> dispose();
+  Future<void> disconnect();
   // api calls
   Future<List<ChatMessageModel>> getChatHistory(String otherUserId);
   // hub actions
@@ -14,6 +14,6 @@ abstract class MessageService {
   Future<void> activeChatWith({required String otherUserId});
   Future<void> markChatAsRead({required String otherUserId});
   Future<void> leaveActiveChat({required String otherUserId});
-  Stream<ChatMessageModel> get stream;
-  // Stream<String> get userOnlineStream;
+  Stream<ChatMessageModel> get messageStream;
+  Stream<Map<String, String>> get userOnlineStream;
 }

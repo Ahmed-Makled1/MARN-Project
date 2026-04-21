@@ -5,7 +5,7 @@ import 'package:dartz/dartz.dart';
 abstract class MessageRepo {
   // signalr calls
   Future<Either<Failure, void>> connect();
-  Future<Either<Failure, void>> dispose();
+  Future<Either<Failure, void>> disconnect();
   // api calls
   Future<Either<Failure, List<ChatMessageEntity>>> getChatHistory(
     String otherUserId,
@@ -19,5 +19,5 @@ abstract class MessageRepo {
   Future<Either<Failure, void>> activeChatWith({required String otherUserId});
   Future<Either<Failure, void>> leaveActiveChat({required String otherUserId});
   Stream<ChatMessageEntity> get messageStream;
-  // Stream<String> get userOnlineStream;
+  Stream<Map<String, String>> get userOnlineStream;
 }

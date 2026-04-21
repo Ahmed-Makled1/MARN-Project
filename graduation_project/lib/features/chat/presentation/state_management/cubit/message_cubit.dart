@@ -81,20 +81,28 @@ class MessageCubit extends Cubit<MessageState> {
 
   Future<void> markChatAsRead({required String otherUserId}) async {
     await messageRepo.markChatAsRead(otherUserId: otherUserId);
+    emit(MarMessageAsReadSuccess(otherUserId: otherUserId));
   }
 
-  StreamSubscription? _subscription;
+  StreamSubscription? _messageSubscription;
   void listenToNewMessages() {
-    _subscription = messageRepo.messageStream.listen((message) {
+    _messageSubscription = messageRepo.messageStream.listen((message) {
       if (isClosed) return;
       emit(ListenToMessages(message: message));
     });
   }
 
-  @override
-  Future<void> close() {
-    messageRepo.dispose();
-    _subscription?.cancel();
-    return super.close();
+  StreamSubscription? _userOnlineSubscription;
+  void listenToUserOnline() {
+    _userOnlineSubscription = messageRepo.userOnlineStream.listen((userStatus) {
+      if (isClosed) return;
+      emit(ListenToUserOnline(userStatus: userStatus));
+    });
+  }
+
+  Future<void> disconnect() async {
+    await messageRepo.disconnect();
+    await _messageSubscription?.cancel();
+    await _userOnlineSubscription?.cancel();
   }
 }

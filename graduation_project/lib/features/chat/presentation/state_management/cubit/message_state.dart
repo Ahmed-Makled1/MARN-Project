@@ -29,6 +29,17 @@ final class ListenToMessages extends MessageState {
   ListenToMessages({required this.message});
 }
 
+final class MarMessageAsReadSuccess extends MessageState {
+  final String otherUserId;
+  MarMessageAsReadSuccess({required this.otherUserId});
+}
+
+
+final class ListenToUserOnline extends MessageState {
+  final Map<String, String> userStatus;
+  ListenToUserOnline({required this.userStatus});
+}
+
 final class ChatLoading extends MessageState {}
 
 final class SearchLoaded extends MessageState {
