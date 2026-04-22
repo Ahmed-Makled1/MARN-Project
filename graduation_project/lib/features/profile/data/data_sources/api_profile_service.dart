@@ -41,4 +41,29 @@ class ApiProfileService implements ProfileService {
       }
     });
   }
+
+  @override
+  Future<String> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirmation,
+  }) {
+    return handleRequest(() async {
+      var user = await getMyProfileFromLocalStorage();
+      var response = await apiService.put(
+        endPoint: ApiEndPoints.profileChangePassword,
+        body: {
+          'id': user.id,
+          'currentPassword': currentPassword,
+          'newPassword': newPassword,
+          'confirmNewPassword': newPasswordConfirmation,
+        },
+      );
+      if (response.statusCode == 200) {
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

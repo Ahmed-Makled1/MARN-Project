@@ -28,4 +28,22 @@ class ProfileRepoImpl implements ProfileRepo {
       return left(e as Failure);
     }
   }
+
+  @override
+  Future<Either<Failure, String>> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirmation,
+  }) async {
+    try {
+      String message = await profileService.changePassword(
+        currentPassword: currentPassword,
+        newPassword: newPassword,
+        newPasswordConfirmation: newPasswordConfirmation,
+      );
+      return right(message);
+    } catch (e) {
+      return left(e as Failure);
+    }
+  }
 }

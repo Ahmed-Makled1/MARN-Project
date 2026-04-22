@@ -2,7 +2,9 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ChangePasswordForm extends StatefulWidget {
   const ChangePasswordForm({super.key});
@@ -173,7 +175,13 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
             CustomGeneralButton(
               text: "Change Password",
               onPressed: () {
-                if (_formKey.currentState!.validate()) {}
+                if (_formKey.currentState!.validate()) {
+                  BlocProvider.of<ProfileSettingCubit>(context).changePassword(
+                    currentPassword: currentPasswordController.text,
+                    newPassword: passwordController.text,
+                    newPasswordConfirmation: confirmPasswordController.text,
+                  );
+                }
               },
             ),
           ],

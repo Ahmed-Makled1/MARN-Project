@@ -5,4 +5,9 @@ import 'package:dartz/dartz.dart';
 abstract class ProfileRepo {
   Future<Either<Failure, ProfileEntity>> getMyProfile();
   Future<Either<Failure, ProfileEntity>> getMyProfileFromLocalStorage();
+  Future<Either<Failure, String>> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirmation,
+  });
 }

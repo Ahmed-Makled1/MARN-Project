@@ -1,7 +1,8 @@
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/theme/app_colors.dart';
-import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
+import 'package:MARN/core/widgets/build_snakbar.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
 import 'package:MARN/features/profile/presentation/ui/widgets/change_password_form.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,9 +28,23 @@ class ChangePasswordScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SizedBox(height: MediaQuery.of(context).size.height * 0.1),
-              BlocConsumer<ProfileCubit, ProfileState>(
+              BlocConsumer<ProfileSettingCubit, ProfileSettingState>(
                 listener: (context, state) {
-                  isLoading = state is ProfileLoading;
+                  if (state is ChangePasswordSuccess) {
+                    buildSnackBar(
+                      context,
+                      message: state.message,
+                      isError: false,
+                    );
+                    Navigator.pop(context);
+                  } else if (state is SettingsError) {
+                    buildSnackBar(
+                      context,
+                      message: state.errorMessage,
+                      isError: true,
+                    );
+                  }
+                  isLoading = state is SettingsLoading;
                 },
                 builder: (context, state) {
                   return Stack(

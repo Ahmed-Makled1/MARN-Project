@@ -18,6 +18,7 @@ import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
 import 'package:MARN/features/profile/data/repositories/profile_repo_impl.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -67,5 +68,8 @@ void setupServiceLocator() {
   );
   getIt.registerFactory<ProfileCubit>(
     () => ProfileCubit(profileRepo: getIt<ProfileRepo>()),
+  );
+  getIt.registerLazySingleton<ProfileSettingCubit>(
+    () => ProfileSettingCubit(profileRepo: getIt<ProfileRepo>()),
   );
 }

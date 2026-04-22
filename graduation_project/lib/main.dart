@@ -6,6 +6,7 @@ import 'package:MARN/core/theme/app_theme.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,6 +25,7 @@ void main() async {
         BlocProvider(create: (_) => getIt<AuthCubit>()),
         BlocProvider(create: (_) => getIt<ProfileCubit>()),
         BlocProvider(create: (_) => getIt<MessageCubit>()),
+        BlocProvider(create: (_) => getIt<ProfileSettingCubit>()),
       ],
       child: const MyApp(),
     ),

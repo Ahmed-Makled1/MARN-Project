@@ -1,0 +1,19 @@
+part of 'profile_setting_cubit.dart';
+
+@immutable
+sealed class ProfileSettingState {}
+
+final class ProfileSettingInitial extends ProfileSettingState {}
+
+final class SettingsLoading extends ProfileSettingState {}
+
+final class SettingsError extends ProfileSettingState {
+  final String errorMessage;
+
+  SettingsError({required this.errorMessage});
+}
+
+final class ChangePasswordSuccess extends ProfileSettingState {
+  final String message;
+  ChangePasswordSuccess({required this.message});
+}

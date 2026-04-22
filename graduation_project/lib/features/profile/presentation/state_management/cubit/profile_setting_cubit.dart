@@ -1,0 +1,33 @@
+import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
+import 'package:bloc/bloc.dart';
+import 'package:meta/meta.dart';
+
+part 'profile_setting_state.dart';
+
+class ProfileSettingCubit extends Cubit<ProfileSettingState> {
+  ProfileSettingCubit({required this.profileRepo})
+    : super(ProfileSettingInitial());
+
+  final ProfileRepo profileRepo;
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirmation,
+  }) async {
+    emit(SettingsLoading());
+    var result = await profileRepo.changePassword(
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+      newPasswordConfirmation: newPasswordConfirmation,
+    );
+    result.fold(
+      (failure) {
+        emit(SettingsError(errorMessage: failure.errorMessage));
+      },
+      (message) {
+        emit(ChangePasswordSuccess(message: message));
+      },
+    );
+  }
+}
