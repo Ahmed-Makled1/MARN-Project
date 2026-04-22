@@ -63,3 +63,16 @@ final class DeleteAccountSuccess extends AuthState {
   final String response;
   DeleteAccountSuccess({required this.response});
 }
+
+final class TwoFactorAuthenticationRequired extends AuthState {
+  final String errorMessage;
+  final String email;
+  final String password;
+  final bool rememberMe;
+  TwoFactorAuthenticationRequired({
+    required this.errorMessage,
+    required this.email,
+    required this.password,
+    required this.rememberMe,
+  });
+}

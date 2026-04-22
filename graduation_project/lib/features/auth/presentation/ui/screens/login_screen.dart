@@ -1,4 +1,5 @@
 import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
@@ -43,6 +44,16 @@ class LoginScreen extends StatelessWidget {
                     context.read<ProfileCubit>().getMyProfile();
                     context.go(AppRoutes.mainLayoutScreen);
                     isLoading = false;
+                  } else if (state is TwoFactorAuthenticationRequired) {
+                    isLoading = false;
+                    context.push(
+                      AppRoutes.twoFactorAuthScreen,
+                      extra: TwoFactorAuthArguments(
+                        email: state.email,
+                        password: state.password,
+                        rememberMe: state.rememberMe,
+                      ),
+                    );
                   } else if (state is AuthError) {
                     isLoading = false;
                     buildSnackBar(

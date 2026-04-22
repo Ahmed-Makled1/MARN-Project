@@ -2,7 +2,9 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class OtpFields extends StatefulWidget {
-  const OtpFields({super.key});
+  const OtpFields({super.key, required this.onCodeChanged});
+
+  final Function(String) onCodeChanged;
 
   @override
   State<OtpFields> createState() => _OtpFieldsState();
@@ -21,6 +23,7 @@ class _OtpFieldsState extends State<OtpFields> {
 
   @override
   Widget build(BuildContext context) {
+    List<String> code = ["", "", "", "", "", ""];
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: List.generate(
@@ -37,6 +40,8 @@ class _OtpFieldsState extends State<OtpFields> {
               if (value.isNotEmpty && index < 5) {
                 FocusScope.of(context).requestFocus(focusNodes[index + 1]);
               }
+              code[index] = value;
+              widget.onCodeChanged(code.join());
             },
             onTapOutside: (event) {
               FocusScope.of(context).unfocus();

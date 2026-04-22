@@ -173,4 +173,25 @@ class AuthRepoImpl implements AuthRepo {
       return left(ServerFailure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, String>> loginWithTwoFactorCode({
+    required String email,
+    required String code,
+    required bool rememberMe,
+  }) async {
+    try {
+      var response = await authService.loginWithTwoFactorCode(
+        email: email,
+        code: code,
+        rememberMe: rememberMe,
+      );
+      return right(response);
+    } catch (e) {
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 }

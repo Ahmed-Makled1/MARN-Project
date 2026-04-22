@@ -16,4 +16,9 @@ abstract class AuthService {
     required String confirmPassword,
   });
   Future<String> deleteAccount();
+  Future<String> loginWithTwoFactorCode({
+    required String email,
+    required String code,
+    required bool rememberMe,
+  });
 }

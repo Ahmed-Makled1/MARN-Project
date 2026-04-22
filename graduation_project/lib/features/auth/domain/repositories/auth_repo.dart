@@ -37,4 +37,10 @@ abstract class AuthRepo {
   });
 
   Future<Either<Failure, String>> deleteAccount();
+
+  Future<Either<Failure, String>> loginWithTwoFactorCode({
+    required String email,
+    required String code,
+    required bool rememberMe,
+  });
 }

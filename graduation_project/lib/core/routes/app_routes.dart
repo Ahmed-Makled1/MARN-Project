@@ -16,7 +16,7 @@ abstract class AppRoutes {
   static const signUpScreen = "/signUpScreen";
   static const loginScreen = "/Account/Login";
   static const forgotPasswordScreen = "/forgotPasswordScreen";
-  static const verifyEmailScreen = "/verifyEmailScreen";
+  static const twoFactorAuthScreen = "/twoFactorAuthScreen";
   // main screens
   static const mainLayoutScreen = "/mainLayoutScreen";
   // setting screens

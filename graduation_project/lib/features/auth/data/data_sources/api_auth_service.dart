@@ -40,6 +40,32 @@ class ApiAuthService implements AuthService {
         AuthUserModel user = AuthUserModel.fromJson(response.data);
         saveLocalData(user.token!, user.expiration!);
         return response.data["message"] ?? "Login successful.";
+      } else if (response.statusCode == 202) {
+        throw ServerFailure(
+          errorMessage: "Two-Factor Authentication is required",
+          action: "login_with_two_factor_code",
+        );
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<String> loginWithTwoFactorCode({
+    required String email,
+    required String code,
+    required bool rememberMe,
+  }) async {
+    return handleRequest(() async {
+      var response = await apiService.post(
+        endPoint: ApiEndPoints.verify2FA,
+        body: {"email": email, "code": code, "rememberMe": rememberMe},
+      );
+      if (response.statusCode == 200) {
+        AuthUserModel user = AuthUserModel.fromJson(response.data);
+        saveLocalData(user.token!, user.expiration!);
+        return response.data["message"] ?? "Login successful.";
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

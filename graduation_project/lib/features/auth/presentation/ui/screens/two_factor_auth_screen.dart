@@ -1,12 +1,19 @@
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
-import 'package:MARN/features/auth/presentation/ui/widgets/verify_email_form.dart';
+import 'package:MARN/features/auth/presentation/ui/widgets/two_factor_auth_form.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class VerifyEmailScreen extends StatelessWidget {
+class TwoFactorAuthScreen extends StatelessWidget {
   final String email;
-  const VerifyEmailScreen({super.key, required this.email});
+  final String password;
+  final bool rememberMe;
+  const TwoFactorAuthScreen({
+    super.key,
+    required this.email,
+    required this.password,
+    required this.rememberMe,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +26,11 @@ class VerifyEmailScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               buildAppBar(context),
-              VerifyEmailForm(email: email),
+              TwoFactorAuthForm(
+                email: email,
+                password: password,
+                rememberMe: rememberMe,
+              ),
               const BuildFooter(),
             ],
           ),

@@ -15,7 +15,7 @@ import 'package:MARN/features/static_screens/presentation/screens/faq_screen.dar
 import 'package:MARN/features/auth/presentation/ui/screens/forgot_password_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/login_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/signup_screen.dart';
-import 'package:MARN/features/auth/presentation/ui/screens/verify_email_screen.dart';
+import 'package:MARN/features/auth/presentation/ui/screens/two_factor_auth_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/splash_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/screens/main_page.dart';
 import 'package:MARN/features/setting/presentation/ui/screens/setting_screen.dart';
@@ -72,14 +72,18 @@ List<GoRoute> routes = [
     builder: (context, state) => SignUpScreen(),
   ),
   GoRoute(
-    path: AppRoutes.verifyEmailScreen,
+    path: AppRoutes.twoFactorAuthScreen,
     builder: (context, state) {
-      if (state.extra is! VerifyEmailArguments) {
+      if (state.extra is! TwoFactorAuthArguments) {
         // Fallback or Error handling
         return const BlankScreen();
       }
-      final args = state.extra as VerifyEmailArguments;
-      return VerifyEmailScreen(email: args.email);
+      final args = state.extra as TwoFactorAuthArguments;
+      return TwoFactorAuthScreen(
+        email: args.email,
+        password: args.password,
+        rememberMe: args.rememberMe,
+      );
     },
   ),
   GoRoute(
@@ -140,9 +144,15 @@ List<GoRoute> routes = [
 ];
 
 // arguments classes
-class VerifyEmailArguments {
+class TwoFactorAuthArguments {
   final String email;
-  VerifyEmailArguments({required this.email});
+  final String password;
+  final bool rememberMe;
+  TwoFactorAuthArguments({
+    required this.email,
+    required this.password,
+    required this.rememberMe,
+  });
 }
 
 class ChatScreenArguments {

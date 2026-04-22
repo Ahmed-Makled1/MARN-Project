@@ -72,6 +72,16 @@ class AuthCubit extends Cubit<AuthState> {
               );
             },
           );
+        } else if (failure.action == "login_with_two_factor_code") {
+          emit(StopLoading());
+          emit(
+            TwoFactorAuthenticationRequired(
+              email: email,
+              errorMessage: failure.errorMessage,
+              password: password,
+              rememberMe: rememberMe,
+            ),
+          );
         } else {
           emit(AuthError(errorMessage: failure.errorMessage));
         }
@@ -182,6 +192,27 @@ class AuthCubit extends Cubit<AuthState> {
       },
       (response) {
         emit(DeleteAccountSuccess(response: response));
+      },
+    );
+  }
+
+  Future<void> loginWithTwoFactorCode({
+    required String email,
+    required String code,
+    required bool rememberMe,
+  }) async {
+    emit(AuthLoading());
+    var result = await authRepo.loginWithTwoFactorCode(
+      email: email,
+      code: code,
+      rememberMe: rememberMe,
+    );
+    result.fold(
+      (failure) {
+        emit(AuthError(errorMessage: failure.errorMessage));
+      },
+      (response) {
+        emit(LoginSuccess(response: response));
       },
     );
   }

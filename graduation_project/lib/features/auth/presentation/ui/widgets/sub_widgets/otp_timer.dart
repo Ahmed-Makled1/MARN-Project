@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 
 class OtpTimer extends StatefulWidget {
-  const OtpTimer({super.key});
+  const OtpTimer({super.key, required this.onTimerEnd});
+
+  final Function() onTimerEnd;
 
   @override
   State<OtpTimer> createState() => _OtpTimerState();
@@ -44,6 +46,7 @@ class _OtpTimerState extends State<OtpTimer> {
         : TextButton(
             child: const Text("Resend Code"),
             onPressed: () {
+              widget.onTimerEnd();
               seconds = 60;
               startTimer();
             },

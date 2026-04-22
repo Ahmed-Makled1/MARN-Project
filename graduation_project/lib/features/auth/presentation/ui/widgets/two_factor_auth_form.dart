@@ -1,22 +1,30 @@
-import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_icon.dart';
+import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/otp_fields.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/otp_timer.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class VerifyEmailForm extends StatefulWidget {
+class TwoFactorAuthForm extends StatefulWidget {
   final String email;
-  const VerifyEmailForm({super.key, required this.email});
+  final String password;
+  final bool rememberMe;
+  const TwoFactorAuthForm({
+    super.key,
+    required this.email,
+    required this.password,
+    required this.rememberMe,
+  });
 
   @override
-  State<VerifyEmailForm> createState() => _VerifyEmailFormState();
+  State<TwoFactorAuthForm> createState() => _TwoFactorAuthFormState();
 }
 
-class _VerifyEmailFormState extends State<VerifyEmailForm> {
+class _TwoFactorAuthFormState extends State<TwoFactorAuthForm> {
+  String code = "";
   @override
   Widget build(BuildContext context) {
     return CustomGeneralContainer(
@@ -46,19 +54,37 @@ class _VerifyEmailFormState extends State<VerifyEmailForm> {
           const SizedBox(height: 16),
 
           /// OTP Fields
-          const OtpFields(),
+          OtpFields(
+            onCodeChanged: (code) {
+              this.code = code.trim();
+            },
+          ),
+
           const SizedBox(height: 20),
 
           /// Resend timer
-          const OtpTimer(),
+          OtpTimer(
+            onTimerEnd: () {
+              context.read<AuthCubit>().login(
+                email: widget.email,
+                password: widget.password,
+                rememberMe: widget.rememberMe,
+                context: context,
+              );
+            },
+          ),
 
-          const SizedBox(height: 28),
+          const SizedBox(height: 20),
 
           /// Button
           CustomGeneralButton(
             text: "Verify & Continue",
             onPressed: () {
-              context.push(AppRoutes.mainLayoutScreen);
+              context.read<AuthCubit>().loginWithTwoFactorCode(
+                email: widget.email,
+                code: code,
+                rememberMe: widget.rememberMe,
+              );
             },
           ),
 
