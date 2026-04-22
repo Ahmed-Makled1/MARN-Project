@@ -62,7 +62,7 @@ class SettingScreen extends StatelessWidget {
               BuildSettingDrawerItem(
                 icon: Icons.security,
                 title: "Two-Factor Authentication",
-                route: AppRoutes.blankScreen,
+                route: AppRoutes.toggleTwoFactorAuthScreen,
               ),
               BuildSettingDrawerItem(
                 icon: Icons.description,

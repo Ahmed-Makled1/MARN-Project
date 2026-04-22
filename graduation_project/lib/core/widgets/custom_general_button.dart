@@ -5,11 +5,15 @@ import 'package:flutter/material.dart';
 class CustomGeneralButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
+  final Color? backgroundColor;
+  final Color? textColor;
 
   const CustomGeneralButton({
     super.key,
     required this.text,
     required this.onPressed,
+    this.backgroundColor,
+    this.textColor,
   });
 
   @override
@@ -19,13 +23,18 @@ class CustomGeneralButton extends StatelessWidget {
       height: 48,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
+          backgroundColor: backgroundColor ?? AppColors.primary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
           ),
         ),
         onPressed: onPressed,
-        child: Text(text, style: AppTextStyles.button),
+        child: Text(
+          text,
+          style: AppTextStyles.button.copyWith(
+            color: textColor ?? AppColors.white,
+          ),
+        ),
       ),
     );
   }

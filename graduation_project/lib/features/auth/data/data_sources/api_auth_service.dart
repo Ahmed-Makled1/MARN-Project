@@ -38,7 +38,7 @@ class ApiAuthService implements AuthService {
 
       if (response.statusCode == 200) {
         AuthUserModel user = AuthUserModel.fromJson(response.data);
-        saveLocalData(user.token!, user.expiration!);
+        saveLocalData(user.token!, user.expiration!, user.requiresTwoFactor!);
         return response.data["message"] ?? "Login successful.";
       } else if (response.statusCode == 202) {
         throw ServerFailure(
@@ -64,7 +64,7 @@ class ApiAuthService implements AuthService {
       );
       if (response.statusCode == 200) {
         AuthUserModel user = AuthUserModel.fromJson(response.data);
-        saveLocalData(user.token!, user.expiration!);
+        saveLocalData(user.token!, user.expiration!, user.requiresTwoFactor!);
         return response.data["message"] ?? "Login successful.";
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
@@ -144,7 +144,7 @@ class ApiAuthService implements AuthService {
 
         if (response.statusCode == 200) {
           AuthUserModel user = AuthUserModel.fromJson(response.data);
-          saveLocalData(user.token!, user.expiration!);
+          saveLocalData(user.token!, user.expiration!, false);
           return response.data["message"] ??
               "Signed in with Google successful.";
         } else {

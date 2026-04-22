@@ -30,10 +30,12 @@ abstract class AppColors {
 
   // ==================== Status Colors ====================
   static const Color success = Color(0xFF00A63E);
+  static const Color successSoft = Color.fromARGB(137, 0, 166, 50);
   static const Color onSuccess = Color(0xFFFFFFFF);
   static const Color successContainer = Color(0xFFDCFCE7);
 
   static const Color error = Color(0xFFFB2C36);
+  static const Color errorSoft = Color.fromARGB(137, 251, 44, 54);
   static const Color onError = Color(0xFFFFFFFF);
   static const Color errorContainer = Color(0xFFFFE2E2);
 

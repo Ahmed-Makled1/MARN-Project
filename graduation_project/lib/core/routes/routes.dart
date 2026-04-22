@@ -5,6 +5,7 @@ import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/change_password_screen.dart';
+import 'package:MARN/features/profile/presentation/ui/screens/toggle_two_factor_auth_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
@@ -140,6 +141,10 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.changePasswordScreen,
     builder: (context, state) => ChangePasswordScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.toggleTwoFactorAuthScreen,
+    builder: (context, state) => const ToggleTwoFactorAuthScreen(),
   ),
 ];
 
