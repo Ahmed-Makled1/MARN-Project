@@ -111,6 +111,14 @@ class SettingScreen extends StatelessWidget {
                       isError: false,
                       bgColor: AppColors.primary,
                     );
+                  } else if (state is DeleteAccountSuccess) {
+                    context.go(AppRoutes.loginScreen);
+                    buildSnackBar(
+                      context,
+                      message: state.response,
+                      isError: false,
+                      bgColor: AppColors.primary,
+                    );
                   } else if (state is AuthError) {
                     buildSnackBar(
                       context,
@@ -122,12 +130,55 @@ class SettingScreen extends StatelessWidget {
                 builder: (context, state) {
                   return state is AuthLoading
                       ? buildLoading()
-                      : ListTile(
-                          leading: const Icon(Icons.logout),
-                          title: const Text("Logout"),
-                          onTap: () {
-                            context.read<AuthCubit>().logout();
-                          },
+                      : Column(
+                          children: [
+                            ListTile(
+                              leading: const Icon(Icons.logout),
+                              title: const Text("Logout"),
+                              onTap: () {
+                                context.read<AuthCubit>().logout();
+                              },
+                            ),
+                            ListTile(
+                              leading: const Icon(
+                                Icons.delete,
+                                color: AppColors.error,
+                              ),
+                              title: const Text(
+                                "Delete Account",
+                                style: TextStyle(color: AppColors.error),
+                              ),
+                              onTap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      title: const Text("Delete Account"),
+                                      content: const Text(
+                                        "Are you sure you want to delete your account? This action cannot be undone.",
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.pop(context);
+                                          },
+                                          child: const Text("Cancel"),
+                                        ),
+                                        TextButton(
+                                          onPressed: () {
+                                            context
+                                                .read<AuthCubit>()
+                                                .deleteAccount();
+                                          },
+                                          child: const Text("Delete"),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+                          ],
                         );
                 },
               ),

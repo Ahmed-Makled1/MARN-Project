@@ -15,4 +15,5 @@ abstract class AuthService {
     required String newPassword,
     required String confirmPassword,
   });
+  Future<String> deleteAccount();
 }

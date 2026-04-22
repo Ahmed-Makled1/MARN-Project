@@ -160,4 +160,17 @@ class AuthRepoImpl implements AuthRepo {
       return left(ServerFailure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, String>> deleteAccount() async {
+    try {
+      var response = await authService.deleteAccount();
+      return right(response);
+    } catch (e) {
+      if (e is Failure) {
+        return left(e);
+      }
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 }

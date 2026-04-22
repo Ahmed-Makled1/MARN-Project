@@ -139,6 +139,21 @@ class ApiAuthService implements AuthService {
   }
 
   @override
+  Future<String> deleteAccount() async {
+    return handleRequest(() async {
+      var response = await apiService.delete(
+        endPoint: ApiEndPoints.profileDeleteProfile,
+      );
+      if (response.statusCode == 200) {
+        deleteLocalData();
+        return response.data["message"] ?? "Account deleted successfully.";
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
   Future<bool> checkSessionValidity() async {
     return handleRequest(() async {
       final expiration = SharedPreferencesHelper.getString(

@@ -35,4 +35,6 @@ abstract class AuthRepo {
     required String newPassword,
     required String confirmPassword,
   });
+
+  Future<Either<Failure, String>> deleteAccount();
 }

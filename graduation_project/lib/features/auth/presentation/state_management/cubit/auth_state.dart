@@ -58,3 +58,8 @@ final class LogoutSuccess extends AuthState {
   final String response;
   LogoutSuccess({required this.response});
 }
+
+final class DeleteAccountSuccess extends AuthState {
+  final String response;
+  DeleteAccountSuccess({required this.response});
+}

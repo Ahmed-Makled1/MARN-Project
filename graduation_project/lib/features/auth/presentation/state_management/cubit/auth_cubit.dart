@@ -172,4 +172,17 @@ class AuthCubit extends Cubit<AuthState> {
       },
     );
   }
+
+  Future<void> deleteAccount() async {
+    emit(AuthLoading());
+    var result = await authRepo.deleteAccount();
+    result.fold(
+      (failure) {
+        emit(AuthError(errorMessage: failure.errorMessage));
+      },
+      (response) {
+        emit(DeleteAccountSuccess(response: response));
+      },
+    );
+  }
 }
