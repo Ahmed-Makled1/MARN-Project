@@ -7,6 +7,7 @@ import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
@@ -19,16 +20,26 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int currentIndex = 1;
   late List<Widget> pages;
 
+  late MessageCubit cubit;
+
   @override
   void initState() {
     super.initState();
+    cubit = context.read<MessageCubit>();
     context.read<ProfileCubit>().getMyProfileFromLocalStorage();
     context.read<ProfileCubit>().getMyProfile();
+    cubit.connect();
     pages = [
       Center(child: Text("Search Page")),
       Center(child: Text("Home Page")),
       ListChatsScreen(),
     ];
+  }
+
+  @override
+  void dispose() {
+    cubit.disconnect();
+    super.dispose();
   }
 
   @override

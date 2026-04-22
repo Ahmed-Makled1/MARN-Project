@@ -20,16 +20,19 @@ class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
   late MessageCubit messageCubit;
   List<ChatMessageEntity> messages = [];
+  late bool isOnline;
 
   @override
   void initState() {
     super.initState();
+    isOnline = widget.user.isOnline;
     messageCubit = context.read<MessageCubit>();
     messageCubit.getChatHistory(widget.user.id);
     messageCubit.connect();
     messageCubit.markChatAsRead(otherUserId: widget.user.id);
     messageCubit.activeChatWith(otherUserId: widget.user.id);
     messageCubit.listenToNewMessages();
+    messageCubit.listenToUserOnline();
   }
 
   @override
@@ -67,11 +70,9 @@ class _ChatScreenState extends State<ChatScreen> {
                     maxLines: 1,
                   ),
                   Text(
-                    widget.user.isOnline ? "Online" : "Offline",
+                    isOnline ? "Online" : "Offline",
                     style: AppTextStyles.chatMessageTime.copyWith(
-                      color: widget.user.isOnline
-                          ? AppColors.success
-                          : AppColors.gray,
+                      color: isOnline ? AppColors.success : AppColors.gray,
                       fontSize: 12,
                     ),
                   ),
@@ -108,10 +109,27 @@ class _ChatScreenState extends State<ChatScreen> {
                   );
                 } else if (state is ListenToMessages) {
                   final newMessage = state.message;
-                  final exists = messages.any((m) => m.id == newMessage.id);
-                  if (exists) return;
-                  messages.insert(0, newMessage);
-                  setState(() {});
+                  if (newMessage.senderId.toLowerCase() ==
+                          widget.user.id.toLowerCase() ||
+                      newMessage.receiverId.toLowerCase() ==
+                          widget.user.id.toLowerCase()) {
+                    final exists = messages.any((m) => m.id == newMessage.id);
+                    if (exists) return;
+                    messages.insert(0, newMessage);
+                    if (newMessage.senderId.toLowerCase() ==
+                        widget.user.id.toLowerCase()) {
+                      messageCubit.markChatAsRead(otherUserId: widget.user.id);
+                    }
+                    setState(() {});
+                  }
+                } else if (state is ListenToUserOnline) {
+                  final userStatus = state.userStatus;
+                  if (userStatus.keys.first.toLowerCase() ==
+                      widget.user.id.toLowerCase()) {
+                    setState(() {
+                      isOnline = userStatus.values.first == "online";
+                    });
+                  }
                 } else if (state is HistoryLoaded) {
                   final newMessage = state.messages;
                   messages.addAll(newMessage);

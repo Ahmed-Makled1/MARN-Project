@@ -3,19 +3,31 @@ import 'package:intl/intl.dart';
 class ChatDateFormatter {
   static String format(DateTime dateTime) {
     final now = DateTime.now();
+    final localDate = dateTime.toLocal();
     final today = DateTime(now.year, now.month, now.day);
-    final yesterday = today.subtract(const Duration(days: 1));
-    final dateToCheck = DateTime(dateTime.year, dateTime.month, dateTime.day);
-
-    if (dateToCheck == today) {
-      return DateFormat('hh:mm a').format(dateTime.toLocal());
-    } else if (dateToCheck == yesterday) {
-      return "Yesterday";
-    } else if (now.year == dateTime.year) {
-      return DateFormat('d MMM').format(dateTime.toLocal());
-    } else {
-      return DateFormat('d/M/yyyy').format(dateTime.toLocal());
+    final messageDate = DateTime(
+      localDate.year,
+      localDate.month,
+      localDate.day,
+    );
+    final difference = today.difference(messageDate).inDays;
+    final time = DateFormat('h:mm a').format(localDate);
+    if (difference == 0) {
+      return time;
     }
+    if (difference == 1) {
+      return "Yesterday $time";
+    }
+    if (difference < 7) {
+      final dayName = DateFormat('EEEE').format(localDate);
+      return "$dayName $time";
+    }
+    if (now.year == localDate.year) {
+      final date = DateFormat('d MMM').format(localDate);
+      return "$date $time";
+    }
+    final fullDate = DateFormat('d MMM yyyy').format(localDate);
+    return "$fullDate $time";
   }
 
   static String formatString(String dateString) {

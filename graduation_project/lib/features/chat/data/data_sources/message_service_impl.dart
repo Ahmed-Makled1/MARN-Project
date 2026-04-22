@@ -52,7 +52,6 @@ class MessageServiceImpl implements MessageService {
         await connection!.start();
       }
       connection!.on("ReceiveMessage", (data) {
-        print("ReceiveMessage: $data");
         if (_messageController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final json = data.first as Map<String, dynamic>;
@@ -63,7 +62,6 @@ class MessageServiceImpl implements MessageService {
       });
 
       connection!.on("SendMessage", (data) {
-        print("SendMessage: $data");
         if (_messageController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final json = data.first as Map<String, dynamic>;
@@ -74,7 +72,6 @@ class MessageServiceImpl implements MessageService {
       });
 
       connection!.on("UserOnline", (data) {
-        print("UserOnline: $data");
         if (_userOnlineController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final userId = data.first as String;
@@ -84,7 +81,6 @@ class MessageServiceImpl implements MessageService {
       });
 
       connection!.on("UserOffline", (data) {
-        print("UserOffline: $data");
         if (_userOnlineController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final userId = data.first as String;
@@ -101,8 +97,6 @@ class MessageServiceImpl implements MessageService {
 
   @override
   Future<void> disconnect() async {
-    await _messageController.close();
-    await _userOnlineController.close();
     await connection?.stop();
   }
 

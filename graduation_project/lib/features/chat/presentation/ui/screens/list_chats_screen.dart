@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
@@ -31,16 +30,9 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
   void initState() {
     super.initState();
     cubit = context.read<MessageCubit>();
-    cubit.connect();
     cubit.getUsers();
     cubit.listenToNewMessages();
     cubit.listenToUserOnline();
-  }
-
-  @override
-  void dispose() {
-    cubit.disconnect();
-    super.dispose();
   }
 
   @override
@@ -60,21 +52,27 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
             }
             if (state is ListenToMessages) {
               final newMessage = state.message;
+              final myIdLower = myId.toLowerCase();
+              final senderIdLower = newMessage.senderId.toLowerCase();
+              final receiverIdLower = newMessage.receiverId.toLowerCase();
+              final isMine = senderIdLower == myIdLower;
+              final otherUserIdLower = isMine ? receiverIdLower : senderIdLower;
               final index = users.indexWhere(
-                (u) =>
-                    u.id.toLowerCase() ==
-                    (newMessage.senderId == myId
-                        ? newMessage.receiverId.toLowerCase()
-                        : newMessage.senderId.toLowerCase()),
+                (u) => u.id.toLowerCase() == otherUserIdLower,
               );
               if (index != -1) {
-                final user = users[index];
-                user.lastMessage?.content = newMessage.content;
-                user.lastMessage?.sentAt = newMessage.sentAt;
-                user.lastMessage?.isMine = newMessage.senderId == myId;
-                if (newMessage.receiverId == myId) {
+                final user = users.removeAt(index);
+                final updatedLastMsg = LastMessageEntity(
+                  content: newMessage.content,
+                  sentAt: newMessage.sentAt,
+                  isMine: isMine,
+                );
+                user.lastMessage = updatedLastMsg;
+                if (!isMine &&
+                    cubit.activeChatUserId?.toLowerCase() != otherUserIdLower) {
                   user.unreadCount += 1;
                 }
+                users.insert(0, user);
               }
             }
             if (state is MarMessageAsReadSuccess) {

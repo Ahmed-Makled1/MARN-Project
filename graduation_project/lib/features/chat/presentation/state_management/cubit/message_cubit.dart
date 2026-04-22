@@ -11,6 +11,8 @@ part 'message_state.dart';
 class MessageCubit extends Cubit<MessageState> {
   final MessageRepo messageRepo;
   final ChatRepo chatRepo;
+  String? activeChatUserId;
+
   MessageCubit({required this.messageRepo, required this.chatRepo})
     : super(MessageInitial());
   Future<void> connect() async {
@@ -72,10 +74,12 @@ class MessageCubit extends Cubit<MessageState> {
   }
 
   Future<void> activeChatWith({required String otherUserId}) async {
+    activeChatUserId = otherUserId;
     await messageRepo.activeChatWith(otherUserId: otherUserId);
   }
 
   Future<void> leaveActiveChat({required String otherUserId}) async {
+    activeChatUserId = null;
     await messageRepo.leaveActiveChat(otherUserId: otherUserId);
   }
 
@@ -86,6 +90,7 @@ class MessageCubit extends Cubit<MessageState> {
 
   StreamSubscription? _messageSubscription;
   void listenToNewMessages() {
+    _messageSubscription?.cancel();
     _messageSubscription = messageRepo.messageStream.listen((message) {
       if (isClosed) return;
       emit(ListenToMessages(message: message));
@@ -94,6 +99,7 @@ class MessageCubit extends Cubit<MessageState> {
 
   StreamSubscription? _userOnlineSubscription;
   void listenToUserOnline() {
+    _userOnlineSubscription?.cancel();
     _userOnlineSubscription = messageRepo.userOnlineStream.listen((userStatus) {
       if (isClosed) return;
       emit(ListenToUserOnline(userStatus: userStatus));
