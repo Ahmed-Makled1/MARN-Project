@@ -4,6 +4,7 @@ import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.
 import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
+import 'package:MARN/features/profile/presentation/ui/screens/change_password_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
@@ -129,6 +130,12 @@ List<GoRoute> routes = [
       final args = state.extra as ChatScreenArguments;
       return ChatScreen(user: args.user);
     },
+  ),
+
+  // profile screens
+  GoRoute(
+    path: AppRoutes.changePasswordScreen,
+    builder: (context, state) => ChangePasswordScreen(),
   ),
 ];
 

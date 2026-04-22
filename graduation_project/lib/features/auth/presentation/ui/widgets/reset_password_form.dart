@@ -51,6 +51,8 @@ class _ResetPasswordFormState extends State<ResetPasswordForm> {
             const SizedBox(height: 30),
 
             /// NEW PASSWORD
+            Text("New Password", style: AppTextStyles.bodyLarge),
+
             const SizedBox(height: 6),
 
             CustomTextFormField(

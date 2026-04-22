@@ -38,7 +38,7 @@ class SettingScreen extends StatelessWidget {
               BuildSettingDrawerItem(
                 icon: Icons.lock,
                 title: "Change Password",
-                route: AppRoutes.blankScreen,
+                route: AppRoutes.changePasswordScreen,
               ),
               const CustomDivider(text: "Preferences"),
               BuildSettingDrawerItem(

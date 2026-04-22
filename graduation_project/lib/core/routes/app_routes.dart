@@ -24,4 +24,6 @@ abstract class AppRoutes {
   // chat screens
   static const listChatsScreen = "/listChatsScreen";
   static const chatScreen = "/chatScreen";
+  // profile screens
+  static const changePasswordScreen = "/profile/changePassword";
 }
