@@ -17,3 +17,8 @@ final class ChangePasswordSuccess extends ProfileSettingState {
   final String message;
   ChangePasswordSuccess({required this.message});
 }
+
+final class ToggleTwoFactorAuthSuccess extends ProfileSettingState {
+  final String message;
+  ToggleTwoFactorAuthSuccess({required this.message});
+}

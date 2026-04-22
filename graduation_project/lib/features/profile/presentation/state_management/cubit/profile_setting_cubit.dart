@@ -30,4 +30,17 @@ class ProfileSettingCubit extends Cubit<ProfileSettingState> {
       },
     );
   }
+
+  Future<void> toggleTwoFactorAuth({required String password}) async {
+    emit(SettingsLoading());
+    var result = await profileRepo.toggleTwoFactorAuth(password: password);
+    result.fold(
+      (failure) {
+        emit(SettingsError(errorMessage: failure.errorMessage));
+      },
+      (message) {
+        emit(ToggleTwoFactorAuthSuccess(message: message));
+      },
+    );
+  }
 }

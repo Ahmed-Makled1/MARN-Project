@@ -10,4 +10,7 @@ abstract class ProfileRepo {
     required String newPassword,
     required String newPasswordConfirmation,
   });
+  Future<Either<Failure, String>> toggleTwoFactorAuth({
+    required String password,
+  });
 }

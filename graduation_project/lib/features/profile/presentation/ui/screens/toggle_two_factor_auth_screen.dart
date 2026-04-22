@@ -30,13 +30,12 @@ class ToggleTwoFactorAuthScreen extends StatelessWidget {
             children: [
               BlocConsumer<ProfileSettingCubit, ProfileSettingState>(
                 listener: (context, state) {
-                  if (state is ChangePasswordSuccess) {
+                  if (state is ToggleTwoFactorAuthSuccess) {
                     buildSnackBar(
                       context,
                       message: state.message,
-                      isError: false,
+                      bgColor: AppColors.primary,
                     );
-                    Navigator.pop(context);
                   } else if (state is SettingsError) {
                     buildSnackBar(
                       context,
@@ -47,13 +46,17 @@ class ToggleTwoFactorAuthScreen extends StatelessWidget {
                   isLoading = state is SettingsLoading;
                 },
                 builder: (context, state) {
-                  return Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      ToggleTwoFactorAuthForm(),
-                      if (isLoading) Center(child: buildLoading()),
-                    ],
-                  );
+                  if (state is ToggleTwoFactorAuthSuccess) {
+                    return const ToggleTwoFactorAuthForm();
+                  } else {
+                    return Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        const ToggleTwoFactorAuthForm(),
+                        if (isLoading) Center(child: buildLoading()),
+                      ],
+                    );
+                  }
                 },
               ),
             ],

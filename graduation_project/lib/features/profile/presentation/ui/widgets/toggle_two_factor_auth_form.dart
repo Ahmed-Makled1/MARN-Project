@@ -110,7 +110,11 @@ class _ToggleTwoFactorAuthFormState extends State<ToggleTwoFactorAuthForm> {
                   ? AppColors.errorSoft
                   : AppColors.successSoft,
               onPressed: () {
-                if (_formKey.currentState!.validate()) {}
+                if (_formKey.currentState!.validate()) {
+                  context.read<ProfileSettingCubit>().toggleTwoFactorAuth(
+                    password: passwordController.text,
+                  );
+                }
               },
             ),
           ],

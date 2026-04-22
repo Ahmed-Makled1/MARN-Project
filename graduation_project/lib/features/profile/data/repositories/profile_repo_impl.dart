@@ -22,7 +22,8 @@ class ProfileRepoImpl implements ProfileRepo {
   @override
   Future<Either<Failure, ProfileEntity>> getMyProfileFromLocalStorage() async {
     try {
-      ProfileEntity profileEntity = await profileService.getMyProfileFromLocalStorage();
+      ProfileEntity profileEntity = await profileService
+          .getMyProfileFromLocalStorage();
       return right(profileEntity);
     } catch (e) {
       return left(e as Failure);
@@ -40,6 +41,20 @@ class ProfileRepoImpl implements ProfileRepo {
         currentPassword: currentPassword,
         newPassword: newPassword,
         newPasswordConfirmation: newPasswordConfirmation,
+      );
+      return right(message);
+    } catch (e) {
+      return left(e as Failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> toggleTwoFactorAuth({
+    required String password,
+  }) async {
+    try {
+      String message = await profileService.toggleTwoFactorAuth(
+        password: password,
       );
       return right(message);
     } catch (e) {

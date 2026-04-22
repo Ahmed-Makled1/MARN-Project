@@ -66,4 +66,23 @@ class ApiProfileService implements ProfileService {
       }
     });
   }
+
+  @override
+  Future<String> toggleTwoFactorAuth({required String password}) {
+    return handleRequest(() async {
+      var response = await apiService.put(
+        endPoint: ApiEndPoints.profileToggle2FA,
+        body: {'password': password},
+      );
+      if (response.statusCode == 200) {
+        SharedPreferencesHelper.setBool(
+          LocalStorageVariables.requiresTwoFactor,
+          response.data['data'],
+        );
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

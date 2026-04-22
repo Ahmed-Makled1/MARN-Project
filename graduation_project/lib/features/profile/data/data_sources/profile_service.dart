@@ -8,4 +8,6 @@ abstract class ProfileService {
     required String newPassword,
     required String newPasswordConfirmation,
   });
+
+  Future<String> toggleTwoFactorAuth({required String password});
 }
