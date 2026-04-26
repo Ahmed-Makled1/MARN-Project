@@ -62,44 +62,11 @@ class _ToggleTwoFactorAuthFormState extends State<ToggleTwoFactorAuthForm> {
             const SizedBox(height: 18),
 
             /// Password Field
-            Text("Password", style: AppTextStyles.bodyLarge),
-            const SizedBox(height: 6),
             CustomTextFormField(
+              type: CustomTextFormFieldType.password,
               controller: passwordController,
+              labelText: "Password",
               hintText: "Enter your password",
-              prefixIcon: Icons.lock_outline,
-              obscureText: obscurePassword,
-              suffixIcon: IconButton(
-                icon: Icon(
-                  obscurePassword ? Icons.visibility_off : Icons.visibility,
-                ),
-                onPressed: () {
-                  setState(() {
-                    obscurePassword = !obscurePassword;
-                  });
-                },
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "Password is required";
-                }
-                if (!value.contains(RegExp(r"[A-Z]"))) {
-                  return "Password Must Contains at least one Upper Case";
-                }
-
-                if (!value.contains(RegExp(r"[a-z]"))) {
-                  return "Password Must Contains at least one Lower Case";
-                }
-
-                if (!value.contains(RegExp(r"[0-9]"))) {
-                  return "Password Must Contains at least one Number";
-                }
-
-                if (value.length < 6) {
-                  return "Password must be at least 6 characters";
-                }
-                return null;
-              },
             ),
 
             const SizedBox(height: 20),

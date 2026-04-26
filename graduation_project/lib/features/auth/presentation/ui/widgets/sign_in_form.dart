@@ -25,8 +25,6 @@ class _SignInFormState extends State<SignInForm> {
   final passwordController = TextEditingController();
 
   bool rememberMe = false;
-  bool obscurePassword = true;
-
   @override
   Widget build(BuildContext context) {
     return CustomGeneralContainer(
@@ -55,36 +53,20 @@ class _SignInFormState extends State<SignInForm> {
             const SizedBox(height: 24),
 
             /// EMAIL
-            Text("Email Address", style: AppTextStyles.bodyLarge),
-
-            const SizedBox(height: 8),
-
             CustomTextFormField(
+              type: CustomTextFormFieldType.email,
               controller: emailController,
+              labelText: "Email Address",
               hintText: "you@example.com",
-              prefixIcon: Icons.email_outlined,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "Email is required";
-                }
-
-                if (!RegExp(
-                  r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
-                ).hasMatch(value)) {
-                  return "Enter a valid email";
-                }
-                return null;
-              },
             ),
 
             const SizedBox(height: 20),
 
-            /// PASSWORD
+            /// Forgot PASSWORD
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("Password", style: AppTextStyles.bodyLarge),
-
                 InkWell(
                   onTap: () {
                     context.push(AppRoutes.forgotPasswordScreen);
@@ -96,32 +78,19 @@ class _SignInFormState extends State<SignInForm> {
                 ),
               ],
             ),
-
             const SizedBox(height: 8),
+            // PASSWORD
             CustomTextFormField(
+              type: CustomTextFormFieldType.password,
               controller: passwordController,
               hintText: "Enter your password",
-              prefixIcon: Icons.lock_outline,
-              obscureText: obscurePassword,
-              suffixIcon: IconButton(
-                icon: Icon(
-                  obscurePassword ? Icons.visibility_off : Icons.visibility,
-                ),
-                onPressed: () {
-                  setState(() {
-                    obscurePassword = !obscurePassword;
-                  });
-                },
-              ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Password is required";
                 }
-
                 if (value.length < 6) {
                   return "Password must be at least 6 characters";
                 }
-
                 return null;
               },
             ),

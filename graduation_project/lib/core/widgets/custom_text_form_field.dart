@@ -2,13 +2,16 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 
-class CustomTextFormField extends StatelessWidget {
+enum CustomTextFormFieldType { email, name, password }
+
+class CustomTextFormField extends StatefulWidget {
   final TextEditingController controller;
   final String hintText;
-  final Widget? helper;
-  final IconData prefixIcon;
+  final IconData? prefixIcon;
+  final String? labelText;
+  final String? helperText;
+  final CustomTextFormFieldType type;
   final Widget? suffixIcon;
-  final bool obscureText;
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
 
@@ -16,45 +19,144 @@ class CustomTextFormField extends StatelessWidget {
     super.key,
     required this.controller,
     required this.hintText,
-    required this.prefixIcon,
-    this.helper,
+    this.labelText,
+    required this.type,
+    this.helperText,
+    this.prefixIcon,
     this.suffixIcon,
     this.validator,
-    this.obscureText = false,
     this.onChanged,
   });
 
   @override
+  State<CustomTextFormField> createState() => _CustomTextFormFieldState();
+}
+
+class _CustomTextFormFieldState extends State<CustomTextFormField> {
+  late bool obscureText;
+
+  @override
+  void initState() {
+    obscureText = widget.type == CustomTextFormFieldType.password
+        ? true
+        : false;
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      obscureText: obscureText,
-      onTapOutside: (event) {
-        FocusScope.of(context).unfocus();
-      },
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: AppTextStyles.bodyHint,
-        helper: helper,
-        prefixIcon: Icon(prefixIcon, color: AppColors.border),
-        suffixIcon: suffixIcon,
-        filled: true,
-        fillColor: AppColors.surfaceVariant,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(color: AppColors.border),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        widget.labelText != null
+            ? Text(widget.labelText!, style: AppTextStyles.bodyLarge)
+            : const SizedBox(),
+        const SizedBox(height: 8),
+        TextFormField(
+          controller: widget.controller,
+          obscureText: obscureText,
+          onTapOutside: (event) {
+            FocusScope.of(context).unfocus();
+          },
+          decoration: InputDecoration(
+            hintText: widget.hintText,
+            hintStyle: AppTextStyles.bodyHint,
+            helper: widget.helperText != null
+                ? Text(widget.helperText!, style: AppTextStyles.metadata)
+                : null,
+            prefixIcon: switch (widget.type) {
+              CustomTextFormFieldType.email => Icon(
+                Icons.email_outlined,
+                color: AppColors.border,
+              ),
+              CustomTextFormFieldType.name => Icon(
+                Icons.person_outline,
+                color: AppColors.border,
+              ),
+              CustomTextFormFieldType.password => Icon(
+                Icons.lock_outline,
+                color: AppColors.border,
+              ),
+            },
+            suffixIcon: widget.type == CustomTextFormFieldType.password
+                ? IconButton(
+                    icon: Icon(
+                      obscureText ? Icons.visibility_off : Icons.visibility,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        obscureText = !obscureText;
+                      });
+                    },
+                  )
+                : widget.suffixIcon,
+            filled: true,
+            fillColor: AppColors.surfaceVariant,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(24),
+              borderSide: const BorderSide(color: AppColors.border),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(24),
+              borderSide: const BorderSide(color: AppColors.border),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(24),
+              borderSide: const BorderSide(color: AppColors.primary),
+            ),
+          ),
+          validator: switch (widget.type) {
+            CustomTextFormFieldType.email =>
+              widget.validator ??
+                  (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Email is required";
+                    }
+                    if (!RegExp(
+                      r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
+                    ).hasMatch(value)) {
+                      return "Enter a valid email";
+                    }
+                    return null;
+                  },
+            CustomTextFormFieldType.name =>
+              widget.validator ??
+                  (value) {
+                    if (value == null || value.isEmpty) {
+                      return "${widget.labelText} is required";
+                    }
+                    if (value.length < 2 || value.length > 50) {
+                      return "${widget.labelText} must be between 2 and 50 characters.";
+                    }
+                    return null;
+                  },
+            CustomTextFormFieldType.password =>
+              widget.validator ??
+                  (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Password is required";
+                    }
+                    if (!value.contains(RegExp(r"[A-Z]"))) {
+                      return "Password Must Contains at least one Upper Case";
+                    }
+
+                    if (!value.contains(RegExp(r"[a-z]"))) {
+                      return "Password Must Contains at least one Lower Case";
+                    }
+
+                    if (!value.contains(RegExp(r"[0-9]"))) {
+                      return "Password Must Contains at least one Number";
+                    }
+
+                    if (value.length < 6) {
+                      return "Password must be at least 6 characters";
+                    }
+                    return null;
+                  },
+          },
+          onChanged: widget.onChanged,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(color: AppColors.border),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: const BorderSide(color: AppColors.primary),
-        ),
-      ),
-      validator: validator,
-      onChanged: onChanged,
+      ],
     );
   }
 }

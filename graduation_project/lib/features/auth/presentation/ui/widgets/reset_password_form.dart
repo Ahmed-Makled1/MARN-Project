@@ -51,87 +51,34 @@ class _ResetPasswordFormState extends State<ResetPasswordForm> {
             const SizedBox(height: 30),
 
             /// NEW PASSWORD
-            Text("New Password", style: AppTextStyles.bodyLarge),
-
-            const SizedBox(height: 6),
-
             CustomTextFormField(
+              type: CustomTextFormFieldType.password,
               controller: passwordController,
+              labelText: "New Password",
               hintText: "Create a password",
-              prefixIcon: Icons.lock_outline,
-              obscureText: obscurePassword,
-              suffixIcon: IconButton(
-                icon: Icon(
-                  obscurePassword ? Icons.visibility_off : Icons.visibility,
-                ),
-                onPressed: () {
-                  setState(() {
-                    obscurePassword = !obscurePassword;
-                  });
-                },
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "Password is required";
-                }
-                if (!value.contains(RegExp(r"[A-Z]"))) {
-                  return "Password Must Contains at least one Upper Case";
-                }
-
-                if (!value.contains(RegExp(r"[a-z]"))) {
-                  return "Password Must Contains at least one Lower Case";
-                }
-
-                if (!value.contains(RegExp(r"[0-9]"))) {
-                  return "Password Must Contains at least one Number";
-                }
-
-                if (value.length < 6) {
-                  return "Password must be at least 6 characters";
-                }
-
-                return null;
-              },
             ),
 
             const SizedBox(height: 6),
 
             /// CONFIRM PASSWORD
-            Text("Confirm Password", style: AppTextStyles.bodyLarge),
-
             const SizedBox(height: 6),
 
             CustomTextFormField(
+              type: CustomTextFormFieldType.password,
               controller: confirmPasswordController,
+              labelText: "Confirm Password",
               hintText: "Confirm your password",
-              prefixIcon: Icons.lock_outline,
-              obscureText: obscureConfirmPassword,
-              suffixIcon: IconButton(
-                icon: Icon(
-                  obscureConfirmPassword
-                      ? Icons.visibility_off
-                      : Icons.visibility,
-                ),
-                onPressed: () {
-                  setState(() {
-                    obscureConfirmPassword = !obscureConfirmPassword;
-                  });
-                },
-              ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Confirm Password is required";
                 }
-
                 if (value != passwordController.text) {
                   return "Confirm Password do not match";
                 }
                 return null;
               },
             ),
-
             const SizedBox(height: 25),
-
             CustomGeneralButton(
               text: "Reset Password",
               onPressed: () {

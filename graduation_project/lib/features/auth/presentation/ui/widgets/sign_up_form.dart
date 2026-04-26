@@ -1,4 +1,5 @@
 import 'package:MARN/core/enums/gender.dart';
+import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
@@ -7,6 +8,7 @@ import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/date_picker_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/error_message.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/gender_option.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
@@ -31,8 +33,6 @@ class _SignUpFormState extends State<SignUpForm> {
   final confirmPasswordController = TextEditingController();
 
   bool termsAndServices = false;
-  bool obscurePassword = true;
-  bool obscureConfirmPassword = true;
   String selectedGender = "";
   String selectedBirthdate = "";
 
@@ -66,151 +66,58 @@ class _SignUpFormState extends State<SignUpForm> {
 
             const SizedBox(height: 6),
 
-            /// First name
-            Text("First Name", style: AppTextStyles.bodyLarge),
-
-            const SizedBox(height: 6),
-
+            /// FIRST NAME
             CustomTextFormField(
+              type: CustomTextFormFieldType.name,
               controller: firstNameController,
+              labelText: "First Name",
               hintText: "First name",
-              prefixIcon: Icons.person_outline,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "First Name is required";
-                }
-                if (value.length < 2 || value.length > 50) {
-                  return "First name must be between 2 and 50 characters.";
-                }
-                return null;
-              },
             ),
 
             const SizedBox(height: 6),
 
             /// Last name
-            Text("Last Name", style: AppTextStyles.bodyLarge),
-
-            const SizedBox(height: 6),
-
             CustomTextFormField(
+              type: CustomTextFormFieldType.name,
               controller: lastNameController,
+              labelText: "Last Name",
               hintText: "Sir name",
-              prefixIcon: Icons.person_outline,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "Last Name is required";
-                }
-                if (value.length < 2 || value.length > 50) {
-                  return "Last name must be between 2 and 50 characters.";
-                }
-                return null;
-              },
             ),
 
             const SizedBox(height: 6),
 
             /// EMAIL
-            Text("Email Address", style: AppTextStyles.bodyLarge),
-
-            const SizedBox(height: 6),
-
             CustomTextFormField(
+              type: CustomTextFormFieldType.email,
               controller: emailController,
+              labelText: "Email Address",
               hintText: "you@example.com",
-              prefixIcon: Icons.email_outlined,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "Email is required";
-                }
-                if (!RegExp(
-                  r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
-                ).hasMatch(value)) {
-                  return "Enter a valid email";
-                }
-                return null;
-              },
             ),
 
             const SizedBox(height: 6),
 
             /// PASSWORD
-            Text("Password", style: AppTextStyles.bodyLarge),
-
-            const SizedBox(height: 6),
-
             CustomTextFormField(
+              type: CustomTextFormFieldType.password,
               controller: passwordController,
+              labelText: "Password",
               hintText: "Create a password",
-              helper: Text(
-                "Must be at least 8 characters with a mix of letters and numbers",
-                style: AppTextStyles.metadata,
-              ),
-              prefixIcon: Icons.lock_outline,
-              obscureText: obscurePassword,
-              suffixIcon: IconButton(
-                icon: Icon(
-                  obscurePassword ? Icons.visibility_off : Icons.visibility,
-                ),
-                onPressed: () {
-                  setState(() {
-                    obscurePassword = !obscurePassword;
-                  });
-                },
-              ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "Password is required";
-                }
-                if (!value.contains(RegExp(r"[A-Z]"))) {
-                  return "Password Must Contains at least one Upper Case";
-                }
-
-                if (!value.contains(RegExp(r"[a-z]"))) {
-                  return "Password Must Contains at least one Lower Case";
-                }
-
-                if (!value.contains(RegExp(r"[0-9]"))) {
-                  return "Password Must Contains at least one Number";
-                }
-
-                if (value.length < 6) {
-                  return "Password must be at least 6 characters";
-                }
-
-                return null;
-              },
+              helperText:
+                  "Must be at least 8 characters with a mix of letters and numbers",
             ),
 
             const SizedBox(height: 6),
 
             /// CONFIRM PASSWORD
-            Text("Confirm Password", style: AppTextStyles.bodyLarge),
-
-            const SizedBox(height: 6),
-
             CustomTextFormField(
+              type: CustomTextFormFieldType.password,
               controller: confirmPasswordController,
+              labelText: "Confirm Password",
               hintText: "Confirm your password",
-              prefixIcon: Icons.lock_outline,
-              obscureText: obscureConfirmPassword,
-              suffixIcon: IconButton(
-                icon: Icon(
-                  obscureConfirmPassword
-                      ? Icons.visibility_off
-                      : Icons.visibility,
-                ),
-                onPressed: () {
-                  setState(() {
-                    obscureConfirmPassword = !obscureConfirmPassword;
-                  });
-                },
-              ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return "Confirm Password is required";
                 }
-
                 if (value != passwordController.text) {
                   return "Confirm Password do not match";
                 }
@@ -220,10 +127,9 @@ class _SignUpFormState extends State<SignUpForm> {
 
             const SizedBox(height: 6),
 
-            // Gender
+            /// GENDER
             Text("Gender", style: AppTextStyles.bodyLarge),
             const SizedBox(height: 6),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -250,21 +156,8 @@ class _SignUpFormState extends State<SignUpForm> {
                 ),
               ],
             ),
-            selectedGender == ""
-                ? Row(
-                    children: [
-                      const Icon(
-                        Icons.info_outline,
-                        color: AppColors.error,
-                        size: 18,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        "Please select the Gender.",
-                        style: AppTextStyles.metadata,
-                      ),
-                    ],
-                  )
+            selectedGender.isEmpty
+                ? ErrorMessage(message: "Please select the Gender.")
                 : const SizedBox(),
 
             const SizedBox(height: 6),
@@ -277,24 +170,9 @@ class _SignUpFormState extends State<SignUpForm> {
                 });
               },
             ),
-
-            selectedBirthdate == ""
-                ? Row(
-                    children: [
-                      const Icon(
-                        Icons.info_outline,
-                        color: AppColors.error,
-                        size: 18,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        "Please select the birthdate.",
-                        style: AppTextStyles.metadata,
-                      ),
-                    ],
-                  )
+            selectedBirthdate.isEmpty
+                ? ErrorMessage(message: "Please select the Birthdate.")
                 : const SizedBox(),
-
             const SizedBox(height: 6),
 
             /// Terms and services
@@ -315,7 +193,7 @@ class _SignUpFormState extends State<SignUpForm> {
                       Text("I agree to the ", style: AppTextStyles.bodyLarge),
                       GestureDetector(
                         onTap: () {
-                          // افتح صفحة Terms of Service
+                          context.go(AppRoutes.termsOfUseScreen);
                         },
                         child: Text(
                           "Terms of Service",
@@ -325,7 +203,7 @@ class _SignUpFormState extends State<SignUpForm> {
                       Text(" and ", style: AppTextStyles.bodyLarge),
                       GestureDetector(
                         onTap: () {
-                          // افتح صفحة Privacy Policy
+                          context.go(AppRoutes.privacyPolicyScreen);
                         },
                         child: Text(
                           "Privacy Policy",
@@ -337,22 +215,9 @@ class _SignUpFormState extends State<SignUpForm> {
                 ),
               ],
             ),
-            termsAndServices
-                ? const SizedBox()
-                : Row(
-                    children: [
-                      const Icon(
-                        Icons.info_outline,
-                        color: AppColors.error,
-                        size: 18,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        "Please accept the terms to continue.",
-                        style: AppTextStyles.metadata,
-                      ),
-                    ],
-                  ),
+            !termsAndServices
+                ? ErrorMessage(message: "Please accept the terms to continue.")
+                : const SizedBox(),
             const SizedBox(height: 6),
 
             /// SIGN UP BUTTON

@@ -37,30 +37,17 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
               "Enter your email to receive reset instructions",
               style: AppTextStyles.bodySmall,
             ),
+
             const SizedBox(height: 30),
 
             /// EMAIL
-            Text("Email Address", style: AppTextStyles.bodyBold),
-
-            const SizedBox(height: 8),
-
             CustomTextFormField(
+              type: CustomTextFormFieldType.email,
               controller: emailController,
+              labelText: "Email Address",
               hintText: "you@example.com",
-              prefixIcon: Icons.email_outlined,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return "Email is required";
-                }
-
-                if (!RegExp(
-                  r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
-                ).hasMatch(value)) {
-                  return "Enter a valid email";
-                }
-                return null;
-              },
             ),
+
             const SizedBox(height: 20),
 
             /// SIGN IN BUTTON
