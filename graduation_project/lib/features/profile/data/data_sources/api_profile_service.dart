@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/core/services/api_service.dart';
@@ -7,22 +8,24 @@ import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/features/profile/data/model/profile_model.dart';
 import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
 import 'package:MARN/features/profile/data/model/profile_settings_model.dart';
+import 'package:dio/dio.dart';
 
 class ApiProfileService implements ProfileService {
   final ApiService apiService;
-
+  late ProfileModel user;
   ApiProfileService({required this.apiService});
 
   @override
   Future<ProfileModel> getMyProfile() {
     return handleRequest(() async {
       var response = await apiService.get(endPoint: ApiEndPoints.profile);
+      user = ProfileModel.fromJson(response.data);
       await SharedPreferencesHelper.setString(
         LocalStorageVariables.user,
         jsonEncode(response.data),
       );
       if (response.statusCode == 200) {
-        return ProfileModel.fromJson(response.data);
+        return user;
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -115,6 +118,50 @@ class ApiProfileService implements ProfileService {
         return ProfileSettingsModel.fromJson(jsonDecode(response));
       } else {
         throw ServerFailure(errorMessage: "No profile settings data found");
+      }
+    });
+  }
+
+  @override
+  Future<String> editBasicProfile({
+    required String firstName,
+    required String lastName,
+    required String? phoneNumber,
+    required DateTime? dateOfBirth,
+    required String gender,
+    required String language,
+    required String country,
+    required String? bio,
+    required File? profileImage,
+  }) {
+    return handleRequest(() async {
+      FormData formData = FormData.fromMap({
+        "Id": user.id,
+        "FirstName": firstName,
+        "LastName": lastName,
+        "PhoneNumber": phoneNumber,
+        "DateOfBirth": dateOfBirth?.toIso8601String().split("T").first,
+        "Gender": gender,
+        "Language": language,
+        "Country": country,
+        "Bio": bio,
+
+        if (profileImage != null)
+          "ProfileImage": await MultipartFile.fromFile(
+            profileImage.path,
+            filename: profileImage.path.split('/').last,
+          ),
+      });
+      var response = await apiService.put(
+        endPoint: ApiEndPoints.profileEditProfileBasic,
+        body: formData,
+        headers: {"Content-Type": "multipart/form-data"},
+      );
+
+      if (response.statusCode == 200) {
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
     });
   }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:MARN/features/profile/domain/entities/profile_settings_entity.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:bloc/bloc.dart';
@@ -75,6 +77,39 @@ class ProfileSettingCubit extends Cubit<ProfileSettingState> {
             profileSettingsEntity: profileSettingsEntity,
           ),
         );
+      },
+    );
+  }
+
+  Future<void> editBasicProfile({
+    required String firstName,
+    required String lastName,
+    required String? phoneNumber,
+    required DateTime? dateOfBirth,
+    required String gender,
+    required String language,
+    required String country,
+    required String? bio,
+    required File? profileImage,
+  }) async {
+    emit(SettingsLoading());
+    var result = await profileRepo.editBasicProfile(
+      firstName: firstName,
+      lastName: lastName,
+      phoneNumber: phoneNumber,
+      dateOfBirth: dateOfBirth,
+      gender: gender,
+      language: language,
+      country: country,
+      bio: bio,
+      profileImage: profileImage,
+    );
+    result.fold(
+      (failure) {
+        emit(SettingsError(errorMessage: failure.errorMessage));
+      },
+      (message) {
+        emit(EditBasicProfileSuccess(message: message));
       },
     );
   }

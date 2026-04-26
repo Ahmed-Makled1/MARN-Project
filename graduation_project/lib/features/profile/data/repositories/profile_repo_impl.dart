@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
@@ -82,6 +84,36 @@ class ProfileRepoImpl implements ProfileRepo {
       ProfileSettingsEntity profileSettingsEntity = await profileService
           .getProfileSettingsInfoFromLocalStorage();
       return right(profileSettingsEntity);
+    } catch (e) {
+      return left(e as Failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> editBasicProfile({
+    required String firstName,
+    required String lastName,
+    required String? phoneNumber,
+    required DateTime? dateOfBirth,
+    required String gender,
+    required String language,
+    required String country,
+    required String? bio,
+    required File? profileImage,
+  }) async {
+    try {
+      String message = await profileService.editBasicProfile(
+        firstName: firstName,
+        lastName: lastName,
+        phoneNumber: phoneNumber,
+        dateOfBirth: dateOfBirth,
+        gender: gender,
+        language: language,
+        country: country,
+        bio: bio,
+        profileImage: profileImage,
+      );
+      return right(message);
     } catch (e) {
       return left(e as Failure);
     }

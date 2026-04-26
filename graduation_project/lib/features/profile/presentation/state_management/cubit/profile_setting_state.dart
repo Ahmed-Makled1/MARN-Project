@@ -26,3 +26,8 @@ final class GetProfileSettingsInfoLoaded extends ProfileSettingState {
   final ProfileSettingsEntity profileSettingsEntity;
   GetProfileSettingsInfoLoaded({required this.profileSettingsEntity});
 }
+
+final class EditBasicProfileSuccess extends ProfileSettingState {
+  final String message;
+  EditBasicProfileSuccess({required this.message});
+}

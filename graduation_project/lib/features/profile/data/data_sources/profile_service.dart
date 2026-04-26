@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:MARN/features/profile/data/model/profile_model.dart';
 import 'package:MARN/features/profile/data/model/profile_settings_model.dart';
 
@@ -13,4 +15,15 @@ abstract class ProfileService {
   Future<String> toggleTwoFactorAuth({required String password});
   Future<ProfileSettingsModel> getProfileSettingsInfo();
   Future<ProfileSettingsModel> getProfileSettingsInfoFromLocalStorage();
+  Future<String> editBasicProfile({
+    required String firstName,
+    required String lastName,
+    required String? phoneNumber,
+    required DateTime? dateOfBirth,
+    required String gender,
+    required String language,
+    required String country,
+    required String? bio,
+    required File? profileImage,
+  });
 }

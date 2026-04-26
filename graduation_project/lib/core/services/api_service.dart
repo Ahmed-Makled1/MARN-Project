@@ -49,22 +49,23 @@ class ApiService {
 
   Future<Response> put({
     required String endPoint,
-    Map<String, dynamic>? body,
+    dynamic body,
+    Map<String, String>? headers,
   }) async {
-    Map<String, String> headers = {};
-    final String? token = SharedPreferencesHelper.getString(
+    final token = SharedPreferencesHelper.getString(
       LocalStorageVariables.token,
     );
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
-    }
-    var response = await _dio.put(
+
+    final allHeaders = {
+      if (token != null) 'Authorization': 'Bearer $token',
+      ...?headers,
+    };
+
+    return await _dio.put(
       '$_baseUrl$endPoint',
       data: body,
-      options: Options(headers: headers),
+      options: Options(headers: allHeaders),
     );
-
-    return response;
   }
 
   Future<Response> patch({

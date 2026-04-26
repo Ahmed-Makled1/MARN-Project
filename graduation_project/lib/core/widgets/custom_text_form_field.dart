@@ -168,25 +168,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                     }
                     return null;
                   },
-            CustomTextFormFieldType.text =>
-              widget.validator ??
-                  (value) {
-                    if (value == null || value.isEmpty) {
-                      return "${widget.labelText} is required";
-                    }
-                    return null;
-                  },
-            CustomTextFormFieldType.phone =>
-              widget.validator ??
-                  (value) {
-                    if (value == null || value.isEmpty) {
-                      return "${widget.labelText} is required";
-                    }
-                    if (!RegExp(r"^[0-9]{11}$^").hasMatch(value)) {
-                      return "Enter a valid phone number";
-                    }
-                    return null;
-                  },
+            CustomTextFormFieldType.text => widget.validator,
+            CustomTextFormFieldType.phone => widget.validator,
           },
           onChanged: widget.onChanged,
         ),

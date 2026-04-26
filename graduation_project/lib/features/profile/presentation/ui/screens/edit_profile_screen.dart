@@ -1,4 +1,7 @@
+import 'dart:io';
+import 'package:MARN/core/enums/gender.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/core/enums/country.dart';
@@ -26,12 +29,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   late final TextEditingController firstNameController;
   late final TextEditingController lastNameController;
   late final TextEditingController phoneController;
-  late final TextEditingController dateOfBirthController;
   late final TextEditingController bioController;
-  String? profileImage;
-  Country selectedCountry = Country.egypt;
+  File? profileImage;
+  String? profileImagePath;
+  Country selectedCountry = Country.unknown;
   Language selectedLanguage = Language.english;
-  bool _isInitialized = false;
+  Gender selectedGender = Gender.unknown;
+  DateTime? dateOfBirth;
 
   @override
   void initState() {
@@ -40,7 +44,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     firstNameController = TextEditingController();
     lastNameController = TextEditingController();
     phoneController = TextEditingController();
-    dateOfBirthController = TextEditingController();
     bioController = TextEditingController();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<ProfileSettingCubit>().getProfileSettingsInfo();
@@ -52,7 +55,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     firstNameController.dispose();
     lastNameController.dispose();
     phoneController.dispose();
-    dateOfBirthController.dispose();
     bioController.dispose();
     super.dispose();
   }
@@ -67,7 +69,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           IconButton(
             onPressed: () {
               if (_formKey.currentState!.validate()) {
-                // TODO: call update API
+                context.read<ProfileSettingCubit>().editBasicProfile(
+                  firstName: firstNameController.text,
+                  lastName: lastNameController.text,
+                  phoneNumber: phoneController.text,
+                  dateOfBirth: dateOfBirth,
+                  bio: bioController.text,
+                  profileImage: profileImage,
+                  country: selectedCountry.value,
+                  language: selectedLanguage.value,
+                  gender: selectedGender.value,
+                );
               }
             },
             icon: const Icon(Icons.save_outlined),
@@ -77,21 +89,24 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       body: SafeArea(
         child: BlocConsumer<ProfileSettingCubit, ProfileSettingState>(
           listener: (context, state) {
-            if (state is GetProfileSettingsInfoLoaded && !_isInitialized) {
-              _isInitialized = true;
+            if (state is GetProfileSettingsInfoLoaded) {
               final data = state.profileSettingsEntity;
               firstNameController.text = data.firstName;
               lastNameController.text = data.lastName;
               phoneController.text = data.phoneNumber ?? "";
-              dateOfBirthController.text = data.dateOfBirth ?? "";
+              dateOfBirth = DateTime.tryParse(data.dateOfBirth ?? "");
+              profileImagePath = data.profileImage;
               bioController.text = data.bio ?? "";
-              profileImage = data.profileImage;
+              selectedGender = Gender.values.firstWhere(
+                (e) => e.value == data.gender,
+                orElse: () => Gender.unknown,
+              );
               selectedCountry = Country.values.firstWhere(
-                (e) => e.name == data.country,
-                orElse: () => Country.egypt,
+                (e) => e.value == data.country,
+                orElse: () => Country.unknown,
               );
               selectedLanguage = Language.values.firstWhere(
-                (e) => e.name == data.language,
+                (e) => e.value == data.language,
                 orElse: () => Language.english,
               );
             }
@@ -101,6 +116,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 message: state.errorMessage,
                 isError: true,
               );
+            }
+            if (state is EditBasicProfileSuccess) {
+              buildSnackBar(
+                context,
+                message: "Profile updated successfully",
+                isError: false,
+              );
+              context.read<ProfileCubit>().getMyProfile();
             }
           },
           builder: (context, state) {
@@ -114,11 +137,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       child: Column(
                         children: [
                           ProfileImageWidget(
-                            imagePath: profileImage,
+                            imagePath: profileImagePath,
                             radius: 80,
                             isEditable: true,
                             onImagePicked: (file) {
-                              // TODO: upload image
+                              profileImage = file;
+                              profileImagePath = file.path;
                             },
                           ),
 
@@ -148,8 +172,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           DatePickerField(
                             hintText: "Date of Birth",
                             labelText: "Date of Birth",
+                            initialValue: dateOfBirth,
                             onDateSelected: (date) {
-                              dateOfBirthController.text = date.toString();
+                              dateOfBirth = date;
                             },
                           ),
 

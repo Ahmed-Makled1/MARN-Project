@@ -7,14 +7,16 @@ class EnumSelectField<T extends Enum> extends StatefulWidget {
   final T? initialValue;
   final String Function(T) itemLabel;
   final Function(T?) onChanged;
+  final TextStyle? labelTextStyle;
 
   const EnumSelectField({
     super.key,
-    required this.labelText,
+    this.labelText,
     required this.items,
     required this.itemLabel,
     required this.onChanged,
     this.initialValue,
+    this.labelTextStyle,
   });
 
   @override
@@ -31,17 +33,27 @@ class _EnumSelectFieldState<T extends Enum> extends State<EnumSelectField<T>> {
   }
 
   @override
+  void didUpdateWidget(covariant EnumSelectField<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.initialValue != oldWidget.initialValue) {
+      selectedValue = widget.initialValue;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        widget.labelText != null
-            ? Text(widget.labelText!, style: AppTextStyles.bodyLarge)
-            : const SizedBox(),
+        if (widget.labelText != null)
+          Text(widget.labelText!, style: AppTextStyles.bodyLarge),
+
         const SizedBox(height: 8),
+
         DropdownButtonFormField<T>(
           value: selectedValue,
-          decoration: InputDecoration(border: OutlineInputBorder()),
+          decoration: const InputDecoration(border: OutlineInputBorder()),
           items: widget.items.map((item) {
             return DropdownMenuItem<T>(
               value: item,

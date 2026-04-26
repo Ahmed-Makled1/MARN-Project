@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 class DatePickerField extends StatefulWidget {
   final String hintText;
   final String? labelText;
+  final DateTime? initialValue;
   final void Function(DateTime)? onDateSelected;
 
   const DatePickerField({
@@ -13,6 +14,7 @@ class DatePickerField extends StatefulWidget {
     required this.hintText,
     required this.labelText,
     this.onDateSelected,
+    this.initialValue,
   });
 
   @override
@@ -22,6 +24,27 @@ class DatePickerField extends StatefulWidget {
 class _DatePickerFieldState extends State<DatePickerField> {
   DateTime? selectedDate;
   String? formattedDate;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialValue != null) {
+      selectedDate = widget.initialValue;
+      formattedDate = DateFormat('dd-MM-yyyy').format(widget.initialValue!);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant DatePickerField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.initialValue != oldWidget.initialValue &&
+        widget.initialValue != null) {
+      selectedDate = widget.initialValue;
+      formattedDate = DateFormat('dd-MM-yyyy').format(widget.initialValue!);
+    }
+  }
+
   Future<void> _pickDate() async {
     if (!mounted) return;
 
@@ -30,16 +53,17 @@ class _DatePickerFieldState extends State<DatePickerField> {
     final picked = await showDatePicker(
       context: context,
       useRootNavigator: true,
-      initialDate: DateTime(now.year - 20, now.month, now.day),
-      firstDate: DateTime(now.year - 120, now.month, now.day),
-      lastDate: DateTime(now.year - 13, now.month, now.day),
+      initialDate: selectedDate ?? DateTime(now.year - 20),
+      firstDate: DateTime(now.year - 120),
+      lastDate: DateTime(now.year - 13),
     );
 
     if (picked != null) {
-      formattedDate = DateFormat('yyyy-MM-dd').format(picked);
       setState(() {
         selectedDate = picked;
+        formattedDate = DateFormat('dd-MM-yyyy').format(picked);
       });
+
       widget.onDateSelected?.call(picked);
     }
   }
@@ -49,10 +73,11 @@ class _DatePickerFieldState extends State<DatePickerField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        widget.labelText != null
-            ? Text(widget.labelText!, style: AppTextStyles.bodyLarge)
-            : const SizedBox(),
+        if (widget.labelText != null)
+          Text(widget.labelText!, style: AppTextStyles.bodyLarge),
+
         const SizedBox(height: 8),
+
         InkWell(
           onTap: _pickDate,
           borderRadius: BorderRadius.circular(24),

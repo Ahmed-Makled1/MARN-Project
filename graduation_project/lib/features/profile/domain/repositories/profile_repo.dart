@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
 import 'package:MARN/features/profile/domain/entities/profile_settings_entity.dart';
@@ -17,4 +19,15 @@ abstract class ProfileRepo {
   Future<Either<Failure, ProfileSettingsEntity>> getProfileSettingsInfo();
   Future<Either<Failure, ProfileSettingsEntity>>
   getProfileSettingsInfoFromLocalStorage();
+  Future<Either<Failure, String>> editBasicProfile({
+    required String firstName,
+    required String lastName,
+    required String? phoneNumber,
+    required DateTime? dateOfBirth,
+    required String gender,
+    required String language,
+    required String country,
+    required String? bio,
+    required File? profileImage,
+  });
 }
