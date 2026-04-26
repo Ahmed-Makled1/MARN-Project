@@ -1,7 +1,7 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
-import 'package:MARN/core/widgets/build_appbar.dart';
+import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
@@ -40,12 +40,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
     return Scaffold(
       extendBody: true,
       backgroundColor: AppColors.transparent,
-      appBar: AppBar(
-        title: buildAppBar(context),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: AppColors.transparent,
-      ),
+      appBar: appBarWidget(context),
       body: SafeArea(
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {

@@ -5,11 +5,13 @@ import 'package:intl/intl.dart';
 
 class DatePickerField extends StatefulWidget {
   final String hintText;
+  final String? labelText;
   final void Function(DateTime)? onDateSelected;
 
   const DatePickerField({
     super.key,
     required this.hintText,
+    required this.labelText,
     this.onDateSelected,
   });
 
@@ -44,29 +46,38 @@ class _DatePickerFieldState extends State<DatePickerField> {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: _pickDate,
-      borderRadius: BorderRadius.circular(24),
-      child: Container(
-        height: 56,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceVariant,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        widget.labelText != null
+            ? Text(widget.labelText!, style: AppTextStyles.bodyLarge)
+            : const SizedBox(),
+        const SizedBox(height: 8),
+        InkWell(
+          onTap: _pickDate,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Row(
-          children: [
-            const Icon(Icons.calendar_today, color: AppColors.border),
-            const SizedBox(width: 12),
-            Expanded(
-              child: formattedDate != null
-                  ? Text(formattedDate!, style: AppTextStyles.bodyLarge)
-                  : Text(widget.hintText, style: AppTextStyles.bodyHint),
+          child: Container(
+            height: 56,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            decoration: BoxDecoration(
+              color: AppColors.surfaceVariant,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: AppColors.border),
             ),
-          ],
+            child: Row(
+              children: [
+                const Icon(Icons.calendar_today, color: AppColors.border),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: formattedDate != null
+                      ? Text(formattedDate!, style: AppTextStyles.bodyLarge)
+                      : Text(widget.hintText, style: AppTextStyles.bodyHint),
+                ),
+              ],
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 }

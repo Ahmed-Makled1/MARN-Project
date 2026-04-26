@@ -1,4 +1,4 @@
-import 'package:MARN/core/widgets/build_appbar.dart';
+import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
@@ -15,12 +15,7 @@ class ChangePasswordScreen extends StatelessWidget {
     return Scaffold(
       extendBody: true,
       backgroundColor: AppColors.transparent,
-      appBar: AppBar(
-        title: buildAppBar(context),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: AppColors.transparent,
-      ),
+      appBar: appBarWidget(context),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(

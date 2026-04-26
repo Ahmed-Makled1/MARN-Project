@@ -2,7 +2,7 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 
-enum CustomTextFormFieldType { email, name, password }
+enum CustomTextFormFieldType { email, name, password, text, phone }
 
 class CustomTextFormField extends StatefulWidget {
   final TextEditingController controller;
@@ -14,6 +14,7 @@ class CustomTextFormField extends StatefulWidget {
   final Widget? suffixIcon;
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
+  final int? maxLines;
 
   const CustomTextFormField({
     super.key,
@@ -26,6 +27,7 @@ class CustomTextFormField extends StatefulWidget {
     this.suffixIcon,
     this.validator,
     this.onChanged,
+    this.maxLines,
   });
 
   @override
@@ -54,10 +56,18 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         const SizedBox(height: 8),
         TextFormField(
           controller: widget.controller,
+          keyboardType: switch (widget.type) {
+            CustomTextFormFieldType.email => TextInputType.emailAddress,
+            CustomTextFormFieldType.name => TextInputType.text,
+            CustomTextFormFieldType.password => TextInputType.visiblePassword,
+            CustomTextFormFieldType.text => TextInputType.text,
+            CustomTextFormFieldType.phone => TextInputType.phone,
+          },
           obscureText: obscureText,
           onTapOutside: (event) {
             FocusScope.of(context).unfocus();
           },
+          maxLines: widget.maxLines ?? 1,
           decoration: InputDecoration(
             hintText: widget.hintText,
             hintStyle: AppTextStyles.bodyHint,
@@ -75,6 +85,11 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
               ),
               CustomTextFormFieldType.password => Icon(
                 Icons.lock_outline,
+                color: AppColors.border,
+              ),
+              CustomTextFormFieldType.text => null,
+              CustomTextFormFieldType.phone => Icon(
+                Icons.phone,
                 color: AppColors.border,
               ),
             },
@@ -150,6 +165,25 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
 
                     if (value.length < 6) {
                       return "Password must be at least 6 characters";
+                    }
+                    return null;
+                  },
+            CustomTextFormFieldType.text =>
+              widget.validator ??
+                  (value) {
+                    if (value == null || value.isEmpty) {
+                      return "${widget.labelText} is required";
+                    }
+                    return null;
+                  },
+            CustomTextFormFieldType.phone =>
+              widget.validator ??
+                  (value) {
+                    if (value == null || value.isEmpty) {
+                      return "${widget.labelText} is required";
+                    }
+                    if (!RegExp(r"^[0-9]{11}$^").hasMatch(value)) {
+                      return "Enter a valid phone number";
                     }
                     return null;
                   },

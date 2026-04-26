@@ -6,7 +6,7 @@ import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubi
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/all_social_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
-import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/date_picker_field.dart';
+import 'package:MARN/core/widgets/date_picker_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/error_message.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/gender_option.dart';
@@ -161,8 +161,8 @@ class _SignUpFormState extends State<SignUpForm> {
                 : const SizedBox(),
 
             const SizedBox(height: 6),
-            Text("BirthDate", style: AppTextStyles.bodyLarge),
             DatePickerField(
+              labelText: "BirthDate",
               hintText: 'Select your birthdate',
               onDateSelected: (date) {
                 setState(() {

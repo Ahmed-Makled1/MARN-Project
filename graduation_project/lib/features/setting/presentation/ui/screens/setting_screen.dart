@@ -1,8 +1,8 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_setting_drawer_item.dart';
-import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
@@ -18,12 +18,7 @@ class SettingScreen extends StatelessWidget {
     return Scaffold(
       extendBody: true,
       backgroundColor: AppColors.transparent,
-      appBar: AppBar(
-        title: buildAppBar(context),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: AppColors.transparent,
-      ),
+      appBar: appBarWidget(context),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 16.0),
@@ -33,7 +28,7 @@ class SettingScreen extends StatelessWidget {
               BuildSettingDrawerItem(
                 icon: Icons.person,
                 title: "Edit Profile",
-                route: AppRoutes.blankScreen,
+                route: AppRoutes.editProfileScreen,
               ),
               BuildSettingDrawerItem(
                 icon: Icons.lock,
