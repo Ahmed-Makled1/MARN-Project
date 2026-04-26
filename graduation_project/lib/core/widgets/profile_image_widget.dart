@@ -51,7 +51,7 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: widget.isEditable ? _pickImage : () => _showImageDialog(context),
+      onTap: () => _showImageDialog(context),
       child: CircleAvatar(
         radius: widget.radius,
         backgroundColor: AppColors.primarySoft,
@@ -76,15 +76,17 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
                 bottom: 0,
                 right: 0,
                 child: Container(
-                  padding: const EdgeInsets.all(5),
                   decoration: const BoxDecoration(
                     color: Colors.black54,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    Icons.edit,
-                    size: widget.radius * 0.3,
-                    color: Colors.white,
+                  child: IconButton(
+                    icon: Icon(
+                      Icons.edit,
+                      size: widget.radius * 0.3,
+                      color: Colors.white,
+                    ),
+                    onPressed: _pickImage,
                   ),
                 ),
               ),
@@ -119,18 +121,18 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
   }
 
   void _showImageDialog(BuildContext context) {
-    if (widget.imagePath == null || widget.imagePath!.isEmpty) return;
-
     showDialog(
       context: context,
       builder: (_) {
         return Dialog(
           backgroundColor: Colors.transparent,
           child: InteractiveViewer(
-            child: CachedNetworkImage(
-              imageUrl: widget.imagePath!,
-              fit: BoxFit.contain,
-            ),
+            child: _localImage != null
+                ? Image.file(_localImage!, fit: BoxFit.contain)
+                : CachedNetworkImage(
+                    imageUrl: widget.imagePath!,
+                    fit: BoxFit.contain,
+                  ),
           ),
         );
       },

@@ -28,4 +28,5 @@ abstract class AppRoutes {
   static const editProfileScreen = "/profile/editProfile";
   static const changePasswordScreen = "/profile/changePassword";
   static const toggleTwoFactorAuthScreen = "/profile/toggleTwoFactorAuthScreen";
+  static const identityVerificationScreen = "/profile/identityVerificationScreen";
 }

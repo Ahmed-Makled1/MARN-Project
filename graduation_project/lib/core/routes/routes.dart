@@ -6,6 +6,7 @@ import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/change_password_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/edit_profile_screen.dart';
+import 'package:MARN/features/profile/presentation/ui/screens/identity_verification_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/toggle_two_factor_auth_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
@@ -150,6 +151,10 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.editProfileScreen,
     builder: (context, state) => EditProfileScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.identityVerificationScreen,
+    builder: (context, state) => IdentityVerificationScreen(),
   ),
 ];
 

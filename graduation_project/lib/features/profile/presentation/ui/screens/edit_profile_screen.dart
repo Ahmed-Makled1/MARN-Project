@@ -70,11 +70,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             onPressed: () {
               if (_formKey.currentState!.validate()) {
                 context.read<ProfileSettingCubit>().editBasicProfile(
-                  firstName: firstNameController.text,
-                  lastName: lastNameController.text,
-                  phoneNumber: phoneController.text,
+                  firstName: firstNameController.text.trim(),
+                  lastName: lastNameController.text.trim(),
+                  phoneNumber: phoneController.text.trim(),
                   dateOfBirth: dateOfBirth,
-                  bio: bioController.text,
+                  bio: bioController.text.trim(),
                   profileImage: profileImage,
                   country: selectedCountry.value,
                   language: selectedLanguage.value,
@@ -118,11 +118,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               );
             }
             if (state is EditBasicProfileSuccess) {
-              buildSnackBar(
-                context,
-                message: "Profile updated successfully",
-                isError: false,
-              );
+              buildSnackBar(context, message: state.message, isError: false);
               context.read<ProfileCubit>().getMyProfile();
             }
           },
@@ -166,7 +162,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             controller: phoneController,
                             hintText: "Phone",
                             labelText: "Phone",
-                            type: CustomTextFormFieldType.phone,
+                            type: CustomTextFormFieldType.number,
                           ),
 
                           DatePickerField(

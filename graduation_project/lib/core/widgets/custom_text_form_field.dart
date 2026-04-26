@@ -2,7 +2,7 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 
-enum CustomTextFormFieldType { email, name, password, text, phone }
+enum CustomTextFormFieldType { email, name, password, text, number }
 
 class CustomTextFormField extends StatefulWidget {
   final TextEditingController controller;
@@ -61,7 +61,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
             CustomTextFormFieldType.name => TextInputType.text,
             CustomTextFormFieldType.password => TextInputType.visiblePassword,
             CustomTextFormFieldType.text => TextInputType.text,
-            CustomTextFormFieldType.phone => TextInputType.phone,
+            CustomTextFormFieldType.number => TextInputType.phone,
           },
           obscureText: obscureText,
           onTapOutside: (event) {
@@ -74,25 +74,27 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
             helper: widget.helperText != null
                 ? Text(widget.helperText!, style: AppTextStyles.metadata)
                 : null,
-            prefixIcon: switch (widget.type) {
-              CustomTextFormFieldType.email => Icon(
-                Icons.email_outlined,
-                color: AppColors.border,
-              ),
-              CustomTextFormFieldType.name => Icon(
-                Icons.person_outline,
-                color: AppColors.border,
-              ),
-              CustomTextFormFieldType.password => Icon(
-                Icons.lock_outline,
-                color: AppColors.border,
-              ),
-              CustomTextFormFieldType.text => null,
-              CustomTextFormFieldType.phone => Icon(
-                Icons.phone,
-                color: AppColors.border,
-              ),
-            },
+            prefixIcon: widget.prefixIcon != null
+                ? Icon(widget.prefixIcon, color: AppColors.border)
+                : switch (widget.type) {
+                    CustomTextFormFieldType.email => Icon(
+                      Icons.email_outlined,
+                      color: AppColors.border,
+                    ),
+                    CustomTextFormFieldType.name => Icon(
+                      Icons.person_outline,
+                      color: AppColors.border,
+                    ),
+                    CustomTextFormFieldType.password => Icon(
+                      Icons.lock_outline,
+                      color: AppColors.border,
+                    ),
+                    CustomTextFormFieldType.text => null,
+                    CustomTextFormFieldType.number => Icon(
+                      Icons.phone,
+                      color: AppColors.border,
+                    ),
+                  },
             suffixIcon: widget.type == CustomTextFormFieldType.password
                 ? IconButton(
                     icon: Icon(
@@ -169,7 +171,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                     return null;
                   },
             CustomTextFormFieldType.text => widget.validator,
-            CustomTextFormFieldType.phone => widget.validator,
+            CustomTextFormFieldType.number => widget.validator,
           },
           onChanged: widget.onChanged,
         ),

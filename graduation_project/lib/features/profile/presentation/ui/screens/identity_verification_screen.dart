@@ -1,0 +1,194 @@
+import 'dart:io';
+import 'package:MARN/features/profile/presentation/ui/widgets/id_card_image_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/widgets/app_bar_widget.dart';
+import 'package:MARN/core/widgets/build_loading.dart';
+import 'package:MARN/core/widgets/build_snakbar.dart';
+import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/widgets/custom_text_form_field.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
+
+class IdentityVerificationScreen extends StatefulWidget {
+  const IdentityVerificationScreen({super.key});
+
+  @override
+  State<IdentityVerificationScreen> createState() =>
+      _IdentityVerificationScreenState();
+}
+
+class _IdentityVerificationScreenState
+    extends State<IdentityVerificationScreen> {
+  late final GlobalKey<FormState> _formKey;
+
+  late final TextEditingController arabicAddressController;
+  late final TextEditingController arabicFullNameController;
+  late final TextEditingController nationalIDNumberController;
+
+  File? frontIdImage;
+  String? frontIdImagePath;
+
+  File? backIdImage;
+  String? backIdImagePath;
+
+  @override
+  void initState() {
+    super.initState();
+    _formKey = GlobalKey<FormState>();
+    arabicAddressController = TextEditingController();
+    arabicFullNameController = TextEditingController();
+    nationalIDNumberController = TextEditingController();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<ProfileSettingCubit>().getProfileSettingsInfo();
+    });
+  }
+
+  @override
+  void dispose() {
+    arabicAddressController.dispose();
+    arabicFullNameController.dispose();
+    nationalIDNumberController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.transparent,
+      appBar: appBarWidget(
+        context,
+        actions: [
+          IconButton(
+            onPressed: () {
+              if (_formKey.currentState!.validate()) {
+                // context.read<ProfileSettingCubit>().editBasicProfile(
+                //   firstName: arabicAddress.text.trim(),
+                //   lastName: arabicFullName.text.trim(),
+                //   phoneNumber: nationalIDNumber.text.trim(),
+                //   dateOfBirth: dateOfBirth,
+                //   bio: bioController.text.trim(),
+                //   profileImage: frontIdImage,
+                //   country: selectedCountry.value,
+                //   language: selectedLanguage.value,
+                //   gender: selectedGender.value,
+                // );
+              }
+            },
+            icon: const Icon(Icons.save_outlined),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: BlocConsumer<ProfileSettingCubit, ProfileSettingState>(
+          listener: (context, state) {
+            if (state is GetProfileSettingsInfoLoaded) {
+              final data = state.profileSettingsEntity;
+
+              arabicAddressController.text = data.arabicAddress ?? "";
+              arabicFullNameController.text = data.arabicFullName ?? "";
+              nationalIDNumberController.text = data.nationalIDNumber ?? "";
+              frontIdImagePath = data.frontIdPhoto;
+              backIdImagePath = data.backIdPhoto;
+            }
+            if (state is SettingsError) {
+              buildSnackBar(
+                context,
+                message: state.errorMessage,
+                isError: true,
+              );
+            }
+            // if (state is EditBasicProfileSuccess) {
+            //   buildSnackBar(
+            //     context,
+            //     message: state.message,
+            //     isError: false,
+            //   );
+            //   context.read<ProfileCubit>().getMyProfile();
+            // }
+          },
+          builder: (context, state) {
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                SingleChildScrollView(
+                  child: CustomGeneralContainer(
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        children: [
+                          Wrap(
+                            spacing: 20,
+                            runSpacing: 20,
+                            alignment: WrapAlignment.center,
+                            children: [
+                              IdCardImageWidget(
+                                imagePath: frontIdImagePath,
+                                width: 300,
+                                height: 175,
+                                isEditable: true,
+                                onImagePicked: (file) {
+                                  frontIdImage = file;
+                                  frontIdImagePath = file.path;
+                                },
+                              ),
+                              IdCardImageWidget(
+                                imagePath: backIdImagePath,
+                                width: 300,
+                                height: 175,
+                                isEditable: true,
+                                onImagePicked: (file) {
+                                  backIdImage = file;
+                                  backIdImagePath = file.path;
+                                },
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 20),
+
+                          CustomTextFormField(
+                            controller: arabicAddressController,
+                            hintText: "Arabic Address",
+                            labelText: "Arabic Address",
+                            type: CustomTextFormFieldType.name,
+                          ),
+
+                          CustomTextFormField(
+                            controller: arabicFullNameController,
+                            hintText: "Arabic Full Name",
+                            labelText: "Arabic Full Name",
+                            type: CustomTextFormFieldType.name,
+                          ),
+
+                          CustomTextFormField(
+                            controller: nationalIDNumberController,
+                            hintText: "National ID Number",
+                            labelText: "National ID Number",
+                            prefixIcon: Icons.person_outline,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Please enter your national ID number';
+                              }
+                              if (value.length != 14) {
+                                return 'National ID number must be 14 digits';
+                              }
+                              return null;
+                            },
+                            type: CustomTextFormFieldType.number,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+
+                if (state is SettingsLoading) Center(child: buildLoading()),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

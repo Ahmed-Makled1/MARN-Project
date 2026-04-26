@@ -62,7 +62,7 @@ class SettingScreen extends StatelessWidget {
               BuildSettingDrawerItem(
                 icon: Icons.description,
                 title: "Identity Verification",
-                route: AppRoutes.blankScreen,
+                route: AppRoutes.identityVerificationScreen,
               ),
               const CustomDivider(text: "Help & Support"),
               BuildSettingDrawerItem(
