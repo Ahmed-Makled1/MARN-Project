@@ -31,3 +31,8 @@ final class EditBasicProfileSuccess extends ProfileSettingState {
   final String message;
   EditBasicProfileSuccess({required this.message});
 }
+
+final class EditIdentityProfileSuccess extends ProfileSettingState {
+  final String message;
+  EditIdentityProfileSuccess({required this.message});
+}

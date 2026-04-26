@@ -113,4 +113,29 @@ class ProfileSettingCubit extends Cubit<ProfileSettingState> {
       },
     );
   }
+
+  Future<void> editIdentityProfile({
+    required File frontIdImage,
+    required File backIdImage,
+    required String nationalIDNumber,
+    required String arabicFullName,
+    required String arabicAddress,
+  }) async {
+    emit(SettingsLoading());
+    var result = await profileRepo.editIdentityProfile(
+      frontIdImage: frontIdImage,
+      backIdImage: backIdImage,
+      nationalIDNumber: nationalIDNumber,
+      arabicFullName: arabicFullName,
+      arabicAddress: arabicAddress,
+    );
+    result.fold(
+      (failure) {
+        emit(SettingsError(errorMessage: failure.errorMessage));
+      },
+      (message) {
+        emit(EditIdentityProfileSuccess(message: message));
+      },
+    );
+  }
 }

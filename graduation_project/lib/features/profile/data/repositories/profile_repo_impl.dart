@@ -118,4 +118,26 @@ class ProfileRepoImpl implements ProfileRepo {
       return left(e as Failure);
     }
   }
+
+    @override
+  Future<Either<Failure, String>> editIdentityProfile({
+    required File frontIdImage,
+    required File backIdImage,
+    required String nationalIDNumber,
+    required String arabicFullName,
+    required String arabicAddress,
+  }) async {
+    try {
+      String message = await profileService.editIdentityProfile(
+        frontIdImage: frontIdImage,
+        backIdImage: backIdImage,
+        nationalIDNumber: nationalIDNumber,
+        arabicFullName: arabicFullName,
+        arabicAddress: arabicAddress,
+      );
+      return right(message);
+    } catch (e) {
+      return left(e as Failure);
+    }
+  }
 }

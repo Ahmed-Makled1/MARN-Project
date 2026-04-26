@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:MARN/core/widgets/url_to_filecached.dart';
 import 'package:MARN/features/profile/presentation/ui/widgets/id_card_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,6 +33,9 @@ class _IdentityVerificationScreenState
   File? backIdImage;
   String? backIdImagePath;
 
+  bool showErrorIdFront = false;
+  bool showErrorIdBack = false;
+
   @override
   void initState() {
     super.initState();
@@ -60,19 +64,40 @@ class _IdentityVerificationScreenState
         context,
         actions: [
           IconButton(
-            onPressed: () {
+            onPressed: () async {
+              if (frontIdImage == null) {
+                setState(() {
+                  showErrorIdFront = true;
+                });
+              } else {
+                setState(() {
+                  showErrorIdFront = false;
+                });
+              }
+              if (backIdImage == null) {
+                setState(() {
+                  showErrorIdBack = true;
+                });
+              } else {
+                setState(() {
+                  showErrorIdBack = false;
+                });
+              }
+
               if (_formKey.currentState!.validate()) {
-                // context.read<ProfileSettingCubit>().editBasicProfile(
-                //   firstName: arabicAddress.text.trim(),
-                //   lastName: arabicFullName.text.trim(),
-                //   phoneNumber: nationalIDNumber.text.trim(),
-                //   dateOfBirth: dateOfBirth,
-                //   bio: bioController.text.trim(),
-                //   profileImage: frontIdImage,
-                //   country: selectedCountry.value,
-                //   language: selectedLanguage.value,
-                //   gender: selectedGender.value,
-                // );
+                if ((frontIdImage != null || frontIdImagePath != null) &&
+                    (backIdImage != null || backIdImagePath != null)) {
+                  context.read<ProfileSettingCubit>().editIdentityProfile(
+                    frontIdImage:
+                        frontIdImage ??
+                        await urlToFileCached(frontIdImagePath!),
+                    backIdImage:
+                        backIdImage ?? await urlToFileCached(backIdImagePath!),
+                    nationalIDNumber: nationalIDNumberController.text.trim(),
+                    arabicFullName: arabicFullNameController.text.trim(),
+                    arabicAddress: arabicAddressController.text.trim(),
+                  );
+                }
               }
             },
             icon: const Icon(Icons.save_outlined),
@@ -98,14 +123,9 @@ class _IdentityVerificationScreenState
                 isError: true,
               );
             }
-            // if (state is EditBasicProfileSuccess) {
-            //   buildSnackBar(
-            //     context,
-            //     message: state.message,
-            //     isError: false,
-            //   );
-            //   context.read<ProfileCubit>().getMyProfile();
-            // }
+            if (state is EditIdentityProfileSuccess) {
+              buildSnackBar(context, message: state.message, isError: false);
+            }
           },
           builder: (context, state) {
             return Stack(
@@ -124,9 +144,13 @@ class _IdentityVerificationScreenState
                             children: [
                               IdCardImageWidget(
                                 imagePath: frontIdImagePath,
+                                labelText: "Front of ID Card",
                                 width: 300,
                                 height: 175,
                                 isEditable: true,
+                                isRequired: true,
+                                showError: showErrorIdFront,
+                                errorText: "Front of ID Card is required",
                                 onImagePicked: (file) {
                                   frontIdImage = file;
                                   frontIdImagePath = file.path;
@@ -134,9 +158,13 @@ class _IdentityVerificationScreenState
                               ),
                               IdCardImageWidget(
                                 imagePath: backIdImagePath,
+                                labelText: "Back of ID Card",
                                 width: 300,
                                 height: 175,
                                 isEditable: true,
+                                isRequired: true,
+                                showError: showErrorIdBack,
+                                errorText: "Back of ID Card is required",
                                 onImagePicked: (file) {
                                   backIdImage = file;
                                   backIdImagePath = file.path;

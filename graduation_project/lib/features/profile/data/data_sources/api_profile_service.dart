@@ -165,4 +165,41 @@ class ApiProfileService implements ProfileService {
       }
     });
   }
+
+  @override
+  Future<String> editIdentityProfile({
+    required File frontIdImage,
+    required File backIdImage,
+    required String nationalIDNumber,
+    required String arabicFullName,
+    required String arabicAddress,
+  }) {
+    return handleRequest(() async {
+      FormData formData = FormData.fromMap({
+        "Id": user.id,
+        "NationalIDNumber": nationalIDNumber,
+        "ArabicFullName": arabicFullName,
+        "ArabicAddress": arabicAddress,
+        "FrontIdPhoto": await MultipartFile.fromFile(
+          frontIdImage.path,
+          filename: frontIdImage.path.split('/').last,
+        ),
+        "BackIdPhoto": await MultipartFile.fromFile(
+          backIdImage.path,
+          filename: backIdImage.path.split('/').last,
+        ),
+      });
+      var response = await apiService.put(
+        endPoint: ApiEndPoints.profileEditProfileLegal,
+        body: formData,
+        headers: {"Content-Type": "multipart/form-data"},
+      );
+
+      if (response.statusCode == 200) {
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

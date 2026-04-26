@@ -30,4 +30,11 @@ abstract class ProfileRepo {
     required String? bio,
     required File? profileImage,
   });
+    Future<Either<Failure, String>> editIdentityProfile({
+    required File frontIdImage,
+    required File backIdImage,
+    required String nationalIDNumber,
+    required String arabicFullName,
+    required String arabicAddress,
+  });
 }
