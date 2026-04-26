@@ -9,11 +9,15 @@ abstract class ProfileEntity {
   final String country;
   final String memberSince;
   final String? bio;
+
+  // Owner Data
   final bool isOwner;
   final double? averageRating;
   final int? ratingsCount;
   final int? ownedPropertiesCount;
   final List<dynamic>? ownedProperties;
+
+  // Roommate Preferences
   final bool roommatePreferencesEnabled;
   final bool? smoking;
   final bool? pets;

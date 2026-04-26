@@ -48,7 +48,9 @@ class ProfileModel extends ProfileEntity {
       averageRating: data['averageRating'],
       ratingsCount: data['ratingsCount'],
       ownedPropertiesCount: data['ownedPropertiesCount'],
-      ownedProperties: data['ownedProperties'],
+      ownedProperties: data['ownedProperties'] != null
+          ? List.from(data['ownedProperties'])
+          : [],
       roommatePreferencesEnabled: data['roommatePreferencesEnabled'],
       smoking: data['smoking'],
       pets: data['pets'],

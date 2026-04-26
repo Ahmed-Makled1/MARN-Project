@@ -6,6 +6,7 @@ import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/features/profile/data/model/profile_model.dart';
 import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
+import 'package:MARN/features/profile/data/model/profile_settings_model.dart';
 
 class ApiProfileService implements ProfileService {
   final ApiService apiService;
@@ -80,6 +81,20 @@ class ApiProfileService implements ProfileService {
           response.data['data'],
         );
         return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<ProfileSettingsModel> getProfileSettingsInfo() {
+    return handleRequest(() async {
+      var response = await apiService.get(
+        endPoint: ApiEndPoints.profileEditProfile,
+      );
+      if (response.statusCode == 200) {
+        return ProfileSettingsModel.fromJson(response.data);
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
