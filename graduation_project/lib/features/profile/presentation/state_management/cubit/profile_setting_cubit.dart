@@ -1,3 +1,4 @@
+import 'package:MARN/features/profile/domain/entities/profile_settings_entity.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
@@ -40,6 +41,40 @@ class ProfileSettingCubit extends Cubit<ProfileSettingState> {
       },
       (message) {
         emit(ToggleTwoFactorAuthSuccess(message: message));
+      },
+    );
+  }
+
+  Future<void> getProfileSettingsInfo() async {
+    emit(SettingsLoading());
+    var result = await profileRepo.getProfileSettingsInfo();
+    result.fold(
+      (failure) {
+        emit(SettingsError(errorMessage: failure.errorMessage));
+      },
+      (profileSettingsEntity) {
+        emit(
+          GetProfileSettingsInfoLoaded(
+            profileSettingsEntity: profileSettingsEntity,
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> getProfileSettingsInfoFromLocalStorage() async {
+    emit(SettingsLoading());
+    var result = await profileRepo.getProfileSettingsInfoFromLocalStorage();
+    result.fold(
+      (failure) {
+        emit(SettingsError(errorMessage: failure.errorMessage));
+      },
+      (profileSettingsEntity) {
+        emit(
+          GetProfileSettingsInfoLoaded(
+            profileSettingsEntity: profileSettingsEntity,
+          ),
+        );
       },
     );
   }

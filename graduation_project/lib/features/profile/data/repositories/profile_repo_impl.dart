@@ -1,6 +1,7 @@
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
+import 'package:MARN/features/profile/domain/entities/profile_settings_entity.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:dartz/dartz.dart';
 
@@ -57,6 +58,30 @@ class ProfileRepoImpl implements ProfileRepo {
         password: password,
       );
       return right(message);
+    } catch (e) {
+      return left(e as Failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, ProfileSettingsEntity>>
+  getProfileSettingsInfo() async {
+    try {
+      ProfileSettingsEntity profileSettingsEntity = await profileService
+          .getProfileSettingsInfo();
+      return right(profileSettingsEntity);
+    } catch (e) {
+      return left(e as Failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, ProfileSettingsEntity>>
+  getProfileSettingsInfoFromLocalStorage() async {
+    try {
+      ProfileSettingsEntity profileSettingsEntity = await profileService
+          .getProfileSettingsInfoFromLocalStorage();
+      return right(profileSettingsEntity);
     } catch (e) {
       return left(e as Failure);
     }

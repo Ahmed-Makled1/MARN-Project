@@ -94,9 +94,27 @@ class ApiProfileService implements ProfileService {
         endPoint: ApiEndPoints.profileEditProfile,
       );
       if (response.statusCode == 200) {
+        await SharedPreferencesHelper.setString(
+          LocalStorageVariables.profileSettings,
+          jsonEncode(response.data["data"]),
+        );
         return ProfileSettingsModel.fromJson(response.data);
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<ProfileSettingsModel> getProfileSettingsInfoFromLocalStorage() {
+    return handleRequest(() async {
+      var response = SharedPreferencesHelper.getString(
+        LocalStorageVariables.profileSettings,
+      );
+      if (response != null) {
+        return ProfileSettingsModel.fromJson(jsonDecode(response));
+      } else {
+        throw ServerFailure(errorMessage: "No profile settings data found");
       }
     });
   }

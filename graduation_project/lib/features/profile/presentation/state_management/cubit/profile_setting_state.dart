@@ -9,7 +9,6 @@ final class SettingsLoading extends ProfileSettingState {}
 
 final class SettingsError extends ProfileSettingState {
   final String errorMessage;
-
   SettingsError({required this.errorMessage});
 }
 
@@ -21,4 +20,9 @@ final class ChangePasswordSuccess extends ProfileSettingState {
 final class ToggleTwoFactorAuthSuccess extends ProfileSettingState {
   final String message;
   ToggleTwoFactorAuthSuccess({required this.message});
+}
+
+final class GetProfileSettingsInfoLoaded extends ProfileSettingState {
+  final ProfileSettingsEntity profileSettingsEntity;
+  GetProfileSettingsInfoLoaded({required this.profileSettingsEntity});
 }

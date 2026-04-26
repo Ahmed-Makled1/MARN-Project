@@ -83,6 +83,7 @@ class LocalStorageVariables {
   static const String fcmToken = "fcmToken";
   static const String requiresTwoFactor = "requiresTwoFactor";
   static const String user = "user";
+  static const String profileSettings = "profileSettings";
 }
 
 void saveLocalData(
@@ -106,4 +107,5 @@ void deleteLocalData() async {
   await SharedPreferencesHelper.remove(LocalStorageVariables.expiration);
   await SharedPreferencesHelper.remove(LocalStorageVariables.user);
   await SharedPreferencesHelper.remove(LocalStorageVariables.requiresTwoFactor);
+  await SharedPreferencesHelper.remove(LocalStorageVariables.profileSettings);
 }

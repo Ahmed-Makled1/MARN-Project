@@ -12,4 +12,5 @@ abstract class ProfileService {
 
   Future<String> toggleTwoFactorAuth({required String password});
   Future<ProfileSettingsModel> getProfileSettingsInfo();
+  Future<ProfileSettingsModel> getProfileSettingsInfoFromLocalStorage();
 }
