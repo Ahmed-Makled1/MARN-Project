@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/profile/domain/entities/profile_settings_entity.dart';
 
 class ProfileSettingsModel extends ProfileSettingsEntity {
@@ -34,9 +35,6 @@ class ProfileSettingsModel extends ProfileSettingsEntity {
 
   factory ProfileSettingsModel.fromJson(Map<String, dynamic> json) {
     final data = json['data'];
-    print("----------------------profile settings-------------------");
-    print(data);
-    print("---------------------------------------------------------");
     return ProfileSettingsModel(
       id: data['id'],
       email: data['email'],
@@ -45,12 +43,12 @@ class ProfileSettingsModel extends ProfileSettingsEntity {
       lastName: data['lastName'],
       dateOfBirth: data['dateOfBirth'],
       language: data['language'],
-      profileImage: data['profileImage'],
+      profileImage: buildImageUrl(data['profileImage']),
       gender: data['gender'],
       country: data['country'],
       bio: data['bio'],
-      frontIdPhoto: data['frontIdPhoto'],
-      backIdPhoto: data['backIdPhoto'],
+      frontIdPhoto: buildImageUrl(data['frontIdPhoto']),
+      backIdPhoto: buildImageUrl(data['backIdPhoto']),
       arabicAddress: data['arabicAddress'],
       arabicFullName: data['arabicFullName'],
       nationalIDNumber: data['nationalIDNumber'],

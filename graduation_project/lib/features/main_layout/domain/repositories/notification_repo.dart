@@ -10,4 +10,11 @@ abstract class NotificationRepo {
   Future<Either<Failure, void>> handelNotification(
     void Function(RemoteMessage) handleRemoteMessage,
   );
+  
+  ///signalR
+  Future<Either<Failure, void>> connect();
+  Future<Either<Failure, void>> disconnect();
+  Stream<NotificationEntity> get notificationStream;
+  Future<Either<Failure, void>> markAllNotificationsAsRead();
+  Future<Either<Failure, void>> markNotificationAsRead(int id);
 }

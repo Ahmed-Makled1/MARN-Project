@@ -200,7 +200,7 @@ class ApiAuthService implements AuthService {
         await logout();
         return false;
       }
-
+      print("token auth: $token");
       return true;
     });
   }

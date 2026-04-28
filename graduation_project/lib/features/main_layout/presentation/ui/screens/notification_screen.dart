@@ -30,7 +30,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
         actions: [
           IconButton(
             onPressed: () {
-              //TODO Mark all notifications as read
+              context.read<NotificationCubit>().markAllNotificationsAsRead();
+              context.read<NotificationCubit>().getNotifications();
             },
             icon: Icon(Icons.mark_email_read_rounded),
           ),
@@ -50,7 +51,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 ListView.builder(
                   itemCount: state.notifications.length,
                   itemBuilder: (context, index) {
-                    return NotificationCard(notification: state.notifications[index]);
+                    return NotificationCard(
+                      notification: state.notifications[index],
+                    );
                   },
                 ),
               ],

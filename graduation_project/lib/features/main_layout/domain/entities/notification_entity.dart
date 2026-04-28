@@ -1,6 +1,7 @@
 import 'package:MARN/core/enums/all_enums.dart';
 
-abstract class NotificationEntity {
+class NotificationEntity {
+  final int id;
   final String title;
   final String body;
   final NotificationActionType? actionType;
@@ -8,6 +9,7 @@ abstract class NotificationEntity {
   final DateTime createdAt;
 
   NotificationEntity({
+    required this.id,
     required this.title,
     required this.body,
     required this.actionType,

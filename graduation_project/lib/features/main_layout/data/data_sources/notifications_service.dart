@@ -9,14 +9,10 @@ abstract class NotificationService {
     void Function(RemoteMessage) handleRemoteMessage,
   );
 
-  // Future<List<NotificationModel>> getUnreadNotifications();
-  // Future<List<NotificationModel>> getReadNotifications();
-  // Future<List<NotificationModel>> getNotificationsByPage(int page);
-  // Future<List<NotificationModel>> getUnreadNotificationsByPage(int page);
-  // Future<List<NotificationModel>> getReadNotificationsByPage(int page);
-  // Future<NotificationModel> getNotificationById(int id);
-  // Future<void> markAllNotificationsAsRead();
-  // Future<void> markNotificationAsRead(int id);
-  // Future<void> markAllNotificationsAsUnread();
-  // Future<void> markNotificationAsUnread(int id);
+  ///signalR
+  Future<void> connect();
+  Future<void> disconnect();
+  Stream<NotificationModel> get notificationStream;
+  Future<void> markAllNotificationsAsRead();
+  Future<void> markNotificationAsRead(int id);
 }

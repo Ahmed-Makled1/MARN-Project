@@ -33,7 +33,7 @@ class MessageServiceImpl implements MessageService {
     try {
       connection = HubConnectionBuilder()
           .withUrl(
-            ApiKeys.signalrUrl,
+            ApiKeys.signalrChatUrl,
             options: HttpConnectionOptions(
               accessTokenFactory: () async {
                 final token = SharedPreferencesHelper.getString(

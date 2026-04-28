@@ -3,24 +3,31 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/date_formatter.dart';
 import 'package:MARN/features/main_layout/domain/entities/notification_entity.dart';
+import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class NotificationCard extends StatelessWidget {
-  const NotificationCard({
-    super.key,
-    required this.notification,
-    this.onTap,
-    this.onMarkAsRead,
-  });
+class NotificationCard extends StatefulWidget {
+  const NotificationCard({super.key, required this.notification, this.onTap});
 
   final NotificationEntity notification;
   final VoidCallback? onTap;
-  final VoidCallback? onMarkAsRead;
+
+  @override
+  State<NotificationCard> createState() => _NotificationCardState();
+}
+
+class _NotificationCardState extends State<NotificationCard> {
+  late bool isUnread;
+
+  @override
+  void initState() {
+    super.initState();
+    isUnread = !widget.notification.isRead;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final isUnread = !notification.isRead;
-
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
       decoration: BoxDecoration(
@@ -52,14 +59,14 @@ class NotificationCard extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Icon(
-              _getIcon(notification.actionType),
+              _getIcon(widget.notification.actionType),
               color: AppColors.primary,
               size: 22,
             ),
           ),
 
           /// 🔹 Title
-          title: Text(notification.title, style: AppTextStyles.bodyBold),
+          title: Text(widget.notification.title, style: AppTextStyles.bodyBold),
 
           /// 🔹 Unread dot
           trailing: Column(
@@ -85,10 +92,10 @@ class NotificationCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 4),
-                Text(notification.body, style: AppTextStyles.bodySmall),
+                Text(widget.notification.body, style: AppTextStyles.bodySmall),
                 const SizedBox(height: 6),
                 Text(
-                  DateFormatter.format(notification.createdAt),
+                  DateFormatter.format(widget.notification.createdAt),
                   style: AppTextStyles.metadata,
                 ),
               ],
@@ -97,13 +104,23 @@ class NotificationCard extends StatelessWidget {
               children: [
                 if (isUnread)
                   TextButton(
-                    onPressed: onMarkAsRead,
+                    onPressed: () {
+                      context.read<NotificationCubit>().markNotificationAsRead(
+                        widget.notification.id,
+                      );
+                      setState(() {
+                        isUnread = false;
+                      });
+                    },
                     child: const Text("Mark as read"),
                   ),
 
                 const Spacer(),
 
-                TextButton(onPressed: onTap, child: const Text("Action")),
+                TextButton(
+                  onPressed: widget.onTap,
+                  child: const Text("Action"),
+                ),
               ],
             ),
           ],

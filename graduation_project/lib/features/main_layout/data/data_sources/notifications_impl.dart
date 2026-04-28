@@ -1,12 +1,18 @@
+import 'dart:async';
+
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/core/services/api_service.dart';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/utilities/api_endpoints.dart';
+import 'package:MARN/core/utilities/api_keys.dart';
 import 'package:MARN/features/main_layout/data/models/notification_model.dart';
 import 'package:MARN/features/main_layout/data/data_sources/notifications_service.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:signalr_netcore/signalr_client.dart';
 
 class NotificationsServiceImpl implements NotificationService {
   final ApiService apiService;
+  HubConnection? connection;
 
   NotificationsServiceImpl({required this.apiService});
   @override
@@ -32,7 +38,7 @@ class NotificationsServiceImpl implements NotificationService {
       if (status.authorizationStatus != AuthorizationStatus.authorized) return;
 
       Future<void> sendToken(String token) async {
-        print("token: $token");
+        print("token fcm: $token");
         final response = await apiService.post(
           endPoint: ApiEndPoints.saveFCM,
           body: {"token": token},
@@ -91,5 +97,87 @@ class NotificationsServiceImpl implements NotificationService {
 
     handleBackgroundMessage();
     handleTerminatedMessage();
+  }
+
+  // ================= CONNECT =================
+  final _notificationController =
+      StreamController<NotificationModel>.broadcast();
+  @override
+  Stream<NotificationModel> get notificationStream =>
+      _notificationController.stream;
+
+  @override
+  Future<void> connect() async {
+    if (connection != null &&
+        connection!.state == HubConnectionState.Connected) {
+      return;
+    }
+    try {
+      connection = HubConnectionBuilder()
+          .withUrl(
+            ApiKeys.signalrNotificationUrl,
+            options: HttpConnectionOptions(
+              accessTokenFactory: () async {
+                final token = SharedPreferencesHelper.getString(
+                  LocalStorageVariables.token,
+                );
+                if (token == null || token.isEmpty) {
+                  throw Failure(errorMessage: "Unauthorized user");
+                }
+                return token;
+              },
+            ),
+          )
+          .withAutomaticReconnect()
+          .build();
+      if (connection!.state != HubConnectionState.Connected) {
+        await connection!.start();
+      }
+
+      connection!.on("ReceiveNotification", (data) {
+        print("connection.on data: $data");
+        if (_notificationController.isClosed) return;
+        if (data == null || data.isEmpty) return;
+        final json = data.first as Map<String, dynamic>;
+        final notification = NotificationModel.fromJson(json);
+        print("notification.title: ${notification.title}");
+        if (!_notificationController.isClosed) {
+          _notificationController.add(notification);
+        }
+      });
+    } on Failure {
+      rethrow;
+    } catch (e) {
+      throw Failure(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<void> disconnect() async {
+    await connection?.stop();
+  }
+
+  @override
+  Future<void> markAllNotificationsAsRead() async {
+    if (connection!.state != HubConnectionState.Connected) {
+      await connect();
+    }
+    try {
+      await connection!.send("MarkAllNotificationsAsRead");
+    } catch (e) {
+      throw Failure(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<void> markNotificationAsRead(int id) async {
+    if (connection!.state != HubConnectionState.Connected) {
+      await connect();
+    }
+    try {
+      await connection!.send("MarkNotificationAsRead", args: [id]);
+    } catch (e) {
+      throw Failure(errorMessage: e.toString());
+    }
   }
 }

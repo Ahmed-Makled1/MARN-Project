@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/core/widgets/date_formatter.dart';
 
@@ -17,7 +18,7 @@ class UserChatModel extends ChatUserEntity {
       id: json['id'],
       isDeleted: json['isDeleted'],
       userName: json['userName'],
-      profileImage: json['profileImage'],
+      profileImage: buildImageUrl(json['profileImage']),
       isOnline: json['isOnline'],
       unreadCount: json['unreadCount'],
       lastMessage: json['lastMessage'] != null

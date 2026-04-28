@@ -3,13 +3,12 @@ import 'package:MARN/core/enums/notification_action_type.dart';
 import 'package:MARN/features/main_layout/domain/entities/notification_entity.dart';
 
 class NotificationModel extends NotificationEntity {
-  final int id;
   final NotificationType type;
   final dynamic data;
   final String? actionId;
 
   NotificationModel({
-    required this.id,
+    required super.id,
     required this.type,
     required super.title,
     required super.body,
@@ -33,6 +32,17 @@ class NotificationModel extends NotificationEntity {
       actionId: json['actionId'],
       isRead: json['isRead'],
       createdAt: DateTime.parse(json['createdAt']),
+    );
+  }
+
+  NotificationEntity toEntity() {
+    return NotificationEntity(
+      id: id,
+      title: title,
+      body: body,
+      actionType: actionType,
+      isRead: isRead,
+      createdAt: createdAt,
     );
   }
 }

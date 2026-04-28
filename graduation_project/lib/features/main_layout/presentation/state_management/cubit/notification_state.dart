@@ -17,3 +17,8 @@ final class GetNotificationsFailure extends NotificationState {
   GetNotificationsFailure({required this.errorMessage});
 }
 
+final class ListenToNotification extends NotificationState {
+  final NotificationEntity notification;
+  ListenToNotification({required this.notification});
+}
+

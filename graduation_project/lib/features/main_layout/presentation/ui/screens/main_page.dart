@@ -21,18 +21,23 @@ class MainLayoutScreen extends StatefulWidget {
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int currentIndex = 1;
   late List<Widget> pages;
-
-  late MessageCubit cubit;
+  late MessageCubit messageCubit;
+  late NotificationCubit notificationCubit;
+  late ProfileCubit profileCubit;
 
   @override
   void initState() {
     super.initState();
-    cubit = context.read<MessageCubit>();
-    context.read<ProfileCubit>().getMyProfileFromLocalStorage();
-    context.read<ProfileCubit>().getMyProfile();
-    cubit.connect();
-    context.read<NotificationCubit>().initAndSyncFCMToken();
-    context.read<NotificationCubit>().handelNotification((message) {
+    messageCubit = context.read<MessageCubit>();
+    notificationCubit = context.read<NotificationCubit>();
+    profileCubit = context.read<ProfileCubit>();
+    profileCubit.getMyProfileFromLocalStorage();
+    profileCubit.getMyProfile();
+    messageCubit.connect();
+    notificationCubit.connect();
+    notificationCubit.initAndSyncFCMToken();
+    notificationCubit.listenToNewNotification(context);
+    notificationCubit.handelNotification((message) {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => NotificationScreen()),
@@ -47,7 +52,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
   @override
   void dispose() {
-    cubit.disconnect();
+    // messageCubit.disconnect();
+    // notificationCubit.disconnect();
     super.dispose();
   }
 
@@ -67,7 +73,22 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                 MaterialPageRoute(builder: (context) => NotificationScreen()),
               );
             },
-            icon: Icon(Icons.notifications_none),
+            icon: Stack(
+              children: [
+                Icon(Icons.notifications_none),
+                if (notificationCubit.notifications.any((e) => !e.isRead))
+                  Positioned(
+                    right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: AppColors.error,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ],
       ),

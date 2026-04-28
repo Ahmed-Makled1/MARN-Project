@@ -6,7 +6,7 @@ class ApiService {
   final Dio _dio;
   ApiService(this._dio);
 
-  final String _baseUrl = ApiKeys.baseUrl;
+  final String _baseUrl = ApiKeys.apiBaseUrl;
 
   Future<Response> get({
     required String endPoint,

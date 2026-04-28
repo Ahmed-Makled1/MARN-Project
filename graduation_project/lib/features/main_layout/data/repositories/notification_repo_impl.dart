@@ -57,4 +57,56 @@ class NotificationRepoImpl implements NotificationRepo {
       return Left(Failure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, void>> connect() async {
+    try {
+      await notificationService.connect();
+      return const Right(null);
+    } on Failure catch (e) {
+      return Left(e);
+    } catch (e) {
+      return Left(Failure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> disconnect() async {
+    try {
+      await notificationService.disconnect();
+      return const Right(null);
+    } on Failure catch (e) {
+      return Left(e);
+    } catch (e) {
+      return Left(Failure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Stream<NotificationEntity> get notificationStream =>
+      notificationService.notificationStream.map((notification) => notification.toEntity());
+
+  @override
+  Future<Either<Failure, void>> markAllNotificationsAsRead() async {
+    try {
+      await notificationService.markAllNotificationsAsRead();
+      return const Right(null);
+    } on Failure catch (e) {
+      return Left(e);
+    } catch (e) {
+      return Left(Failure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> markNotificationAsRead(int id) async {
+    try {
+      await notificationService.markNotificationAsRead(id);
+      return const Right(null);
+    } on Failure catch (e) {
+      return Left(e);
+    } catch (e) {
+      return Left(Failure(errorMessage: e.toString()));
+    }
+  }
 }

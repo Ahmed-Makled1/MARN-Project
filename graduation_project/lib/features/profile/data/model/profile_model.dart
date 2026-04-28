@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
 
 class ProfileModel extends ProfileEntity {
@@ -37,7 +38,7 @@ class ProfileModel extends ProfileEntity {
       id: data['id'],
       fullName: data['fullName'],
       email: data['email'],
-      profileImage: data['profileImage'],
+      profileImage: buildImageUrl(data['profileImage']),
       accountStatus: data['accountStatus'],
       dateOfBirth: data['dateOfBirth'],
       gender: data['gender'],
