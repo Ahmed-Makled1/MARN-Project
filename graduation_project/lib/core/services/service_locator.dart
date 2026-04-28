@@ -13,6 +13,11 @@ import 'package:MARN/features/chat/data/repositories/message_repo_imple.dart';
 import 'package:MARN/features/chat/domain/repositories/chat_repo.dart';
 import 'package:MARN/features/chat/domain/repositories/message_repo.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
+import 'package:MARN/features/main_layout/data/data_sources/notifications_impl.dart';
+import 'package:MARN/features/main_layout/data/data_sources/notifications_service.dart';
+import 'package:MARN/features/main_layout/data/repositories/notification_repo_impl.dart';
+import 'package:MARN/features/main_layout/domain/repositories/notification_repo.dart';
+import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
 import 'package:MARN/features/profile/data/data_sources/api_profile_service.dart';
 import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
 import 'package:MARN/features/profile/data/repositories/profile_repo_impl.dart';
@@ -56,7 +61,10 @@ void setupServiceLocator() {
     () => MessageRepoImpl(messageService: getIt<MessageService>()),
   );
   getIt.registerLazySingleton<MessageCubit>(
-    () => MessageCubit(messageRepo: getIt<MessageRepo>(), chatRepo: getIt<ChatRepo>()),
+    () => MessageCubit(
+      messageRepo: getIt<MessageRepo>(),
+      chatRepo: getIt<ChatRepo>(),
+    ),
   );
 
   // Profile Feature
@@ -71,5 +79,17 @@ void setupServiceLocator() {
   );
   getIt.registerLazySingleton<ProfileSettingCubit>(
     () => ProfileSettingCubit(profileRepo: getIt<ProfileRepo>()),
+  );
+
+  // notfications
+  getIt.registerLazySingleton<NotificationService>(
+    () => NotificationsServiceImpl(apiService: getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<NotificationRepo>(
+    () =>
+        NotificationRepoImpl(notificationService: getIt<NotificationService>()),
+  );
+  getIt.registerLazySingleton<NotificationCubit>(
+    () => NotificationCubit(notificationRepo: getIt<NotificationRepo>()),
   );
 }

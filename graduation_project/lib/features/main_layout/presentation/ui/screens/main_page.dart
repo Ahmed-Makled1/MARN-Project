@@ -2,6 +2,7 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
+import 'package:MARN/features/main_layout/presentation/ui/screens/notification_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
@@ -51,7 +52,15 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       appBar: appBarWidget(
         context,
         actions: [
-          IconButton(onPressed: () {}, icon: Icon(Icons.notifications_none)),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => NotificationScreen()),
+              );
+            },
+            icon: Icon(Icons.notifications_none),
+          ),
         ],
       ),
       body: BlocBuilder<ProfileCubit, ProfileState>(

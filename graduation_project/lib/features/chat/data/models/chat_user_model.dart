@@ -1,5 +1,5 @@
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
-import 'package:MARN/features/chat/presentation/state_management/chat_date_formatter.dart';
+import 'package:MARN/core/widgets/date_formatter.dart';
 
 class UserChatModel extends ChatUserEntity {
   UserChatModel({
@@ -37,7 +37,7 @@ class LastMessageModel extends LastMessageEntity {
   factory LastMessageModel.fromJson(Map<String, dynamic> json) {
     return LastMessageModel(
       content: json['content'],
-      sentAt: ChatDateFormatter.formatString(json['sentAt']),
+      sentAt: DateFormatter.formatString(json['sentAt']),
       isMine: json['isMine'],
     );
   }

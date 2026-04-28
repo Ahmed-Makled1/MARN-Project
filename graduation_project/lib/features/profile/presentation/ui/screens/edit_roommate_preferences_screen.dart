@@ -355,7 +355,7 @@ class _EditRoommatePreferencesScreenState
                             itemLabel: (g) => g.name,
                             onChanged: (value) {
                               if (value != null)
-                                selectedGuestsFrequency = value;
+                                {selectedGuestsFrequency = value;}
                             },
                           ),
 

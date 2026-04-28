@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-class ChatDateFormatter {
+class DateFormatter {
   static String format(DateTime dateTime) {
     final now = DateTime.now();
     final localDate = dateTime.toLocal();
