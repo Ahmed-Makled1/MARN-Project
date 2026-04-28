@@ -2,6 +2,9 @@ import 'package:MARN/features/main_layout/data/models/notification_model.dart';
 
 abstract class NotificationService {
   Future<List<NotificationModel>> getNotifications();
+  Future<void> initAndSyncFCMToken();
+  Future<void> deleteFCMToken();
+
   // Future<List<NotificationModel>> getUnreadNotifications();
   // Future<List<NotificationModel>> getReadNotifications();
   // Future<List<NotificationModel>> getNotificationsByPage(int page);

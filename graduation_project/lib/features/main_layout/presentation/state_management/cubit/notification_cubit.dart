@@ -6,7 +6,8 @@ import 'package:meta/meta.dart';
 part 'notification_state.dart';
 
 class NotificationCubit extends Cubit<NotificationState> {
-  NotificationCubit({required this.notificationRepo}) : super(NotificationInitial());
+  NotificationCubit({required this.notificationRepo})
+    : super(NotificationInitial());
   final NotificationRepo notificationRepo;
 
   void getNotifications() async {
@@ -20,5 +21,19 @@ class NotificationCubit extends Cubit<NotificationState> {
         emit(GetNotificationsSuccess(notifications: notifications));
       },
     );
+  }
+
+  void initAndSyncFCMToken() async {
+    final result = await notificationRepo.initAndSyncFCMToken();
+    result.fold((failure) {
+      emit(GetNotificationsFailure(errorMessage: failure.errorMessage));
+    }, (_) {});
+  }
+
+  void deleteFCMToken() async {
+    final result = await notificationRepo.deleteFCMToken();
+    result.fold((failure) {
+      emit(GetNotificationsFailure(errorMessage: failure.errorMessage));
+    }, (_) {});
   }
 }

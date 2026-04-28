@@ -6,6 +6,7 @@ import 'package:MARN/core/widgets/build_setting_drawer_item.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
+import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -132,6 +133,9 @@ class SettingScreen extends StatelessWidget {
                               title: const Text("Logout"),
                               onTap: () {
                                 context.read<AuthCubit>().logout();
+                                context
+                                    .read<NotificationCubit>()
+                                    .deleteFCMToken();
                               },
                             ),
                             ListTile(
@@ -164,6 +168,9 @@ class SettingScreen extends StatelessWidget {
                                             context
                                                 .read<AuthCubit>()
                                                 .deleteAccount();
+                                            context
+                                                .read<NotificationCubit>()
+                                                .deleteFCMToken();
                                           },
                                           child: const Text("Delete"),
                                         ),

@@ -24,7 +24,7 @@ class NotificationCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
       decoration: BoxDecoration(
-        color: isUnread ? AppColors.white : AppColors.primarySoft,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(14),
       ),
 
@@ -102,6 +102,8 @@ class NotificationCard extends StatelessWidget {
                   ),
 
                 const Spacer(),
+
+                TextButton(onPressed: onTap, child: const Text("Action")),
               ],
             ),
           ],

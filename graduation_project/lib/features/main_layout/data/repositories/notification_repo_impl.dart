@@ -18,4 +18,28 @@ class NotificationRepoImpl implements NotificationRepo {
       return Left(Failure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, void>> initAndSyncFCMToken() async {
+    try {
+      await notificationService.initAndSyncFCMToken();
+      return const Right(null);
+    } on Failure catch (e) {
+      return Left(e);
+    } catch (e) {
+      return Left(Failure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteFCMToken() async {
+    try {
+      await notificationService.deleteFCMToken();
+      return const Right(null);
+    } on Failure catch (e) {
+      return Left(e);
+    } catch (e) {
+      return Left(Failure(errorMessage: e.toString()));
+    }
+  }
 }

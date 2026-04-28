@@ -4,4 +4,6 @@ import 'package:dartz/dartz.dart';
 
 abstract class NotificationRepo {
   Future<Either<Failure, List<NotificationEntity>>> getNotifications();
+  Future<Either<Failure, void>> initAndSyncFCMToken();
+  Future<Either<Failure, void>> deleteFCMToken();
 }
