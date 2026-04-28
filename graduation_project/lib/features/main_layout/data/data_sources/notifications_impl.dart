@@ -7,6 +7,7 @@ import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/core/utilities/api_keys.dart';
 import 'package:MARN/features/main_layout/data/models/notification_model.dart';
 import 'package:MARN/features/main_layout/data/data_sources/notifications_service.dart';
+import 'package:MARN/features/main_layout/data/models/signalr_notification_model.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:signalr_netcore/signalr_client.dart';
 
@@ -101,9 +102,9 @@ class NotificationsServiceImpl implements NotificationService {
 
   // ================= CONNECT =================
   final _notificationController =
-      StreamController<NotificationModel>.broadcast();
+      StreamController<SignalrNotificationModel>.broadcast();
   @override
-  Stream<NotificationModel> get notificationStream =>
+  Stream<SignalrNotificationModel> get signalrNotificationStream =>
       _notificationController.stream;
 
   @override
@@ -135,15 +136,15 @@ class NotificationsServiceImpl implements NotificationService {
       }
 
       connection!.on("ReceiveNotification", (data) {
-        print("connection.on data: $data");
-        if (_notificationController.isClosed) return;
         if (data == null || data.isEmpty) return;
-        final json = data.first as Map<String, dynamic>;
-        final notification = NotificationModel.fromJson(json);
-        print("notification.title: ${notification.title}");
-        if (!_notificationController.isClosed) {
-          _notificationController.add(notification);
+        final raw = data.first;
+        if (raw is! Map) return;
+        final map = Map<String, dynamic>.from(raw);
+        if (map['data'] is Map) {
+          map['data'] = Map<String, dynamic>.from(map['data']);
         }
+        final notification = SignalrNotificationModel.fromSignalR(map);
+        _notificationController.add(notification);
       });
     } on Failure {
       rethrow;

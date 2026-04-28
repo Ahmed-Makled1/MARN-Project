@@ -1,4 +1,5 @@
 import 'package:MARN/features/main_layout/data/models/notification_model.dart';
+import 'package:MARN/features/main_layout/data/models/signalr_notification_model.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 abstract class NotificationService {
@@ -12,7 +13,7 @@ abstract class NotificationService {
   ///signalR
   Future<void> connect();
   Future<void> disconnect();
-  Stream<NotificationModel> get notificationStream;
+  Stream<SignalrNotificationModel> get signalrNotificationStream;
   Future<void> markAllNotificationsAsRead();
   Future<void> markNotificationAsRead(int id);
 }

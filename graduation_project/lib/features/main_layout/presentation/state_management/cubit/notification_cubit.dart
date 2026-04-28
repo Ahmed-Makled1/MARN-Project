@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:MARN/core/widgets/build_toster.dart';
 import 'package:MARN/features/main_layout/domain/entities/notification_entity.dart';
+import 'package:MARN/features/main_layout/domain/entities/signalr_notification_entity.dart';
 import 'package:MARN/features/main_layout/domain/repositories/notification_repo.dart';
 import 'package:bloc/bloc.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -78,14 +79,16 @@ class NotificationCubit extends Cubit<NotificationState> {
   StreamSubscription? _newNotificationSubscription;
   void listenToNewNotification(BuildContext context) {
     _newNotificationSubscription?.cancel();
-    _newNotificationSubscription = notificationRepo.notificationStream.listen((
-      notification,
-    ) {
-      if (isClosed) return;
-      print("new notification title: ${notification.title}");
-      buildToster(context, message: notification.title);
-      emit(ListenToNotification(notification: notification));
-    });
+    _newNotificationSubscription = notificationRepo.signalrNotificationStream
+        .listen((notification) {
+          if (isClosed) return;
+          buildToster(
+            context,
+            message: notification.title,
+            detail: notification.body,
+          );
+          emit(ListenToNotification(notification: notification));
+        });
   }
 
   Future<void> disconnect() async {

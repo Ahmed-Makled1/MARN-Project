@@ -72,6 +72,9 @@ class MessageServiceImpl implements MessageService {
       });
 
       connection!.on("UserOnline", (data) {
+        print("============== UserOnline ==============");
+        print("UserOnline: $data");
+        print("======================================");
         if (_userOnlineController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final userId = data.first as String;
@@ -81,6 +84,9 @@ class MessageServiceImpl implements MessageService {
       });
 
       connection!.on("UserOffline", (data) {
+        print("============== UserOffline ==============");
+        print("UserOffline: $data");
+        print("======================================");
         if (_userOnlineController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final userId = data.first as String;

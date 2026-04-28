@@ -18,7 +18,7 @@ final class GetNotificationsFailure extends NotificationState {
 }
 
 final class ListenToNotification extends NotificationState {
-  final NotificationEntity notification;
+  final SignalrNotificationEntity notification;
   ListenToNotification({required this.notification});
 }
 

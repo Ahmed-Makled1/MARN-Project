@@ -219,20 +219,6 @@ class ApiProfileService implements ProfileService {
     required num? budgetRangeMax,
   }) {
     return handleRequest(() async {
-      print("============= put roommate preferences=============");
-      print('educationLevel: $educationLevel');
-      print('fieldOfStudy: $fieldOfStudy');
-      print('guestsFrequency: $guestsFrequency');
-      print('sleepSchedule: $sleepSchedule');
-      print('sharingLevel: $sharingLevel');
-      print('workSchedule: $workSchedule');
-      print('budgetRangeMax: $budgetRangeMax');
-      print('budgetRangeMin: $budgetRangeMin');
-      print('noiseTolerance: $noiseTolerance');
-      print('pets: $pets');
-      print('smoking: $smoking');
-      print('roommatePreferencesEnabled: $roommatePreferencesEnabled');
-      print("==================================================");
       var response = await apiService.put(
         endPoint: ApiEndPoints.profileEditProfileRoommatePreferences,
         body: {

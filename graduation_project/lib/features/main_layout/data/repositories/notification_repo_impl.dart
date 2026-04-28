@@ -1,6 +1,7 @@
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/main_layout/data/data_sources/notifications_service.dart';
 import 'package:MARN/features/main_layout/domain/entities/notification_entity.dart';
+import 'package:MARN/features/main_layout/domain/entities/signalr_notification_entity.dart';
 import 'package:MARN/features/main_layout/domain/repositories/notification_repo.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -83,8 +84,10 @@ class NotificationRepoImpl implements NotificationRepo {
   }
 
   @override
-  Stream<NotificationEntity> get notificationStream =>
-      notificationService.notificationStream.map((notification) => notification.toEntity());
+  Stream<SignalrNotificationEntity> get signalrNotificationStream =>
+      notificationService.signalrNotificationStream.map((notification) {
+        return notification.toEntity();
+      });
 
   @override
   Future<Either<Failure, void>> markAllNotificationsAsRead() async {
