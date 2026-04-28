@@ -69,4 +69,27 @@ class NotificationsServiceImpl implements NotificationService {
       }
     });
   }
+
+  @override
+  Future<void> handelNotification(
+    void Function(RemoteMessage) handleRemoteMessage,
+  ) async {
+    Future<void> handleBackgroundMessage() async {
+      FirebaseMessaging.onMessageOpenedApp.listen((message) {
+        handleRemoteMessage(message);
+      });
+    }
+
+    Future<void> handleTerminatedMessage() async {
+      RemoteMessage? initialMessage = await FirebaseMessaging.instance
+          .getInitialMessage();
+
+      if (initialMessage != null) {
+        handleRemoteMessage(initialMessage);
+      }
+    }
+
+    handleBackgroundMessage();
+    handleTerminatedMessage();
+  }
 }

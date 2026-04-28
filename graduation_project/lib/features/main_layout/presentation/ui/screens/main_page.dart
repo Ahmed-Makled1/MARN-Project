@@ -32,6 +32,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     context.read<ProfileCubit>().getMyProfile();
     cubit.connect();
     context.read<NotificationCubit>().initAndSyncFCMToken();
+    context.read<NotificationCubit>().handelNotification((message) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => NotificationScreen()),
+      );
+    });
     pages = [
       Center(child: Text("Search Page")),
       Center(child: Text("Home Page")),
