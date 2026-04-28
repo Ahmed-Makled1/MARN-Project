@@ -76,17 +76,22 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             icon: Stack(
               children: [
                 Icon(Icons.notifications_none),
-                if (notificationCubit.notifications.any((e) => !e.isRead))
-                  Positioned(
-                    right: 0,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: AppColors.error,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
+                BlocBuilder<NotificationCubit, NotificationState>(
+                  builder: (context, state) {
+                    return notificationCubit.unreadNotificationsCount > 0
+                        ? Positioned(
+                            right: 0,
+                            child: Container(
+                              padding: const EdgeInsets.all(4),
+                              decoration: BoxDecoration(
+                                color: AppColors.error,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          )
+                        : SizedBox.shrink();
+                  },
+                ),
               ],
             ),
           ),

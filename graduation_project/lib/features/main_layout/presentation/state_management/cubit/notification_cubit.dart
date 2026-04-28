@@ -15,6 +15,7 @@ class NotificationCubit extends Cubit<NotificationState> {
     : super(NotificationInitial());
   final NotificationRepo notificationRepo;
   List<NotificationEntity> notifications = [];
+  int unreadNotificationsCount = 0;
 
   void getNotifications() async {
     emit(GetNotificationsLoading());
@@ -64,16 +65,26 @@ class NotificationCubit extends Cubit<NotificationState> {
 
   void markAllNotificationsAsRead() async {
     final result = await notificationRepo.markAllNotificationsAsRead();
-    result.fold((failure) {
-      emit(GetNotificationsFailure(errorMessage: failure.errorMessage));
-    }, (_) {});
+    result.fold(
+      (failure) {
+        emit(GetNotificationsFailure(errorMessage: failure.errorMessage));
+      },
+      (_) {
+        unreadNotificationsCount = 0;
+      },
+    );
   }
 
   void markNotificationAsRead(int id) async {
     final result = await notificationRepo.markNotificationAsRead(id);
-    result.fold((failure) {
-      emit(GetNotificationsFailure(errorMessage: failure.errorMessage));
-    }, (_) {});
+    result.fold(
+      (failure) {
+        emit(GetNotificationsFailure(errorMessage: failure.errorMessage));
+      },
+      (_) {
+        unreadNotificationsCount--;
+      },
+    );
   }
 
   StreamSubscription? _newNotificationSubscription;
@@ -82,6 +93,7 @@ class NotificationCubit extends Cubit<NotificationState> {
     _newNotificationSubscription = notificationRepo.signalrNotificationStream
         .listen((notification) {
           if (isClosed) return;
+          unreadNotificationsCount++;
           buildToster(
             context,
             message: notification.title,
