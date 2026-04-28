@@ -202,4 +202,60 @@ class ApiProfileService implements ProfileService {
       }
     });
   }
+
+  @override
+  Future<String> editProfileRoommatePreferences({
+    required bool roommatePreferencesEnabled,
+    required bool? smoking,
+    required bool? pets,
+    required String? sleepSchedule,
+    required String? educationLevel,
+    required String? fieldOfStudy,
+    required int? noiseTolerance,
+    required String? guestsFrequency,
+    required String? workSchedule,
+    required String? sharingLevel,
+    required num? budgetRangeMin,
+    required num? budgetRangeMax,
+  }) {
+    return handleRequest(() async {
+      print("============= put roommate preferences=============");
+      print('educationLevel: $educationLevel');
+      print('fieldOfStudy: $fieldOfStudy');
+      print('guestsFrequency: $guestsFrequency');
+      print('sleepSchedule: $sleepSchedule');
+      print('sharingLevel: $sharingLevel');
+      print('workSchedule: $workSchedule');
+      print('budgetRangeMax: $budgetRangeMax');
+      print('budgetRangeMin: $budgetRangeMin');
+      print('noiseTolerance: $noiseTolerance');
+      print('pets: $pets');
+      print('smoking: $smoking');
+      print('roommatePreferencesEnabled: $roommatePreferencesEnabled');
+      print("==================================================");
+      var response = await apiService.put(
+        endPoint: ApiEndPoints.profileEditProfileRoommatePreferences,
+        body: {
+          "userId": user.id,
+          "RoommatePreferencesEnabled": roommatePreferencesEnabled,
+          "smoking": smoking,
+          "pets": pets,
+          "sleepSchedule": sleepSchedule,
+          "educationLevel": educationLevel,
+          "fieldOfStudy": fieldOfStudy,
+          "noiseTolerance": noiseTolerance,
+          "guestsFrequency": guestsFrequency,
+          "workSchedule": workSchedule,
+          "sharingLevel": sharingLevel,
+          "budgetRangeMin": budgetRangeMin,
+          "budgetRangeMax": budgetRangeMax,
+        },
+      );
+      if (response.statusCode == 200) {
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

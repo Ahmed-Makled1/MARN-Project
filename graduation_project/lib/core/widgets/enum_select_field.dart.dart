@@ -7,7 +7,6 @@ class EnumSelectField<T extends Enum> extends StatefulWidget {
   final T? initialValue;
   final String Function(T) itemLabel;
   final Function(T?) onChanged;
-  final TextStyle? labelTextStyle;
 
   const EnumSelectField({
     super.key,
@@ -16,7 +15,6 @@ class EnumSelectField<T extends Enum> extends StatefulWidget {
     required this.itemLabel,
     required this.onChanged,
     this.initialValue,
-    this.labelTextStyle,
   });
 
   @override
@@ -46,24 +44,43 @@ class _EnumSelectFieldState<T extends Enum> extends State<EnumSelectField<T>> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (widget.labelText != null)
+        if (widget.labelText != null) ...[
           Text(widget.labelText!, style: AppTextStyles.bodyLarge),
+          const SizedBox(height: 8),
+        ],
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade100,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.grey.shade300),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<T>(
+              value: selectedValue,
+              isExpanded: true,
+              icon: const Icon(Icons.keyboard_arrow_down_rounded),
+              hint: Text("Select", style: AppTextStyles.bodyHint),
+              items: widget.items.map((item) {
+                final isSelected = item == selectedValue;
 
-        const SizedBox(height: 8),
+                return DropdownMenuItem<T>(
+                  value: item,
+                  child: Text(
+                    widget.itemLabel(item),
+                    style: isSelected
+                        ? AppTextStyles.bodyLarge
+                        : AppTextStyles.bodyMedium,
+                  ),
+                );
+              }).toList(),
 
-        DropdownButtonFormField<T>(
-          value: selectedValue,
-          decoration: const InputDecoration(border: OutlineInputBorder()),
-          items: widget.items.map((item) {
-            return DropdownMenuItem<T>(
-              value: item,
-              child: Text(widget.itemLabel(item)),
-            );
-          }).toList(),
-          onChanged: (value) {
-            setState(() => selectedValue = value);
-            widget.onChanged(value);
-          },
+              onChanged: (value) {
+                setState(() => selectedValue = value);
+                widget.onChanged(value);
+              },
+            ),
+          ),
         ),
       ],
     );

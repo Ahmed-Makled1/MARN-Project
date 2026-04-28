@@ -135,23 +135,23 @@ abstract class AppTextStyles {
 
   // ==================== Numbers ====================
   static TextStyle get numberLarge => _style(
-    fontSize: 36,
-    fontWeight: FontWeight.w700,
-    height: 1.11,
+    fontSize: 24,
+    fontWeight: FontWeight.w500,
+    height: 1.50,
     color: AppColors.primary,
   );
 
   static TextStyle get numberMedium => _style(
-    fontSize: 30,
-    fontWeight: FontWeight.w700,
-    height: 1.20,
+    fontSize: 18,
+    fontWeight: FontWeight.w500,
+    height: 1.5,
     color: AppColors.primary,
   );
 
   static TextStyle get numberSmall => _style(
-    fontSize: 24,
-    fontWeight: FontWeight.w700,
-    height: 1.33,
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    height: 1.5,
     color: AppColors.primary,
   );
 

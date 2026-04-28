@@ -138,4 +138,43 @@ class ProfileSettingCubit extends Cubit<ProfileSettingState> {
       },
     );
   }
+
+    Future<void> editProfileRoommatePreferences({
+    required bool roommatePreferencesEnabled,
+    required bool? smoking,
+    required bool? pets,
+    required String? sleepSchedule,
+    required String? educationLevel,
+    required String? fieldOfStudy,
+    required int? noiseTolerance,
+    required String? guestsFrequency,
+    required String? workSchedule,
+    required String? sharingLevel,
+    required num? budgetRangeMin,
+    required num? budgetRangeMax,
+  }) async {
+    emit(SettingsLoading());
+    var result = await profileRepo.editProfileRoommatePreferences(
+      roommatePreferencesEnabled: roommatePreferencesEnabled,
+      smoking: smoking,
+      pets: pets,
+      sleepSchedule: sleepSchedule,
+      educationLevel: educationLevel,
+      fieldOfStudy: fieldOfStudy,
+      noiseTolerance: noiseTolerance,
+      guestsFrequency: guestsFrequency,
+      workSchedule: workSchedule,
+      sharingLevel: sharingLevel,
+      budgetRangeMin: budgetRangeMin,
+      budgetRangeMax: budgetRangeMax,
+    );
+    result.fold(
+      (failure) {
+        emit(SettingsError(errorMessage: failure.errorMessage));
+      },
+      (message) {
+        emit(EditProfileRoommatePreferencesSuccess(message: message));
+      },
+    );
+  }
 }

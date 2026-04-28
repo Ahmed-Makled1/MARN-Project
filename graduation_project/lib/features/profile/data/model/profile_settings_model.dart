@@ -34,6 +34,9 @@ class ProfileSettingsModel extends ProfileSettingsEntity {
 
   factory ProfileSettingsModel.fromJson(Map<String, dynamic> json) {
     final data = json['data'];
+    print("----------------------profile settings-------------------");
+    print(data);
+    print("---------------------------------------------------------");
     return ProfileSettingsModel(
       id: data['id'],
       email: data['email'],

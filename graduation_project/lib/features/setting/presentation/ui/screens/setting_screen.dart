@@ -39,7 +39,7 @@ class SettingScreen extends StatelessWidget {
               BuildSettingDrawerItem(
                 icon: Icons.person_2,
                 title: "Roommate Preferences & Lifestyle",
-                route: AppRoutes.blankScreen,
+                route: AppRoutes.editRoommatePreferencesScreen,
               ),
               const CustomDivider(text: "Notifications"),
               BuildSettingDrawerItem(

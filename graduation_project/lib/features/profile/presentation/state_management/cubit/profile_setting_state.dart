@@ -36,3 +36,8 @@ final class EditIdentityProfileSuccess extends ProfileSettingState {
   final String message;
   EditIdentityProfileSuccess({required this.message});
 }
+
+final class EditProfileRoommatePreferencesSuccess extends ProfileSettingState {
+  final String message;
+  EditProfileRoommatePreferencesSuccess({required this.message});
+}

@@ -37,4 +37,18 @@ abstract class ProfileRepo {
     required String arabicFullName,
     required String arabicAddress,
   });
+    Future<Either<Failure, String>> editProfileRoommatePreferences({
+    required bool roommatePreferencesEnabled,
+    required bool? smoking,
+    required bool? pets,
+    required String? sleepSchedule,
+    required String? educationLevel,
+    required String? fieldOfStudy,
+    required int? noiseTolerance,
+    required String? guestsFrequency,
+    required String? workSchedule,
+    required String? sharingLevel,
+    required num? budgetRangeMin,
+    required num? budgetRangeMax,
+  });
 }
