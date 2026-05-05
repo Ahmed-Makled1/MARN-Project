@@ -23,6 +23,8 @@ class AddPropertyScreen extends StatefulWidget {
 class _AddPropertyScreenState extends State<AddPropertyScreen> {
   int currentStep = 0;
 
+  final PageController _controller = PageController();
+
   final formKeyDetails = GlobalKey<FormState>();
   final formKeyAmenities = GlobalKey<FormState>();
   final formKeyPhotos = GlobalKey<FormState>();
@@ -32,127 +34,142 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
 
   late PropertyAddEditEntity property;
 
-  List<Step> get steps => [
-    Step(
-      title: StepTitle(icon: Icons.home_outlined, title: "Property Details"),
-      isActive: currentStep >= 0,
-      content: PropertyDetailsStep(formKey: formKeyDetails, property: property),
-    ),
-    Step(
-      title: StepTitle(icon: Icons.check_circle_outline, title: "Amenities"),
-      isActive: currentStep >= 1,
-      content: PropertyAmenitiesStep(
-        formKey: formKeyAmenities,
-        property: property,
-      ),
-    ),
-    Step(
-      title: StepTitle(icon: Icons.file_upload_outlined, title: "Photos"),
-      isActive: currentStep >= 2,
-      content: PropertyPhotosStep(formKey: formKeyPhotos, property: property),
-    ),
-    Step(
-      title: StepTitle(icon: Icons.attach_money, title: "Pricing"),
-      isActive: currentStep >= 3,
-      content: PropertyPricingStep(formKey: formKeyPricing, property: property),
-    ),
-    Step(
-      title: StepTitle(icon: Icons.calendar_today, title: "Availability"),
-      isActive: currentStep >= 4,
-      content: PropertyAvailabilityStep(
-        formKey: formKeyAvailability,
-        property: property,
-      ),
-    ),
-    Step(
-      title: StepTitle(icon: Icons.description, title: "Legal documents"),
-      isActive: currentStep >= 5,
-      content: PropertyLegalDocumentsStep(
-        formKey: formKeyLegalDocuments,
-        property: property,
-      ),
-    ),
-  ];
-
   @override
   void initState() {
     super.initState();
     property = PropertyAddEditModel.empty();
   }
 
+  // ----------------------------
+  // VALIDATION
+  // ----------------------------
+  bool validateCurrentStep() {
+    switch (currentStep) {
+      case 0:
+        return formKeyDetails.currentState?.validate() ?? false;
+      case 1:
+        return formKeyAmenities.currentState?.validate() ?? false;
+      case 2:
+        return formKeyPhotos.currentState?.validate() ?? false;
+      case 3:
+        return formKeyPricing.currentState?.validate() ?? false;
+      case 4:
+        return formKeyAvailability.currentState?.validate() ?? false;
+      case 5:
+        return formKeyLegalDocuments.currentState?.validate() ?? false;
+      default:
+        return false;
+    }
+  }
+
+  // ----------------------------
+  // NAVIGATION
+  // ----------------------------
+  void nextStep() {
+    if (!validateCurrentStep()) return;
+
+    if (currentStep < 5) {
+      _controller.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.ease,
+      );
+    } else {
+      submitProperty();
+    }
+  }
+
+  void previousStep() {
+    if (currentStep > 0) {
+      _controller.previousPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.ease,
+      );
+    }
+  }
+
+  // ----------------------------
+  // SUBMIT
+  // ----------------------------
+  void submitProperty() {
+    // TODO: submit property
+    print("Submitting property: ${property.title}");
+  }
+
+  // ----------------------------
+  // UI
+  // ----------------------------
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.transparent,
       appBar: appBarWidget(context),
       body: CustomGeneralContainer(
-        child: Stepper(
-          currentStep: currentStep,
-          steps: steps,
-          // type: StepperType.horizontal,
-          controlsBuilder: (context, details) {
-            final isLastStep = currentStep == steps.length - 1;
-            return Row(
-              children: [
-                SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.35,
-                  child: CustomGeneralButton(
-                    backgroundColor: AppColors.primary,
-                    textColor: AppColors.primaryDark,
-                    text: isLastStep ? "Submit" : "Next",
-                    onPressed: details.onStepContinue!,
+        child: Column(
+          children: [
+            StepTitle(stepNumber: currentStep),
+
+            const SizedBox(height: 10),
+
+            Expanded(
+              child: PageView(
+                controller: _controller,
+                physics: const NeverScrollableScrollPhysics(),
+                onPageChanged: (index) {
+                  setState(() => currentStep = index);
+                },
+                children: [
+                  PropertyDetailsStep(
+                    formKey: formKeyDetails,
+                    property: property,
                   ),
-                ),
-                const SizedBox(width: 10),
-                if (details.currentStep > 0)
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.15,
+                  PropertyAmenitiesStep(
+                    formKey: formKeyAmenities,
+                    property: property,
+                  ),
+                  PropertyPhotosStep(
+                    formKey: formKeyPhotos,
+                    property: property,
+                  ),
+                  PropertyPricingStep(
+                    formKey: formKeyPricing,
+                    property: property,
+                  ),
+                  PropertyAvailabilityStep(
+                    formKey: formKeyAvailability,
+                    property: property,
+                  ),
+                  PropertyLegalDocumentsStep(
+                    formKey: formKeyLegalDocuments,
+                    property: property,
+                  ),
+                ],
+              ),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  if (currentStep > 0)
+                    Expanded(
+                      child: CustomGeneralButton(
+                        text: "Back",
+                        onPressed: previousStep,
+                      ),
+                    ),
+                  if (currentStep > 0) const SizedBox(width: 10),
+                  Expanded(
                     child: CustomGeneralButton(
-                      onPressed: details.onStepCancel!,
-                      text: "Back",
+                      text: currentStep == 5 ? "Submit" : "Next",
+                      onPressed: nextStep,
                     ),
                   ),
-              ],
-            );
-          },
-          onStepContinue: () {
-            // switch (currentStep) {
-            //   case 0:
-            //     if (!formKeyDetails.currentState!.validate()) return;
-            //     break;
-            //   case 1:
-            //     if (!formKeyAmenities.currentState!.validate()) return;
-            //     break;
-            //   case 2:
-            //     if (!formKeyPhotos.currentState!.validate()) return;
-            //     break;
-            //   case 3:
-            //     if (!formKeyPricing.currentState!.validate()) return;
-            //     break;
-            //   case 4:
-            //     if (!formKeyAvailability.currentState!.validate()) return;
-            //     break;
-            //   case 5:
-            //     if (!formKeyLegalDocuments.currentState!.validate()) return;
-            //     break;
-            // }
-            if (currentStep < steps.length - 1) {
-              setState(() => currentStep++);
-            } else {
-              submitProperty();
-            }
-          },
-          onStepCancel: () {
-            if (currentStep > 0) {
-              setState(() => currentStep--);
-            }
-          },
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
-  }
-
-  void submitProperty() {
-    // TODO: submit property
   }
 }

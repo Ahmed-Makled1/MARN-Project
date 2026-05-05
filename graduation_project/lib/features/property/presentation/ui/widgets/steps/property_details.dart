@@ -15,31 +15,72 @@ class PropertyDetailsStep extends StatelessWidget {
   Widget build(BuildContext context) {
     return Form(
       key: formKey,
-      child: Column(
-        children: [
-          TextFormField(
-            initialValue: property.title,
-            decoration: const InputDecoration(labelText: "Title"),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return "Title is required";
-              }
-              return null;
-            },
-            onChanged: (value) => property.title = value,
-          ),
-          TextFormField(
-            initialValue: property.description,
-            decoration: const InputDecoration(labelText: "Description"),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return "Description is required";
-              }
-              return null;
-            },
-            onChanged: (value) => property.description = value,
-          ),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            TextFormField(
+              initialValue: property.title,
+              decoration: const InputDecoration(labelText: "Title"),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "Title is required";
+                }
+                return null;
+              },
+              onChanged: (value) => property.title = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+            TextFormField(
+              initialValue: property.description,
+              decoration: const InputDecoration(labelText: "Description"),
+              onChanged: (value) => property.description = value,
+            ),
+          ],
+        ),
       ),
     );
   }
