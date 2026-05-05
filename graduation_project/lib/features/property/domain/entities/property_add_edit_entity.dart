@@ -1,25 +1,26 @@
 import 'dart:io';
 
 abstract class PropertyAddEditEntity {
-  String title;
-  String description;
-  String type;
-  bool isShared;
-  int maxOccupants;
-  int bedrooms;
-  int beds;
-  int bathrooms;
-  num price;
-  String rentalUnit;
-  String address;
-  String city;
-  String state;
-  String zipCode;
-  num squareMeters;
-  File proofOfOwnership;
-  num latitude;
-  num longitude;
-  File primaryImage;
+  String? title;
+  String? description;
+  String? type;
+  bool? isShared;
+  int? maxOccupants;
+  int? bedrooms;
+  int? beds;
+  int? bathrooms;
+  num? price;
+  String? rentalUnit;
+  String? address;
+  String? city;
+  String? state;
+  String? zipCode;
+  num? squareMeters;
+  File? proofOfOwnership;
+  num? latitude;
+  num? longitude;
+  File? primaryImage;
+
   List<File>? mediaFiles;
   List<String>? amenities;
   List<String>? rules;

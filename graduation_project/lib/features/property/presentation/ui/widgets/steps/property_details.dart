@@ -1,8 +1,11 @@
 import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
 import 'package:MARN/features/property/domain/entities/property_add_edit_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/pickLocation_screen.dart';
+import 'package:MARN/features/property/presentation/ui/widgets/show_map.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -25,7 +28,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
   late PropertyType selectedType;
   late City selectedCity;
   late final MapController _mapController;
-  late LatLng _selectedLocation;
+  LatLng? _selectedLocation;
 
   @override
   void initState() {
@@ -39,13 +42,11 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
       orElse: () => City.cairo,
     );
     _mapController = MapController();
-    if (widget.property.latitude != 0 && widget.property.longitude != 0) {
+    if (widget.property.latitude != null && widget.property.longitude != null) {
       _selectedLocation = LatLng(
-        widget.property.latitude.toDouble(),
-        widget.property.longitude.toDouble(),
+        widget.property.latitude!.toDouble(),
+        widget.property.longitude!.toDouble(),
       );
-    } else {
-      _selectedLocation = const LatLng(30.0444, 31.2357);
     }
   }
 
@@ -158,37 +159,28 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               clipBehavior: Clip.hardEdge,
               child: Stack(
                 children: [
-                  FlutterMap(
-                    mapController: _mapController,
-                    options: MapOptions(
-                      initialCenter: _selectedLocation,
-                      initialZoom: 13,
-                      interactionOptions: const InteractionOptions(
-                        flags: InteractiveFlag.none,
-                      ),
-                    ),
-                    children: [
-                      TileLayer(
-                        urlTemplate:
-                            "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-                        subdomains: const ['a', 'b', 'c', 'd'],
-                      ),
-                      MarkerLayer(
-                        markers: [
-                          Marker(
-                            point: _selectedLocation,
-                            width: 40,
-                            height: 40,
-                            child: const Icon(
-                              Icons.location_pin,
-                              color: Colors.red,
-                              size: 40,
-                            ),
+                  _selectedLocation != null
+                      ? ShowMap(
+                          mapController: _mapController,
+                          selectedLocation: _selectedLocation!,
+                        )
+                      : Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                "No location selected",
+                                style: AppTextStyles.labelLarge,
+                              ),
+                              const SizedBox(height: 8),
+                              Icon(
+                                Icons.location_on,
+                                size: 40,
+                                color: AppColors.error,
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ],
-                  ),
+                        ),
                   Positioned(
                     bottom: 10,
                     right: 10,
@@ -207,7 +199,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                             widget.property.latitude = result.latitude;
                             widget.property.longitude = result.longitude;
                             _selectedLocation = result;
-                            _mapController.move(_selectedLocation, 13);
+                            // _mapController.move(result, 13);
                           });
                         }
                       },
@@ -226,9 +218,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             CustomTextFormField(
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.numbers,
-              initialValue: widget.property.bedrooms == 0
-                  ? ''
-                  : widget.property.bedrooms.toString(),
+              initialValue: widget.property.bedrooms?.toString(),
               labelText: "Number of bedrooms",
               hintText: "Enter number of bedrooms",
               onChanged: (value) =>
@@ -245,9 +235,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             CustomTextFormField(
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.numbers,
-              initialValue: widget.property.bathrooms == 0
-                  ? ''
-                  : widget.property.bathrooms.toString(),
+              initialValue: widget.property.bathrooms?.toString(),
               labelText: "Number of bathrooms",
               hintText: "Enter number of bathrooms",
               onChanged: (value) =>
@@ -264,9 +252,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             CustomTextFormField(
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.numbers,
-              initialValue: widget.property.squareMeters == 0
-                  ? ''
-                  : widget.property.squareMeters.toString(),
+              initialValue: widget.property.squareMeters?.toString(),
               labelText: "Square meters",
               hintText: "Enter square meters",
               onChanged: (value) =>
@@ -298,9 +284,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             CustomTextFormField(
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.group,
-              initialValue: widget.property.maxOccupants == 0
-                  ? ''
-                  : widget.property.maxOccupants.toString(),
+              initialValue: widget.property.maxOccupants?.toString(),
               labelText: "Number of People",
               hintText: "Enter number of people",
               onChanged: (value) =>
@@ -316,24 +300,24 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             const SizedBox(height: 12),
 
             SwitchListTile(
-              value: widget.property.isShared,
+              value: widget.property.isShared ?? false,
               onChanged: (value) {
                 setState(() {
                   widget.property.isShared = value;
                 });
               },
               title: Text(
-                widget.property.isShared
+                (widget.property.isShared ?? false)
                     ? "Shared Property"
                     : "Not Shared Property",
               ),
-              secondary: widget.property.isShared
+              secondary: (widget.property.isShared ?? false)
                   ? const Icon(Icons.groups)
                   : const Icon(Icons.person),
               subtitle: Text(
-                widget.property.isShared
+                (widget.property.isShared ?? false)
                     ? "Property can be used by multiple people"
-                    : "Property can be used by single person",
+                    : "Property can be used by single person or family",
               ),
             ),
           ],

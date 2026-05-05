@@ -1,6 +1,3 @@
-import 'dart:io';
-
-import 'package:MARN/core/utilities/app_images.dart';
 import 'package:MARN/features/property/domain/entities/property_add_edit_entity.dart';
 
 class PropertyAddEditModel extends PropertyAddEditEntity {
@@ -30,24 +27,27 @@ class PropertyAddEditModel extends PropertyAddEditEntity {
   });
 
   factory PropertyAddEditModel.empty() => PropertyAddEditModel(
-    title: "",
-    description: "",
-    type: "",
+    title: null,
+    description: null,
+    type: null,
     isShared: false,
-    maxOccupants: 1,
-    bedrooms: 1,
-    beds: 1,
-    bathrooms: 1,
-    price: 0,
-    rentalUnit: "",
-    address: "",
-    city: "",
-    state: "",
-    zipCode: "",
-    squareMeters: 0,
-    proofOfOwnership: File(Assets.imagesNoImage),
-    latitude: 0,
-    longitude: 0,
-    primaryImage: File(Assets.imagesNoImage),
+    maxOccupants: null,
+    bedrooms: null,
+    beds: null,
+    bathrooms: null,
+    price: null,
+    rentalUnit: null,
+    address: null,
+    city: null,
+    state: null,
+    zipCode: null,
+    squareMeters: null,
+    proofOfOwnership: null,
+    latitude: null,
+    longitude: null,
+    primaryImage: null,
+    mediaFiles: null,
+    amenities: null,
+    rules: null,
   );
 }

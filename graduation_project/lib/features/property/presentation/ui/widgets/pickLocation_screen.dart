@@ -18,10 +18,10 @@ class _PickLocationScreenState extends State<PickLocationScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.property.latitude != 0 && widget.property.longitude != 0) {
+    if (widget.property.latitude != null && widget.property.longitude != null) {
       selected = LatLng(
-        widget.property.latitude.toDouble(),
-        widget.property.longitude.toDouble(),
+        widget.property.latitude!.toDouble(),
+        widget.property.longitude!.toDouble(),
       );
     } else {
       selected = const LatLng(30.0444, 31.2357);
