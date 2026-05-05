@@ -12,7 +12,7 @@ abstract class ProfileEntity {
 
   // Owner Data
   final bool isOwner;
-  final double? averageRating;
+  final num? averageRating;
   final int? ratingsCount;
   final int? ownedPropertiesCount;
   final List<dynamic>? ownedProperties;

@@ -30,4 +30,7 @@ abstract class AppRoutes {
   static const toggleTwoFactorAuthScreen = "/profile/toggleTwoFactorAuthScreen";
   static const identityVerificationScreen = "/profile/identityVerificationScreen";
   static const editRoommatePreferencesScreen = "/profile/editRoommatePreferencesScreen";
+
+  // property screens
+  static const addPropertyScreen = "/addPropertyScreen";
 }

@@ -66,7 +66,7 @@ class AppDrawer extends StatelessWidget {
           BuildSettingDrawerItem(
             icon: Icons.add,
             title: "Add Property",
-            route: AppRoutes.blankScreen,
+            route: AppRoutes.addPropertyScreen,
           ),
           BuildSettingDrawerItem(
             icon: Icons.description,
