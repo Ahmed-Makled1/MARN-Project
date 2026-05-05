@@ -150,7 +150,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 border: Border.all(color: Colors.grey.shade300),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: AppColors.shadow,
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -195,12 +195,15 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                           ),
                         );
                         if (result != null && result is LatLng) {
+                          final wasMapRendered = _selectedLocation != null;
                           setState(() {
                             widget.property.latitude = result.latitude;
                             widget.property.longitude = result.longitude;
                             _selectedLocation = result;
-                            // _mapController.move(result, 13);
                           });
+                          if (wasMapRendered) {
+                            _mapController.move(result, 13);
+                          }
                         }
                       },
                       icon: const Icon(Icons.edit_location_alt),
