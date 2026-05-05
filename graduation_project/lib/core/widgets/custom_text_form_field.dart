@@ -5,7 +5,7 @@ import 'package:MARN/core/theme/app_colors.dart';
 enum CustomTextFormFieldType { email, name, password, text, number }
 
 class CustomTextFormField extends StatefulWidget {
-  final TextEditingController controller;
+  final TextEditingController? controller;
   final String hintText;
   final IconData? prefixIcon;
   final String? labelText;
@@ -15,10 +15,11 @@ class CustomTextFormField extends StatefulWidget {
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
   final int? maxLines;
+  final String? initialValue;
 
   const CustomTextFormField({
     super.key,
-    required this.controller,
+    this.controller,
     required this.hintText,
     this.labelText,
     required this.type,
@@ -28,6 +29,7 @@ class CustomTextFormField extends StatefulWidget {
     this.validator,
     this.onChanged,
     this.maxLines,
+    this.initialValue,
   });
 
   @override
@@ -56,6 +58,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         const SizedBox(height: 8),
         TextFormField(
           controller: widget.controller,
+          initialValue: widget.initialValue,
           keyboardType: switch (widget.type) {
             CustomTextFormFieldType.email => TextInputType.emailAddress,
             CustomTextFormFieldType.name => TextInputType.text,
