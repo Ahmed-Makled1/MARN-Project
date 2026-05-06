@@ -1,13 +1,300 @@
+import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/widgets/general_box_option.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/features/property/domain/entities/property_add_edit_entity.dart';
 
-class PropertyAmenitiesStep extends StatelessWidget {
-  const PropertyAmenitiesStep({super.key, required this.formKey, required this.property});
+class PropertyAmenitiesStep extends StatefulWidget {
+  const PropertyAmenitiesStep({
+    super.key,
+    required this.formKey,
+    required this.property,
+  });
   final PropertyAddEditEntity property;
   final GlobalKey<FormState> formKey;
 
   @override
+  State<PropertyAmenitiesStep> createState() => _PropertyAmenitiesStepState();
+}
+
+class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
+  Set<AmenityType> selectedAmenities = {};
+  @override
+  void initState() {
+    super.initState();
+    if (widget.property.amenities != null) {
+      selectedAmenities = widget.property.amenities!
+          .map(
+            (e) =>
+                AmenityType.values.firstWhere((element) => element.value == e),
+          )
+          .toSet();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container();
+    widget.property.amenities = selectedAmenities.map((e) => e.value).toList();
+    return Form(
+      key: widget.formKey,
+      child: SingleChildScrollView(
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 12,
+          children: [
+            GeneralBoxOption(
+              label: "Wifi",
+              icon: Icons.wifi,
+              isSelected: selectedAmenities.contains(AmenityType.wifi),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.wifi)) {
+                  selectedAmenities.remove(AmenityType.wifi);
+                } else {
+                  selectedAmenities.add(AmenityType.wifi);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Parking",
+              icon: Icons.car_rental,
+              isSelected: selectedAmenities.contains(AmenityType.parking),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.parking)) {
+                  selectedAmenities.remove(AmenityType.parking);
+                } else {
+                  selectedAmenities.add(AmenityType.parking);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "AirConditioning",
+              icon: Icons.air,
+              isSelected: selectedAmenities.contains(AmenityType.airConditioning),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.airConditioning)) {
+                  selectedAmenities.remove(AmenityType.airConditioning);
+                } else {
+                  selectedAmenities.add(AmenityType.airConditioning);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Heating",
+              icon: Icons.heat_pump,
+              isSelected: selectedAmenities.contains(AmenityType.heating),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.heating)) {
+                  selectedAmenities.remove(AmenityType.heating);
+                } else {
+                  selectedAmenities.add(AmenityType.heating);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Kitchen",
+              icon: Icons.kitchen,
+              isSelected: selectedAmenities.contains(AmenityType.kitchen),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.kitchen)) {
+                  selectedAmenities.remove(AmenityType.kitchen);
+                } else {
+                  selectedAmenities.add(AmenityType.kitchen);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Washer",
+              icon: Icons.local_laundry_service,
+              isSelected: selectedAmenities.contains(AmenityType.washer),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.washer)) {
+                  selectedAmenities.remove(AmenityType.washer);
+                } else {
+                  selectedAmenities.add(AmenityType.washer);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Dryer",
+              icon: Icons.dry,
+              isSelected: selectedAmenities.contains(AmenityType.dryer),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.dryer)) {
+                  selectedAmenities.remove(AmenityType.dryer);
+                } else {
+                  selectedAmenities.add(AmenityType.dryer);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Tv",
+              icon: Icons.tv,
+              isSelected: selectedAmenities.contains(AmenityType.tv),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.tv)) {
+                  selectedAmenities.remove(AmenityType.tv);
+                } else {
+                  selectedAmenities.add(AmenityType.tv);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Elevator",
+              icon: Icons.elevator,
+              isSelected: selectedAmenities.contains(AmenityType.elevator),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.elevator)) {
+                  selectedAmenities.remove(AmenityType.elevator);
+                } else {
+                  selectedAmenities.add(AmenityType.elevator);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Pool",
+              icon: Icons.pool,
+              isSelected: selectedAmenities.contains(AmenityType.pool),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.pool)) {
+                  selectedAmenities.remove(AmenityType.pool);
+                } else {
+                  selectedAmenities.add(AmenityType.pool);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Gym",
+              icon: Icons.fitness_center,
+              isSelected: selectedAmenities.contains(AmenityType.gym),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.gym)) {
+                  selectedAmenities.remove(AmenityType.gym);
+                } else {
+                  selectedAmenities.add(AmenityType.gym);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "PetsAllowed",
+              icon: Icons.pets,
+              isSelected: selectedAmenities.contains(AmenityType.petsAllowed),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.petsAllowed)) {
+                  selectedAmenities.remove(AmenityType.petsAllowed);
+                } else {
+                  selectedAmenities.add(AmenityType.petsAllowed);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Dishwasher",
+              icon: Icons.kitchen,
+              isSelected: selectedAmenities.contains(AmenityType.dishwasher),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.dishwasher)) {
+                  selectedAmenities.remove(AmenityType.dishwasher);
+                } else {
+                  selectedAmenities.add(AmenityType.dishwasher);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Microwave",
+              icon: Icons.kitchen,
+              isSelected: selectedAmenities.contains(AmenityType.microwave),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.microwave)) {
+                  selectedAmenities.remove(AmenityType.microwave);
+                } else {
+                  selectedAmenities.add(AmenityType.microwave);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Refrigerator",
+              icon: Icons.kitchen,
+              isSelected: selectedAmenities.contains(AmenityType.refrigerator),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.refrigerator)) {
+                  selectedAmenities.remove(AmenityType.refrigerator);
+                } else {
+                  selectedAmenities.add(AmenityType.refrigerator);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "Balcony",
+              icon: Icons.balcony,
+              isSelected: selectedAmenities.contains(AmenityType.balcony),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.balcony)) {
+                  selectedAmenities.remove(AmenityType.balcony);
+                } else {
+                  selectedAmenities.add(AmenityType.balcony);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "HardwoodFloors",
+              icon: Icons.home_repair_service,
+              isSelected: selectedAmenities.contains(
+                AmenityType.hardwoodFloors,
+              ),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.hardwoodFloors)) {
+                  selectedAmenities.remove(AmenityType.hardwoodFloors);
+                } else {
+                  selectedAmenities.add(AmenityType.hardwoodFloors);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "StorageSpace",
+              icon: Icons.storage,
+              isSelected: selectedAmenities.contains(AmenityType.storageSpace),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.storageSpace)) {
+                  selectedAmenities.remove(AmenityType.storageSpace);
+                } else {
+                  selectedAmenities.add(AmenityType.storageSpace);
+                }
+                setState(() {});
+              },
+            ),
+            GeneralBoxOption(
+              label: "SecuritySystem",
+              icon: Icons.security,
+              isSelected: selectedAmenities.contains(
+                AmenityType.securitySystem,
+              ),
+              onTap: () {
+                if (selectedAmenities.contains(AmenityType.securitySystem)) {
+                  selectedAmenities.remove(AmenityType.securitySystem);
+                } else {
+                  selectedAmenities.add(AmenityType.securitySystem);
+                }
+                setState(() {});
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

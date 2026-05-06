@@ -34,7 +34,7 @@ class _EditRoommatePreferencesScreenState
   int noiseTolerance = 0;
   bool roommatePreferencesEnabled = false;
   int budgetRangeMin = 1000;
-  int budgetRangeMax = 50_000;
+  int budgetRangeMax = 1000_000_000;
 
   EducationLevel selectedEducationLevel = EducationLevel.unknown;
   FieldOfStudy selectedFieldOfStudy = FieldOfStudy.unknown;
@@ -90,7 +90,7 @@ class _EditRoommatePreferencesScreenState
             if (state is GetProfileSettingsInfoLoaded) {
               final data = state.profileSettingsEntity;
               roommatePreferencesEnabled = data.roommatePreferencesEnabled;
-              budgetRangeMax = data.budgetRangeMax?.toInt() ?? 50_000;
+              budgetRangeMax = data.budgetRangeMax?.toInt() ?? 1000_000_000;
               budgetRangeMin = data.budgetRangeMin?.toInt() ?? 1000;
               smoking = data.smoking ?? false;
               pets = data.pets ?? false;
@@ -191,11 +191,11 @@ class _EditRoommatePreferencesScreenState
 
                           RangeSlider(
                             min: 0,
-                            max: 50_000,
-                            divisions: 500,
+                            max: 1000_000_000,
+                            divisions: 10_000_000,
                             values: RangeValues(
-                              budgetRangeMin.toDouble().clamp(0, 50_000),
-                              budgetRangeMax.toDouble().clamp(0, 50_000),
+                              budgetRangeMin.toDouble().clamp(0, 1000_000_000),
+                              budgetRangeMax.toDouble().clamp(0, 1000_000_000),
                             ),
                             labels: RangeLabels(
                               formatPrice(budgetRangeMin),

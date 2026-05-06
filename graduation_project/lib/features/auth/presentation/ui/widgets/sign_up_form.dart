@@ -9,7 +9,7 @@ import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/core/widgets/date_picker_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/error_message.dart';
-import 'package:MARN/features/auth/presentation/ui/widgets/sub_widgets/gender_option.dart';
+import 'package:MARN/core/widgets/general_box_option.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -133,9 +133,10 @@ class _SignUpFormState extends State<SignUpForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                GenderOption(
+                GeneralBoxOption(
                   label: 'Male',
-                  icon: const Icon(Icons.male),
+                  icon: Icons.male,
+                  isMultiple: true,
                   isSelected: selectedGender == Gender.male.value,
                   onTap: () {
                     setState(() {
@@ -143,10 +144,10 @@ class _SignUpFormState extends State<SignUpForm> {
                     });
                   },
                 ),
-                const SizedBox(width: 16),
-                GenderOption(
+                GeneralBoxOption(
                   label: 'Female',
-                  icon: const Icon(Icons.female),
+                  icon: Icons.female,
+                  isMultiple: true,
                   isSelected: selectedGender == Gender.female.value,
                   onTap: () {
                     setState(() {

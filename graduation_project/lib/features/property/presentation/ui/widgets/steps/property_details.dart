@@ -67,6 +67,9 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 if (value == null || value.isEmpty) {
                   return 'Please enter a title';
                 }
+                if (value.length < 10 || value.length > 100) {
+                  return 'Title must be at least 10 and at most 100 characters';
+                }
                 return null;
               },
             ),
@@ -247,6 +250,9 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 if (value == null || value.isEmpty) {
                   return 'Please enter number of bathrooms';
                 }
+                if (int.parse(value) < 1 || int.parse(value) > 50) {
+                  return 'Number of bathrooms must be between 1 and 50';
+                }
                 return null;
               },
             ),
@@ -280,6 +286,9 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 if (value == null || value.isEmpty) {
                   return 'Please enter description';
                 }
+                if (value.length < 20 || value.length > 2000) {
+                  return 'Description must be between 20 and 2000 characters';
+                }
                 return null;
               },
             ),
@@ -295,6 +304,9 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter number of people allowed';
+                }
+                if (int.parse(value) < 1 || int.parse(value) > 50) {
+                  return 'Number of people must be between 1 and 50';
                 }
                 return null;
               },
