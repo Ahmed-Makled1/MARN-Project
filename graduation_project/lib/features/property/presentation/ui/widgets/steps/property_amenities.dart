@@ -1,7 +1,7 @@
 import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/widgets/general_box_option.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/features/property/domain/entities/property_add_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
 class PropertyAmenitiesStep extends StatefulWidget {
   const PropertyAmenitiesStep({
@@ -9,7 +9,7 @@ class PropertyAmenitiesStep extends StatefulWidget {
     required this.formKey,
     required this.property,
   });
-  final PropertyAddEditEntity property;
+  final PropertyAddEntity property;
   final GlobalKey<FormState> formKey;
 
   @override
@@ -70,7 +70,9 @@ class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
             GeneralBoxOption(
               label: "AirConditioning",
               icon: Icons.air,
-              isSelected: selectedAmenities.contains(AmenityType.airConditioning),
+              isSelected: selectedAmenities.contains(
+                AmenityType.airConditioning,
+              ),
               onTap: () {
                 if (selectedAmenities.contains(AmenityType.airConditioning)) {
                   selectedAmenities.remove(AmenityType.airConditioning);

@@ -121,6 +121,7 @@ class _ProfileImageWidgetState extends State<ProfileImageWidget> {
   }
 
   void _showImageDialog(BuildContext context) {
+    if (widget.imagePath == null || widget.imagePath!.isEmpty) return;
     showDialog(
       context: context,
       builder: (_) {

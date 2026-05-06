@@ -1,6 +1,6 @@
-import 'package:MARN/features/property/domain/entities/property_add_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
-class PropertyAddEditModel extends PropertyAddEditEntity {
+class PropertyAddEditModel extends PropertyAddEntity {
   PropertyAddEditModel({
     required super.title,
     required super.description,

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-abstract class PropertyAddEditEntity {
+abstract class PropertyAddEntity {
   String? title;
   String? description;
   String? type;
@@ -24,7 +24,7 @@ abstract class PropertyAddEditEntity {
   List<File>? mediaFiles;
   List<String>? amenities;
   List<String>? rules;
-  PropertyAddEditEntity({
+  PropertyAddEntity({
     required this.title,
     required this.description,
     required this.type,

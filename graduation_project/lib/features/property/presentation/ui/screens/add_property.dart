@@ -3,7 +3,7 @@ import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/property/data/models/property_add_edit_model.dart';
-import 'package:MARN/features/property/domain/entities/property_add_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_amenities.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_availability_step.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_details.dart';
@@ -32,7 +32,7 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   final formKeyAvailability = GlobalKey<FormState>();
   final formKeyLegalDocuments = GlobalKey<FormState>();
 
-  late PropertyAddEditEntity property;
+  late PropertyAddEntity property;
 
   @override
   void initState() {

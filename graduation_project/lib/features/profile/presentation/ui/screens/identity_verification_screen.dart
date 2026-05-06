@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:MARN/core/widgets/url_to_filecached.dart';
-import 'package:MARN/features/profile/presentation/ui/widgets/id_card_image_widget.dart';
+import 'package:MARN/core/widgets/image_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/core/theme/app_colors.dart';
@@ -142,7 +142,7 @@ class _IdentityVerificationScreenState
                             runSpacing: 20,
                             alignment: WrapAlignment.center,
                             children: [
-                              IdCardImageWidget(
+                              ImageCardWidget(
                                 imagePath: frontIdImagePath,
                                 labelText: "Front of ID Card",
                                 width: 300,
@@ -156,7 +156,7 @@ class _IdentityVerificationScreenState
                                   frontIdImagePath = file.path;
                                 },
                               ),
-                              IdCardImageWidget(
+                              ImageCardWidget(
                                 imagePath: backIdImagePath,
                                 labelText: "Back of ID Card",
                                 width: 300,

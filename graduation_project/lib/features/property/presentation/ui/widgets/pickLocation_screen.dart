@@ -2,10 +2,10 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:MARN/features/property/domain/entities/property_add_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
 class PickLocationScreen extends StatefulWidget {
-  final PropertyAddEditEntity property;
+  final PropertyAddEntity property;
   const PickLocationScreen({super.key, required this.property});
 
   @override
@@ -45,7 +45,8 @@ class _PickLocationScreenState extends State<PickLocationScreen> {
         ),
         children: [
           TileLayer(
-            urlTemplate: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
+            urlTemplate:
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
             subdomains: const ['a', 'b', 'c', 'd'],
           ),
 

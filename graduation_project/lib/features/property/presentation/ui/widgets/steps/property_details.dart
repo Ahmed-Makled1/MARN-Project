@@ -3,7 +3,7 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
-import 'package:MARN/features/property/domain/entities/property_add_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/pickLocation_screen.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/show_map.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +12,7 @@ import 'package:latlong2/latlong.dart';
 
 class PropertyDetailsStep extends StatefulWidget {
   final GlobalKey<FormState> formKey;
-  final PropertyAddEditEntity property;
+  final PropertyAddEntity property;
 
   const PropertyDetailsStep({
     super.key,
