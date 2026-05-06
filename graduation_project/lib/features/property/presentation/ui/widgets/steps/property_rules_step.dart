@@ -1,0 +1,106 @@
+import 'package:MARN/core/widgets/custom_text_form_field.dart';
+import 'package:flutter/material.dart';
+import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
+
+class PropertyRulesStep extends StatefulWidget {
+  const PropertyRulesStep({
+    super.key,
+    required this.formKey,
+    required this.property,
+  });
+  final PropertyAddEntity property;
+  final GlobalKey<FormState> formKey;
+
+  @override
+  State<PropertyRulesStep> createState() => _PropertyRulesStepState();
+}
+
+class _PropertyRulesStepState extends State<PropertyRulesStep> {
+  List<String> rules = [];
+  String ruleText = "";
+  late TextEditingController ruleController;
+  @override
+  void initState() {
+    super.initState();
+    ruleController = TextEditingController();
+    rules = widget.property.rules ?? [];
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    ruleController.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    widget.property.rules = rules;
+    return Form(
+      key: widget.formKey,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.6,
+                  child: CustomTextFormField(
+                    controller: ruleController,
+                    labelText: "Add Rule",
+                    hintText: "Enter rule and guidelines...",
+                    type: CustomTextFormFieldType.text,
+                  ),
+                ),
+                Container(
+                  height: 40,
+                  width: 40,
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.only(bottom: 4),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: IconButton(
+                    onPressed: () {
+                      rules.add(ruleController.text.trim());
+                      ruleController.clear();
+                      setState(() {});
+                    },
+                    icon: const Icon(Icons.add),
+                  ),
+                ),
+              ],
+            ),
+
+            ListView.builder(
+              shrinkWrap: true,
+              itemCount: rules.length,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                return ListTile(
+                  title: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text("Rule ${index + 1}"),
+                      IconButton(
+                        onPressed: () {
+                          rules.removeAt(index);
+                          setState(() {});
+                        },
+                        icon: const Icon(Icons.delete, color: Colors.red),
+                      ),
+                    ],
+                  ),
+                  subtitle: Text(rules[index]),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

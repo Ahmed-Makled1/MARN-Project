@@ -17,7 +17,7 @@ class StepTitle extends StatelessWidget {
       case 3:
         return "Pricing";
       case 4:
-        return "Availability";
+        return "Rules";
       case 5:
         return "Legal";
       default:
@@ -36,7 +36,7 @@ class StepTitle extends StatelessWidget {
       case 3:
         return Icons.attach_money;
       case 4:
-        return Icons.calendar_today;
+        return Icons.rule_rounded;
       case 5:
         return Icons.description;
       default:

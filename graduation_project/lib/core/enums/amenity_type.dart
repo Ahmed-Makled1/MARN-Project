@@ -7,7 +7,6 @@ enum AmenityType {
   dryer,
   gym,
   pool,
-  petsAllowed,
   dishwasher,
   microwave,
   refrigerator,
@@ -45,8 +44,6 @@ extension AmenityTypeX on AmenityType {
         return "Pool";
       case AmenityType.gym:
         return "Gym";
-      case AmenityType.petsAllowed:
-        return "PetsAllowed";
       case AmenityType.dishwasher:
         return "Dishwasher";
       case AmenityType.microwave:

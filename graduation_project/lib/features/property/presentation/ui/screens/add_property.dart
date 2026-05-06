@@ -5,7 +5,7 @@ import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/property/data/models/property_add_edit_model.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_amenities.dart';
-import 'package:MARN/features/property/presentation/ui/widgets/steps/property_availability_step.dart';
+import 'package:MARN/features/property/presentation/ui/widgets/steps/property_rules_step.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_details.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_legal_documents.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_photos.dart';
@@ -66,7 +66,7 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   // NAVIGATION
   // ----------------------------
   void nextStep() {
-    if (!validateCurrentStep()) return;
+    // if (!validateCurrentStep()) return;
 
     if (currentStep < 5) {
       _controller.nextPage(
@@ -134,7 +134,7 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
                     formKey: formKeyPricing,
                     property: property,
                   ),
-                  PropertyAvailabilityStep(
+                  PropertyRulesStep(
                     formKey: formKeyAvailability,
                     property: property,
                   ),

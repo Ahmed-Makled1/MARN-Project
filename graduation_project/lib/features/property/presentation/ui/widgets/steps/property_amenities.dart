@@ -187,19 +187,6 @@ class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
               },
             ),
             GeneralBoxOption(
-              label: "PetsAllowed",
-              icon: Icons.pets,
-              isSelected: selectedAmenities.contains(AmenityType.petsAllowed),
-              onTap: () {
-                if (selectedAmenities.contains(AmenityType.petsAllowed)) {
-                  selectedAmenities.remove(AmenityType.petsAllowed);
-                } else {
-                  selectedAmenities.add(AmenityType.petsAllowed);
-                }
-                setState(() {});
-              },
-            ),
-            GeneralBoxOption(
               label: "Dishwasher",
               icon: Icons.kitchen,
               isSelected: selectedAmenities.contains(AmenityType.dishwasher),
