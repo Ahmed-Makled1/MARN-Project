@@ -50,8 +50,10 @@ class _PropertyRulesStepState extends State<PropertyRulesStep> {
                   child: CustomTextFormField(
                     controller: ruleController,
                     labelText: "Add Rule",
-                    hintText: "Enter rule and guidelines...",
+                    hintText: "Enter house rule",
                     type: CustomTextFormFieldType.text,
+                    minLines: 1,
+                    maxLines: 3,
                   ),
                 ),
                 Container(

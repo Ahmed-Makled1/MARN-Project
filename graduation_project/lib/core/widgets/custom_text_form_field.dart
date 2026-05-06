@@ -15,7 +15,9 @@ class CustomTextFormField extends StatefulWidget {
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
   final int? maxLines;
+  final int? minLines;
   final String? initialValue;
+  final TextInputAction? textInputAction;
 
   const CustomTextFormField({
     super.key,
@@ -29,7 +31,9 @@ class CustomTextFormField extends StatefulWidget {
     this.validator,
     this.onChanged,
     this.maxLines,
+    this.minLines,
     this.initialValue,
+    this.textInputAction,
   });
 
   @override
@@ -59,6 +63,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
         TextFormField(
           controller: widget.controller,
           initialValue: widget.initialValue,
+          textInputAction: widget.textInputAction,
           keyboardType: switch (widget.type) {
             CustomTextFormFieldType.email => TextInputType.emailAddress,
             CustomTextFormFieldType.name => TextInputType.text,
@@ -71,6 +76,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
             FocusScope.of(context).unfocus();
           },
           maxLines: widget.maxLines ?? 1,
+          minLines: widget.minLines ?? 1,
           decoration: InputDecoration(
             hintText: widget.hintText,
             hintStyle: AppTextStyles.bodyHint,
