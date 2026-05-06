@@ -1,7 +1,10 @@
+import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/widgets/custom_text_form_field.dart';
+import 'package:MARN/core/widgets/enum_select_field.dart.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
-class PropertyPricingStep extends StatelessWidget {
+class PropertyPricingStep extends StatefulWidget {
   const PropertyPricingStep({
     super.key,
     required this.formKey,
@@ -11,7 +14,59 @@ class PropertyPricingStep extends StatelessWidget {
   final GlobalKey<FormState> formKey;
 
   @override
+  State<PropertyPricingStep> createState() => _PropertyPricingStepState();
+}
+
+class _PropertyPricingStepState extends State<PropertyPricingStep> {
+  RentalUnit selectedRentalUnit = RentalUnit.monthly;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.property.rentalUnit != null) {
+      selectedRentalUnit = RentalUnit.values.firstWhere(
+        (e) => e.value == widget.property.rentalUnit,
+        orElse: () => RentalUnit.monthly,
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container();
+    return Form(
+      key: widget.formKey,
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            EnumSelectField<RentalUnit>(
+              items: RentalUnit.values,
+              itemLabel: (value) => value.value,
+              initialValue: selectedRentalUnit,
+              labelText: "Billing Cycle",
+              onChanged: (value) =>
+                  widget.property.rentalUnit = selectedRentalUnit.value,
+            ),
+
+            const SizedBox(height: 12),
+
+            CustomTextFormField(
+              labelText: "Price (EGP)",
+              hintText: "e.g. 3000",
+              type: CustomTextFormFieldType.number,
+              validator: (value) {
+                if (value == null || value.isEmpty) return "Required";
+                if (double.tryParse(value) == null) {
+                  return "Enter a valid number";
+                }
+                return null;
+              },
+              onChanged: (value) {
+                widget.property.price = double.tryParse(value);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
