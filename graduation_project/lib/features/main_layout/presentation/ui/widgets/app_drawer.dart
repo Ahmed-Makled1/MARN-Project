@@ -23,19 +23,50 @@ class AppDrawer extends StatelessWidget {
               if (state is ProfileLoading) {
                 return buildLoading();
               } else if (state is ProfileLoaded) {
-                return UserAccountsDrawerHeader(
-                  decoration: const BoxDecoration(color: AppColors.primary),
-                  accountName: Text(
-                    state.profileEntity.fullName,
-                    style: AppTextStyles.headlineSmall,
-                  ),
-                  accountEmail: Text(
-                    state.profileEntity.email,
-                    style: AppTextStyles.bodyMedium,
-                  ),
-                  currentAccountPicture: ProfileImageWidget(
-                    imagePath: state.profileEntity.profileImage,
-                  ),
+                String status = state.profileEntity.accountStatus;
+                Color color = status == "Verified"
+                    ? AppColors.success
+                    : status == "Pending"
+                    ? AppColors.pending
+                    : status == "Unverified"
+                    ? AppColors.unverified
+                    : AppColors.error;
+                return Stack(
+                  alignment: Alignment.topCenter,
+                  children: [
+                    UserAccountsDrawerHeader(
+                      decoration: const BoxDecoration(color: AppColors.primary),
+                      accountName: Text(
+                        state.profileEntity.fullName.trim(),
+                        style: AppTextStyles.headlineSmall,
+                      ),
+                      accountEmail: Text(
+                        state.profileEntity.email.trim(),
+                        style: AppTextStyles.bodyMedium,
+                      ),
+                      currentAccountPicture: ProfileImageWidget(
+                        imagePath: state.profileEntity.profileImage,
+                      ),
+                    ),
+                    Positioned(
+                      top: 80,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: color,
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(16),
+                          ),
+                        ),
+                        padding: const EdgeInsets.all(8),
+                        child: Text(
+                          status.toUpperCase(),
+                          style: AppTextStyles.labelSmall.copyWith(
+                            color: AppColors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               } else {
                 return const SizedBox(height: 100);
@@ -56,7 +87,7 @@ class AppDrawer extends StatelessWidget {
           BuildSettingDrawerItem(
             icon: Icons.list,
             title: "My Properties",
-            route: AppRoutes.blankScreen,
+            route: AppRoutes.myPropertiesScreen,
           ),
           BuildSettingDrawerItem(
             icon: Icons.favorite,

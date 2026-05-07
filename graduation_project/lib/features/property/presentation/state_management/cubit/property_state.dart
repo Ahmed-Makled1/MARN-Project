@@ -17,7 +17,7 @@ final class PropertyAddSuccess extends PropertyState {
   PropertyAddSuccess({required this.message});
 }
 
-final class PropertyBecomeOwnerSuccess extends PropertyState {
-  final String message;
-  PropertyBecomeOwnerSuccess({required this.message});
+final class PropertyGetUserPropertiesSuccess extends PropertyState {
+  final List<OwnerPropertyCardEntity> properties;
+  PropertyGetUserPropertiesSuccess({required this.properties});
 }

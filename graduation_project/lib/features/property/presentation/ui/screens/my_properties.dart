@@ -1,0 +1,50 @@
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/widgets/app_bar_widget.dart';
+import 'package:MARN/core/widgets/build_loading.dart';
+import 'package:MARN/core/widgets/build_snakbar.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
+import 'package:MARN/features/property/presentation/ui/widgets/owner_property_card.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class MyPropertiesScreen extends StatefulWidget {
+  const MyPropertiesScreen({super.key});
+
+  @override
+  State<MyPropertiesScreen> createState() => _MyPropertiesScreenState();
+}
+
+class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
+  @override
+  void initState() {
+    context.read<PropertyCubit>().getUserProperties();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.transparent,
+      appBar: appBarWidget(context),
+      body: BlocConsumer<PropertyCubit, PropertyState>(
+        listener: (context, state) {
+          if (state is PropertyFailure) {
+            buildSnackBar(context, message: state.errorMessage, isError: true);
+          }
+        },
+        builder: (context, state) {
+          if (state is PropertyGetUserPropertiesSuccess) {
+            return ListView.builder(
+              itemCount: state.properties.length,
+              itemBuilder: (context, index) {
+                return OwnerPropertyCard(property: state.properties[index]);
+              },
+            );
+          } else {
+            return buildLoading();
+          }
+        },
+      ),
+    );
+  }
+}

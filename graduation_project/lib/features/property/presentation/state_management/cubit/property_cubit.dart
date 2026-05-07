@@ -1,3 +1,4 @@
+import 'package:MARN/features/property/domain/entities/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:bloc/bloc.dart';
@@ -26,7 +27,17 @@ class PropertyCubit extends Cubit<PropertyState> {
     final result = await propertyRepo.becomeOwner();
     result.fold(
       (failure) => emit(PropertyFailure(errorMessage: failure.errorMessage)),
-      (message) => emit(PropertyBecomeOwnerSuccess(message: message)),
+      (message) {},
+    );
+  }
+
+  Future<void> getUserProperties() async {
+    emit(PropertyLoading());
+
+    final result = await propertyRepo.getUserProperties();
+    result.fold(
+      (failure) => emit(PropertyFailure(errorMessage: failure.errorMessage)),
+      (properties) => emit(PropertyGetUserPropertiesSuccess(properties: properties)),
     );
   }
 }

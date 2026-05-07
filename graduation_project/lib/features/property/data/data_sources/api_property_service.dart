@@ -3,6 +3,7 @@ import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
+import 'package:MARN/features/property/data/models/owner_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_add_model.dart';
 import 'package:dio/dio.dart';
 
@@ -99,6 +100,25 @@ class ApiPropertyService implements PropertyService {
           response.data['data'],
         );
         return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<List<OwnerPropertyCardModel>> getUserProperties() {
+    return handleRequest(() async {
+      var response = await apiService.get(
+        endPoint: ApiEndPoints.profileOwnerDashboard,
+      );
+
+      if (response.statusCode == 200) {
+        List<OwnerPropertyCardModel> properties = [];
+        for (var property in response.data['data']['properties']) {
+          properties.add(OwnerPropertyCardModel.fromJson(property));
+        }
+        return properties;
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

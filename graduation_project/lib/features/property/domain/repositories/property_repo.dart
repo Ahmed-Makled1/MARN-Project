@@ -1,4 +1,5 @@
 import 'package:MARN/core/errors/failure.dart';
+import 'package:MARN/features/property/domain/entities/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:dartz/dartz.dart';
 
@@ -7,4 +8,5 @@ abstract class PropertyRepo {
     required PropertyAddEntity property,
   });
   Future<Either<Failure, String>> becomeOwner();
+  Future<Either<Failure, List<OwnerPropertyCardEntity>>> getUserProperties();
 }

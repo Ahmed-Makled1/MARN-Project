@@ -42,8 +42,12 @@ abstract class AppColors {
   static const Color warning = Color(0xFFCA3500);
   static const Color warningContainer = Color(0xFFFFEDD4);
 
-  static const Color pending = Color(0xFFA65F00);
+  static const Color pending = Color.fromARGB(255, 76, 142, 255);
   static const Color pendingContainer = Color(0xFFFEF9C2);
+
+  static const Color unverified = Color.fromARGB(255, 147, 170, 177);
+  static const Color unverifiedContainer = Color(0xFFFFEDD4);
+
 
   // ==================== Neutral & Borders ====================
   static const Color divider = Color(0xFFE2E8F0);

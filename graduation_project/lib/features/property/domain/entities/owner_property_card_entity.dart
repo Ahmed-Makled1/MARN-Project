@@ -1,6 +1,6 @@
 class OwnerPropertyCardEntity {
   final int id;
-  final String imagePath;
+  String imagePath;
   final String title;
   final String address;
   final String type;

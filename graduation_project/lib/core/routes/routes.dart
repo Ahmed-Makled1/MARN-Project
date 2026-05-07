@@ -10,6 +10,7 @@ import 'package:MARN/features/profile/presentation/ui/screens/edit_roommate_pref
 import 'package:MARN/features/profile/presentation/ui/screens/identity_verification_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/toggle_two_factor_auth_screen.dart';
 import 'package:MARN/features/property/presentation/ui/screens/add_property_manage.dart';
+import 'package:MARN/features/property/presentation/ui/screens/my_properties.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
@@ -167,6 +168,10 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.addPropertyScreen,
     builder: (context, state) => AddPropertyManageScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.myPropertiesScreen,
+    builder: (context, state) => MyPropertiesScreen(),
   ),
 ];
 

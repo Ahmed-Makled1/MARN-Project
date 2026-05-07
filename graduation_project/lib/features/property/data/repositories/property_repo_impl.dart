@@ -1,6 +1,9 @@
 import 'package:MARN/core/errors/failure.dart';
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
+import 'package:MARN/features/property/data/models/owner_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_add_model.dart';
+import 'package:MARN/features/property/domain/entities/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:dartz/dartz.dart';
@@ -28,6 +31,23 @@ class PropertyRepoImpl implements PropertyRepo {
   Future<Either<Failure, String>> becomeOwner() async {
     try {
       final result = await propertyService.becomeOwner();
+      return right(result);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<OwnerPropertyCardEntity>>>
+  getUserProperties() async {
+    try {
+      List<OwnerPropertyCardModel> result = await propertyService
+          .getUserProperties();
+      for (int i = 0; i < result.length; i++) {
+        result[i].imagePath = buildImageUrl(result[i].imagePath)!;
+      }
       return right(result);
     } on Failure catch (e) {
       return left(e);
