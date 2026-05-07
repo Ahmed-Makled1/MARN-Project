@@ -28,7 +28,7 @@ class _AddPropertyManageScreenState extends State<AddPropertyManageScreen> {
         if (state is PropertyAddSuccess) {
           context.go(AppRoutes.mainLayoutScreen);
           buildSnackBar(context, message: state.message, isError: false);
-        } else if (state is PropertyFailure) {
+        } else if (state is PropertyAddFailure) {
           buildSnackBar(context, message: state.errorMessage, isError: true);
         }
       },
@@ -36,7 +36,7 @@ class _AddPropertyManageScreenState extends State<AddPropertyManageScreen> {
         return Stack(
           children: [
             AddPropertyScreen(),
-            if (state is PropertyLoading) buildLoading(),
+            if (state is PropertyAddLoading) buildLoading(),
           ],
         );
       },

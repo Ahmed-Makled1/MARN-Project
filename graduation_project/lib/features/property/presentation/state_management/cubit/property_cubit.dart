@@ -1,5 +1,6 @@
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_view.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
@@ -12,11 +13,11 @@ class PropertyCubit extends Cubit<PropertyState> {
   final PropertyRepo propertyRepo;
 
   Future<void> addProperty({required PropertyAddEntity property}) async {
-    emit(PropertyLoading());
+    emit(PropertyAddLoading());
 
     final result = await propertyRepo.addProperty(property: property);
     result.fold(
-      (failure) => emit(PropertyFailure(errorMessage: failure.errorMessage)),
+      (failure) => emit(PropertyAddFailure(errorMessage: failure.errorMessage)),
       (message) => emit(PropertyAddSuccess(message: message)),
     );
   }
@@ -32,12 +33,22 @@ class PropertyCubit extends Cubit<PropertyState> {
   }
 
   Future<void> getUserProperties() async {
-    emit(PropertyLoading());
+    emit(PropertyGetUserPropertiesLoading());
 
     final result = await propertyRepo.getUserProperties();
     result.fold(
-      (failure) => emit(PropertyFailure(errorMessage: failure.errorMessage)),
+      (failure) => emit(PropertyGetUserPropertiesFailure(errorMessage: failure.errorMessage)),
       (properties) => emit(PropertyGetUserPropertiesSuccess(properties: properties)),
+    );
+  }
+
+  Future<void> getPropertyDetails({required int propertyId}) async {
+    emit(PropertyGetPropertyDetailsLoading());
+
+    final result = await propertyRepo.getProperty(propertyId: propertyId);
+    result.fold(
+      (failure) => emit(PropertyGetPropertyDetailsFailure(errorMessage: failure.errorMessage)),
+      (property) => emit(PropertyGetPropertyDetailsSuccess(property: property)),
     );
   }
 }

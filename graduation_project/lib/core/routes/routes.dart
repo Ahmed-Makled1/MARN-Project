@@ -11,6 +11,7 @@ import 'package:MARN/features/profile/presentation/ui/screens/identity_verificat
 import 'package:MARN/features/profile/presentation/ui/screens/toggle_two_factor_auth_screen.dart';
 import 'package:MARN/features/property/presentation/ui/screens/add_property_manage.dart';
 import 'package:MARN/features/property/presentation/ui/screens/my_properties.dart';
+import 'package:MARN/features/property/presentation/ui/screens/view_property_details_manager_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/about_marn_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/contact_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
@@ -163,7 +164,7 @@ List<GoRoute> routes = [
     path: AppRoutes.editRoommatePreferencesScreen,
     builder: (context, state) => EditRoommatePreferencesScreen(),
   ),
-  
+
   // property screens
   GoRoute(
     path: AppRoutes.addPropertyScreen,
@@ -172,6 +173,16 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.myPropertiesScreen,
     builder: (context, state) => MyPropertiesScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.viewPropertyDetailsScreen,
+    builder: (context, state) {
+      if (state.extra is! ViewPropertyDetailsScreenArguments) {
+        return const Error404Screen();
+      }
+      final args = state.extra as ViewPropertyDetailsScreenArguments;
+      return ViewPropertyDetailsManagerScreen(id: args.id);
+    },
   ),
 ];
 
@@ -190,4 +201,9 @@ class TwoFactorAuthArguments {
 class ChatScreenArguments {
   final ChatUserEntity user;
   ChatScreenArguments({required this.user});
+}
+
+class ViewPropertyDetailsScreenArguments {
+  final int id;
+  ViewPropertyDetailsScreenArguments({required this.id});
 }

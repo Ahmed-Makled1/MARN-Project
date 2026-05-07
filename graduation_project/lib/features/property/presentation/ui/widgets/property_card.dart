@@ -1,3 +1,5 @@
+import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
@@ -6,6 +8,7 @@ import 'package:MARN/features/property/domain/entities/card/base_property_card.d
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/property_card_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class PropertyCard extends StatefulWidget {
   const PropertyCard({super.key, required this.property});
@@ -156,7 +159,14 @@ class _PropertyCardState extends State<PropertyCard> {
               const SizedBox(width: 10),
               Expanded(
                 child: FilledButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.push(
+                      AppRoutes.viewPropertyDetailsScreen,
+                      extra: ViewPropertyDetailsScreenArguments(
+                        id: widget.property.id,
+                      ),
+                    );
+                  },
                   child: const Text("View"),
                 ),
               ),

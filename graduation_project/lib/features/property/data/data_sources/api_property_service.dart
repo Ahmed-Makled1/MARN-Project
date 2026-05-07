@@ -5,6 +5,7 @@ import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
 import 'package:MARN/features/property/data/models/owner_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_add_model.dart';
+import 'package:MARN/features/property/data/models/property_view_model.dart';
 import 'package:dio/dio.dart';
 
 class ApiPropertyService implements PropertyService {
@@ -119,6 +120,21 @@ class ApiPropertyService implements PropertyService {
           properties.add(OwnerPropertyCardModel.fromJson(property));
         }
         return properties;
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<PropertyViewModel> getProperty({required int propertyId}) {
+    return handleRequest(() async {
+      var response = await apiService.get(
+        endPoint: "${ApiEndPoints.property}/$propertyId",
+      );
+
+      if (response.statusCode == 200) {
+        return PropertyViewModel.fromJson(response.data['data']);
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

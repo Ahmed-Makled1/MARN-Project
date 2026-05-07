@@ -5,6 +5,7 @@ sealed class PropertyState {}
 
 final class PropertyInitial extends PropertyState {}
 
+/// for general loading and failure
 final class PropertyLoading extends PropertyState {}
 
 final class PropertyFailure extends PropertyState {
@@ -12,12 +13,41 @@ final class PropertyFailure extends PropertyState {
   PropertyFailure({required this.errorMessage});
 }
 
+/// for adding property
+final class PropertyAddLoading extends PropertyState {}
+
 final class PropertyAddSuccess extends PropertyState {
   final String message;
   PropertyAddSuccess({required this.message});
 }
 
+final class PropertyAddFailure extends PropertyState {
+  final String errorMessage;
+  PropertyAddFailure({required this.errorMessage});
+}
+
+/// for getting user properties
+final class PropertyGetUserPropertiesLoading extends PropertyState {}
+
 final class PropertyGetUserPropertiesSuccess extends PropertyState {
   final List<OwnerPropertyCardEntity> properties;
   PropertyGetUserPropertiesSuccess({required this.properties});
+}
+
+final class PropertyGetUserPropertiesFailure extends PropertyState {
+  final String errorMessage;
+  PropertyGetUserPropertiesFailure({required this.errorMessage});
+}
+
+/// for getting property details
+final class PropertyGetPropertyDetailsLoading extends PropertyState {}
+
+final class PropertyGetPropertyDetailsSuccess extends PropertyState {
+  final PropertyViewEntity property;
+  PropertyGetPropertyDetailsSuccess({required this.property});
+}
+
+final class PropertyGetPropertyDetailsFailure extends PropertyState {
+  final String errorMessage;
+  PropertyGetPropertyDetailsFailure({required this.errorMessage});
 }

@@ -5,6 +5,7 @@ import 'package:MARN/features/property/data/models/owner_property_card_model.dar
 import 'package:MARN/features/property/data/models/property_add_model.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_view.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:dartz/dartz.dart';
 
@@ -47,6 +48,23 @@ class PropertyRepoImpl implements PropertyRepo {
           .getUserProperties();
       for (int i = 0; i < result.length; i++) {
         result[i].imagePath = buildImageUrl(result[i].imagePath)!;
+      }
+      return right(result);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PropertyViewEntity>> getProperty({
+    required int propertyId,
+  }) async {
+    try {
+      var result = await propertyService.getProperty(propertyId: propertyId);
+      for (int i = 0; i < result.media.length; i++) {
+        result.media[i].path = buildImageUrl(result.media[i].path)!;
       }
       return right(result);
     } on Failure catch (e) {

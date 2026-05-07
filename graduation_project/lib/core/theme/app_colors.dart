@@ -51,6 +51,8 @@ abstract class AppColors {
   static const Color available = Color(0xFFff9800);
   static const Color availableContainer = Color.fromARGB(114, 255, 153, 0);
 
+  static const Color love = Color.fromARGB(180, 255, 38, 81);
+
   // ==================== Neutral & Borders ====================
   static const Color divider = Color(0xFFE2E8F0);
   static const Color border = Color(0x333A6EA5); // 20% opacity

@@ -20,7 +20,6 @@ abstract class PropertyViewEntity {
   File proofOfOwnership;
   num latitude;
   num longitude;
-  File primaryImage;
   int viewsCount;
   num price;
   bool isActive;
@@ -63,7 +62,6 @@ abstract class PropertyViewEntity {
     required this.proofOfOwnership,
     required this.latitude,
     required this.longitude,
-    required this.primaryImage,
     required this.viewsCount,
     required this.price,
     required this.isActive,

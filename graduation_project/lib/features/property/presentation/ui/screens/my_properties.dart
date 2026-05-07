@@ -28,9 +28,14 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
       appBar: appBarWidget(context),
       body: BlocConsumer<PropertyCubit, PropertyState>(
         listener: (context, state) {
-          if (state is PropertyFailure) {
+          if (state is PropertyGetUserPropertiesFailure) {
             buildSnackBar(context, message: state.errorMessage, isError: true);
           }
+        },
+        buildWhen: (previous, current) {
+          return current is PropertyGetUserPropertiesLoading ||
+              current is PropertyGetUserPropertiesSuccess ||
+              current is PropertyGetUserPropertiesFailure;
         },
         builder: (context, state) {
           if (state is PropertyGetUserPropertiesSuccess) {
@@ -40,8 +45,10 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
                 return PropertyCard(property: state.properties[index]);
               },
             );
-          } else {
+          } else if (state is PropertyGetUserPropertiesLoading) {
             return buildLoading();
+          } else {
+            return const Center(child: Text("No properties found"));
           }
         },
       ),

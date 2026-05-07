@@ -20,6 +20,7 @@ class ImageCardWidget extends StatefulWidget {
   final Function()? onDelete;
   final bool showError;
   final String errorText;
+  final BoxFit? fit;
 
   final Function(File file)? onImagePicked;
 
@@ -37,6 +38,7 @@ class ImageCardWidget extends StatefulWidget {
     this.onDelete,
     this.errorText = "ID card image is required",
     this.onImagePicked,
+    this.fit,
   });
 
   @override
@@ -97,7 +99,7 @@ class _ImageCardWidgetState extends State<ImageCardWidget> {
     if (_localImage != null) {
       return Image.file(
         _localImage!,
-        fit: BoxFit.cover,
+        fit: widget.fit ?? BoxFit.cover,
         width: double.infinity,
         height: double.infinity,
       );
@@ -121,7 +123,7 @@ class _ImageCardWidgetState extends State<ImageCardWidget> {
     if (isNetwork) {
       return CachedNetworkImage(
         imageUrl: path,
-        fit: BoxFit.cover,
+        fit: widget.fit ?? BoxFit.cover,
         width: double.infinity,
         height: double.infinity,
         placeholder: (context, url) => buildLoading(),
@@ -133,7 +135,7 @@ class _ImageCardWidgetState extends State<ImageCardWidget> {
     /// 5. Local file path
     return Image.file(
       File(path),
-      fit: BoxFit.cover,
+      fit: widget.fit ?? BoxFit.cover,
       width: double.infinity,
       height: double.infinity,
     );
