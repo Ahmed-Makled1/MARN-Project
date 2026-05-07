@@ -20,6 +20,7 @@ class NotificationModel extends NotificationEntity {
   });
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) {
+    print(json);
     return NotificationModel(
       id: json['id'],
       type: NotificationTypeX.fromString(json['type']),

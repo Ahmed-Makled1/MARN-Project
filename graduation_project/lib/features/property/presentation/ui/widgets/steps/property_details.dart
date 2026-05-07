@@ -41,6 +41,8 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
       (e) => e.value == widget.property.city,
       orElse: () => City.cairo,
     );
+    widget.property.city = selectedCity.value;
+    widget.property.type = selectedType.value;
     _mapController = MapController();
     if (widget.property.latitude != null && widget.property.longitude != null) {
       _selectedLocation = LatLng(
@@ -62,13 +64,14 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               initialValue: widget.property.title,
               labelText: "Title",
               hintText: "Enter property title",
+              maxLines: 5,
               onChanged: (value) => widget.property.title = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter a title';
                 }
                 if (value.length < 10 || value.length > 100) {
-                  return 'Title must be at least 10 and at most 100 characters';
+                  return 'Title must be between 10 and 100 characters';
                 }
                 return null;
               },
@@ -93,6 +96,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             CustomTextFormField(
               type: CustomTextFormFieldType.text,
               initialValue: widget.property.address,
+              maxLines: 5,
               labelText: "Street Address",
               hintText: "Enter street address",
               onChanged: (value) => widget.property.address = value.trim(),
@@ -123,6 +127,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             CustomTextFormField(
               type: CustomTextFormFieldType.text,
               initialValue: widget.property.state,
+              maxLines: 5,
               labelText: "State",
               hintText: "Enter state",
               onChanged: (value) => widget.property.state = value.trim(),

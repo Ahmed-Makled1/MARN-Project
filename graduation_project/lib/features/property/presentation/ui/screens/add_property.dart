@@ -39,7 +39,8 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   @override
   void initState() {
     super.initState();
-    property = PropertyAddModel.empty();
+    // property = PropertyAddModel.empty();
+    property = PropertyAddModel.dummy();
   }
 
   // ----------------------------

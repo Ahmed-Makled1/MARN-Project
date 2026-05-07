@@ -3,7 +3,7 @@ import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
 import 'package:MARN/features/property/data/models/owner_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_add_model.dart';
-import 'package:MARN/features/property/domain/entities/owner_property_card_entity.dart';
+import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:dartz/dartz.dart';

@@ -1,4 +1,4 @@
-import 'package:MARN/features/property/domain/entities/owner_property_card_entity.dart';
+import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 
 class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
   OwnerPropertyCardModel({

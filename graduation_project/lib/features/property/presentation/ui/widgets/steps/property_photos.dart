@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/image_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
@@ -85,6 +86,13 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                     height: 120,
                     isAddButton: true,
                     onImagePicked: (file) {
+                      if (mediaFiles.map((e) => e.path).contains(file.path)) {
+                        buildSnackBar(
+                          context,
+                          message: "this image is already added",
+                        );
+                        return;
+                      }
                       setState(() {
                         mediaFiles.add(file);
                       });

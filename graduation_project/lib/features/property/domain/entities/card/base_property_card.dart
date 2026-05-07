@@ -1,5 +1,5 @@
-import 'package:MARN/features/property/domain/entities/owner_property_card_entity.dart';
-import 'package:MARN/features/property/domain/entities/property_card_entity.dart';
+import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
+import 'package:MARN/features/property/domain/entities/card/property_card_entity.dart';
 
 abstract class BasePropertyCard {
   int get id;

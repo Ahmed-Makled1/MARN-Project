@@ -163,14 +163,47 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             hintText: "Phone",
                             labelText: "Phone",
                             type: CustomTextFormFieldType.number,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return "Phone is required";
+                              }
+                              return null;
+                            },
                           ),
 
-                          DatePickerField(
-                            hintText: "Date of Birth",
-                            labelText: "Date of Birth",
-                            initialValue: dateOfBirth,
-                            onDateSelected: (date) {
-                              dateOfBirth = date;
+                          FormField<DateTime>(
+                            validator: (value) {
+                              if (value == null) {
+                                return "Date of Birth is required";
+                              }
+                              return null;
+                            },
+                            builder: (FormFieldState<DateTime> state) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  DatePickerField(
+                                    hintText: "Date of Birth",
+                                    labelText: "Date of Birth",
+                                    initialValue: dateOfBirth,
+                                    onDateSelected: (date) {
+                                      state.didChange(date);
+                                      dateOfBirth = date;
+                                    },
+                                  ),
+                                  if (state.hasError)
+                                    Padding(
+                                      padding: const EdgeInsets.only(left: 16),
+                                      child: Text(
+                                        state.errorText!,
+                                        style: const TextStyle(
+                                          color: AppColors.error,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              );
                             },
                           ),
 

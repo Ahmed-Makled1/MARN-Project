@@ -2,9 +2,9 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/image_card_widget.dart';
-import 'package:MARN/features/property/domain/entities/base_property.dart';
-import 'package:MARN/features/property/domain/entities/owner_property_card_entity.dart';
-import 'package:MARN/features/property/domain/entities/property_card_entity.dart';
+import 'package:MARN/features/property/domain/entities/card/base_property_card.dart';
+import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
+import 'package:MARN/features/property/domain/entities/card/property_card_entity.dart';
 import 'package:flutter/material.dart';
 
 class PropertyCard extends StatefulWidget {
@@ -145,12 +145,14 @@ class _PropertyCardState extends State<PropertyCard> {
           /// actions
           Row(
             children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () {},
-                  child: const Text("Edit"),
+              if (widget.property.isOwner) ...[
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () {},
+                    child: const Text("Edit"),
+                  ),
                 ),
-              ),
+              ],
               const SizedBox(width: 10),
               Expanded(
                 child: FilledButton(

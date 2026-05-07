@@ -5,8 +5,8 @@ class SignalrNotificationModel extends SignalrNotificationEntity {
   final int userType;
   final int type;
   final dynamic data;
-  final String? actionType;
-  final String? actionId;
+  final int? actionType;
+  final dynamic actionId;
   final bool saveInDB;
 
   SignalrNotificationModel({
@@ -23,11 +23,11 @@ class SignalrNotificationModel extends SignalrNotificationEntity {
 
   factory SignalrNotificationModel.fromSignalR(Map<String, dynamic> json) {
     return SignalrNotificationModel(
-      title: json['title'],
-      body: json['body'],
       userId: json['userId'],
       userType: json['userType'],
       type: json['type'],
+      title: json['title'],
+      body: json['body'],
       data: json['data'],
       actionType: json['actionType'],
       actionId: json['actionId'],

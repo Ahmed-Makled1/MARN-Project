@@ -23,10 +23,13 @@ class NotificationsServiceImpl implements NotificationService {
         endPoint: ApiEndPoints.getNotifications,
       );
       if (response.statusCode == 200) {
+        print("test 1");
+        print(response.data["data"]);
         return List<NotificationModel>.from(
           response.data["data"].map((x) => NotificationModel.fromJson(x)),
         );
       } else {
+        print("test 2");
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
     });

@@ -1,4 +1,4 @@
-import 'package:MARN/features/property/domain/entities/base_property.dart';
+import 'package:MARN/features/property/domain/entities/card/base_property_card.dart';
 
 class PropertyCardEntity implements BasePropertyCard {
   @override

@@ -51,6 +51,32 @@ class PropertyAddModel extends PropertyAddEntity {
     rules: null,
   );
 
+  factory PropertyAddModel.dummy() => PropertyAddModel(
+    title: "5 Bedrooms Compound in New Cairo",
+    description:
+        "Spacious 5-bedroom house in a gated community with 24/7 security and shared amenities.",
+    type: "House",
+    isShared: false,
+    maxOccupants: 10,
+    bedrooms: 5,
+    beds: 6,
+    bathrooms: 10,
+    price: 4000,
+    rentalUnit: "Monthly",
+    address: "1 Address",
+    city: "Suez",
+    state: "Suez Suez Suez Suez",
+    zipCode: "123456",
+    squareMeters: 100,
+    proofOfOwnership: null,
+    latitude: 30.0444,
+    longitude: 31.2357,
+    primaryImage: null,
+    mediaFiles: null,
+    amenities: null,
+    rules: null,
+  );
+
   factory PropertyAddModel.fromEntity(PropertyAddEntity entity) {
     return PropertyAddModel(
       title: entity.title,
