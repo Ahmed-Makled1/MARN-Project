@@ -7,7 +7,10 @@ import 'package:MARN/core/widgets/image_card_widget.dart';
 import 'package:MARN/features/property/domain/entities/card/base_property_card.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/property_card_entity.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
+import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class PropertyCard extends StatefulWidget {
@@ -43,10 +46,29 @@ class _PropertyCardState extends State<PropertyCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ImageCardWidget(
-            imagePath: widget.property.imagePath,
-            width: double.infinity,
-            height: 180,
+          Stack(
+            children: [
+              ImageCardWidget(
+                imagePath: widget.property.imagePath,
+                width: double.infinity,
+                height: 180,
+              ),
+              Positioned(
+                top: 12,
+                right: 12,
+                child: LoveButton(
+                  isLiked: widget.property.isSaved,
+                  onPressed: () {
+                    context.read<PropertyCubit>().toggleSaveProperty(
+                      propertyId: widget.property.id,
+                    );
+                    setState(() {
+                      widget.property.isSaved = !widget.property.isSaved;
+                    });
+                  },
+                ),
+              ),
+            ],
           ),
 
           const SizedBox(height: 12),
@@ -159,13 +181,18 @@ class _PropertyCardState extends State<PropertyCard> {
               const SizedBox(width: 10),
               Expanded(
                 child: FilledButton(
-                  onPressed: () {
-                    context.push(
+                  onPressed: () async {
+                    bool? liked = await context.push(
                       AppRoutes.viewPropertyDetailsScreen,
                       extra: ViewPropertyDetailsScreenArguments(
                         id: widget.property.id,
                       ),
                     );
+                    if (liked != null) {
+                      setState(() {
+                        widget.property.isSaved = liked;
+                      });
+                    }
                   },
                   child: const Text("View"),
                 ),

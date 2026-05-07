@@ -20,7 +20,7 @@ class OwnerPropertyCardEntity implements BasePropertyCard {
   @override
   final int ratings;
   @override
-  final bool isSaved;
+  bool isSaved;
 
   final int occupiedPlaces;
   final int totalPlaces;

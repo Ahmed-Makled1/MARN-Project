@@ -20,7 +20,7 @@ class PropertyCardEntity implements BasePropertyCard {
   @override
   final int ratings;
   @override
-  final bool isSaved;
+  bool isSaved;
 
   final int bedrooms;
   final int bathrooms;

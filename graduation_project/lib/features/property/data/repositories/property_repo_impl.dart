@@ -73,4 +73,16 @@ class PropertyRepoImpl implements PropertyRepo {
       return left(ServerFailure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, bool>> saveProperty({required int propertyId}) async {
+    try {
+      final result = await propertyService.saveProperty(propertyId: propertyId);
+      return right(result);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 }

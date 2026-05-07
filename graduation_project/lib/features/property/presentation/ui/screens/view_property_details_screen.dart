@@ -5,9 +5,13 @@ import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/chat/data/models/chat_user_model.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/chat_screen.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart';
+import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/features/property/domain/entities/property_view.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ViewPropertyDetailsScreen extends StatefulWidget {
   final PropertyViewEntity property;
@@ -31,32 +35,43 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.transparent,
-      body: CustomScrollView(
-        slivers: [
-          _buildSliverAppBar(),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeaderInfo(),
-                  const SizedBox(height: 24),
-                  _buildAboutSection(),
-                  const SizedBox(height: 24),
-                  _buildAmenitiesSection(),
-                  const SizedBox(height: 24),
-                  if (widget.property.ownerExtras == null) _buildHostSection(),
-                  const SizedBox(height: 24),
-                  // _buildReviewsSection(),
-                  // const SizedBox(height: 40),
-                ],
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+
+        context.pop(widget.property.isSaved);
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.transparent,
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              _buildSliverAppBar(),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildHeaderInfo(),
+                      const SizedBox(height: 24),
+                      _buildAboutSection(),
+                      const SizedBox(height: 24),
+                      _buildAmenitiesSection(),
+                      const SizedBox(height: 24),
+                      if (widget.property.ownerExtras == null)
+                        _buildHostSection(),
+                      const SizedBox(height: 24),
+                      // _buildReviewsSection(),
+                      // const SizedBox(height: 40),
+                    ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -68,20 +83,23 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
       expandedHeight: 300,
       pinned: true,
       elevation: 0,
-      backgroundColor: AppColors.primarySoft,
+      backgroundColor: AppColors.primarySecond,
+      surfaceTintColor: AppColors.primary,
       actions: [
         IconButton(
           icon: const Icon(Icons.share_outlined, color: AppColors.textPrimary),
           onPressed: () {},
         ),
-        IconButton(
-          icon: Icon(
-            widget.property.isSaved ? Icons.favorite : Icons.favorite_border,
-            color: widget.property.isSaved
-                ? AppColors.love
-                : AppColors.textPrimary,
-          ),
-          onPressed: () {},
+        LoveButton(
+          isLiked: widget.property.isSaved,
+          onPressed: () {
+            context.read<PropertyCubit>().toggleSaveProperty(
+              propertyId: widget.property.id,
+            );
+            setState(() {
+              widget.property.isSaved = !widget.property.isSaved;
+            });
+          },
         ),
       ],
       flexibleSpace: FlexibleSpaceBar(

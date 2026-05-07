@@ -11,7 +11,9 @@ abstract class BasePropertyCard {
   String get rentalUnit;
   num get averageRating;
   int get ratings;
-  bool get isSaved;
+  bool isSaved;
+
+  BasePropertyCard({required this.isSaved});
 }
 
 extension BasePropertyCardX on BasePropertyCard {

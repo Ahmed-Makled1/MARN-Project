@@ -7,4 +7,5 @@ abstract class PropertyService {
   Future<String> becomeOwner();
   Future<List<OwnerPropertyCardModel>> getUserProperties();
   Future<PropertyViewModel> getProperty({required int propertyId});
+  Future<bool> saveProperty({required int propertyId});
 }

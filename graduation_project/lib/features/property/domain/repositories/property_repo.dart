@@ -13,4 +13,5 @@ abstract class PropertyRepo {
   Future<Either<Failure, PropertyViewEntity>> getProperty({
     required int propertyId,
   });
+  Future<Either<Failure, bool>> saveProperty({required int propertyId});
 }

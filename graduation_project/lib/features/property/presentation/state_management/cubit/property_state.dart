@@ -51,3 +51,9 @@ final class PropertyGetPropertyDetailsFailure extends PropertyState {
   final String errorMessage;
   PropertyGetPropertyDetailsFailure({required this.errorMessage});
 }
+
+/// for saving or unSaving property
+final class PropertyToggleSave extends PropertyState {
+  final bool isSaved;
+  PropertyToggleSave({required this.isSaved});
+}

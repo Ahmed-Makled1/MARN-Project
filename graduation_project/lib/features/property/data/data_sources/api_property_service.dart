@@ -140,4 +140,19 @@ class ApiPropertyService implements PropertyService {
       }
     });
   }
+
+  @override
+  Future<bool> saveProperty({required int propertyId}) {
+    return handleRequest(() async {
+      var response = await apiService.post(
+        endPoint: "${ApiEndPoints.propertySave}/$propertyId",
+      );
+
+      if (response.statusCode == 200) {
+        return response.data['data'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

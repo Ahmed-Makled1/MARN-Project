@@ -47,8 +47,18 @@ class PropertyCubit extends Cubit<PropertyState> {
 
     final result = await propertyRepo.getProperty(propertyId: propertyId);
     result.fold(
-      (failure) => emit(PropertyGetPropertyDetailsFailure(errorMessage: failure.errorMessage)),
+      (failure) => emit(
+        PropertyGetPropertyDetailsFailure(errorMessage: failure.errorMessage),
+      ),
       (property) => emit(PropertyGetPropertyDetailsSuccess(property: property)),
+    );
+  }
+
+  Future<void> toggleSaveProperty({required int propertyId}) async {
+    final result = await propertyRepo.saveProperty(propertyId: propertyId);
+    result.fold(
+      (failure) {},
+      (isSaved) => emit(PropertyToggleSave(isSaved: isSaved)),
     );
   }
 }
