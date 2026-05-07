@@ -1,0 +1,107 @@
+import 'package:MARN/core/errors/failure.dart';
+import 'package:MARN/core/services/api_service.dart';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
+import 'package:MARN/core/utilities/api_endpoints.dart';
+import 'package:MARN/features/property/data/data_sources/property_service.dart';
+import 'package:MARN/features/property/data/models/property_add_model.dart';
+import 'package:dio/dio.dart';
+
+class ApiPropertyService implements PropertyService {
+  final ApiService apiService;
+  ApiPropertyService({required this.apiService});
+  @override
+  Future<String> addProperty({required PropertyAddModel property}) async {
+    return handleRequest(() async {
+      FormData formData = FormData.fromMap({
+        if (property.title != null) "Title": property.title,
+        if (property.description != null) "Description": property.description,
+        if (property.type != null) "Type": property.type,
+        if (property.isShared != null) "IsShared": property.isShared,
+        if (property.maxOccupants != null)
+          "MaxOccupants": property.maxOccupants,
+        if (property.bedrooms != null) "Bedrooms": property.bedrooms,
+        if (property.beds != null) "Beds": property.beds,
+        if (property.bathrooms != null) "Bathrooms": property.bathrooms,
+        if (property.price != null) "Price": property.price,
+        if (property.rentalUnit != null) "RentalUnit": property.rentalUnit,
+        if (property.address != null) "Address": property.address,
+        if (property.city != null) "City": property.city,
+        if (property.state != null) "State": property.state,
+        if (property.zipCode != null) "ZipCode": property.zipCode,
+        if (property.squareMeters != null)
+          "SquareMeters": property.squareMeters,
+        if (property.latitude != null) "Latitude": property.latitude,
+        if (property.longitude != null) "Longitude": property.longitude,
+      });
+
+      if (property.proofOfOwnership != null) {
+        formData.files.add(
+          MapEntry(
+            "ProofOfOwnership",
+            await MultipartFile.fromFile(property.proofOfOwnership!.path),
+          ),
+        );
+      }
+
+      if (property.primaryImage != null) {
+        formData.files.add(
+          MapEntry(
+            "PrimaryImage",
+            await MultipartFile.fromFile(property.primaryImage!.path),
+          ),
+        );
+      }
+
+      if (property.mediaFiles != null) {
+        for (var file in property.mediaFiles!) {
+          formData.files.add(
+            MapEntry("MediaFiles", await MultipartFile.fromFile(file.path)),
+          );
+        }
+      }
+
+      if (property.amenities != null) {
+        for (var amenity in property.amenities!) {
+          formData.fields.add(MapEntry("Amenities", amenity));
+        }
+      }
+
+      if (property.rules != null) {
+        for (var rule in property.rules!) {
+          formData.fields.add(MapEntry("Rules", rule));
+        }
+      }
+
+      var response = await apiService.post(
+        endPoint: ApiEndPoints.propertyAdd,
+        body: formData,
+        headers: {"Content-Type": "multipart/form-data"},
+      );
+
+      if (response.statusCode == 200) {
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<String> becomeOwner() {
+    return handleRequest(() async {
+      var response = await apiService.post(
+        endPoint: ApiEndPoints.propertyBecomeOwner,
+      );
+
+      if (response.statusCode == 200) {
+        SharedPreferencesHelper.setString(
+          LocalStorageVariables.token,
+          response.data['data'],
+        );
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+}

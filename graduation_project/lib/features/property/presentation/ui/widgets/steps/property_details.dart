@@ -62,7 +62,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               initialValue: widget.property.title,
               labelText: "Title",
               hintText: "Enter property title",
-              onChanged: (value) => widget.property.title = value,
+              onChanged: (value) => widget.property.title = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter a title';
@@ -81,7 +81,11 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               itemLabel: (value) => value.value,
               initialValue: selectedType,
               labelText: "Property Type",
-              onChanged: (value) => widget.property.type = selectedType.value,
+              onChanged: (value) {
+                selectedType = value!;
+                widget.property.type = selectedType.value;
+                setState(() {});
+              },
             ),
 
             const SizedBox(height: 12),
@@ -91,7 +95,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               initialValue: widget.property.address,
               labelText: "Street Address",
               hintText: "Enter street address",
-              onChanged: (value) => widget.property.address = value,
+              onChanged: (value) => widget.property.address = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter a street address';
@@ -107,7 +111,11 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               itemLabel: (value) => value.value,
               initialValue: selectedCity,
               labelText: "City",
-              onChanged: (value) => widget.property.city = selectedCity.value,
+              onChanged: (value) {
+                selectedCity = value!;
+                widget.property.city = selectedCity.value;
+                setState(() {});
+              },
             ),
 
             const SizedBox(height: 12),
@@ -117,7 +125,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               initialValue: widget.property.state,
               labelText: "State",
               hintText: "Enter state",
-              onChanged: (value) => widget.property.state = value,
+              onChanged: (value) => widget.property.state = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter state';
@@ -134,7 +142,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               initialValue: widget.property.zipCode,
               labelText: "Zip Code",
               hintText: "Enter zip code",
-              onChanged: (value) => widget.property.zipCode = value,
+              onChanged: (value) => widget.property.zipCode = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter zip code';
@@ -281,7 +289,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               labelText: "Description",
               hintText: "Enter description",
               maxLines: 5,
-              onChanged: (value) => widget.property.description = value,
+              onChanged: (value) => widget.property.description = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter description';

@@ -29,9 +29,10 @@ class ApiService {
 
   Future<Response> post({
     required String endPoint,
-    Map<String, dynamic>? body,
+    dynamic body,
+    Map<String, String>? headers,
   }) async {
-    Map<String, String> headers = {};
+    headers ??= {};
     final String? token = SharedPreferencesHelper.getString(
       LocalStorageVariables.token,
     );

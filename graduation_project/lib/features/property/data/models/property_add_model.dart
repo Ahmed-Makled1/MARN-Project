@@ -1,7 +1,7 @@
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
-class PropertyAddEditModel extends PropertyAddEntity {
-  PropertyAddEditModel({
+class PropertyAddModel extends PropertyAddEntity {
+  PropertyAddModel({
     required super.title,
     required super.description,
     required super.type,
@@ -26,7 +26,7 @@ class PropertyAddEditModel extends PropertyAddEntity {
     super.rules,
   });
 
-  factory PropertyAddEditModel.empty() => PropertyAddEditModel(
+  factory PropertyAddModel.empty() => PropertyAddModel(
     title: null,
     description: null,
     type: null,
@@ -50,4 +50,31 @@ class PropertyAddEditModel extends PropertyAddEntity {
     amenities: null,
     rules: null,
   );
+
+  factory PropertyAddModel.fromEntity(PropertyAddEntity entity) {
+    return PropertyAddModel(
+      title: entity.title,
+      description: entity.description,
+      type: entity.type,
+      isShared: entity.isShared,
+      maxOccupants: entity.maxOccupants,
+      bedrooms: entity.bedrooms,
+      beds: entity.beds,
+      bathrooms: entity.bathrooms,
+      price: entity.price,
+      rentalUnit: entity.rentalUnit,
+      address: entity.address,
+      city: entity.city,
+      state: entity.state,
+      zipCode: entity.zipCode,
+      squareMeters: entity.squareMeters,
+      proofOfOwnership: entity.proofOfOwnership,
+      latitude: entity.latitude,
+      longitude: entity.longitude,
+      primaryImage: entity.primaryImage,
+      mediaFiles: entity.mediaFiles,
+      amenities: entity.amenities,
+      rules: entity.rules,
+    );
+  }
 }

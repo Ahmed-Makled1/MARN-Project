@@ -67,13 +67,15 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
               children: [
                 ...mediaFiles.map((file) {
                   return ImageCardWidget(
+                    key: ValueKey(file.path),
                     imagePath: file.path,
                     width: 120,
                     height: 120,
                     isDeleteButton: true,
                     onDelete: () {
-                      mediaFiles.remove(file);
-                      setState(() {});
+                      setState(() {
+                        mediaFiles.remove(file);
+                      });
                     },
                   );
                 }).toList(),
@@ -83,8 +85,9 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                     height: 120,
                     isAddButton: true,
                     onImagePicked: (file) {
-                      mediaFiles.add(file);
-                      setState(() {});
+                      setState(() {
+                        mediaFiles.add(file);
+                      });
                     },
                   ),
               ],

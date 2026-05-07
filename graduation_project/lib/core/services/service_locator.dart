@@ -24,6 +24,11 @@ import 'package:MARN/features/profile/data/repositories/profile_repo_impl.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
+import 'package:MARN/features/property/data/data_sources/api_property_service.dart';
+import 'package:MARN/features/property/data/data_sources/property_service.dart';
+import 'package:MARN/features/property/data/repositories/property_repo_impl.dart';
+import 'package:MARN/features/property/domain/repositories/property_repo.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -81,7 +86,7 @@ void setupServiceLocator() {
     () => ProfileSettingCubit(profileRepo: getIt<ProfileRepo>()),
   );
 
-  // notfications
+  // Notifications Feature
   getIt.registerLazySingleton<NotificationService>(
     () => NotificationsServiceImpl(apiService: getIt<ApiService>()),
   );
@@ -91,5 +96,16 @@ void setupServiceLocator() {
   );
   getIt.registerLazySingleton<NotificationCubit>(
     () => NotificationCubit(notificationRepo: getIt<NotificationRepo>()),
+  );
+
+  // Property Feature
+  getIt.registerLazySingleton<PropertyService>(
+    () => ApiPropertyService(apiService: getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<PropertyRepo>(
+    () => PropertyRepoImpl(propertyService: getIt<PropertyService>()),
+  );
+  getIt.registerFactory<PropertyCubit>(
+    () => PropertyCubit(propertyRepo: getIt<PropertyRepo>()),
   );
 }

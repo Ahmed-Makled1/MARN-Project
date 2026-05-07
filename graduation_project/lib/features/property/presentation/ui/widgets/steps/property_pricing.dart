@@ -33,6 +33,7 @@ class _PropertyPricingStepState extends State<PropertyPricingStep> {
 
   @override
   Widget build(BuildContext context) {
+    widget.property.rentalUnit = selectedRentalUnit.value;
     return Form(
       key: widget.formKey,
       child: SingleChildScrollView(
@@ -43,8 +44,13 @@ class _PropertyPricingStepState extends State<PropertyPricingStep> {
               itemLabel: (value) => value.value,
               initialValue: selectedRentalUnit,
               labelText: "Billing Cycle",
-              onChanged: (value) =>
-                  widget.property.rentalUnit = selectedRentalUnit.value,
+              onChanged: (value) {
+                if (value != null) {
+                  selectedRentalUnit = value;
+                  widget.property.rentalUnit = selectedRentalUnit.value;
+                  setState(() {});
+                }
+              },
             ),
 
             const SizedBox(height: 12),
@@ -53,6 +59,7 @@ class _PropertyPricingStepState extends State<PropertyPricingStep> {
               labelText: "Price (EGP)",
               hintText: "e.g. 3000",
               type: CustomTextFormFieldType.number,
+              initialValue: widget.property.price?.toString(),
               validator: (value) {
                 if (value == null || value.isEmpty) return "Required";
                 if (double.tryParse(value) == null) {
@@ -62,6 +69,7 @@ class _PropertyPricingStepState extends State<PropertyPricingStep> {
               },
               onChanged: (value) {
                 widget.property.price = double.tryParse(value);
+                setState(() {});
               },
             ),
           ],

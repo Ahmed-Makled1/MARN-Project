@@ -2,8 +2,9 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
-import 'package:MARN/features/property/data/models/property_add_edit_model.dart';
+import 'package:MARN/features/property/data/models/property_add_model.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_amenities.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_rules_step.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_details.dart';
@@ -12,6 +13,7 @@ import 'package:MARN/features/property/presentation/ui/widgets/steps/property_ph
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_pricing.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/step_title.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AddPropertyScreen extends StatefulWidget {
   const AddPropertyScreen({super.key});
@@ -37,7 +39,7 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   @override
   void initState() {
     super.initState();
-    property = PropertyAddEditModel.empty();
+    property = PropertyAddModel.empty();
   }
 
   // ----------------------------
@@ -66,7 +68,7 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   // NAVIGATION
   // ----------------------------
   void nextStep() {
-    // if (!validateCurrentStep()) return;
+    if (!validateCurrentStep()) return;
 
     if (currentStep < 5) {
       _controller.nextPage(
@@ -91,8 +93,10 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   // SUBMIT
   // ----------------------------
   void submitProperty() {
-    // TODO: submit property
-    print("Submitting property: ${property.title}");
+    final bloc = context.read<PropertyCubit>();
+    bloc.becomeOwner().then((_) {
+      bloc.addProperty(property: property);
+    });
   }
 
   // ----------------------------
