@@ -32,7 +32,7 @@ class AppDrawer extends StatelessWidget {
                     ? AppColors.unverified
                     : AppColors.error;
                 return Stack(
-                  alignment: Alignment.topCenter,
+                  alignment: Alignment.center,
                   children: [
                     UserAccountsDrawerHeader(
                       decoration: const BoxDecoration(color: AppColors.primary),
@@ -48,21 +48,18 @@ class AppDrawer extends StatelessWidget {
                         imagePath: state.profileEntity.profileImage,
                       ),
                     ),
-                    Positioned(
-                      top: 80,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: color,
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(16),
-                          ),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: color,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(16),
                         ),
-                        padding: const EdgeInsets.all(8),
-                        child: Text(
-                          status.toUpperCase(),
-                          style: AppTextStyles.labelSmall.copyWith(
-                            color: AppColors.white,
-                          ),
+                      ),
+                      padding: const EdgeInsets.all(8),
+                      child: Text(
+                        status.toUpperCase(),
+                        style: AppTextStyles.labelSmall.copyWith(
+                          color: AppColors.white,
                         ),
                       ),
                     ),

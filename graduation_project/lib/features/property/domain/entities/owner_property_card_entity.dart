@@ -1,17 +1,30 @@
-class OwnerPropertyCardEntity {
+import 'package:MARN/features/property/domain/entities/base_property.dart';
+
+class OwnerPropertyCardEntity implements BasePropertyCard {
+  @override
   final int id;
+  @override
   String imagePath;
+  @override
   final String title;
+  @override
   final String address;
+  @override
   final String type;
-  final int views;
+  @override
+  final num price;
+  @override
+  final String rentalUnit;
+  @override
+  final num averageRating;
+  @override
+  final int ratings;
+  @override
   final bool isSaved;
+
   final int occupiedPlaces;
   final int totalPlaces;
-  final num price;
-  final String rentalUnit;
-  final num averageRating;
-  final int ratings;
+  final int views;
   // List<OwnerPropertyContractDto> ActiveContracts
   final List activeContracts;
   OwnerPropertyCardEntity({

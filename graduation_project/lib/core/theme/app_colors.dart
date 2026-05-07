@@ -48,6 +48,8 @@ abstract class AppColors {
   static const Color unverified = Color.fromARGB(255, 147, 170, 177);
   static const Color unverifiedContainer = Color(0xFFFFEDD4);
 
+  static const Color available = Color(0xFFff9800);
+  static const Color availableContainer = Color.fromARGB(114, 255, 153, 0);
 
   // ==================== Neutral & Borders ====================
   static const Color divider = Color(0xFFE2E8F0);
