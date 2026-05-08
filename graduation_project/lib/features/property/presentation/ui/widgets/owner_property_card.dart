@@ -62,7 +62,7 @@ class OwnerPropertyCard extends StatelessWidget {
             onPressed: () {
               context.push(
                 AppRoutes.editPropertyManageScreen,
-                extra: EditPropertyManageScreenArguments(id: property.id),
+                extra: EditPropertyScreenArguments(id: property.id),
               );
             },
             child: const Text("Edit"),

@@ -2,20 +2,19 @@ import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
-import 'package:MARN/features/property/presentation/ui/screens/add_property.dart';
+import 'package:MARN/features/property/presentation/ui/screens/property_shared_form.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class AddPropertyManageScreen extends StatefulWidget {
-  const AddPropertyManageScreen({super.key});
+class AddPropertyScreen extends StatefulWidget {
+  const AddPropertyScreen({super.key});
 
   @override
-  State<AddPropertyManageScreen> createState() =>
-      _AddPropertyManageScreenState();
+  State<AddPropertyScreen> createState() => _AddPropertyScreenState();
 }
 
-class _AddPropertyManageScreenState extends State<AddPropertyManageScreen> {
+class _AddPropertyScreenState extends State<AddPropertyScreen> {
   @override
   void initState() {
     super.initState();
@@ -35,7 +34,7 @@ class _AddPropertyManageScreenState extends State<AddPropertyManageScreen> {
       builder: (context, state) {
         return Stack(
           children: [
-            AddPropertyScreen(),
+            PropertySharedForm(),
             if (state is PropertyAddLoading) buildLoading(),
           ],
         );

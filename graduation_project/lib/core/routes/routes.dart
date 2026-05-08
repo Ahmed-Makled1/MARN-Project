@@ -9,8 +9,8 @@ import 'package:MARN/features/profile/presentation/ui/screens/edit_profile_scree
 import 'package:MARN/features/profile/presentation/ui/screens/edit_roommate_preferences_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/identity_verification_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/toggle_two_factor_auth_screen.dart';
-import 'package:MARN/features/property/presentation/ui/screens/add_property_manage.dart';
-import 'package:MARN/features/property/presentation/ui/screens/edit_property_manage.dart';
+import 'package:MARN/features/property/presentation/ui/screens/add_property_screen.dart';
+import 'package:MARN/features/property/presentation/ui/screens/edit_property_screen.dart';
 import 'package:MARN/features/property/presentation/ui/screens/favorites_property_manage.dart';
 import 'package:MARN/features/property/presentation/ui/screens/my_properties.dart';
 import 'package:MARN/features/property/presentation/ui/screens/view_property_details_manager_screen.dart';
@@ -170,7 +170,7 @@ List<GoRoute> routes = [
   // property screens
   GoRoute(
     path: AppRoutes.addPropertyManageScreen,
-    builder: (context, state) => AddPropertyManageScreen(),
+    builder: (context, state) => AddPropertyScreen(),
   ),
   GoRoute(
     path: AppRoutes.myPropertiesScreen,
@@ -193,11 +193,11 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.editPropertyManageScreen,
     builder: (context, state) {
-      if (state.extra is! EditPropertyManageScreenArguments) {
+      if (state.extra is! EditPropertyScreenArguments) {
         return const Error404Screen();
       }
-      final args = state.extra as EditPropertyManageScreenArguments;
-      return EditPropertyManageScreen(id: args.id);
+      final args = state.extra as EditPropertyScreenArguments;
+      return EditPropertyScreen(id: args.id);
     },
   ),
 ];
@@ -224,8 +224,8 @@ class ViewPropertyDetailsScreenArguments {
   ViewPropertyDetailsScreenArguments({required this.id});
 }
 
-class EditPropertyManageScreenArguments {
+class EditPropertyScreenArguments {
   final int id;
-  EditPropertyManageScreenArguments({required this.id});
+  EditPropertyScreenArguments({required this.id});
 }
 

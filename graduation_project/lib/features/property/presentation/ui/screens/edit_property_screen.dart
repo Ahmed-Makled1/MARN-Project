@@ -2,20 +2,19 @@ import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
-import 'package:MARN/features/property/presentation/ui/screens/add_property.dart';
+import 'package:MARN/features/property/presentation/ui/screens/property_shared_form.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class EditPropertyManageScreen extends StatefulWidget {
+class EditPropertyScreen extends StatefulWidget {
   final int id;
-  const EditPropertyManageScreen({super.key, required this.id});
+  const EditPropertyScreen({super.key, required this.id});
 
   @override
-  State<EditPropertyManageScreen> createState() =>
-      _EditPropertyManageScreenState();
+  State<EditPropertyScreen> createState() => _EditPropertyScreenState();
 }
 
-class _EditPropertyManageScreenState extends State<EditPropertyManageScreen> {
+class _EditPropertyScreenState extends State<EditPropertyScreen> {
   @override
   void initState() {
     super.initState();
@@ -40,37 +39,25 @@ class _EditPropertyManageScreenState extends State<EditPropertyManageScreen> {
       builder: (context, state) {
         // final bloc = context.read<PropertyCubit>();
 
-        // Find if we already successfully loaded the property previously
-        // If we did, we should still show the screen even if we are currently saving
         bool hasLoadedData = false;
         PropertyEditEntity? loadedProperty;
-
         if (state is PropertyGetPropertyForEditSuccess) {
           hasLoadedData = true;
           loadedProperty = state.property;
         } else if (state is PropertyEditLoading ||
             state is PropertyEditFailure ||
             state is PropertyEditSuccess) {
-          // This implies we already loaded data. But since bloc doesn't cache it,
-          // it might be tricky. Wait, BlocConsumer triggers build with the current state.
-          // In EditPropertyManageScreen, `AddPropertyScreen` maintains its own `formState`.
-          // So even if the parent rebuilds with `PropertyEditLoading`, `AddPropertyScreen` won't lose state
-          // AS LONG AS we don't unmount it.
-          // Actually, passing `loadedProperty` is only needed in `initState` of `AddPropertyScreen`.
           hasLoadedData = true;
-          loadedProperty =
-              null; // AddPropertyScreen will just reuse its initialized formState
+          loadedProperty = null;
         }
 
         if (hasLoadedData) {
           return Stack(
             children: [
-              AddPropertyScreen(isEdit: true, propertyEdit: loadedProperty),
+              PropertySharedForm(isEdit: true, propertyToEdit: loadedProperty),
               if (state is PropertyEditLoading) buildLoading(),
             ],
           );
-        } else if (state is PropertyGetPropertyForEditFailure) {
-          return Scaffold(body: Center(child: Text(state.errorMessage)));
         }
 
         return Scaffold(body: Center(child: buildLoading()));

@@ -15,16 +15,20 @@ import 'package:MARN/features/property/presentation/ui/widgets/steps/step_title.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class AddPropertyScreen extends StatefulWidget {
-  const AddPropertyScreen({super.key, this.isEdit = false, this.propertyEdit});
+class PropertySharedForm extends StatefulWidget {
+  const PropertySharedForm({
+    super.key,
+    this.isEdit = false,
+    this.propertyToEdit,
+  });
   final bool isEdit;
-  final PropertyEditEntity? propertyEdit;
+  final PropertyEditEntity? propertyToEdit;
 
   @override
-  State<AddPropertyScreen> createState() => _AddPropertyScreenState();
+  State<PropertySharedForm> createState() => _PropertySharedFormState();
 }
 
-class _AddPropertyScreenState extends State<AddPropertyScreen> {
+class _PropertySharedFormState extends State<PropertySharedForm> {
   int currentStep = 0;
 
   final PageController _controller = PageController();
@@ -41,8 +45,8 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.isEdit && widget.propertyEdit != null) {
-      formState = PropertyFormState.fromEditEntity(widget.propertyEdit!);
+    if (widget.isEdit && widget.propertyToEdit != null) {
+      formState = PropertyFormState.fromEditEntity(widget.propertyToEdit!);
     } else {
       formState = PropertyFormState.empty();
     }
@@ -100,13 +104,14 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   // ----------------------------
   void submitProperty() {
     final bloc = context.read<PropertyCubit>();
-    bloc.becomeOwner().then((_) {
-      if (formState.isEdit) {
-        bloc.editProperty(property: formState.toEditEntity());
-      } else {
+
+    if (formState.isEdit) {
+      bloc.editProperty(property: formState.toEditEntity());
+    } else {
+      bloc.becomeOwner().then((_) {
         bloc.addProperty(property: formState.toAddEntity());
-      }
-    });
+      });
+    }
   }
 
   // ----------------------------
