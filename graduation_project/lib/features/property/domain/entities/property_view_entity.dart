@@ -42,6 +42,7 @@ abstract class PropertyViewEntity {
   List renters;
   PropertyViewOwnerEntity owner;
   PropertyViewOwnerExtrasEntity? ownerExtras;
+  bool isPersonal;
 
   PropertyViewEntity({
     required this.id,
@@ -80,5 +81,6 @@ abstract class PropertyViewEntity {
     required this.renters,
     required this.owner,
     required this.ownerExtras,
+    required this.isPersonal,
   });
 }

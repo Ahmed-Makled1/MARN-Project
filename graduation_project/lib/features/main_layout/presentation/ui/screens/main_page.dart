@@ -3,6 +3,7 @@ import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
 import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
+import 'package:MARN/features/main_layout/presentation/ui/screens/home_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/screens/notification_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar.dart';
@@ -45,7 +46,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     });
     pages = [
       Center(child: Text("Search Page")),
-      Center(child: Text("Home Page")),
+      HomeScreen(),
       ListChatsScreen(),
     ];
   }

@@ -104,11 +104,7 @@ class _PropertyCardLayoutState extends State<PropertyCardLayout> {
             ],
           ),
           const SizedBox(height: 14),
-          Wrap(
-            spacing: 16,
-            runSpacing: 8,
-            children: widget.bottomInfoRow,
-          ),
+          Wrap(spacing: 16, runSpacing: 8, children: widget.bottomInfoRow),
           const SizedBox(height: 14),
           Row(
             children: [

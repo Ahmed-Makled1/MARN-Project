@@ -8,6 +8,7 @@ import 'package:MARN/features/property/data/models/property_add_model.dart';
 import 'package:MARN/features/property/data/models/property_edit_model.dart';
 import 'package:MARN/features/property/data/models/viewer_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_view_model.dart';
+import 'package:MARN/features/property/domain/entities/property_search_parameters.dart';
 import 'package:dio/dio.dart';
 
 class ApiPropertyService implements PropertyService {
@@ -177,6 +178,27 @@ class ApiPropertyService implements PropertyService {
     });
   }
 
+  @override
+  Future<List<ViewerPropertyCardModel>> searchProperties({
+    required PropertySearchParameters params,
+  }) {
+    return handleRequest(() async {
+      var response = await apiService.get(
+        endPoint: ApiEndPoints.propertySearch,
+        queryParameters: params.toMap(),
+      );
+
+      if (response.statusCode == 200) {
+        List<ViewerPropertyCardModel> properties = [];
+        for (var property in response.data['data']['items']) {
+          properties.add(ViewerPropertyCardModel.fromJson(property));
+        }
+        return properties;
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
   @override
   Future<PropertyEditModel> getPropertyForEdit({required int propertyId}) {
     return handleRequest(() async {

@@ -50,7 +50,11 @@ class AmenityBox extends StatelessWidget {
     if (lowerName.contains('elevator')) return Icons.elevator;
     if (lowerName.contains('pool')) return Icons.pool;
     if (lowerName.contains('gym')) return Icons.fitness_center;
-    if (lowerName.contains('kitchen') || lowerName.contains('dish') || lowerName.contains('microwave') || lowerName.contains('refrigerator')) return Icons.kitchen;
+    if (lowerName.contains('kitchen') ||
+        lowerName.contains('dish') ||
+        lowerName.contains('microwave') ||
+        lowerName.contains('refrigerator'))
+      return Icons.kitchen;
     if (lowerName.contains('balcony')) return Icons.balcony;
     if (lowerName.contains('hardwood')) return Icons.home_repair_service;
     if (lowerName.contains('storage')) return Icons.storage;

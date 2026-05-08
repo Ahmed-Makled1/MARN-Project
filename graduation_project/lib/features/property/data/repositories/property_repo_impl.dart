@@ -8,6 +8,7 @@ import 'package:MARN/features/property/domain/entities/card/owner_property_card_
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_search_parameters.dart';
 import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:dartz/dartz.dart';
@@ -94,6 +95,22 @@ class PropertyRepoImpl implements PropertyRepo {
   getSavedProperties() async {
     try {
       var result = await propertyService.getSavedProperties();
+      for (int i = 0; i < result.length; i++) {
+        result[i].imagePath = buildImageUrl(result[i].imagePath)!;
+      }
+      return right(result);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<ViewerPropertyCardEntity>>> searchProperties(
+      PropertySearchParameters params) async {
+    try {
+      var result = await propertyService.searchProperties(params: params);
       for (int i = 0; i < result.length; i++) {
         result[i].imagePath = buildImageUrl(result[i].imagePath)!;
       }

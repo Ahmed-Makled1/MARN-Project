@@ -7,9 +7,18 @@ import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
+
+  bool isOwner(BuildContext context) =>
+      context.read<PropertyCubit>().state is PropertyBecomeOwnerSuccess;
+
+  bool alreadyOwner(BuildContext context) {
+    var state = context.read<ProfileCubit>().state;
+    return state is ProfileLoaded && state.profileEntity.isOwner;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,11 +90,13 @@ class AppDrawer extends StatelessWidget {
             title: "Dashboard",
             route: AppRoutes.blankScreen,
           ),
-          BuildSettingDrawerItem(
-            icon: Icons.list,
-            title: "My Properties",
-            route: AppRoutes.myPropertiesScreen,
-          ),
+          if (isOwner(context) || alreadyOwner(context)) ...[
+            BuildSettingDrawerItem(
+              icon: Icons.list,
+              title: "My Properties",
+              route: AppRoutes.myPropertiesScreen,
+            ),
+          ],
           BuildSettingDrawerItem(
             icon: Icons.favorite,
             title: "Favorites",

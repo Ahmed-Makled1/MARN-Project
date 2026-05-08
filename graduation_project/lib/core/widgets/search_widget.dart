@@ -7,6 +7,7 @@ class SearchWidget extends StatelessWidget {
   final Function(String) onPressed;
   final VoidCallback? onPressedClose;
   final TextEditingController controller;
+  final Widget? actionWidget;
 
   const SearchWidget({
     super.key,
@@ -14,6 +15,7 @@ class SearchWidget extends StatelessWidget {
     required this.onPressed,
     required this.controller,
     this.onPressedClose,
+    this.actionWidget,
   });
 
   @override
@@ -60,8 +62,11 @@ class SearchWidget extends StatelessWidget {
                   }
                 },
               ),
-              suffixIcon: value.text.isNotEmpty
-                  ? IconButton(
+              suffixIcon: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (value.text.isNotEmpty)
+                    IconButton(
                       icon: const Icon(Icons.close),
                       onPressed: () {
                         if (onPressedClose != null) {
@@ -69,8 +74,10 @@ class SearchWidget extends StatelessWidget {
                         }
                         controller.clear();
                       },
-                    )
-                  : null,
+                    ),
+                  actionWidget ?? SizedBox.shrink(),
+                ],
+              ),
               contentPadding: const EdgeInsets.symmetric(
                 vertical: 12,
                 horizontal: 10,

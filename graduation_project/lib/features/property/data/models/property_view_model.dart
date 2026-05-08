@@ -1,7 +1,7 @@
 import 'dart:io';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/features/property/data/models/property_sub_models.dart';
 import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
-
 
 class PropertyViewModel extends PropertyViewEntity {
   PropertyViewModel({
@@ -41,6 +41,7 @@ class PropertyViewModel extends PropertyViewEntity {
     required super.renters,
     required super.owner,
     required super.ownerExtras,
+    required super.isPersonal,
   });
 
   factory PropertyViewModel.fromJson(Map<String, dynamic> json) {
@@ -73,25 +74,31 @@ class PropertyViewModel extends PropertyViewEntity {
       ratingsCount: json['ratingsCount'] ?? 0,
       commentsCount: json['commentsCount'] ?? 0,
       currentUserRating: json['currentUserRating'] ?? 0,
-      media: (json['media'] as List?)
+      media:
+          (json['media'] as List?)
               ?.map((e) => PropertyViewMediaModel.fromJson(e))
               .toList() ??
           [],
-      rules: (json['rules'] as List?)
+      rules:
+          (json['rules'] as List?)
               ?.map((e) => PropertyViewRuleModel.fromJson(e))
               .toList() ??
           [],
-      amenities: (json['amenities'] as List?)
+      amenities:
+          (json['amenities'] as List?)
               ?.map((e) => PropertyViewAmenityModel.fromJson(e))
               .toList() ??
           [],
       comments: json['comments'] ?? [],
       bookingRequests: json['bookingRequests'] ?? [],
-      renters: json['renters'] ?? [],
-      owner: PropertyViewOwnerModel.fromJson(json['owner'] ?? {}),
+      renters: json['activeRenters'] ?? [],
+      owner: PropertyViewOwnerModel.fromJson(json['hostedBy'] ?? {}),
       ownerExtras: json['ownerExtras'] != null
           ? PropertyViewOwnerExtrasModel.fromJson(json['ownerExtras'])
           : null,
+      isPersonal:
+          json['hostedBy']['id'] ==
+          SharedPreferencesHelper.getString(LocalStorageVariables.userId),
     );
   }
 }

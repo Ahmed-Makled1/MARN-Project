@@ -24,6 +24,10 @@ class ApiProfileService implements ProfileService {
         LocalStorageVariables.user,
         jsonEncode(response.data),
       );
+      await SharedPreferencesHelper.setString(
+        LocalStorageVariables.userId,
+        user.id,
+      );
       if (response.statusCode == 200) {
         return user;
       } else {

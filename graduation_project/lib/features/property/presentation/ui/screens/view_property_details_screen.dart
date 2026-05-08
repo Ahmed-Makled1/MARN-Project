@@ -60,8 +60,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       const SizedBox(height: 24),
                       _buildAmenitiesSection(),
                       const SizedBox(height: 24),
-                      if (widget.property.ownerExtras == null)
-                        _buildHostSection(),
+                      if (!widget.property.isPersonal) _buildHostSection(),
                       const SizedBox(height: 24),
                       // _buildReviewsSection(),
                       // const SizedBox(height: 40),

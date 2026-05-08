@@ -2,6 +2,7 @@ import 'package:MARN/features/property/domain/entities/card/owner_property_card_
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_search_parameters.dart';
 import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:bloc/bloc.dart';
@@ -30,7 +31,7 @@ class PropertyCubit extends Cubit<PropertyState> {
     final result = await propertyRepo.becomeOwner();
     result.fold(
       (failure) => emit(PropertyFailure(errorMessage: failure.errorMessage)),
-      (message) {},
+      (message) => emit(PropertyBecomeOwnerSuccess(message: message)),
     );
   }
 
@@ -134,6 +135,27 @@ class PropertyCubit extends Cubit<PropertyState> {
       (failure) =>
           emit(PropertyDeleteFailure(errorMessage: failure.errorMessage)),
       (message) => emit(PropertyDeleteSuccess(message: message, index: index)),
+    );
+  }
+
+  Future<void> searchProperties(PropertySearchParameters params) async {
+    emit(PropertySearchLoading());
+    final result = await propertyRepo.searchProperties(params);
+    result.fold(
+      (failure) => emit(PropertySearchFailure(errorMessage: failure.errorMessage)),
+      (properties) => emit(PropertySearchSuccess(properties: properties)),
+    );
+  }
+  
+  Future<void> recommendedProperties(PropertySearchParameters params) async {
+    emit(PropertyRecommendedPropertiesLoading());
+    final result = await propertyRepo.searchProperties(params);
+    result.fold(
+      (failure) => emit(
+        PropertyRecommendedPropertiesFailure(errorMessage: failure.errorMessage),
+      ),
+      (properties) =>
+          emit(PropertyRecommendedPropertiesSuccess(properties: properties)),
     );
   }
 }

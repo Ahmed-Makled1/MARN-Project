@@ -103,7 +103,7 @@ abstract class PropertyViewRenterEntity {
 }
 
 abstract class PropertyViewOwnerEntity {
-  int id;
+  String id;
   String fullName;
   String? profileImage;
   num averageRating;

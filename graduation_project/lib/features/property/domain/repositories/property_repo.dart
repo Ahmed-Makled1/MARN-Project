@@ -3,6 +3,7 @@ import 'package:MARN/features/property/domain/entities/card/owner_property_card_
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_search_parameters.dart';
 import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
 import 'package:dartz/dartz.dart';
 
@@ -17,6 +18,8 @@ abstract class PropertyRepo {
   });
   Future<Either<Failure, bool>> saveProperty({required int propertyId});
   Future<Either<Failure, List<ViewerPropertyCardEntity>>> getSavedProperties();
+  Future<Either<Failure, List<ViewerPropertyCardEntity>>> searchProperties(
+      PropertySearchParameters params);
   Future<Either<Failure, PropertyEditEntity>> getPropertyForEdit({
     required int propertyId,
   });

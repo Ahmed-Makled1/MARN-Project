@@ -26,6 +26,12 @@ final class PropertyAddFailure extends PropertyState {
   PropertyAddFailure({required this.errorMessage});
 }
 
+/// for becoming owner
+final class PropertyBecomeOwnerSuccess extends PropertyState {
+  final String message;
+  PropertyBecomeOwnerSuccess({required this.message});
+}
+
 /// for getting user properties
 final class PropertyGetUserPropertiesLoading extends PropertyState {}
 
@@ -123,4 +129,28 @@ final class PropertyDeleteSuccess extends PropertyState {
 final class PropertyDeleteFailure extends PropertyState {
   final String errorMessage;
   PropertyDeleteFailure({required this.errorMessage});
+}
+
+/// Search properties
+final class PropertySearchLoading extends PropertyState {}
+
+final class PropertySearchSuccess extends PropertyState {
+  final List<ViewerPropertyCardEntity> properties;
+  PropertySearchSuccess({required this.properties});
+}
+
+final class PropertySearchFailure extends PropertyState {
+  final String errorMessage;
+  PropertySearchFailure({required this.errorMessage});
+}
+
+/// for recommended properties
+final class PropertyRecommendedPropertiesLoading extends PropertyState {}
+final class PropertyRecommendedPropertiesSuccess extends PropertyState {
+  final List<ViewerPropertyCardEntity> properties;
+  PropertyRecommendedPropertiesSuccess({required this.properties});
+}
+final class PropertyRecommendedPropertiesFailure extends PropertyState {
+  final String errorMessage;
+  PropertyRecommendedPropertiesFailure({required this.errorMessage});
 }
