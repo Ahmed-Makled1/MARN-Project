@@ -159,4 +159,18 @@ class PropertyRepoImpl implements PropertyRepo {
       return left(ServerFailure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, String>> deleteProperty({
+    required int propertyId,
+  }) async {
+    try {
+      final result = await propertyService.deleteProperty(propertyId: propertyId);
+      return right(result);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 }

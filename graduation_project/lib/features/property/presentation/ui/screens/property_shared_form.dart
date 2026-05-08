@@ -20,9 +20,11 @@ class PropertySharedForm extends StatefulWidget {
   const PropertySharedForm({
     super.key,
     this.isEdit = false,
+    this.index,
     this.propertyToEdit,
   });
   final bool isEdit;
+  final int? index;
   final PropertyEditEntity? propertyToEdit;
 
   @override
@@ -125,7 +127,7 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
       appBar: appBarWidget(
         context,
         actions: [
-          if (widget.isEdit) ...{
+          if (widget.isEdit && widget.propertyToEdit != null) ...{
             IconButton(
               onPressed: () => myShowDialog(
                 context,
@@ -148,6 +150,21 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
               icon: widget.propertyToEdit!.isActive!
                   ? const Icon(Icons.toggle_on, color: AppColors.success)
                   : const Icon(Icons.toggle_off, color: AppColors.warning),
+            ),
+            IconButton(
+              onPressed: () => myShowDialog(
+                context,
+                title: "Delete Property",
+                content: "Are you sure you want to delete the property?",
+                confirmText: "Delete",
+                onConfirm: () {
+                  context.read<PropertyCubit>().deleteProperty(
+                    propertyId: widget.propertyToEdit!.id,
+                    index: widget.index!,
+                  );
+                },
+              ),
+              icon: const Icon(Icons.delete, color: AppColors.error),
             ),
           },
         ],

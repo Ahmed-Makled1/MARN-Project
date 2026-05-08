@@ -110,3 +110,17 @@ final class PropertyToggleActiveFailure extends PropertyState {
   final String errorMessage;
   PropertyToggleActiveFailure({required this.errorMessage});
 }
+
+/// for deleting property
+final class PropertyDeleteLoading extends PropertyState {}
+
+final class PropertyDeleteSuccess extends PropertyState {
+  final String message;
+  final int index;
+  PropertyDeleteSuccess({required this.message, required this.index});
+}
+
+final class PropertyDeleteFailure extends PropertyState {
+  final String errorMessage;
+  PropertyDeleteFailure({required this.errorMessage});
+}

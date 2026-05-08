@@ -307,4 +307,19 @@ class ApiPropertyService implements PropertyService {
       }
     });
   }
+
+  @override
+  Future<String> deleteProperty({required int propertyId}) {
+    return handleRequest(() async {
+      var response = await apiService.delete(
+        endPoint: "${ApiEndPoints.propertyDelete}/$propertyId",
+      );
+
+      if (response.statusCode == 200) {
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

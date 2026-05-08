@@ -11,15 +11,21 @@ import 'package:go_router/go_router.dart';
 
 class OwnerPropertyCard extends StatelessWidget {
   final OwnerPropertyCardEntity property;
-  const OwnerPropertyCard({super.key, required this.property});
+  final int index;
+  const OwnerPropertyCard({
+    super.key,
+    required this.property,
+    required this.index,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final state = context.read<PropertyCubit>().state;
+    final state = context.watch<PropertyCubit>().state;
 
-    bool isActive = state is PropertyToggleActiveSuccess
-        ? state.isActive
-        : property.isActive;
+    bool isActive = property.isActive;
+    if (state is PropertyToggleActiveSuccess) {
+      isActive = state.isActive;
+    }
 
     bool isOccupied =
         property.activeContracts.isNotEmpty ||
@@ -95,7 +101,10 @@ class OwnerPropertyCard extends StatelessWidget {
             onPressed: () {
               context.push(
                 AppRoutes.editPropertyManageScreen,
-                extra: EditPropertyScreenArguments(id: property.id),
+                extra: EditPropertyScreenArguments(
+                  id: property.id,
+                  index: index,
+                ),
               );
             },
             child: const Text("Edit"),

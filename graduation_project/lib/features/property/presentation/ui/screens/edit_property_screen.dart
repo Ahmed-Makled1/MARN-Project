@@ -8,7 +8,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class EditPropertyScreen extends StatefulWidget {
   final int id;
-  const EditPropertyScreen({super.key, required this.id});
+  final int index;
+  const EditPropertyScreen({super.key, required this.id, required this.index});
 
   @override
   State<EditPropertyScreen> createState() => _EditPropertyScreenState();
@@ -38,13 +39,21 @@ class _EditPropertyScreenState extends State<EditPropertyScreen> {
           buildSnackBar(context, message: state.errorMessage, isError: true);
         } else if (state is PropertyToggleActiveFailure) {
           buildSnackBar(context, message: state.errorMessage, isError: true);
+        } else if (state is PropertyDeleteSuccess) {
+          buildSnackBar(context, message: state.message, isError: false);
+          Navigator.of(context).pop();
+        } else if (state is PropertyDeleteFailure) {
+          buildSnackBar(context, message: state.errorMessage, isError: true);
         }
       },
 
       buildWhen: (previous, current) {
         return current is! PropertyToggleActiveSuccess &&
             current is! PropertyToggleActiveFailure &&
-            current is! PropertyToggleActiveLoading;
+            current is! PropertyToggleActiveLoading &&
+            current is! PropertyDeleteSuccess &&
+            current is! PropertyDeleteFailure &&
+            current is! PropertyDeleteLoading;
       },
 
       builder: (context, state) {
@@ -55,7 +64,8 @@ class _EditPropertyScreenState extends State<EditPropertyScreen> {
           loadedProperty = state.property;
         } else if (state is PropertyEditLoading ||
             state is PropertyEditFailure ||
-            state is PropertyEditSuccess) {
+            state is PropertyEditSuccess ||
+            state is PropertyDeleteSuccess) {
           hasLoadedData = true;
           loadedProperty = null;
         }
@@ -63,7 +73,11 @@ class _EditPropertyScreenState extends State<EditPropertyScreen> {
         if (hasLoadedData) {
           return Stack(
             children: [
-              PropertySharedForm(isEdit: true, propertyToEdit: loadedProperty),
+              PropertySharedForm(
+                isEdit: true,
+                propertyToEdit: loadedProperty,
+                index: widget.index,
+              ),
               if (state is PropertyEditLoading) buildLoading(),
             ],
           );

@@ -122,4 +122,18 @@ class PropertyCubit extends Cubit<PropertyState> {
       ),
     );
   }
+
+  Future<void> deleteProperty({
+    required int propertyId,
+    required int index,
+  }) async {
+    emit(PropertyDeleteLoading());
+
+    final result = await propertyRepo.deleteProperty(propertyId: propertyId);
+    result.fold(
+      (failure) =>
+          emit(PropertyDeleteFailure(errorMessage: failure.errorMessage)),
+      (message) => emit(PropertyDeleteSuccess(message: message, index: index)),
+    );
+  }
 }

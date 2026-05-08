@@ -43,7 +43,10 @@ class _FavoritesPropertyManageState extends State<FavoritesPropertyManage> {
             return ListView.builder(
               itemCount: state.properties.length,
               itemBuilder: (context, index) {
-                return PropertyCard(property: state.properties[index]);
+                return PropertyCard(
+                  property: state.properties[index],
+                  index: index,
+                );
               },
             );
           } else if (state is PropertyGetSavedPropertiesLoading) {

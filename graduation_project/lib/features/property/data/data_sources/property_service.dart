@@ -18,4 +18,5 @@ abstract class PropertyService {
   Future<Map<String, dynamic>> togglePropertyActiveStatus({
     required int propertyId,
   });
+  Future<String> deleteProperty({required int propertyId});
 }

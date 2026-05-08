@@ -26,4 +26,7 @@ abstract class PropertyRepo {
   Future<Either<Failure, Map<String, dynamic>>> togglePropertyActiveStatus({
     required int propertyId,
   });
+  Future<Either<Failure, String>> deleteProperty({
+    required int propertyId,
+  });
 }

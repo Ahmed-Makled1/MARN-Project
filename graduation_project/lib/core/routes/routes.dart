@@ -197,7 +197,7 @@ List<GoRoute> routes = [
         return const Error404Screen();
       }
       final args = state.extra as EditPropertyScreenArguments;
-      return EditPropertyScreen(id: args.id);
+      return EditPropertyScreen(id: args.id , index: args.index,);
     },
   ),
 ];
@@ -226,6 +226,7 @@ class ViewPropertyDetailsScreenArguments {
 
 class EditPropertyScreenArguments {
   final int id;
-  EditPropertyScreenArguments({required this.id});
+  final int index;
+  EditPropertyScreenArguments({required this.id, required this.index});
 }
 
