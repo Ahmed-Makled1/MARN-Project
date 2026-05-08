@@ -13,5 +13,5 @@ abstract class PropertyService {
   Future<List<ViewerPropertyCardModel>> getSavedProperties();
 
   Future<PropertyEditModel> getPropertyForEdit({required int propertyId});
-  // Future<String> editProperty({required PropertyEditModel property});
+  Future<String> editProperty({required PropertyEditModel property});
 }

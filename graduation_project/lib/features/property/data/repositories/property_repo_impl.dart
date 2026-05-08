@@ -3,6 +3,7 @@ import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
 import 'package:MARN/features/property/data/models/owner_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_add_model.dart';
+import 'package:MARN/features/property/data/models/property_edit_model.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
@@ -119,6 +120,22 @@ class PropertyRepoImpl implements PropertyRepo {
         element.path = buildImageUrl(element.path)!;
       });
 
+      return right(result);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> editProperty({
+    required PropertyEditEntity property,
+  }) async {
+    try {
+      final result = await propertyService.editProperty(
+        property: property as PropertyEditModel,
+      );
       return right(result);
     } on Failure catch (e) {
       return left(e);

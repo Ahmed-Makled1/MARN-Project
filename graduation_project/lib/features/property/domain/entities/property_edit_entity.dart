@@ -12,13 +12,13 @@ abstract class PropertyEditEntity {
   int bedrooms;
   int beds;
   int bathrooms;
-  int price;
+  num price;
   String rentalUnit;
   String address;
   String city;
   String state;
   String zipCode;
-  int squareMeters;
+  num squareMeters;
   num latitude;
   num longitude;
 

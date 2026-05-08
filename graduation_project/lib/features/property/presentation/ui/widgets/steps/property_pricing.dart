@@ -2,7 +2,7 @@ import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
+import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
 
 class PropertyPricingStep extends StatefulWidget {
   const PropertyPricingStep({
@@ -10,7 +10,7 @@ class PropertyPricingStep extends StatefulWidget {
     required this.formKey,
     required this.property,
   });
-  final PropertyAddEntity property;
+  final PropertyFormState property;
   final GlobalKey<FormState> formKey;
 
   @override

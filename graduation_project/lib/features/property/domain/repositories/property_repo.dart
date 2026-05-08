@@ -20,4 +20,7 @@ abstract class PropertyRepo {
   Future<Either<Failure, PropertyEditEntity>> getPropertyForEdit({
     required int propertyId,
   });
+  Future<Either<Failure, String>> editProperty({
+    required PropertyEditEntity property,
+  });
 }

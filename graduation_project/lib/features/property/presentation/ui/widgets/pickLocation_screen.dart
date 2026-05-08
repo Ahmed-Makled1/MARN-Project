@@ -2,10 +2,10 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
+import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
 
 class PickLocationScreen extends StatefulWidget {
-  final PropertyAddEntity property;
+  final PropertyFormState property;
   const PickLocationScreen({super.key, required this.property});
 
   @override

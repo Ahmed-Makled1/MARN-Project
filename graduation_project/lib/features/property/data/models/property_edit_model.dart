@@ -62,7 +62,7 @@ class PropertyEditModel extends PropertyEditEntity {
       primaryImageUrl:
           json['primaryImageUrl'] ??
           "/images/properties/e75fe984-5a21-4c17-ad09-0a7b628270e0.jpg",
-      media: json['media']
+      media: json['media'] != null
           ? (json['media'] as List<dynamic>)
                 .map(
                   (e) => PropertyViewMediaModel.fromJson(

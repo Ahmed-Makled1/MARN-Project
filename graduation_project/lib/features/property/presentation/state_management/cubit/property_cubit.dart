@@ -85,4 +85,14 @@ class PropertyCubit extends Cubit<PropertyState> {
       (property) => emit(PropertyGetPropertyForEditSuccess(property: property)),
     );
   }
+
+  Future<void> editProperty({required PropertyEditEntity property}) async {
+    emit(PropertyEditLoading());
+
+    final result = await propertyRepo.editProperty(property: property);
+    result.fold(
+      (failure) => emit(PropertyEditFailure(errorMessage: failure.errorMessage)),
+      (message) => emit(PropertyEditSuccess(message: message)),
+    );
+  }
 }

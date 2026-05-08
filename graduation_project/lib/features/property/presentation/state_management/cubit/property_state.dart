@@ -83,3 +83,16 @@ final class PropertyGetPropertyForEditFailure extends PropertyState {
   final String errorMessage;
   PropertyGetPropertyForEditFailure({required this.errorMessage});
 }
+
+/// for editing property
+final class PropertyEditLoading extends PropertyState {}
+
+final class PropertyEditSuccess extends PropertyState {
+  final String message;
+  PropertyEditSuccess({required this.message});
+}
+
+final class PropertyEditFailure extends PropertyState {
+  final String errorMessage;
+  PropertyEditFailure({required this.errorMessage});
+}

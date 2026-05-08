@@ -2,10 +2,9 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
-import 'package:MARN/features/property/data/models/property_add_model.dart';
-import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
+import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_amenities.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_rules_step.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_details.dart';
@@ -17,9 +16,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AddPropertyScreen extends StatefulWidget {
-  AddPropertyScreen({super.key, this.isEdit = false, this.propertyEdit});
+  const AddPropertyScreen({super.key, this.isEdit = false, this.propertyEdit});
   final bool isEdit;
-  PropertyEditEntity? propertyEdit;
+  final PropertyEditEntity? propertyEdit;
 
   @override
   State<AddPropertyScreen> createState() => _AddPropertyScreenState();
@@ -37,17 +36,15 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   final formKeyAvailability = GlobalKey<FormState>();
   final formKeyLegalDocuments = GlobalKey<FormState>();
 
-  late PropertyAddEntity propertyAdd;
-  late PropertyEditEntity propertyEdit;
+  late PropertyFormState formState;
 
   @override
   void initState() {
     super.initState();
-    if (widget.isEdit) {
-      propertyEdit = widget.propertyEdit!;
+    if (widget.isEdit && widget.propertyEdit != null) {
+      formState = PropertyFormState.fromEditEntity(widget.propertyEdit!);
     } else {
-      propertyAdd = PropertyAddModel.empty();
-      // propertyAdd = PropertyAddModel.dummy();
+      formState = PropertyFormState.empty();
     }
   }
 
@@ -104,7 +101,11 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   void submitProperty() {
     final bloc = context.read<PropertyCubit>();
     bloc.becomeOwner().then((_) {
-      bloc.addProperty(property: propertyAdd);
+      if (formState.isEdit) {
+        bloc.editProperty(property: formState.toEditEntity());
+      } else {
+        bloc.addProperty(property: formState.toAddEntity());
+      }
     });
   }
 
@@ -133,27 +134,27 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
                 children: [
                   PropertyDetailsStep(
                     formKey: formKeyDetails,
-                    property: propertyAdd,
+                    property: formState,
                   ),
                   PropertyAmenitiesStep(
                     formKey: formKeyAmenities,
-                    property: propertyAdd,
+                    property: formState,
                   ),
                   PropertyPhotosStep(
                     formKey: formKeyPhotos,
-                    property: propertyAdd,
+                    property: formState,
                   ),
                   PropertyPricingStep(
                     formKey: formKeyPricing,
-                    property: propertyAdd,
+                    property: formState,
                   ),
                   PropertyRulesStep(
                     formKey: formKeyAvailability,
-                    property: propertyAdd,
+                    property: formState,
                   ),
                   PropertyLegalDocumentsStep(
                     formKey: formKeyLegalDocuments,
-                    property: propertyAdd,
+                    property: formState,
                   ),
                 ],
               ),

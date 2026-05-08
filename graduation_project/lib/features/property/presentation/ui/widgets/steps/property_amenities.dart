@@ -1,7 +1,7 @@
 import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/widgets/general_box_option.dart';
+import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
 class PropertyAmenitiesStep extends StatefulWidget {
   const PropertyAmenitiesStep({
@@ -9,7 +9,7 @@ class PropertyAmenitiesStep extends StatefulWidget {
     required this.formKey,
     required this.property,
   });
-  final PropertyAddEntity property;
+  final PropertyFormState property;
   final GlobalKey<FormState> formKey;
 
   @override
@@ -21,19 +21,64 @@ class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
   @override
   void initState() {
     super.initState();
-    if (widget.property.amenities != null) {
-      selectedAmenities = widget.property.amenities!
-          .map(
+    if (widget.property.isEdit) {
+      if (widget.property.existingAmenities.isNotEmpty) {
+        final validExisting = widget.property.existingAmenities.where(
+          (e) => !widget.property.removedAmenityIds.contains(e.id),
+        );
+        selectedAmenities.addAll(
+          validExisting.map(
+            (e) => AmenityType.values.firstWhere(
+              (element) => element.value == e.amenity,
+            ),
+          ),
+        );
+      }
+      if (widget.property.addedAmenities.isNotEmpty) {
+        selectedAmenities.addAll(
+          widget.property.addedAmenities.map(
             (e) =>
                 AmenityType.values.firstWhere((element) => element.value == e),
+          ),
+        );
+      }
+    } else {
+      if (widget.property.addedAmenities.isNotEmpty) {
+        selectedAmenities.addAll(
+          widget.property.addedAmenities.map(
+            (e) =>
+                AmenityType.values.firstWhere((element) => element.value == e),
+          ),
+        );
+      }
+    }
+  }
+
+  void updatePropertyState() {
+    if (widget.property.isEdit) {
+      widget.property.removedAmenityIds = widget.property.existingAmenities
+          .where((e) => !selectedAmenities.any((s) => s.value == e.amenity))
+          .map((e) => e.id)
+          .toList();
+
+      widget.property.addedAmenities = selectedAmenities
+          .where(
+            (s) => !widget.property.existingAmenities.any(
+              (e) => e.amenity == s.value,
+            ),
           )
-          .toSet();
+          .map((e) => e.value)
+          .toList();
+    } else {
+      widget.property.addedAmenities = selectedAmenities
+          .map((e) => e.value)
+          .toList();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    widget.property.amenities = selectedAmenities.map((e) => e.value).toList();
+    updatePropertyState();
     return Form(
       key: widget.formKey,
       child: SingleChildScrollView(

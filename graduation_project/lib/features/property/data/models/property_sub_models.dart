@@ -20,10 +20,7 @@ class PropertyViewRuleModel extends PropertyViewRuleEntity {
   PropertyViewRuleModel({required super.id, required super.text});
 
   factory PropertyViewRuleModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewRuleModel(
-      id: json['id'] ?? 0,
-      text: json['text'] ?? '',
-    );
+    return PropertyViewRuleModel(id: json['id'] ?? 0, text: json['rule'] ?? '');
   }
 }
 

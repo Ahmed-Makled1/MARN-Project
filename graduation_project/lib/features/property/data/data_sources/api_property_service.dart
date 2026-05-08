@@ -191,4 +191,100 @@ class ApiPropertyService implements PropertyService {
       }
     });
   }
+
+  @override
+  Future<String> editProperty({required PropertyEditModel property}) async {
+    return handleRequest(() async {
+      FormData formData = FormData.fromMap({
+        "Title": property.title,
+        "Description": property.description,
+        "Type": property.type,
+        "IsShared": property.isShared,
+        "MaxOccupants": property.maxOccupants,
+        "Bedrooms": property.bedrooms,
+        "Beds": property.beds,
+        "Bathrooms": property.bathrooms,
+        "Price": property.price,
+        "RentalUnit": property.rentalUnit,
+        "Address": property.address,
+        "City": property.city,
+        "State": property.state,
+        "ZipCode": property.zipCode,
+        "SquareMeters": property.squareMeters,
+        "Latitude": property.latitude,
+        "Longitude": property.longitude,
+      });
+
+      if (property.newProofOfOwnership != null) {
+        formData.files.add(
+          MapEntry(
+            "NewProofOfOwnership",
+            await MultipartFile.fromFile(property.newProofOfOwnership!.path),
+          ),
+        );
+      }
+
+      if (property.newPrimaryImage != null) {
+        formData.files.add(
+          MapEntry(
+            "NewPrimaryImage",
+            await MultipartFile.fromFile(property.newPrimaryImage!.path),
+          ),
+        );
+      }
+
+      if (property.addedMediaFiles != null) {
+        for (var file in property.addedMediaFiles!) {
+          formData.files.add(
+            MapEntry(
+              "AddedMediaFiles",
+              await MultipartFile.fromFile(file.path),
+            ),
+          );
+        }
+      }
+
+      if (property.removedMediaIds != null) {
+        for (var id in property.removedMediaIds!) {
+          formData.fields.add(MapEntry("RemovedMediaIds", id.toString()));
+        }
+      }
+
+      if (property.addedAmenityNames != null) {
+        for (var amenity in property.addedAmenityNames!) {
+          formData.fields.add(MapEntry("AddedAmenities", amenity));
+        }
+      }
+
+      if (property.removedAmenityIds != null) {
+        for (var id in property.removedAmenityIds!) {
+          formData.fields.add(MapEntry("RemovedAmenityIds", id.toString()));
+        }
+      }
+
+      if (property.addedRuleTexts != null) {
+        for (var rule in property.addedRuleTexts!) {
+          formData.fields.add(MapEntry("AddedRules", rule));
+        }
+      }
+
+      if (property.removedRuleIds != null) {
+        for (var id in property.removedRuleIds!) {
+          formData.fields.add(MapEntry("RemovedRuleIds", id.toString()));
+        }
+      }
+
+      var response = await apiService.put(
+        endPoint: "${ApiEndPoints.propertyEdit}/${property.id}",
+        body: formData,
+        headers: {"Content-Type": "multipart/form-data"},
+      );
+
+      if (response.statusCode == 200) {
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

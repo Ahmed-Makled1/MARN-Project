@@ -1,7 +1,7 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
+import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
 class PropertyRulesStep extends StatefulWidget {
   const PropertyRulesStep({
@@ -9,7 +9,7 @@ class PropertyRulesStep extends StatefulWidget {
     required this.formKey,
     required this.property,
   });
-  final PropertyAddEntity property;
+  final PropertyFormState property;
   final GlobalKey<FormState> formKey;
 
   @override
@@ -17,13 +17,11 @@ class PropertyRulesStep extends StatefulWidget {
 }
 
 class _PropertyRulesStepState extends State<PropertyRulesStep> {
-  List<String> rules = [];
   late TextEditingController ruleController;
   @override
   void initState() {
     super.initState();
     ruleController = TextEditingController();
-    rules = widget.property.rules ?? [];
   }
 
   @override
@@ -34,7 +32,9 @@ class _PropertyRulesStepState extends State<PropertyRulesStep> {
 
   @override
   Widget build(BuildContext context) {
-    widget.property.rules = rules;
+    final totalRulesCount = widget.property.existingRules.length +
+        widget.property.addedRules.length;
+
     return Form(
       key: widget.formKey,
       child: SingleChildScrollView(
@@ -68,22 +68,29 @@ class _PropertyRulesStepState extends State<PropertyRulesStep> {
                   child: IconButton(
                     onPressed: () {
                       if (ruleController.text.trim().isNotEmpty) {
-                        rules.add(ruleController.text.trim());
+                        widget.property.addedRules
+                            .add(ruleController.text.trim());
                         ruleController.clear();
                         setState(() {});
                       }
                     },
-                    icon: const Icon(Icons.add),
+                    icon: const Icon(Icons.add, color: Colors.white),
                   ),
                 ),
               ],
             ),
-
+            const SizedBox(height: 16),
             ListView.builder(
               shrinkWrap: true,
-              itemCount: rules.length,
+              itemCount: totalRulesCount,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
+                final isExisting = index < widget.property.existingRules.length;
+                final ruleText = isExisting
+                    ? widget.property.existingRules[index].text
+                    : widget.property.addedRules[
+                        index - widget.property.existingRules.length];
+
                 return Container(
                   margin: const EdgeInsets.symmetric(
                     vertical: 5,
@@ -100,14 +107,21 @@ class _PropertyRulesStepState extends State<PropertyRulesStep> {
                         Text("Rule ${index + 1}"),
                         IconButton(
                           onPressed: () {
-                            rules.removeAt(index);
+                            if (isExisting) {
+                              widget.property.removedRuleIds.add(
+                                  widget.property.existingRules[index].id);
+                              widget.property.existingRules.removeAt(index);
+                            } else {
+                              widget.property.addedRules.removeAt(index -
+                                  widget.property.existingRules.length);
+                            }
                             setState(() {});
                           },
                           icon: const Icon(Icons.delete, color: Colors.red),
                         ),
                       ],
                     ),
-                    subtitle: Text(rules[index]),
+                    subtitle: Text(ruleText),
                   ),
                 );
               },

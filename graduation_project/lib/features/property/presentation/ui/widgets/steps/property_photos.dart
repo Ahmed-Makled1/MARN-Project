@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/image_card_widget.dart';
+import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
 class PropertyPhotosStep extends StatefulWidget {
   const PropertyPhotosStep({
@@ -10,7 +10,7 @@ class PropertyPhotosStep extends StatefulWidget {
     required this.formKey,
     required this.property,
   });
-  final PropertyAddEntity property;
+  final PropertyFormState property;
   final GlobalKey<FormState> formKey;
 
   @override
@@ -19,31 +19,34 @@ class PropertyPhotosStep extends StatefulWidget {
 
 class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
   bool showErrorPrimaryImage = true;
-  List<File> mediaFiles = [];
 
   @override
   void initState() {
     super.initState();
-    mediaFiles = widget.property.mediaFiles ?? [];
   }
 
   @override
   Widget build(BuildContext context) {
-    widget.property.mediaFiles = mediaFiles;
+    final totalMediaCount = widget.property.existingMedia.length +
+        widget.property.addedMediaFiles.length;
+
     return Form(
       key: widget.formKey,
       child: SingleChildScrollView(
         child: Column(
           children: [
             FormField<File>(
-              initialValue: widget.property.primaryImage,
+              initialValue: widget.property.newPrimaryImage,
               validator: (value) {
-                if (value == null) return "Primary Image is required";
+                if (value == null && widget.property.existingPrimaryImageUrl == null) {
+                  return "Primary Image is required";
+                }
                 return null;
               },
               builder: (state) {
                 return ImageCardWidget(
-                  imagePath: widget.property.primaryImage?.path,
+                  imagePath: widget.property.newPrimaryImage?.path ??
+                      widget.property.existingPrimaryImageUrl,
                   labelText: "Primary Image",
                   width: 300,
                   height: 175,
@@ -52,7 +55,7 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                   showError: state.hasError,
                   errorText: state.errorText ?? "",
                   onImagePicked: (file) {
-                    widget.property.primaryImage = file;
+                    widget.property.newPrimaryImage = file;
                     state.didChange(file);
                     setState(() {});
                   },
@@ -66,7 +69,25 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               children: [
-                ...mediaFiles.map((file) {
+                // Render Existing Media
+                ...widget.property.existingMedia.map((media) {
+                  return ImageCardWidget(
+                    key: ValueKey(media.id),
+                    imagePath: media.path,
+                    width: 120,
+                    height: 120,
+                    isDeleteButton: true,
+                    onDelete: () {
+                      setState(() {
+                        widget.property.removedMediaIds.add(media.id);
+                        widget.property.existingMedia.remove(media);
+                      });
+                    },
+                  );
+                }).toList(),
+
+                // Render Added Media
+                ...widget.property.addedMediaFiles.map((file) {
                   return ImageCardWidget(
                     key: ValueKey(file.path),
                     imagePath: file.path,
@@ -75,18 +96,22 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                     isDeleteButton: true,
                     onDelete: () {
                       setState(() {
-                        mediaFiles.remove(file);
+                        widget.property.addedMediaFiles.remove(file);
                       });
                     },
                   );
                 }).toList(),
-                if (mediaFiles.length < 8)
+
+                // Add new media button
+                if (totalMediaCount < 8)
                   ImageCardWidget(
                     width: 120,
                     height: 120,
                     isAddButton: true,
                     onImagePicked: (file) {
-                      if (mediaFiles.map((e) => e.path).contains(file.path)) {
+                      if (widget.property.addedMediaFiles
+                          .map((e) => e.path)
+                          .contains(file.path)) {
                         buildSnackBar(
                           context,
                           message: "this image is already added",
@@ -94,7 +119,7 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                         return;
                       }
                       setState(() {
-                        mediaFiles.add(file);
+                        widget.property.addedMediaFiles.add(file);
                       });
                     },
                   ),
