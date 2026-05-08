@@ -21,6 +21,8 @@ abstract class PropertyEditEntity {
   num squareMeters;
   num latitude;
   num longitude;
+  
+  bool? isActive;
 
   String? primaryImageUrl;
   File? newPrimaryImage;
@@ -72,5 +74,6 @@ abstract class PropertyEditEntity {
     required this.addedRuleTexts,
     required this.removedAmenityIds,
     required this.addedAmenityNames,
+    this.isActive,
   });
 }

@@ -5,6 +5,7 @@ import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_setting_drawer_item.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
+import 'package:MARN/core/widgets/my_show_dialog.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
 import 'package:flutter/material.dart';
@@ -142,34 +143,17 @@ class SettingScreen extends StatelessWidget {
                                 style: TextStyle(color: AppColors.error),
                               ),
                               onTap: () {
-                                showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    return AlertDialog(
-                                      title: const Text("Delete Account"),
-                                      content: const Text(
-                                        "Are you sure you want to delete your account? This action cannot be undone.",
-                                      ),
-                                      actions: [
-                                        TextButton(
-                                          onPressed: () {
-                                            Navigator.pop(context);
-                                          },
-                                          child: const Text("Cancel"),
-                                        ),
-                                        TextButton(
-                                          onPressed: () {
-                                            context
-                                                .read<AuthCubit>()
-                                                .deleteAccount();
-                                            context
-                                                .read<NotificationCubit>()
-                                                .deleteFCMToken();
-                                          },
-                                          child: const Text("Delete"),
-                                        ),
-                                      ],
-                                    );
+                                myShowDialog(
+                                  context,
+                                  title: "Delete Account",
+                                  content:
+                                      "Are you sure you want to delete your account? This action cannot be undone.",
+                                  confirmText: "Delete",
+                                  onConfirm: () {
+                                    context.read<AuthCubit>().deleteAccount();
+                                    context
+                                        .read<NotificationCubit>()
+                                        .deleteFCMToken();
                                   },
                                 );
                               },

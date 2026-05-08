@@ -21,6 +21,7 @@ class PropertyEditModel extends PropertyEditEntity {
     required super.latitude,
     required super.longitude,
     required super.price,
+    super.isActive,
     super.primaryImageUrl,
     super.proofOfOwnershipUrl,
     super.media,
@@ -53,15 +54,12 @@ class PropertyEditModel extends PropertyEditEntity {
       state: json['state'],
       zipCode: json['zipCode'],
       squareMeters: json['squareMeters'],
-      proofOfOwnershipUrl:
-          json['proofOfOwnershipUrl'] ??
-          "/images/properties/e75fe984-5a21-4c17-ad09-0a7b628270e0.jpg",
+      proofOfOwnershipUrl: json['proofOfOwnershipUrl'],
       latitude: json['latitude'],
       longitude: json['longitude'],
       price: json['price'],
-      primaryImageUrl:
-          json['primaryImageUrl'] ??
-          "/images/properties/e75fe984-5a21-4c17-ad09-0a7b628270e0.jpg",
+      primaryImageUrl: json['primaryImageUrl'],
+      isActive: json['isActive'],
       media: json['media'] != null
           ? (json['media'] as List<dynamic>)
                 .map(

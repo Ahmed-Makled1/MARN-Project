@@ -14,4 +14,8 @@ abstract class PropertyService {
 
   Future<PropertyEditModel> getPropertyForEdit({required int propertyId});
   Future<String> editProperty({required PropertyEditModel property});
+
+  Future<Map<String, dynamic>> togglePropertyActiveStatus({
+    required int propertyId,
+  });
 }

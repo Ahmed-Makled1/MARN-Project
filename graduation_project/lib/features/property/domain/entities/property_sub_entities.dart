@@ -1,11 +1,9 @@
 abstract class PropertyViewMediaEntity {
   int id;
   String path;
-  bool isPrimary;
   PropertyViewMediaEntity({
     required this.id,
     required this.path,
-    required this.isPrimary,
   });
 }
 

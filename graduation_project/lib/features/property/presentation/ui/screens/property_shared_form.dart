@@ -2,6 +2,7 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/widgets/my_show_dialog.dart';
 import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
@@ -121,7 +122,36 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.transparent,
-      appBar: appBarWidget(context),
+      appBar: appBarWidget(
+        context,
+        actions: [
+          if (widget.isEdit) ...{
+            IconButton(
+              onPressed: () => myShowDialog(
+                context,
+                title: "Toggle Property Active Status",
+                content:
+                    "Are you sure you want to toggle the property active status?",
+                confirmText: widget.propertyToEdit!.isActive!
+                    ? "Deactivate"
+                    : "Activate",
+                onConfirm: () {
+                  context.read<PropertyCubit>().togglePropertyActiveStatus(
+                    propertyId: widget.propertyToEdit!.id,
+                  );
+                  setState(() {
+                    widget.propertyToEdit!.isActive =
+                        !widget.propertyToEdit!.isActive!;
+                  });
+                },
+              ),
+              icon: widget.propertyToEdit!.isActive!
+                  ? const Icon(Icons.toggle_on, color: AppColors.success)
+                  : const Icon(Icons.toggle_off, color: AppColors.warning),
+            ),
+          },
+        ],
+      ),
       body: CustomGeneralContainer(
         child: Column(
           children: [

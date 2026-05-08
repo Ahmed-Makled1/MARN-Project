@@ -32,13 +32,22 @@ class _EditPropertyScreenState extends State<EditPropertyScreen> {
         } else if (state is PropertyEditSuccess) {
           buildSnackBar(context, message: state.message, isError: false);
           Navigator.of(context).pop();
+        } else if (state is PropertyToggleActiveSuccess) {
+          buildSnackBar(context, message: state.message, isError: false);
         } else if (state is PropertyEditFailure) {
+          buildSnackBar(context, message: state.errorMessage, isError: true);
+        } else if (state is PropertyToggleActiveFailure) {
           buildSnackBar(context, message: state.errorMessage, isError: true);
         }
       },
-      builder: (context, state) {
-        // final bloc = context.read<PropertyCubit>();
 
+      buildWhen: (previous, current) {
+        return current is! PropertyToggleActiveSuccess &&
+            current is! PropertyToggleActiveFailure &&
+            current is! PropertyToggleActiveLoading;
+      },
+
+      builder: (context, state) {
         bool hasLoadedData = false;
         PropertyEditEntity? loadedProperty;
         if (state is PropertyGetPropertyForEditSuccess) {

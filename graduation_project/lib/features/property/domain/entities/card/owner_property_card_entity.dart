@@ -25,6 +25,7 @@ class OwnerPropertyCardEntity implements BasePropertyCard {
   final int occupiedPlaces;
   final int totalPlaces;
   final int views;
+  bool isActive;
   // List<OwnerPropertyContractDto> ActiveContracts
   final List activeContracts;
   OwnerPropertyCardEntity({
@@ -42,5 +43,6 @@ class OwnerPropertyCardEntity implements BasePropertyCard {
     required this.averageRating,
     required this.ratings,
     required this.activeContracts,
+    required this.isActive,
   });
 }

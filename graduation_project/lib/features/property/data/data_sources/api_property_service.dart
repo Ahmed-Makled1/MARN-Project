@@ -287,4 +287,24 @@ class ApiPropertyService implements PropertyService {
       }
     });
   }
+
+  @override
+  Future<Map<String, dynamic>> togglePropertyActiveStatus({
+    required int propertyId,
+  }) {
+    return handleRequest(() async {
+      var response = await apiService.put(
+        endPoint: "${ApiEndPoints.propertyDeactivate}/$propertyId",
+      );
+
+      if (response.statusCode == 200) {
+        return {
+          "message": response.data['message'],
+          "isActive": response.data['data'],
+        };
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

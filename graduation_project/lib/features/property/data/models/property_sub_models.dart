@@ -4,14 +4,12 @@ class PropertyViewMediaModel extends PropertyViewMediaEntity {
   PropertyViewMediaModel({
     required super.id,
     required super.path,
-    required super.isPrimary,
   });
 
   factory PropertyViewMediaModel.fromJson(Map<String, dynamic> json) {
     return PropertyViewMediaModel(
       id: json['id'] ?? 0,
       path: json['path'] ?? '',
-      isPrimary: json['isPrimary'] ?? false,
     );
   }
 }

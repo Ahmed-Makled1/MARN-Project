@@ -23,4 +23,7 @@ abstract class PropertyRepo {
   Future<Either<Failure, String>> editProperty({
     required PropertyEditEntity property,
   });
+  Future<Either<Failure, Map<String, dynamic>>> togglePropertyActiveStatus({
+    required int propertyId,
+  });
 }

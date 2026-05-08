@@ -15,6 +15,7 @@ class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
     required super.rentalUnit,
     required super.averageRating,
     required super.ratings,
+    required super.isActive,
     required super.activeContracts,
   });
 
@@ -33,6 +34,7 @@ class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
       rentalUnit: json['rentalUnit'],
       averageRating: json['averageRating'],
       ratings: json['ratings'],
+      isActive: json['isActive'],
       activeContracts: json['activeContracts'],
     );
   }

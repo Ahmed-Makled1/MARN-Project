@@ -96,3 +96,17 @@ final class PropertyEditFailure extends PropertyState {
   final String errorMessage;
   PropertyEditFailure({required this.errorMessage});
 }
+
+/// for toggling property active status
+final class PropertyToggleActiveLoading extends PropertyState {}
+
+final class PropertyToggleActiveSuccess extends PropertyState {
+  final String message;
+  final bool isActive;
+  PropertyToggleActiveSuccess({required this.message, required this.isActive});
+}
+
+final class PropertyToggleActiveFailure extends PropertyState {
+  final String errorMessage;
+  PropertyToggleActiveFailure({required this.errorMessage});
+}

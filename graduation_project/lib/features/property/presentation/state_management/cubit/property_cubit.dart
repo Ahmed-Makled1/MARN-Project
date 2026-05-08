@@ -39,8 +39,11 @@ class PropertyCubit extends Cubit<PropertyState> {
 
     final result = await propertyRepo.getUserProperties();
     result.fold(
-      (failure) => emit(PropertyGetUserPropertiesFailure(errorMessage: failure.errorMessage)),
-      (properties) => emit(PropertyGetUserPropertiesSuccess(properties: properties)),
+      (failure) => emit(
+        PropertyGetUserPropertiesFailure(errorMessage: failure.errorMessage),
+      ),
+      (properties) =>
+          emit(PropertyGetUserPropertiesSuccess(properties: properties)),
     );
   }
 
@@ -69,15 +72,20 @@ class PropertyCubit extends Cubit<PropertyState> {
 
     final result = await propertyRepo.getSavedProperties();
     result.fold(
-      (failure) => emit(PropertyGetSavedPropertiesFailure(errorMessage: failure.errorMessage)),
-      (properties) => emit(PropertyGetSavedPropertiesSuccess(properties: properties)),
+      (failure) => emit(
+        PropertyGetSavedPropertiesFailure(errorMessage: failure.errorMessage),
+      ),
+      (properties) =>
+          emit(PropertyGetSavedPropertiesSuccess(properties: properties)),
     );
   }
 
   Future<void> getPropertyForEdit({required int propertyId}) async {
     emit(PropertyGetPropertyForEditLoading());
 
-    final result = await propertyRepo.getPropertyForEdit(propertyId: propertyId);
+    final result = await propertyRepo.getPropertyForEdit(
+      propertyId: propertyId,
+    );
     result.fold(
       (failure) => emit(
         PropertyGetPropertyForEditFailure(errorMessage: failure.errorMessage),
@@ -91,8 +99,27 @@ class PropertyCubit extends Cubit<PropertyState> {
 
     final result = await propertyRepo.editProperty(property: property);
     result.fold(
-      (failure) => emit(PropertyEditFailure(errorMessage: failure.errorMessage)),
+      (failure) =>
+          emit(PropertyEditFailure(errorMessage: failure.errorMessage)),
       (message) => emit(PropertyEditSuccess(message: message)),
+    );
+  }
+
+  Future<void> togglePropertyActiveStatus({required int propertyId}) async {
+    emit(PropertyToggleActiveLoading());
+
+    final result = await propertyRepo.togglePropertyActiveStatus(
+      propertyId: propertyId,
+    );
+    result.fold(
+      (failure) =>
+          emit(PropertyToggleActiveFailure(errorMessage: failure.errorMessage)),
+      (result) => emit(
+        PropertyToggleActiveSuccess(
+          message: result['message'] as String,
+          isActive: result['isActive'] as bool,
+        ),
+      ),
     );
   }
 }
