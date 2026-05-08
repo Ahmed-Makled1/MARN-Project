@@ -6,7 +6,8 @@ import 'package:MARN/features/property/data/models/property_add_model.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
-import 'package:MARN/features/property/domain/entities/property_view.dart';
+import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:dartz/dartz.dart';
 
@@ -88,12 +89,36 @@ class PropertyRepoImpl implements PropertyRepo {
   }
 
   @override
-  Future<Either<Failure, List<ViewerPropertyCardEntity>>> getSavedProperties() async {
+  Future<Either<Failure, List<ViewerPropertyCardEntity>>>
+  getSavedProperties() async {
     try {
       var result = await propertyService.getSavedProperties();
       for (int i = 0; i < result.length; i++) {
         result[i].imagePath = buildImageUrl(result[i].imagePath)!;
       }
+      return right(result);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PropertyEditEntity>> getPropertyForEdit({
+    required int propertyId,
+  }) async {
+    try {
+      var result = await propertyService.getPropertyForEdit(
+        propertyId: propertyId,
+      );
+
+      result.primaryImageUrl = buildImageUrl(result.primaryImageUrl!);
+      result.proofOfOwnershipUrl = buildImageUrl(result.proofOfOwnershipUrl!);
+      result.media?.forEach((element) {
+        element.path = buildImageUrl(element.path)!;
+      });
+
       return right(result);
     } on Failure catch (e) {
       return left(e);

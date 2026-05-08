@@ -9,7 +9,7 @@ import 'package:MARN/features/property/presentation/state_management/cubit/prope
 import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
 import 'package:flutter/material.dart';
-import 'package:MARN/features/property/domain/entities/property_view.dart';
+import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 

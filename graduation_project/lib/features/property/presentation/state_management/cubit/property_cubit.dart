@@ -1,7 +1,8 @@
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
-import 'package:MARN/features/property/domain/entities/property_view.dart';
+import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
@@ -70,6 +71,18 @@ class PropertyCubit extends Cubit<PropertyState> {
     result.fold(
       (failure) => emit(PropertyGetSavedPropertiesFailure(errorMessage: failure.errorMessage)),
       (properties) => emit(PropertyGetSavedPropertiesSuccess(properties: properties)),
+    );
+  }
+
+  Future<void> getPropertyForEdit({required int propertyId}) async {
+    emit(PropertyGetPropertyForEditLoading());
+
+    final result = await propertyRepo.getPropertyForEdit(propertyId: propertyId);
+    result.fold(
+      (failure) => emit(
+        PropertyGetPropertyForEditFailure(errorMessage: failure.errorMessage),
+      ),
+      (property) => emit(PropertyGetPropertyForEditSuccess(property: property)),
     );
   }
 }

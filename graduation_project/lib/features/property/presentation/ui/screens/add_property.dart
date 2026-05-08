@@ -4,6 +4,7 @@ import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/property/data/models/property_add_model.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_amenities.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/steps/property_rules_step.dart';
@@ -16,7 +17,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AddPropertyScreen extends StatefulWidget {
-  const AddPropertyScreen({super.key});
+  AddPropertyScreen({super.key, this.isEdit = false, this.propertyEdit});
+  final bool isEdit;
+  PropertyEditEntity? propertyEdit;
 
   @override
   State<AddPropertyScreen> createState() => _AddPropertyScreenState();
@@ -34,13 +37,18 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   final formKeyAvailability = GlobalKey<FormState>();
   final formKeyLegalDocuments = GlobalKey<FormState>();
 
-  late PropertyAddEntity property;
+  late PropertyAddEntity propertyAdd;
+  late PropertyEditEntity propertyEdit;
 
   @override
   void initState() {
     super.initState();
-    // property = PropertyAddModel.empty();
-    property = PropertyAddModel.dummy();
+    if (widget.isEdit) {
+      propertyEdit = widget.propertyEdit!;
+    } else {
+      propertyAdd = PropertyAddModel.empty();
+      // propertyAdd = PropertyAddModel.dummy();
+    }
   }
 
   // ----------------------------
@@ -96,7 +104,7 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
   void submitProperty() {
     final bloc = context.read<PropertyCubit>();
     bloc.becomeOwner().then((_) {
-      bloc.addProperty(property: property);
+      bloc.addProperty(property: propertyAdd);
     });
   }
 
@@ -125,27 +133,27 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
                 children: [
                   PropertyDetailsStep(
                     formKey: formKeyDetails,
-                    property: property,
+                    property: propertyAdd,
                   ),
                   PropertyAmenitiesStep(
                     formKey: formKeyAmenities,
-                    property: property,
+                    property: propertyAdd,
                   ),
                   PropertyPhotosStep(
                     formKey: formKeyPhotos,
-                    property: property,
+                    property: propertyAdd,
                   ),
                   PropertyPricingStep(
                     formKey: formKeyPricing,
-                    property: property,
+                    property: propertyAdd,
                   ),
                   PropertyRulesStep(
                     formKey: formKeyAvailability,
-                    property: property,
+                    property: propertyAdd,
                   ),
                   PropertyLegalDocumentsStep(
                     formKey: formKeyLegalDocuments,
-                    property: property,
+                    property: propertyAdd,
                   ),
                 ],
               ),

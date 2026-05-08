@@ -2,7 +2,8 @@ import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
-import 'package:MARN/features/property/domain/entities/property_view.dart';
+import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
+import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class PropertyRepo {
@@ -16,4 +17,7 @@ abstract class PropertyRepo {
   });
   Future<Either<Failure, bool>> saveProperty({required int propertyId});
   Future<Either<Failure, List<ViewerPropertyCardEntity>>> getSavedProperties();
+  Future<Either<Failure, PropertyEditEntity>> getPropertyForEdit({
+    required int propertyId,
+  });
 }

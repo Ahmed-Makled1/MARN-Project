@@ -1,6 +1,7 @@
 import 'dart:io';
-import 'package:MARN/features/property/domain/entities/property_view.dart';
-part 'property_view_submodels.dart';
+import 'package:MARN/features/property/data/models/property_sub_models.dart';
+import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
+
 
 class PropertyViewModel extends PropertyViewEntity {
   PropertyViewModel({

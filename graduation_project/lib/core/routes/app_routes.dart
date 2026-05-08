@@ -28,12 +28,15 @@ abstract class AppRoutes {
   static const editProfileScreen = "/profile/editProfile";
   static const changePasswordScreen = "/profile/changePassword";
   static const toggleTwoFactorAuthScreen = "/profile/toggleTwoFactorAuthScreen";
-  static const identityVerificationScreen = "/profile/identityVerificationScreen";
-  static const editRoommatePreferencesScreen = "/profile/editRoommatePreferencesScreen";
+  static const identityVerificationScreen =
+      "/profile/identityVerificationScreen";
+  static const editRoommatePreferencesScreen =
+      "/profile/editRoommatePreferencesScreen";
 
   // property screens
-  static const addPropertyScreen = "/addPropertyScreen";
+  static const addPropertyManageScreen = "/addPropertyManageScreen";
   static const myPropertiesScreen = "/myPropertiesScreen";
   static const viewPropertyDetailsScreen = "/viewPropertyDetailsScreen";
   static const favoritesPropertyManageScreen = "/favoritesPropertyManageScreen";
+  static const editPropertyManageScreen = "/editPropertyManageScreen";
 }

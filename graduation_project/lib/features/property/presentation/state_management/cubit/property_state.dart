@@ -70,3 +70,16 @@ final class PropertyGetSavedPropertiesFailure extends PropertyState {
   final String errorMessage;
   PropertyGetSavedPropertiesFailure({required this.errorMessage});
 }
+
+/// for getting property details for edit
+final class PropertyGetPropertyForEditLoading extends PropertyState {}
+
+final class PropertyGetPropertyForEditSuccess extends PropertyState {
+  final PropertyEditEntity property;
+  PropertyGetPropertyForEditSuccess({required this.property});
+}
+
+final class PropertyGetPropertyForEditFailure extends PropertyState {
+  final String errorMessage;
+  PropertyGetPropertyForEditFailure({required this.errorMessage});
+}

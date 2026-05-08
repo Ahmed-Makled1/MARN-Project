@@ -1,5 +1,3 @@
-part of 'property_view.dart';
-
 abstract class PropertyViewMediaEntity {
   int id;
   String path;

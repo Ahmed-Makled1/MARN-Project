@@ -1,8 +1,11 @@
+import 'package:MARN/core/routes/app_routes.dart' show AppRoutes;
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/property_card_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class OwnerPropertyCard extends StatelessWidget {
   final OwnerPropertyCardEntity property;
@@ -10,7 +13,8 @@ class OwnerPropertyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isOccupied = property.activeContracts.isNotEmpty ||
+    bool isOccupied =
+        property.activeContracts.isNotEmpty ||
         property.occupiedPlaces >= property.totalPlaces;
 
     return PropertyCardLayout(
@@ -55,7 +59,12 @@ class OwnerPropertyCard extends StatelessWidget {
       extraActions: [
         Expanded(
           child: OutlinedButton(
-            onPressed: () {},
+            onPressed: () {
+              context.push(
+                AppRoutes.editPropertyManageScreen,
+                extra: EditPropertyManageScreenArguments(id: property.id),
+              );
+            },
             child: const Text("Edit"),
           ),
         ),

@@ -1,4 +1,4 @@
-part of 'property_view_model.dart';
+import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 
 class PropertyViewMediaModel extends PropertyViewMediaEntity {
   PropertyViewMediaModel({

@@ -1,5 +1,5 @@
 import 'dart:io';
-part 'property_view_subentities.dart';
+import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 
 abstract class PropertyViewEntity {
   int id;

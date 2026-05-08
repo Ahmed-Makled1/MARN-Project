@@ -10,6 +10,7 @@ import 'package:MARN/features/profile/presentation/ui/screens/edit_roommate_pref
 import 'package:MARN/features/profile/presentation/ui/screens/identity_verification_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/toggle_two_factor_auth_screen.dart';
 import 'package:MARN/features/property/presentation/ui/screens/add_property_manage.dart';
+import 'package:MARN/features/property/presentation/ui/screens/edit_property_manage.dart';
 import 'package:MARN/features/property/presentation/ui/screens/favorites_property_manage.dart';
 import 'package:MARN/features/property/presentation/ui/screens/my_properties.dart';
 import 'package:MARN/features/property/presentation/ui/screens/view_property_details_manager_screen.dart';
@@ -168,7 +169,7 @@ List<GoRoute> routes = [
 
   // property screens
   GoRoute(
-    path: AppRoutes.addPropertyScreen,
+    path: AppRoutes.addPropertyManageScreen,
     builder: (context, state) => AddPropertyManageScreen(),
   ),
   GoRoute(
@@ -188,6 +189,16 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.favoritesPropertyManageScreen,
     builder: (context, state) => FavoritesPropertyManage(),
+  ),
+  GoRoute(
+    path: AppRoutes.editPropertyManageScreen,
+    builder: (context, state) {
+      if (state.extra is! EditPropertyManageScreenArguments) {
+        return const Error404Screen();
+      }
+      final args = state.extra as EditPropertyManageScreenArguments;
+      return EditPropertyManageScreen(id: args.id);
+    },
   ),
 ];
 
@@ -212,3 +223,9 @@ class ViewPropertyDetailsScreenArguments {
   final int id;
   ViewPropertyDetailsScreenArguments({required this.id});
 }
+
+class EditPropertyManageScreenArguments {
+  final int id;
+  EditPropertyManageScreenArguments({required this.id});
+}
+
