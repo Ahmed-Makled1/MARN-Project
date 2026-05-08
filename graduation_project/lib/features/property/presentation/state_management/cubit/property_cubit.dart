@@ -1,4 +1,5 @@
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
+import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_view.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
@@ -59,6 +60,16 @@ class PropertyCubit extends Cubit<PropertyState> {
     result.fold(
       (failure) {},
       (isSaved) => emit(PropertyToggleSave(isSaved: isSaved)),
+    );
+  }
+
+  Future<void> getSavedProperties() async {
+    emit(PropertyGetSavedPropertiesLoading());
+
+    final result = await propertyRepo.getSavedProperties();
+    result.fold(
+      (failure) => emit(PropertyGetSavedPropertiesFailure(errorMessage: failure.errorMessage)),
+      (properties) => emit(PropertyGetSavedPropertiesSuccess(properties: properties)),
     );
   }
 }

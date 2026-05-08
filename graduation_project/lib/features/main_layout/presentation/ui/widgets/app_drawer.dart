@@ -89,7 +89,7 @@ class AppDrawer extends StatelessWidget {
           BuildSettingDrawerItem(
             icon: Icons.favorite,
             title: "Favorites",
-            route: AppRoutes.blankScreen,
+            route: AppRoutes.favoritesPropertyManageScreen,
           ),
           BuildSettingDrawerItem(
             icon: Icons.add,

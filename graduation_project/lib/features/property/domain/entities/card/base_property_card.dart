@@ -1,5 +1,5 @@
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
-import 'package:MARN/features/property/domain/entities/card/property_card_entity.dart';
+import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 
 abstract class BasePropertyCard {
   int get id;
@@ -24,8 +24,9 @@ extension BasePropertyCardX on BasePropertyCard {
       this is OwnerPropertyCardEntity ? this as OwnerPropertyCardEntity : null;
 
   // viewer in this case means the person who is not the owner
-  bool get isViewer => this is PropertyCardEntity;
+  bool get isViewer => this is ViewerPropertyCardEntity;
 
-  PropertyCardEntity? get asViewer =>
-      this is PropertyCardEntity ? this as PropertyCardEntity : null;
+  ViewerPropertyCardEntity? get asViewer => this is ViewerPropertyCardEntity
+      ? this as ViewerPropertyCardEntity
+      : null;
 }

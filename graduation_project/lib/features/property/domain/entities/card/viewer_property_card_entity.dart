@@ -1,10 +1,10 @@
 import 'package:MARN/features/property/domain/entities/card/base_property_card.dart';
 
-class PropertyCardEntity implements BasePropertyCard {
+class ViewerPropertyCardEntity implements BasePropertyCard {
   @override
   final int id;
   @override
-  final String imagePath;
+  String imagePath;
   @override
   final String title;
   @override
@@ -26,7 +26,7 @@ class PropertyCardEntity implements BasePropertyCard {
   final int bathrooms;
   final int maxOccupants;
 
-  PropertyCardEntity({
+  ViewerPropertyCardEntity({
     required this.id,
     required this.imagePath,
     required this.title,

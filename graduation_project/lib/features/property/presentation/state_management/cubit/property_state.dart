@@ -57,3 +57,16 @@ final class PropertyToggleSave extends PropertyState {
   final bool isSaved;
   PropertyToggleSave({required this.isSaved});
 }
+
+/// for getting saved properties
+final class PropertyGetSavedPropertiesLoading extends PropertyState {}
+
+final class PropertyGetSavedPropertiesSuccess extends PropertyState {
+  final List<ViewerPropertyCardEntity> properties;
+  PropertyGetSavedPropertiesSuccess({required this.properties});
+}
+
+final class PropertyGetSavedPropertiesFailure extends PropertyState {
+  final String errorMessage;
+  PropertyGetSavedPropertiesFailure({required this.errorMessage});
+}

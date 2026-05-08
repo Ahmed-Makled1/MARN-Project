@@ -5,6 +5,7 @@ import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
 import 'package:MARN/features/property/data/models/owner_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_add_model.dart';
+import 'package:MARN/features/property/data/models/viewer_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_view_model.dart';
 import 'package:dio/dio.dart';
 
@@ -155,4 +156,35 @@ class ApiPropertyService implements PropertyService {
       }
     });
   }
+
+  @override
+  Future<List<ViewerPropertyCardModel>> getSavedProperties() {
+    return handleRequest(() async {
+      var response = await apiService.get(
+        endPoint: ApiEndPoints.profileRenterDashboard,
+      );
+
+      if (response.statusCode == 200) {
+        List<ViewerPropertyCardModel> properties = [];
+        for (var property in response.data['data']['savedProperties']) {
+          properties.add(ViewerPropertyCardModel.fromJson(property));
+        }
+        return properties;
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }
+
+
+
+        // "views": 0,
+        // "occupiedPlaces": 0,
+        // "totalPlaces": 5,
+        // "activeContracts": []
+
+
+        // "bedrooms": 6,
+        // "bathrooms": 8,
+        // "maxOccupants": 5,

@@ -35,4 +35,5 @@ abstract class AppRoutes {
   static const addPropertyScreen = "/addPropertyScreen";
   static const myPropertiesScreen = "/myPropertiesScreen";
   static const viewPropertyDetailsScreen = "/viewPropertyDetailsScreen";
+  static const favoritesPropertyManageScreen = "/favoritesPropertyManageScreen";
 }

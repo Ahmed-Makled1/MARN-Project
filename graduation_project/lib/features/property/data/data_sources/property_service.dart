@@ -1,5 +1,6 @@
 import 'package:MARN/features/property/data/models/owner_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_add_model.dart';
+import 'package:MARN/features/property/data/models/viewer_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_view_model.dart';
 
 abstract class PropertyService {
@@ -8,4 +9,5 @@ abstract class PropertyService {
   Future<List<OwnerPropertyCardModel>> getUserProperties();
   Future<PropertyViewModel> getProperty({required int propertyId});
   Future<bool> saveProperty({required int propertyId});
+  Future<List<ViewerPropertyCardModel>> getSavedProperties();
 }
