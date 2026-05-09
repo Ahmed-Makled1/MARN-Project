@@ -9,8 +9,8 @@ class ChatServiceImpl implements ChatService {
   ChatServiceImpl({required this.apiService});
 
   @override
-  Future<List<UserChatModel>> getUsers() {
-    return handleRequest(() async {
+  Future<List<UserChatModel>> getUsers() async {
+    return await handleRequest(() async {
       var response = await apiService.get(endPoint: ApiEndPoints.chatUsers);
       if (response.statusCode == 200) {
         List<UserChatModel> users = (response.data["data"] as List<dynamic>)
@@ -25,7 +25,7 @@ class ChatServiceImpl implements ChatService {
 
   @override
   Future<List<UserChatModel>> searchUsers({required String query}) async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.chatSearch,
         queryParameters: {"q": query},

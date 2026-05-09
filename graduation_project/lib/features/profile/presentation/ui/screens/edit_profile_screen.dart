@@ -172,6 +172,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ),
 
                           FormField<DateTime>(
+                            initialValue: dateOfBirth,
                             validator: (value) {
                               if (value == null) {
                                 return "Date of Birth is required";

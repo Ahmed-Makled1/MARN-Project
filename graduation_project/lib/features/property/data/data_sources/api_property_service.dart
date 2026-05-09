@@ -16,7 +16,7 @@ class ApiPropertyService implements PropertyService {
   ApiPropertyService({required this.apiService});
   @override
   Future<String> addProperty({required PropertyAddModel property}) async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       FormData formData = FormData.fromMap({
         if (property.title != null) "Title": property.title,
         if (property.description != null) "Description": property.description,
@@ -92,8 +92,8 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<String> becomeOwner() {
-    return handleRequest(() async {
+  Future<String> becomeOwner() async {
+    return await handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.propertyBecomeOwner,
       );
@@ -111,8 +111,8 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<List<OwnerPropertyCardModel>> getUserProperties() {
-    return handleRequest(() async {
+  Future<List<OwnerPropertyCardModel>> getUserProperties() async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.profileOwnerDashboard,
       );
@@ -130,8 +130,8 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<PropertyViewModel> getProperty({required int propertyId}) {
-    return handleRequest(() async {
+  Future<PropertyViewModel> getProperty({required int propertyId}) async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: "${ApiEndPoints.property}/$propertyId",
       );
@@ -145,8 +145,8 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<bool> saveProperty({required int propertyId}) {
-    return handleRequest(() async {
+  Future<bool> saveProperty({required int propertyId}) async {
+    return await handleRequest(() async {
       var response = await apiService.post(
         endPoint: "${ApiEndPoints.propertySave}/$propertyId",
       );
@@ -160,8 +160,8 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<List<ViewerPropertyCardModel>> getSavedProperties() {
-    return handleRequest(() async {
+  Future<List<ViewerPropertyCardModel>> getSavedProperties() async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.profileRenterDashboard,
       );
@@ -181,8 +181,8 @@ class ApiPropertyService implements PropertyService {
   @override
   Future<List<ViewerPropertyCardModel>> searchProperties({
     required PropertySearchParameters params,
-  }) {
-    return handleRequest(() async {
+  }) async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.propertySearch,
         queryParameters: params.toMap(),
@@ -199,9 +199,12 @@ class ApiPropertyService implements PropertyService {
       }
     });
   }
+
   @override
-  Future<PropertyEditModel> getPropertyForEdit({required int propertyId}) {
-    return handleRequest(() async {
+  Future<PropertyEditModel> getPropertyForEdit({
+    required int propertyId,
+  }) async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: "${ApiEndPoints.propertyEdit}/$propertyId",
       );
@@ -216,7 +219,7 @@ class ApiPropertyService implements PropertyService {
 
   @override
   Future<String> editProperty({required PropertyEditModel property}) async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       FormData formData = FormData.fromMap({
         "Title": property.title,
         "Description": property.description,
@@ -313,8 +316,8 @@ class ApiPropertyService implements PropertyService {
   @override
   Future<Map<String, dynamic>> togglePropertyActiveStatus({
     required int propertyId,
-  }) {
-    return handleRequest(() async {
+  }) async {
+    return await handleRequest(() async {
       var response = await apiService.put(
         endPoint: "${ApiEndPoints.propertyDeactivate}/$propertyId",
       );
@@ -331,8 +334,8 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<String> deleteProperty({required int propertyId}) {
-    return handleRequest(() async {
+  Future<String> deleteProperty({required int propertyId}) async {
+    return await handleRequest(() async {
       var response = await apiService.delete(
         endPoint: "${ApiEndPoints.propertyDelete}/$propertyId",
       );

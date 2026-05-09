@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 class OnlineState extends StatelessWidget {
   final bool isOnline;
-  const OnlineState({super.key , required this.isOnline});
+  const OnlineState({super.key, required this.isOnline});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +14,7 @@ class OnlineState extends StatelessWidget {
         width: 12,
         height: 12,
         decoration: BoxDecoration(
-          color: isOnline ? AppColors.success : AppColors.gray,
+          color: isOnline ? AppColors.success : AppColors.grey,
           shape: BoxShape.circle,
           border: Border.all(color: AppColors.white, width: 2),
         ),

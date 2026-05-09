@@ -8,6 +8,7 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
 import 'package:MARN/core/widgets/format_price.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/core/theme/app_colors.dart';
@@ -129,6 +130,7 @@ class _EditRoommatePreferencesScreenState
             }
             if (state is EditProfileRoommatePreferencesSuccess) {
               buildSnackBar(context, message: state.message, isError: false);
+              context.read<ProfileCubit>().getMyProfile();
             }
           },
           builder: (context, state) {
@@ -163,8 +165,8 @@ class _EditRoommatePreferencesScreenState
                           CustomDivider(text: "Budget Range"),
                           SizedBox(height: 10),
 
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          Wrap(
+                            spacing: 10,
                             children: [
                               Text(
                                 "Budget Range",
@@ -354,8 +356,9 @@ class _EditRoommatePreferencesScreenState
                             initialValue: selectedGuestsFrequency,
                             itemLabel: (g) => g.name,
                             onChanged: (value) {
-                              if (value != null)
-                                {selectedGuestsFrequency = value;}
+                              if (value != null) {
+                                selectedGuestsFrequency = value;
+                              }
                             },
                           ),
 

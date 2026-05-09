@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 
 class ViewerPropertyCardModel extends ViewerPropertyCardEntity {
@@ -20,7 +21,7 @@ class ViewerPropertyCardModel extends ViewerPropertyCardEntity {
   factory ViewerPropertyCardModel.fromJson(Map<String, dynamic> json) {
     return ViewerPropertyCardModel(
       id: json['id'],
-      imagePath: json['imagePath'],
+      imagePath: buildImageUrl(json['imagePath'])!,
       title: json['title'],
       address: json['address'],
       bedrooms: json['bedrooms'],

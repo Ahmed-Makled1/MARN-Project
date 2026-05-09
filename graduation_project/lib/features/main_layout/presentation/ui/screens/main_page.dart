@@ -45,7 +45,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       );
     });
     pages = [
-      Center(child: Text("Search Page")),
+      Center(child: Text("Dashboard Page")),
       HomeScreen(),
       ListChatsScreen(),
     ];

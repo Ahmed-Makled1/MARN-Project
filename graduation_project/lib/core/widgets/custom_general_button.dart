@@ -7,6 +7,7 @@ class CustomGeneralButton extends StatelessWidget {
   final VoidCallback onPressed;
   final Color? backgroundColor;
   final Color? textColor;
+  final Color? borderColor;
 
   const CustomGeneralButton({
     super.key,
@@ -14,6 +15,7 @@ class CustomGeneralButton extends StatelessWidget {
     required this.onPressed,
     this.backgroundColor,
     this.textColor,
+    this.borderColor,
   });
 
   @override
@@ -27,6 +29,7 @@ class CustomGeneralButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
           ),
+          side: BorderSide(color: borderColor ?? Colors.transparent),
         ),
         onPressed: onPressed,
         child: Text(

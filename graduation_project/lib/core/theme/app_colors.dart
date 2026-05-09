@@ -59,7 +59,7 @@ abstract class AppColors {
   static const Color border = Color(0x333A6EA5); // 20% opacity
   static const Color shadow = Color(0x1A000000); // 10% opacity
   static const Color shadowDark = Color(0x7F3A6EA5); // 50% opacity
-  static const Color gray = Color(0xFF99A1AF);
+  static const Color grey = Color(0xFF99A1AF);
   static const Color grayLight = Color(0xFFE8E8E8);
   static const Color darkGray = Color(0xFF364153);
 

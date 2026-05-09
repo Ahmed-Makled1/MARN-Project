@@ -319,10 +319,12 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                const Icon(Icons.star, size: 14, color: Colors.blue),
-                const SizedBox(width: 4),
                 Text(
-                  '${widget.property.owner.averageRating} rating • ${widget.property.owner.propertiesCount} properties',
+                  'rating ⭐: ${widget.property.owner.averageRating}',
+                  style: AppTextStyles.bodySmall,
+                ),
+                Text(
+                  'properties 🏠: ${widget.property.owner.propertiesCount}',
                   style: AppTextStyles.bodySmall,
                 ),
               ],

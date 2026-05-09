@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
@@ -28,6 +27,20 @@ class ProfileRepoImpl implements ProfileRepo {
       ProfileEntity profileEntity = await profileService
           .getMyProfileFromLocalStorage();
       return right(profileEntity);
+    } catch (e) {
+      return left(e as Failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, ProfileEntity>> getUserProfile({
+    required String userId,
+  }) async {
+    try {
+      ProfileEntity userProfileEntity = await profileService.getUserProfile(
+        userId: userId,
+      );
+      return right(userProfileEntity);
     } catch (e) {
       return left(e as Failure);
     }
@@ -119,7 +132,7 @@ class ProfileRepoImpl implements ProfileRepo {
     }
   }
 
-    @override
+  @override
   Future<Either<Failure, String>> editIdentityProfile({
     required File frontIdImage,
     required File backIdImage,
@@ -141,7 +154,6 @@ class ProfileRepoImpl implements ProfileRepo {
     }
   }
 
-  
   @override
   Future<Either<Failure, String>> editProfileRoommatePreferences({
     required bool roommatePreferencesEnabled,

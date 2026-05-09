@@ -498,14 +498,11 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
             child: Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      side: BorderSide(color: AppColors.border),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
+                  child: CustomGeneralButton(
+                    text: "Clear All",
+                    backgroundColor: AppColors.onPrimary,
+                    textColor: AppColors.primary,
+                    borderColor: AppColors.primaryLight,
                     onPressed: () {
                       setState(() {
                         keyword = null;
@@ -531,7 +528,6 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                         selectedAmenities.clear();
                       });
                     },
-                    child: Text("Clear All", style: AppTextStyles.bodyMedium),
                   ),
                 ),
                 const SizedBox(width: 16),

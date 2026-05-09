@@ -12,35 +12,29 @@ import 'package:MARN/features/property/presentation/state_management/cubit/prope
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
 
-  bool isOwner(BuildContext context) =>
+  bool becomeOwner(BuildContext context) =>
       context.read<PropertyCubit>().state is PropertyBecomeOwnerSuccess;
-
-  bool alreadyOwner(BuildContext context) {
-    var state = context.read<ProfileCubit>().state;
-    return state is ProfileLoaded && state.profileEntity.isOwner;
-  }
 
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          // Header
-          BlocBuilder<ProfileCubit, ProfileState>(
-            builder: (context, state) {
-              if (state is ProfileLoading) {
-                return buildLoading();
-              } else if (state is ProfileLoaded) {
-                String status = state.profileEntity.accountStatus;
-                Color color = status == "Verified"
-                    ? AppColors.success
-                    : status == "Pending"
-                    ? AppColors.pending
-                    : status == "Unverified"
-                    ? AppColors.unverified
-                    : AppColors.error;
-                return Stack(
+      child: BlocBuilder<ProfileCubit, ProfileState>(
+        builder: (context, state) {
+          if (state is ProfileLoaded) {
+            String status = state.profileEntity.accountStatus;
+            bool isOwner = state.profileEntity.isOwner;
+            Color color = status == "Verified"
+                ? AppColors.success
+                : status == "Pending"
+                ? AppColors.pending
+                : status == "Unverified"
+                ? AppColors.unverified
+                : AppColors.error;
+            return ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                // Header
+                Stack(
                   alignment: Alignment.center,
                   children: [
                     UserAccountsDrawerHeader(
@@ -73,51 +67,46 @@ class AppDrawer extends StatelessWidget {
                       ),
                     ),
                   ],
-                );
-              } else {
-                return const SizedBox(height: 100);
-              }
-            },
-          ),
-          // Items
-          BuildSettingDrawerItem(
-            icon: Icons.person,
-            title: "Profile",
-            route: AppRoutes.blankScreen,
-          ),
-          BuildSettingDrawerItem(
-            icon: Icons.dashboard,
-            title: "Dashboard",
-            route: AppRoutes.blankScreen,
-          ),
-          if (isOwner(context) || alreadyOwner(context)) ...[
-            BuildSettingDrawerItem(
-              icon: Icons.list,
-              title: "My Properties",
-              route: AppRoutes.myPropertiesScreen,
-            ),
-          ],
-          BuildSettingDrawerItem(
-            icon: Icons.favorite,
-            title: "Favorites",
-            route: AppRoutes.favoritesPropertyManageScreen,
-          ),
-          BuildSettingDrawerItem(
-            icon: Icons.add,
-            title: "Add Property",
-            route: AppRoutes.addPropertyManageScreen,
-          ),
-          BuildSettingDrawerItem(
-            icon: Icons.description,
-            title: "Contracts",
-            route: AppRoutes.blankScreen,
-          ),
-          BuildSettingDrawerItem(
-            icon: Icons.settings,
-            title: "Settings",
-            route: AppRoutes.settingScreen,
-          ),
-        ],
+                ),
+                // Items
+                BuildSettingDrawerItem(
+                  icon: Icons.person,
+                  title: "Show Profile",
+                  route: AppRoutes.profileScreen,
+                ),
+                if (isOwner || becomeOwner(context)) ...[
+                  BuildSettingDrawerItem(
+                    icon: Icons.list,
+                    title: "My Properties",
+                    route: AppRoutes.myPropertiesScreen,
+                  ),
+                ],
+                BuildSettingDrawerItem(
+                  icon: Icons.favorite,
+                  title: "Favorites",
+                  route: AppRoutes.favoritesPropertyManageScreen,
+                ),
+                BuildSettingDrawerItem(
+                  icon: Icons.add,
+                  title: "Add Property",
+                  route: AppRoutes.addPropertyManageScreen,
+                ),
+                BuildSettingDrawerItem(
+                  icon: Icons.description,
+                  title: "Contracts",
+                  route: AppRoutes.blankScreen,
+                ),
+                BuildSettingDrawerItem(
+                  icon: Icons.settings,
+                  title: "Settings",
+                  route: AppRoutes.settingScreen,
+                ),
+              ],
+            );
+          } else {
+            return buildLoading();
+          }
+        },
       ),
     );
   }

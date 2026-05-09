@@ -16,19 +16,19 @@ class ApiProfileService implements ProfileService {
   ApiProfileService({required this.apiService});
 
   @override
-  Future<ProfileModel> getMyProfile() {
-    return handleRequest(() async {
+  Future<ProfileModel> getMyProfile() async {
+    return await handleRequest(() async {
       var response = await apiService.get(endPoint: ApiEndPoints.profile);
-      user = ProfileModel.fromJson(response.data);
-      await SharedPreferencesHelper.setString(
-        LocalStorageVariables.user,
-        jsonEncode(response.data),
-      );
-      await SharedPreferencesHelper.setString(
-        LocalStorageVariables.userId,
-        user.id,
-      );
       if (response.statusCode == 200) {
+        user = ProfileModel.fromJson(response.data);
+        await SharedPreferencesHelper.setString(
+          LocalStorageVariables.user,
+          jsonEncode(response.data),
+        );
+        await SharedPreferencesHelper.setString(
+          LocalStorageVariables.userId,
+          user.id,
+        );
         return user;
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
@@ -37,8 +37,8 @@ class ApiProfileService implements ProfileService {
   }
 
   @override
-  Future<ProfileModel> getMyProfileFromLocalStorage() {
-    return handleRequest(() async {
+  Future<ProfileModel> getMyProfileFromLocalStorage() async {
+    return await handleRequest(() async {
       var response = SharedPreferencesHelper.getString(
         LocalStorageVariables.user,
       );
@@ -51,12 +51,26 @@ class ApiProfileService implements ProfileService {
   }
 
   @override
+  Future<ProfileModel> getUserProfile({required String userId}) async {
+    return await handleRequest(() async {
+      var response = await apiService.get(
+        endPoint: "${ApiEndPoints.profileUserId}/$userId",
+      );
+      if (response.statusCode == 200) {
+        return ProfileModel.fromJson(response.data);
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
   Future<String> changePassword({
     required String currentPassword,
     required String newPassword,
     required String newPasswordConfirmation,
-  }) {
-    return handleRequest(() async {
+  }) async {
+    return await handleRequest(() async {
       var user = await getMyProfileFromLocalStorage();
       var response = await apiService.put(
         endPoint: ApiEndPoints.profileChangePassword,
@@ -76,8 +90,8 @@ class ApiProfileService implements ProfileService {
   }
 
   @override
-  Future<String> toggleTwoFactorAuth({required String password}) {
-    return handleRequest(() async {
+  Future<String> toggleTwoFactorAuth({required String password}) async {
+    return await handleRequest(() async {
       var response = await apiService.put(
         endPoint: ApiEndPoints.profileToggle2FA,
         body: {'password': password},
@@ -95,8 +109,8 @@ class ApiProfileService implements ProfileService {
   }
 
   @override
-  Future<ProfileSettingsModel> getProfileSettingsInfo() {
-    return handleRequest(() async {
+  Future<ProfileSettingsModel> getProfileSettingsInfo() async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.profileEditProfile,
       );
@@ -113,8 +127,8 @@ class ApiProfileService implements ProfileService {
   }
 
   @override
-  Future<ProfileSettingsModel> getProfileSettingsInfoFromLocalStorage() {
-    return handleRequest(() async {
+  Future<ProfileSettingsModel> getProfileSettingsInfoFromLocalStorage() async {
+    return await handleRequest(() async {
       var response = SharedPreferencesHelper.getString(
         LocalStorageVariables.profileSettings,
       );
@@ -137,8 +151,8 @@ class ApiProfileService implements ProfileService {
     required String country,
     required String? bio,
     required File? profileImage,
-  }) {
-    return handleRequest(() async {
+  }) async {
+    return await handleRequest(() async {
       FormData formData = FormData.fromMap({
         "Id": user.id,
         "FirstName": firstName,
@@ -177,8 +191,8 @@ class ApiProfileService implements ProfileService {
     required String nationalIDNumber,
     required String arabicFullName,
     required String arabicAddress,
-  }) {
-    return handleRequest(() async {
+  }) async {
+    return await handleRequest(() async {
       FormData formData = FormData.fromMap({
         "Id": user.id,
         "NationalIDNumber": nationalIDNumber,
@@ -221,8 +235,8 @@ class ApiProfileService implements ProfileService {
     required String? sharingLevel,
     required num? budgetRangeMin,
     required num? budgetRangeMax,
-  }) {
-    return handleRequest(() async {
+  }) async {
+    return await handleRequest(() async {
       var response = await apiService.put(
         endPoint: ApiEndPoints.profileEditProfileRoommatePreferences,
         body: {

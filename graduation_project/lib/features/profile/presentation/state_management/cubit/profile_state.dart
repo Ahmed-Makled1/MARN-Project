@@ -17,3 +17,16 @@ final class ProfileError extends ProfileState {
 
   ProfileError({required this.errorMessage});
 }
+
+final class GetUserProfileLoading extends ProfileState {}
+
+final class GetUserProfileLoaded extends ProfileState {
+  final ProfileEntity userProfileEntity;
+  GetUserProfileLoaded({required this.userProfileEntity});
+}
+
+final class GetUserProfileError extends ProfileState {
+  final String errorMessage;
+
+  GetUserProfileError({required this.errorMessage});
+}

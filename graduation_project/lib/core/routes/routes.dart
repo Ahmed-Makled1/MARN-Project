@@ -1,9 +1,13 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/blank_screen.dart';
+import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
 import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
+import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
+import 'package:MARN/features/profile/presentation/ui/screens/profile_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/change_password_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/edit_profile_screen.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/edit_roommate_preferences_screen.dart';
@@ -29,6 +33,7 @@ import 'package:MARN/features/auth/presentation/ui/screens/splash_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/screens/main_page.dart';
 import 'package:MARN/features/setting/presentation/ui/screens/setting_screen.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/chat_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 List<GoRoute> routes = [
@@ -147,6 +152,21 @@ List<GoRoute> routes = [
 
   // profile screens
   GoRoute(
+    path: AppRoutes.profileScreen,
+    builder: (context, state) {
+      if (state.extra != null && state.extra is ProfileScreenArguments) {
+        final args = state.extra as ProfileScreenArguments;
+        return BlocProvider(
+          create: (_) =>
+              ProfileCubit(profileRepo: getIt<ProfileRepo>())
+                ..getUserProfile(userId: args.userId!),
+          child: ProfileScreen(userId: args.userId),
+        );
+      }
+      return const ProfileScreen();
+    },
+  ),
+  GoRoute(
     path: AppRoutes.changePasswordScreen,
     builder: (context, state) => ChangePasswordScreen(),
   ),
@@ -197,7 +217,7 @@ List<GoRoute> routes = [
         return const Error404Screen();
       }
       final args = state.extra as EditPropertyScreenArguments;
-      return EditPropertyScreen(id: args.id , index: args.index,);
+      return EditPropertyScreen(id: args.id, index: args.index);
     },
   ),
 ];
@@ -230,3 +250,7 @@ class EditPropertyScreenArguments {
   EditPropertyScreenArguments({required this.id, required this.index});
 }
 
+class ProfileScreenArguments {
+  final String? userId;
+  ProfileScreenArguments({this.userId});
+}

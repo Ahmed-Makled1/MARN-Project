@@ -135,23 +135,19 @@ class _HomeScreenState extends State<HomeScreen> {
                           state is PropertyRecommendedPropertiesLoading)
                         Expanded(child: Center(child: buildLoading())),
                       if (state is PropertySearchSuccess) ...[
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
-                          ),
-                          child: Text(
-                            "Results",
-                            style: AppTextStyles.titleMedium,
-                          ),
-                        ),
                         Expanded(
                           child: ListView.builder(
-                            itemCount: searchedProperties.length,
+                            itemCount: searchedProperties.length + 1,
                             itemBuilder: (context, index) {
+                              if (index == 0) {
+                                return _title("Search Result");
+                              }
+
+                              final property = searchedProperties[index - 1];
+
                               return PropertyCard(
-                                property: searchedProperties[index],
-                                index: index,
+                                property: property,
+                                index: index - 1,
                               );
                             },
                           ),
@@ -159,23 +155,19 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
 
                       if (state is PropertyRecommendedPropertiesSuccess) ...[
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
-                          ),
-                          child: Text(
-                            "Recommended For You",
-                            style: AppTextStyles.titleMedium,
-                          ),
-                        ),
                         Expanded(
                           child: ListView.builder(
-                            itemCount: recommendedProperties.length,
+                            itemCount: recommendedProperties.length + 1,
                             itemBuilder: (context, index) {
+                              if (index == 0) {
+                                return _title("Recommended For You");
+                              }
+
+                              final property = recommendedProperties[index - 1];
+
                               return PropertyCard(
-                                property: recommendedProperties[index],
-                                index: index,
+                                property: property,
+                                index: index - 1,
                               );
                             },
                           ),
@@ -189,6 +181,12 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _title(String text) {
+    return SizedBox(
+      child: Center(child: Text(text, style: AppTextStyles.titleMedium)),
     );
   }
 }

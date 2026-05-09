@@ -7,6 +7,8 @@ abstract class ProfileService {
 
   Future<ProfileModel> getMyProfileFromLocalStorage();
 
+  Future<ProfileModel> getUserProfile({required String userId});
+
   Future<String> changePassword({
     required String currentPassword,
     required String newPassword,

@@ -8,6 +8,9 @@ import 'package:dartz/dartz.dart';
 abstract class ProfileRepo {
   Future<Either<Failure, ProfileEntity>> getMyProfile();
   Future<Either<Failure, ProfileEntity>> getMyProfileFromLocalStorage();
+  Future<Either<Failure, ProfileEntity>> getUserProfile({
+    required String userId,
+  });
   Future<Either<Failure, String>> changePassword({
     required String currentPassword,
     required String newPassword,
@@ -30,14 +33,14 @@ abstract class ProfileRepo {
     required String? bio,
     required File? profileImage,
   });
-    Future<Either<Failure, String>> editIdentityProfile({
+  Future<Either<Failure, String>> editIdentityProfile({
     required File frontIdImage,
     required File backIdImage,
     required String nationalIDNumber,
     required String arabicFullName,
     required String arabicAddress,
   });
-    Future<Either<Failure, String>> editProfileRoommatePreferences({
+  Future<Either<Failure, String>> editProfileRoommatePreferences({
     required bool roommatePreferencesEnabled,
     required bool? smoking,
     required bool? pets,

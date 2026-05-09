@@ -1,5 +1,6 @@
 import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
+import 'package:MARN/features/property/data/models/viewer_property_card_model.dart';
 
 class ProfileModel extends ProfileEntity {
   ProfileModel({
@@ -50,7 +51,9 @@ class ProfileModel extends ProfileEntity {
       ratingsCount: data['ratingsCount'],
       ownedPropertiesCount: data['ownedPropertiesCount'],
       ownedProperties: data['ownedProperties'] != null
-          ? List.from(data['ownedProperties'])
+          ? (data['ownedProperties'] as List)
+                .map((e) => ViewerPropertyCardModel.fromJson(e))
+                .toList()
           : [],
       roommatePreferencesEnabled: data['roommatePreferencesEnabled'],
       smoking: data['smoking'],

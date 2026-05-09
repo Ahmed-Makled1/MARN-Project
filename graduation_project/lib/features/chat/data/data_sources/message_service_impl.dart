@@ -108,8 +108,8 @@ class MessageServiceImpl implements MessageService {
 
   // ================= API CALLS =================
   @override
-  Future<List<ChatMessageModel>> getChatHistory(String otherUserId) {
-    return handleRequest(() async {
+  Future<List<ChatMessageModel>> getChatHistory(String otherUserId) async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: "${ApiEndPoints.chatHistory}/$otherUserId",
       );

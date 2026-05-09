@@ -1,3 +1,5 @@
+import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
+
 abstract class ProfileEntity {
   final String id;
   final String fullName;
@@ -15,7 +17,7 @@ abstract class ProfileEntity {
   final num? averageRating;
   final int? ratingsCount;
   final int? ownedPropertiesCount;
-  final List<dynamic>? ownedProperties;
+  final List<ViewerPropertyCardEntity>? ownedProperties;
 
   // Roommate Preferences
   final bool roommatePreferencesEnabled;

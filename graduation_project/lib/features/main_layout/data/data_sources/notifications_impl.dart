@@ -17,19 +17,16 @@ class NotificationsServiceImpl implements NotificationService {
 
   NotificationsServiceImpl({required this.apiService});
   @override
-  Future<List<NotificationModel>> getNotifications() {
-    return handleRequest(() async {
+  Future<List<NotificationModel>> getNotifications() async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.getNotifications,
       );
       if (response.statusCode == 200) {
-        print("test 1");
-        print(response.data["data"]);
         return List<NotificationModel>.from(
           response.data["data"].map((x) => NotificationModel.fromJson(x)),
         );
       } else {
-        print("test 2");
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
     });
@@ -139,15 +136,19 @@ class NotificationsServiceImpl implements NotificationService {
       }
 
       connection!.on("ReceiveNotification", (data) {
-        if (data == null || data.isEmpty) return;
-        final raw = data.first;
-        if (raw is! Map) return;
-        final map = Map<String, dynamic>.from(raw);
-        if (map['data'] is Map) {
-          map['data'] = Map<String, dynamic>.from(map['data']);
+        try {
+          if (data == null || data.isEmpty) return;
+          final raw = data.first;
+          if (raw is! Map) return;
+          final map = Map<String, dynamic>.from(raw);
+          if (map['data'] is Map) {
+            map['data'] = Map<String, dynamic>.from(map['data']);
+          }
+          final notification = SignalrNotificationModel.fromSignalR(map);
+          _notificationController.add(notification);
+        } catch (e) {
+          print("ReceiveNotification error $e");
         }
-        final notification = SignalrNotificationModel.fromSignalR(map);
-        _notificationController.add(notification);
       });
     } on Failure {
       rethrow;

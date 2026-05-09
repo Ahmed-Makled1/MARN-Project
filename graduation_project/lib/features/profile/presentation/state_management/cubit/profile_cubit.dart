@@ -35,4 +35,17 @@ class ProfileCubit extends Cubit<ProfileState> {
       },
     );
   }
+
+  Future<void> getUserProfile({required String userId}) async {
+    emit(GetUserProfileLoading());
+    var result = await profileRepo.getUserProfile(userId: userId);
+    result.fold(
+      (failure) {
+        emit(GetUserProfileError(errorMessage: failure.errorMessage));
+      },
+      (userProfileEntity) {
+        emit(GetUserProfileLoaded(userProfileEntity: userProfileEntity));
+      },
+    );
+  }
 }

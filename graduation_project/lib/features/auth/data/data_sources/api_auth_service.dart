@@ -13,8 +13,8 @@ class ApiAuthService implements AuthService {
   ApiAuthService({required this.apiService});
 
   @override
-  Future<String> register(AuthUserModel user) {
-    return handleRequest(() async {
+  Future<String> register(AuthUserModel user) async {
+    return await handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.register,
         body: user.toJsonRegister(),
@@ -30,7 +30,7 @@ class ApiAuthService implements AuthService {
 
   @override
   Future<String> login(AuthUserModel user) async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.login,
         body: user.toJsonLogin(),
@@ -57,7 +57,7 @@ class ApiAuthService implements AuthService {
     required String code,
     required bool rememberMe,
   }) async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.verify2FA,
         body: {"email": email, "code": code, "rememberMe": rememberMe},
@@ -74,7 +74,7 @@ class ApiAuthService implements AuthService {
 
   @override
   Future<String> resendConfirmationEmail(String email) async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.resendConfirmationEmail,
         body: {"email": email},
@@ -91,7 +91,7 @@ class ApiAuthService implements AuthService {
 
   @override
   Future<String> forgotPassword(String email) async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.forgotPassword,
         body: {"email": email},
@@ -108,7 +108,7 @@ class ApiAuthService implements AuthService {
 
   @override
   Future<String> confirmEmail(String userId, String token) async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.confirmEmail,
         queryParameters: {"userId": userId, "token": token},
@@ -125,7 +125,7 @@ class ApiAuthService implements AuthService {
   @override
   Future<String> googleSignIn() async {
     final GoogleSignIn googleSignIn = GoogleSignIn.instance;
-    return handleRequest(() async {
+    return await handleRequest(() async {
       await googleSignIn.initialize(serverClientId: ApiKeys.googleClientId);
 
       try {
@@ -158,7 +158,7 @@ class ApiAuthService implements AuthService {
 
   @override
   Future<String> logout() async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       deleteLocalData();
       return "Logged out successfully.";
     });
@@ -166,7 +166,7 @@ class ApiAuthService implements AuthService {
 
   @override
   Future<String> deleteAccount() async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       var response = await apiService.delete(
         endPoint: ApiEndPoints.profileDeleteProfile,
       );
@@ -181,7 +181,7 @@ class ApiAuthService implements AuthService {
 
   @override
   Future<bool> checkSessionValidity() async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       final expiration = SharedPreferencesHelper.getString(
         LocalStorageVariables.expiration,
       );
@@ -212,7 +212,7 @@ class ApiAuthService implements AuthService {
     required String newPassword,
     required String confirmPassword,
   }) async {
-    return handleRequest(() async {
+    return await handleRequest(() async {
       var response = await apiService.put(
         endPoint: ApiEndPoints.resetPassword,
         body: {
