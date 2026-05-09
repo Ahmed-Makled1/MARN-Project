@@ -4,17 +4,18 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/chat/domain/entities/chat_message_entity.dart';
-import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/message_bubble.dart';
+import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/send_message_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class ChatScreen extends StatefulWidget {
-  final ChatUserEntity user;
-  const ChatScreen({super.key, required this.user});
+  final String userId;
+  const ChatScreen({super.key, required this.userId});
   @override
   State<ChatScreen> createState() => _ChatScreenState();
 }
@@ -23,24 +24,24 @@ class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
   late MessageCubit messageCubit;
   List<ChatMessageEntity> messages = [];
-  late bool isOnline;
+  bool isOnline = false;
+  ProfileEntity? profileEntity;
 
   @override
   void initState() {
     super.initState();
-    isOnline = widget.user.isOnline;
     messageCubit = context.read<MessageCubit>();
-    messageCubit.getChatHistory(widget.user.id);
+    messageCubit.getChatHistory(widget.userId);
     messageCubit.connect();
-    messageCubit.markChatAsRead(otherUserId: widget.user.id);
-    messageCubit.activeChatWith(otherUserId: widget.user.id);
+    messageCubit.markChatAsRead(otherUserId: widget.userId);
+    messageCubit.activeChatWith(otherUserId: widget.userId);
     messageCubit.listenToNewMessages();
     messageCubit.listenToUserOnline();
   }
 
   @override
   void dispose() {
-    messageCubit.leaveActiveChat(otherUserId: widget.user.id);
+    messageCubit.leaveActiveChat(otherUserId: widget.userId);
     messages.clear();
     _scrollController.dispose();
     super.dispose();
@@ -53,36 +54,50 @@ class _ChatScreenState extends State<ChatScreen> {
       backgroundColor: AppColors.transparent,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
-        title: Row(
-          children: [
-            ProfileImageWidget(
-              imagePath: widget.user.profileImage,
-              radius: 20,
-              isDeleted: widget.user.isDeleted,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    widget.user.userName,
-                    style: AppTextStyles.chatName,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
+        title: BlocConsumer<ProfileCubit, ProfileState>(
+          listener: (context, state) {
+            if (state is GetUserProfileLoaded) {
+              setState(() {
+                profileEntity = state.userProfileEntity;
+              });
+            }
+          },
+          builder: (context, state) {
+            if (profileEntity == null) {
+              return const CircularProgressIndicator(color: Colors.white);
+            }
+            return Row(
+              children: [
+                ProfileImageWidget(
+                  imagePath: profileEntity!.profileImage,
+                  radius: 20,
+                  isDeleted: profileEntity!.accountStatus == "Deleted",
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        profileEntity!.fullName,
+                        style: AppTextStyles.chatName,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                      Text(
+                        isOnline ? "Online" : "Offline",
+                        style: AppTextStyles.chatMessageTime.copyWith(
+                          color: isOnline ? AppColors.success : AppColors.grey,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    isOnline ? "Online" : "Offline",
-                    style: AppTextStyles.chatMessageTime.copyWith(
-                      color: isOnline ? AppColors.success : AppColors.grey,
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+                ),
+              ],
+            );
+          },
         ),
         actions: [
           PopupMenuButton(
@@ -91,7 +106,7 @@ class _ChatScreenState extends State<ChatScreen> {
               if (value == "ShowProfile") {
                 context.push(
                   AppRoutes.profileScreen,
-                  extra: ProfileScreenArguments(userId: widget.user.id),
+                  extra: ProfileScreenArguments(userId: widget.userId),
                 );
               } else if (value == "Report") {}
             },
@@ -117,22 +132,22 @@ class _ChatScreenState extends State<ChatScreen> {
                 } else if (state is ListenToMessages) {
                   final newMessage = state.message;
                   if (newMessage.senderId.toLowerCase() ==
-                          widget.user.id.toLowerCase() ||
+                          widget.userId.toLowerCase() ||
                       newMessage.receiverId.toLowerCase() ==
-                          widget.user.id.toLowerCase()) {
+                          widget.userId.toLowerCase()) {
                     final exists = messages.any((m) => m.id == newMessage.id);
                     if (exists) return;
                     messages.insert(0, newMessage);
                     if (newMessage.senderId.toLowerCase() ==
-                        widget.user.id.toLowerCase()) {
-                      messageCubit.markChatAsRead(otherUserId: widget.user.id);
+                        widget.userId.toLowerCase()) {
+                      messageCubit.markChatAsRead(otherUserId: widget.userId);
                     }
                     setState(() {});
                   }
                 } else if (state is ListenToUserOnline) {
                   final userStatus = state.userStatus;
                   if (userStatus.keys.first.toLowerCase() ==
-                      widget.user.id.toLowerCase()) {
+                      widget.userId.toLowerCase()) {
                     setState(() {
                       isOnline = userStatus.values.first == "online";
                     });
@@ -162,7 +177,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       itemCount: messages.length,
                       itemBuilder: (context, index) {
                         return MessageBubble(
-                          otherUserId: widget.user.id,
+                          otherUserId: widget.userId,
                           message: messages[index],
                         );
                       },
@@ -173,7 +188,11 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             SendMessageWidget(
               scrollController: _scrollController,
-              receiverUser: widget.user,
+              receiverId: widget.userId,
+              isDeleted: [
+                "Banned",
+                "Deleted",
+              ].contains(profileEntity?.accountStatus),
             ),
           ],
         ),

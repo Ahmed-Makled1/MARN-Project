@@ -1,3 +1,6 @@
+import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/routes.dart';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
@@ -6,6 +9,7 @@ import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/property_card.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class ProfileForm extends StatelessWidget {
   final ProfileEntity profileEntity;
@@ -30,7 +34,43 @@ class ProfileForm extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.transparent,
-      appBar: appBarWidget(context),
+      appBar: appBarWidget(
+        context,
+        actions:
+            profileEntity.id !=
+                SharedPreferencesHelper.getString(LocalStorageVariables.userId)
+            ? [
+                PopupMenuButton(
+                  icon: const Icon(Icons.more_vert),
+                  onSelected: (value) {
+                    if (value == "ChatWith") {
+                      context.push(
+                        AppRoutes.chatScreen,
+                        extra: ChatScreenArguments(userId: profileEntity.id),
+                      );
+                    } else if (value == "Report") {}
+                  },
+                  itemBuilder: (context) => [
+                    PopupMenuItem(
+                      value: "ChatWith",
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [Text("Chat"), Icon(Icons.chat)],
+                      ),
+                    ),
+
+                    PopupMenuItem(
+                      value: "Report",
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [Text("Report"), Icon(Icons.report)],
+                      ),
+                    ),
+                  ],
+                ),
+              ]
+            : [],
+      ),
       body: SingleChildScrollView(
         child: CustomGeneralContainer(
           child: Column(
@@ -45,7 +85,7 @@ class ProfileForm extends StatelessWidget {
                       children: [
                         ProfileImageWidget(
                           imagePath: profileEntity.profileImage,
-                          radius: 60,
+                          radius: 100,
                         ),
                         if (isMyProfile)
                           Positioned(

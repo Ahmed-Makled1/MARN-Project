@@ -3,7 +3,6 @@ import 'package:MARN/core/routes/blank_screen.dart';
 import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
-import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
@@ -146,7 +145,12 @@ List<GoRoute> routes = [
         return const BlankScreen();
       }
       final args = state.extra as ChatScreenArguments;
-      return ChatScreen(user: args.user);
+      return BlocProvider(
+        create: (_) =>
+            ProfileCubit(profileRepo: getIt<ProfileRepo>())
+              ..getUserProfile(userId: args.userId),
+        child: ChatScreen(userId: args.userId),
+      );
     },
   ),
 
@@ -235,8 +239,8 @@ class TwoFactorAuthArguments {
 }
 
 class ChatScreenArguments {
-  final ChatUserEntity user;
-  ChatScreenArguments({required this.user});
+  final String userId;
+  ChatScreenArguments({required this.userId});
 }
 
 class ViewPropertyDetailsScreenArguments {

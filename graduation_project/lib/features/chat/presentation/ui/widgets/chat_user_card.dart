@@ -86,7 +86,7 @@ class ChatUserCard extends StatelessWidget {
       onTap: () async {
         context.push(
           AppRoutes.chatScreen,
-          extra: ChatScreenArguments(user: user),
+          extra: ChatScreenArguments(userId: user.id),
         );
       },
     );

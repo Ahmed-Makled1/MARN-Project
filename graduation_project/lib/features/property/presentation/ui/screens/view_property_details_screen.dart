@@ -1,10 +1,10 @@
+import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/utilities/app_images.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
-import 'package:MARN/features/chat/data/models/chat_user_model.dart';
-import 'package:MARN/features/chat/presentation/ui/screens/chat_screen.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
@@ -331,21 +331,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
             ),
             trailing: IconButton(
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ChatScreen(
-                      user: UserChatModel(
-                        id: widget.property.owner.id.toString(),
-                        userName: widget.property.owner.fullName,
-                        profileImage: widget.property.owner.profileImage,
-                        isOnline: false,
-                        unreadCount: 0,
-                        isDeleted: false,
-                        lastMessage: null,
-                      ),
-                    ),
-                  ),
+                context.push(
+                  AppRoutes.chatScreen,
+                  extra: ChatScreenArguments(userId: widget.property.owner.id),
                 );
               },
               icon: const Icon(Icons.chat),

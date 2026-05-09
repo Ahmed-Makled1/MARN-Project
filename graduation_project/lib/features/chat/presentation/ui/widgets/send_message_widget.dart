@@ -1,6 +1,5 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
-import 'package:MARN/features/chat/domain/entities/chat_user_entity.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,11 +8,13 @@ class SendMessageWidget extends StatefulWidget {
   const SendMessageWidget({
     super.key,
     required this.scrollController,
-    required this.receiverUser,
+    required this.receiverId,
+    required this.isDeleted,
   });
 
   final ScrollController scrollController;
-  final ChatUserEntity receiverUser;
+  final String receiverId;
+  final bool isDeleted;
 
   @override
   State<SendMessageWidget> createState() => _SendMessageWidgetState();
@@ -30,7 +31,7 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return widget.receiverUser.isDeleted
+    return widget.isDeleted
         ? Container(
             width: double.infinity,
             padding: const EdgeInsets.all(16),
@@ -91,7 +92,7 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
                   onPressed: () {
                     if (_controller.text.isEmpty) return;
                     context.read<MessageCubit>().sendMessage(
-                      receiverId: widget.receiverUser.id.toLowerCase(),
+                      receiverId: widget.receiverId.toLowerCase(),
                       content: _controller.text.trim(),
                     );
                     setState(() {
