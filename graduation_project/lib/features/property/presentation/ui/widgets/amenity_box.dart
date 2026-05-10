@@ -4,8 +4,15 @@ import 'package:flutter/material.dart';
 
 class AmenityBox extends StatelessWidget {
   final String label;
+  final Color? boxColor;
+  final Color? borderColor;
 
-  const AmenityBox({super.key, required this.label});
+  const AmenityBox({
+    super.key,
+    required this.label,
+    this.boxColor,
+    this.borderColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,9 +21,9 @@ class AmenityBox extends StatelessWidget {
       width: 100,
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       decoration: ShapeDecoration(
-        color: AppColors.primarySoft,
+        color: boxColor ?? AppColors.primarySoft,
         shape: RoundedRectangleBorder(
-          side: BorderSide(width: 1.6, color: AppColors.primary),
+          side: BorderSide(width: 1.6, color: borderColor ?? AppColors.primary),
           borderRadius: BorderRadius.circular(24),
         ),
       ),

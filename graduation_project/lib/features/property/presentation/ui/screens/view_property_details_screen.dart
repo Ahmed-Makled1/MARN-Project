@@ -3,10 +3,12 @@ import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/utilities/app_images.dart';
+import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart';
+import 'package:MARN/features/property/presentation/ui/widgets/booking_bottom_sheet.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
@@ -60,8 +62,19 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       const SizedBox(height: 24),
                       _buildAmenitiesSection(),
                       const SizedBox(height: 24),
-                      if (!widget.property.isPersonal) _buildHostSection(),
-                      const SizedBox(height: 24),
+                      if (widget.property.rules.isNotEmpty) ...[
+                        _buildRulesSection(),
+                        const SizedBox(height: 24),
+                      ],
+                      if (!widget.property.isPersonal) ...[
+                        _buildHostSection(),
+                        const SizedBox(height: 24),
+                        CustomGeneralButton(
+                          onPressed: _showBookingBottomSheet,
+                          text: 'Book Now',
+                        ),
+                        const SizedBox(height: 24),
+                      ],
                       // _buildReviewsSection(),
                       // const SizedBox(height: 40),
                     ],
@@ -206,79 +219,167 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.property.title, style: AppTextStyles.titleLarge),
-        const SizedBox(height: 8),
-        Row(
+        Wrap(
+          spacing: 4,
+          runSpacing: 4,
+          alignment: WrapAlignment.spaceBetween,
           children: [
-            const Icon(
-              Icons.location_on_outlined,
-              size: 16,
-              color: AppColors.textTertiary,
-            ),
-            const SizedBox(width: 4),
-            Expanded(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
-                '${widget.property.address}, ${widget.property.city}, ${widget.property.state}',
+                widget.property.title,
+                style: AppTextStyles.titleLarge,
               ),
             ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.star, size: 16, color: AppColors.available),
-                const SizedBox(width: 4),
-                Text(
-                  '${widget.property.averageRating} (${widget.property.ratingsCount} reviews)',
-                  style: AppTextStyles.bodyMedium.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-            const Text('•', style: TextStyle(color: AppColors.textHint)),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.primarySoft,
-                borderRadius: BorderRadius.circular(12),
+                color: AppColors.primaryContainer,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppColors.primarySoft),
               ),
               child: Text(
                 widget.property.type,
                 style: AppTextStyles.labelSmall.copyWith(
                   color: AppColors.primary,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
-            const Text('•', style: TextStyle(color: AppColors.textHint)),
-            Text(
-              '${widget.property.bedrooms} beds • ${widget.property.bathrooms} baths • ${widget.property.squareMeters} sq ft',
-              style: AppTextStyles.bodyMedium,
-              overflow: TextOverflow.ellipsis,
-            ),
           ],
+        ),
+        const SizedBox(height: 8),
+        CustomGeneralContainer(
+          margin: EdgeInsets.zero,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.location_on_rounded,
+                    size: 20,
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      '${widget.property.address}, ${widget.property.city}, ${widget.property.state} ${widget.property.zipCode}',
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: AppColors.textSecondary,
+                        height: 1.3,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 8,
+                children: [
+                  const Icon(
+                    Icons.star_rounded,
+                    size: 16,
+                    color: AppColors.available,
+                  ),
+                  Text(
+                    '${widget.property.averageRating}',
+                    style: AppTextStyles.labelMedium.copyWith(
+                      color: AppColors.warning,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    '${widget.property.ratingsCount} reviews',
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: AppColors.textTertiary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    "|",
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: AppColors.textTertiary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  const Icon(
+                    Icons.visibility,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
+                  Text(
+                    '${widget.property.viewsCount.toString()} views',
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: AppColors.textTertiary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 8,
+                children: [
+                  Text(
+                    "Listed On",
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: AppColors.textTertiary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  Text(
+                    widget.property.createdAt.split('T').first,
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: AppColors.textTertiary,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              _buildDetailRow('Bedrooms', widget.property.bedrooms.toString()),
+              const Divider(height: 16),
+              _buildDetailRow('Baths', widget.property.bathrooms.toString()),
+              const Divider(height: 16),
+              _buildDetailRow('Area', '${widget.property.squareMeters} sq ft'),
+              const Divider(height: 16),
+              _buildDetailRow('Beds', widget.property.beds.toString()),
+              const Divider(height: 16),
+              _buildDetailRow(
+                'Max Occupants',
+                widget.property.maxOccupants.toString(),
+              ),
+              const Divider(height: 16),
+              _buildDetailRow(
+                'Shared Property',
+                widget.property.isShared ? 'Yes' : 'No',
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 
   Widget _buildAboutSection() {
-    return CustomGeneralContainer(
-      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('About This Property', style: AppTextStyles.titleLarge),
-          const SizedBox(height: 12),
-          Text(widget.property.description, style: AppTextStyles.bodyLarge),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('About This Property', style: AppTextStyles.titleLarge),
+        CustomGeneralContainer(
+          margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
+          child: Text(
+            widget.property.description,
+            style: AppTextStyles.bodyLarge,
+          ),
+        ),
+      ],
     );
   }
 
@@ -292,7 +393,13 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           spacing: 12,
           runSpacing: 12,
           children: widget.property.amenities
-              .map((amenity) => AmenityBox(label: amenity.amenity))
+              .map(
+                (amenity) => AmenityBox(
+                  label: amenity.amenity,
+                  borderColor: AppColors.primary,
+                  boxColor: AppColors.onPrimary,
+                ),
+              )
               .toList(),
         ),
       ],
@@ -341,6 +448,70 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildDetailRow(String label, String value) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textHint),
+        ),
+        Text(
+          value,
+          style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRulesSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Rules', style: AppTextStyles.titleLarge),
+        CustomGeneralContainer(
+          margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
+          child: Column(
+            children: widget.property.rules
+                .map(
+                  (rule) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8.0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('• ', style: TextStyle(fontSize: 16)),
+                        Expanded(
+                          child: Text(
+                            rule.text,
+                            style: AppTextStyles.bodyMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _showBookingBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.transparent,
+      builder: (context) {
+        return BookingBottomSheet(
+          propertyId: widget.property.id,
+          price: widget.property.price,
+          rentalUnit: widget.property.rentalUnit,
+        );
+      },
     );
   }
 

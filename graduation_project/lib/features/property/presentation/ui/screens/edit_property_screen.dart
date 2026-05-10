@@ -41,6 +41,8 @@ class _EditPropertyScreenState extends State<EditPropertyScreen> {
           buildSnackBar(context, message: state.errorMessage, isError: true);
         } else if (state is PropertyDeleteSuccess) {
           buildSnackBar(context, message: state.message, isError: false);
+          context.read<PropertyCubit>().getUserProperties();
+          context.read<PropertyCubit>().getSavedProperties();
           Navigator.of(context).pop();
         } else if (state is PropertyDeleteFailure) {
           buildSnackBar(context, message: state.errorMessage, isError: true);

@@ -9,12 +9,20 @@ class DatePickerField extends StatefulWidget {
   final DateTime? initialValue;
   final void Function(DateTime)? onDateSelected;
 
+  /// لو true يبقى الحقل إجباري
+  final bool isRequired;
+
+  /// رسالة الخطأ المخصصة
+  final String? requiredMessage;
+
   const DatePickerField({
     super.key,
     required this.hintText,
     required this.labelText,
     this.onDateSelected,
     this.initialValue,
+    this.isRequired = false,
+    this.requiredMessage,
   });
 
   @override
@@ -28,6 +36,7 @@ class _DatePickerFieldState extends State<DatePickerField> {
   @override
   void initState() {
     super.initState();
+
     if (widget.initialValue != null) {
       selectedDate = widget.initialValue;
       formattedDate = DateFormat('dd-MM-yyyy').format(widget.initialValue!);
@@ -45,7 +54,7 @@ class _DatePickerFieldState extends State<DatePickerField> {
     }
   }
 
-  Future<void> _pickDate() async {
+  Future<void> _pickDate(FormFieldState<DateTime> state) async {
     if (!mounted) return;
 
     DateTime now = DateTime.now();
@@ -64,45 +73,90 @@ class _DatePickerFieldState extends State<DatePickerField> {
         formattedDate = DateFormat('dd-MM-yyyy').format(picked);
       });
 
+      state.didChange(picked);
+
       widget.onDateSelected?.call(picked);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (widget.labelText != null)
-          Text(widget.labelText!, style: AppTextStyles.bodyLarge),
+    return FormField<DateTime>(
+      initialValue: selectedDate,
+      validator: (value) {
+        if (widget.isRequired && value == null) {
+          return widget.requiredMessage ?? "This field is required";
+        }
+        return null;
+      },
+      builder: (state) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (widget.labelText != null)
+              Text(
+                widget.labelText!,
+                style: AppTextStyles.bodyLarge,
+              ),
 
-        const SizedBox(height: 8),
+            const SizedBox(height: 8),
 
-        InkWell(
-          onTap: _pickDate,
-          borderRadius: BorderRadius.circular(24),
-          child: Container(
-            height: 56,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceVariant,
+            InkWell(
+              onTap: () => _pickDate(state),
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Row(
-              children: [
-                const Icon(Icons.calendar_today, color: AppColors.border),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: formattedDate != null
-                      ? Text(formattedDate!, style: AppTextStyles.bodyLarge)
-                      : Text(widget.hintText, style: AppTextStyles.bodyHint),
+              child: Container(
+                height: 56,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceVariant,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                    color: state.hasError
+                        ? Colors.red
+                        : AppColors.border,
+                  ),
                 ),
-              ],
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.calendar_today,
+                      color: AppColors.border,
+                    ),
+
+                    const SizedBox(width: 12),
+
+                    Expanded(
+                      child: formattedDate != null
+                          ? Text(
+                              formattedDate!,
+                              style: AppTextStyles.bodyLarge,
+                            )
+                          : Text(
+                              widget.hintText,
+                              style: AppTextStyles.bodyHint,
+                            ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
-      ],
+
+            if (state.hasError) ...[
+              const SizedBox(height: 6),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text(
+                  state.errorText!,
+                  style: const TextStyle(
+                    color: Colors.red,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }
