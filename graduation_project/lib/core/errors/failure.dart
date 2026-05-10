@@ -92,7 +92,11 @@ class ServerFailure extends Failure {
           ? responseData['title']
           : 'Unexpected error, please try again';
 
-      if (statusCode == 400 || statusCode == 401 || statusCode == 403) {
+      if (statusCode == 400 ||
+          statusCode == 401 ||
+          statusCode == 403 ||
+          statusCode == 404 ||
+          statusCode == 409) {
         return ServerFailure(
           errorMessage: message,
           errors: errors,
@@ -104,16 +108,16 @@ class ServerFailure extends Failure {
     final errors = [];
     if (statusCode == 404) {
       return ServerFailure(
-        errorMessage: 'Request not found, please try later',
+        errorMessage: 'Not found, please try later',
         errors: errors,
         action: action,
       );
-    } else if (statusCode == 409) {
-      return ServerFailure(
-        errorMessage: 'Rate limit exceeded, please try again later',
-        errors: errors,
-        action: action,
-      );
+      // } else if (statusCode == 409) {
+      //   return ServerFailure(
+      //     errorMessage: 'Rate limit exceeded, please try again later',
+      //     errors: errors,
+      //     action: action,
+      //   );
     } else if (statusCode == 500) {
       return ServerFailure(
         errorMessage: 'Server error, please try again later',

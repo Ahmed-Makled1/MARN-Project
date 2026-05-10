@@ -2,6 +2,7 @@ import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/screens/view_property_details_screen.dart';
+import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -38,6 +39,8 @@ class _ViewPropertyDetailsManagerScreenState
       builder: (context, state) {
         if (state is PropertyGetPropertyDetailsSuccess) {
           return ViewPropertyDetailsScreen(property: state.property);
+        } else if (state is PropertyGetPropertyDetailsFailure) {
+          return Error404Screen();
         } else {
           return buildLoading();
         }

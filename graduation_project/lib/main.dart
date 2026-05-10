@@ -8,6 +8,7 @@ import 'package:MARN/features/chat/presentation/state_management/cubit/message_c
 import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -28,6 +29,7 @@ void main() async {
         BlocProvider(create: (_) => getIt<ProfileSettingCubit>()),
         BlocProvider(create: (_) => getIt<NotificationCubit>()),
         BlocProvider(create: (_) => getIt<PropertyCubit>()),
+        BlocProvider(create: (_) => getIt<BookingCubit>()),
       ],
       child: const MyApp(),
     ),

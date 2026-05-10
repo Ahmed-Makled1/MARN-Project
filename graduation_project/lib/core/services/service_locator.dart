@@ -24,10 +24,15 @@ import 'package:MARN/features/profile/data/repositories/profile_repo_impl.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
+import 'package:MARN/features/property/data/data_sources/api_booking_request_service.dart';
 import 'package:MARN/features/property/data/data_sources/api_property_service.dart';
+import 'package:MARN/features/property/data/data_sources/booking_request_service.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
+import 'package:MARN/features/property/data/repositories/booking_repo_impl.dart';
 import 'package:MARN/features/property/data/repositories/property_repo_impl.dart';
+import 'package:MARN/features/property/domain/repositories/booking_repo.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -107,5 +112,17 @@ void setupServiceLocator() {
   );
   getIt.registerFactory<PropertyCubit>(
     () => PropertyCubit(propertyRepo: getIt<PropertyRepo>()),
+  );
+
+  // Booking Feature
+  getIt.registerLazySingleton<BookingRequestService>(
+    () => ApiBookingRequestService(apiService: getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<BookingRepo>(
+    () =>
+        BookingRepoImpl(bookingRequestService: getIt<BookingRequestService>()),
+  );
+  getIt.registerFactory<BookingCubit>(
+    () => BookingCubit(bookingRepo: getIt<BookingRepo>()),
   );
 }

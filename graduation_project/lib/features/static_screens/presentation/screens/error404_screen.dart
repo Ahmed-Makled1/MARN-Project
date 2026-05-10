@@ -20,7 +20,7 @@ class Error404Screen extends StatelessWidget {
           child: Column(
             children: [
               buildAppBar(context),
-              SizedBox(height: MediaQuery.of(context).size.height * 0.25),
+              SizedBox(height: MediaQuery.of(context).size.height * 0.2),
               CustomGeneralContainer(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 
 class CustomGeneralButton extends StatelessWidget {
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Color? backgroundColor;
   final Color? textColor;
   final Color? borderColor;
+  final bool isLoading;
 
   const CustomGeneralButton({
     super.key,
@@ -16,6 +17,7 @@ class CustomGeneralButton extends StatelessWidget {
     this.backgroundColor,
     this.textColor,
     this.borderColor,
+    this.isLoading = false,
   });
 
   @override
@@ -31,13 +33,22 @@ class CustomGeneralButton extends StatelessWidget {
           ),
           side: BorderSide(color: borderColor ?? Colors.transparent),
         ),
-        onPressed: onPressed,
-        child: Text(
-          text,
-          style: AppTextStyles.button.copyWith(
-            color: textColor ?? AppColors.white,
-          ),
-        ),
+        onPressed: isLoading ? null : onPressed,
+        child: isLoading
+            ? const SizedBox(
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: Colors.white,
+                ),
+              )
+            : Text(
+                text,
+                style: AppTextStyles.button.copyWith(
+                  color: textColor ?? AppColors.white,
+                ),
+              ),
       ),
     );
   }

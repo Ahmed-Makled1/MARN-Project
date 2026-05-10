@@ -8,11 +8,7 @@ class DatePickerField extends StatefulWidget {
   final String? labelText;
   final DateTime? initialValue;
   final void Function(DateTime)? onDateSelected;
-
-  /// لو true يبقى الحقل إجباري
   final bool isRequired;
-
-  /// رسالة الخطأ المخصصة
   final String? requiredMessage;
 
   const DatePickerField({
@@ -94,10 +90,7 @@ class _DatePickerFieldState extends State<DatePickerField> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (widget.labelText != null)
-              Text(
-                widget.labelText!,
-                style: AppTextStyles.bodyLarge,
-              ),
+              Text(widget.labelText!, style: AppTextStyles.bodyLarge),
 
             const SizedBox(height: 8),
 
@@ -111,26 +104,18 @@ class _DatePickerFieldState extends State<DatePickerField> {
                   color: AppColors.surfaceVariant,
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(
-                    color: state.hasError
-                        ? Colors.red
-                        : AppColors.border,
+                    color: state.hasError ? Colors.red : AppColors.border,
                   ),
                 ),
                 child: Row(
                   children: [
-                    const Icon(
-                      Icons.calendar_today,
-                      color: AppColors.border,
-                    ),
+                    const Icon(Icons.calendar_today, color: AppColors.border),
 
                     const SizedBox(width: 12),
 
                     Expanded(
                       child: formattedDate != null
-                          ? Text(
-                              formattedDate!,
-                              style: AppTextStyles.bodyLarge,
-                            )
+                          ? Text(formattedDate!, style: AppTextStyles.bodyLarge)
                           : Text(
                               widget.hintText,
                               style: AppTextStyles.bodyHint,
@@ -147,10 +132,7 @@ class _DatePickerFieldState extends State<DatePickerField> {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Text(
                   state.errorText!,
-                  style: const TextStyle(
-                    color: Colors.red,
-                    fontSize: 12,
-                  ),
+                  style: const TextStyle(color: Colors.red, fontSize: 12),
                 ),
               ),
             ],
