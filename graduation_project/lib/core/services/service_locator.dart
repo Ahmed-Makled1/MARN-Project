@@ -13,10 +13,15 @@ import 'package:MARN/features/chat/data/repositories/message_repo_imple.dart';
 import 'package:MARN/features/chat/domain/repositories/chat_repo.dart';
 import 'package:MARN/features/chat/domain/repositories/message_repo.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
+import 'package:MARN/features/main_layout/data/data_sources/dashboard_service.dart';
+import 'package:MARN/features/main_layout/data/data_sources/dashboard_service_impl.dart';
 import 'package:MARN/features/main_layout/data/data_sources/notifications_impl.dart';
 import 'package:MARN/features/main_layout/data/data_sources/notifications_service.dart';
+import 'package:MARN/features/main_layout/data/repositories/dashboard_repo_impl.dart';
 import 'package:MARN/features/main_layout/data/repositories/notification_repo_impl.dart';
+import 'package:MARN/features/main_layout/domain/repositories/dashboard_repo.dart';
 import 'package:MARN/features/main_layout/domain/repositories/notification_repo.dart';
+import 'package:MARN/features/main_layout/presentation/state_management/cubit/dashboard_cubit.dart';
 import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
 import 'package:MARN/features/profile/data/data_sources/api_profile_service.dart';
 import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
@@ -124,5 +129,16 @@ void setupServiceLocator() {
   );
   getIt.registerFactory<BookingCubit>(
     () => BookingCubit(bookingRepo: getIt<BookingRepo>()),
+  );
+
+  // Dashboard Feature
+  getIt.registerLazySingleton<DashboardService>(
+    () => DashboardServiceImpl(apiService: getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<DashboardRepo>(
+    () => DashboardRepoImpl(dashboardService: getIt<DashboardService>()),
+  );
+  getIt.registerFactory<DashboardCubit>(
+    () => DashboardCubit(dashboardRepo: getIt<DashboardRepo>()),
   );
 }

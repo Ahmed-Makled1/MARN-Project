@@ -4,6 +4,7 @@ import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
 import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
+import 'package:MARN/features/main_layout/presentation/ui/screens/dash_board.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/profile_screen.dart';
@@ -223,6 +224,12 @@ List<GoRoute> routes = [
       final args = state.extra as EditPropertyScreenArguments;
       return EditPropertyScreen(id: args.id, index: args.index);
     },
+  ),
+
+  // dashboard screens
+  GoRoute(
+    path: AppRoutes.dashboardScreen,
+    builder: (context, state) => DashBoardScreen(),
   ),
 ];
 
