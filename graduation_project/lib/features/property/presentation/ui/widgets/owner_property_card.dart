@@ -28,7 +28,7 @@ class OwnerPropertyCard extends StatelessWidget {
     }
 
     bool isOccupied =
-        property.activeContracts.isNotEmpty ||
+        property.activeContracts?.isNotEmpty ??
         property.occupiedPlaces >= property.totalPlaces;
 
     return PropertyCardLayout(

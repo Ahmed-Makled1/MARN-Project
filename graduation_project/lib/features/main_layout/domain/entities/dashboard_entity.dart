@@ -1,50 +1,249 @@
-abstract class DashboardEntity {
-  int? activeRentalsCount;
-  String? nextPayment;
-  List<dynamic>? activeRentals;
-  List<dynamic>? paidPayments;
-  List<dynamic>? ownerAllContracts;
-  List<dynamic>? renterAllContracts;
+import 'package:MARN/core/enums/all_enums.dart';
 
-  // owner dashboard stats
+class DashboardEntity {
+  // Renter specific
+  int? activeRentalsCount;
+  RenterNextPaymentEntity? nextPayment;
+  int? unreadNotificationsCount;
+  AccountStatus? accountStatus;
+  List<ActiveRentalCardEntity>? activeRentals;
+  List<RenterPendingBookingRequestEntity>? renterPendingBookingRequests;
+  List<RenterContractCardEntity>? renterAllContracts;
+  List<PaidPaymentEntity>? paidPayments;
+
+  // Owner specific
+  int? propertiesCount;
   int? occupiedPlaces;
   int? vacantPlaces;
   int? totalViews;
-  List<dynamic>? monthlyEarning;
-  List<dynamic>? yearlyEarning;
+  List<MonthlyEarningEntity>? monthlyEarning;
+  List<YearlyEarningEntity>? yearlyEarning;
   num? withdrawableEarnings;
   num? onHoldEarnings;
   num? averageRating;
   int? ratingsCount;
+  List<OwnerContractCardEntity>? ownerAllContracts;
   int? pendingBookingRequestsCount;
-  List<dynamic>? receivedPayments;
+  List<OwnerPendingBookingRequestEntity>? ownerPendingBookingRequests;
+  List<ReceivedPaymentEntity>? receivedPayments;
   bool? stripeAccountEnabled;
-  List<dynamic>? ownerPendingBookingRequests;
-  List<dynamic>? renterPendingBookingRequests;
 
   DashboardEntity({
     this.activeRentalsCount,
     this.nextPayment,
+    this.unreadNotificationsCount,
+    this.accountStatus,
     this.activeRentals,
-    this.paidPayments,
-    this.ownerAllContracts,
+    this.renterPendingBookingRequests,
     this.renterAllContracts,
-
+    this.paidPayments,
+    this.propertiesCount,
     this.occupiedPlaces,
     this.vacantPlaces,
     this.totalViews,
-
     this.monthlyEarning,
     this.yearlyEarning,
     this.withdrawableEarnings,
     this.onHoldEarnings,
     this.averageRating,
-
     this.ratingsCount,
+    this.ownerAllContracts,
     this.pendingBookingRequestsCount,
+    this.ownerPendingBookingRequests,
     this.receivedPayments,
     this.stripeAccountEnabled,
-    this.ownerPendingBookingRequests,
-    this.renterPendingBookingRequests,
+  });
+}
+
+class RenterNextPaymentEntity {
+  final DateTime date;
+  final num amount;
+  final int propertyId;
+  final String propertyTitle;
+
+  RenterNextPaymentEntity({
+    required this.date,
+    required this.amount,
+    required this.propertyId,
+    required this.propertyTitle,
+  });
+}
+
+class ActiveRentalCardEntity {
+  final int contractId;
+  final ContractStatus contractStatus;
+  final DateTime startDate;
+  final DateTime endDate;
+  final String propertyTitle;
+  final String propertyAddress;
+  final String propertyImageUrl;
+  final PaymentFrequency paymentFrequency;
+  final DateTime? nextPaymentScheduleDate;
+  final int? nextPaymentScheduleId;
+  final PaymentScheduleStatus? nextPaymentScheduleStatus;
+  final String ownerId;
+
+  ActiveRentalCardEntity({
+    required this.contractId,
+    required this.contractStatus,
+    required this.startDate,
+    required this.endDate,
+    required this.propertyTitle,
+    required this.propertyAddress,
+    required this.propertyImageUrl,
+    required this.paymentFrequency,
+    this.nextPaymentScheduleDate,
+    this.nextPaymentScheduleId,
+    this.nextPaymentScheduleStatus,
+    required this.ownerId,
+  });
+}
+
+class MonthlyEarningEntity {
+  final int year;
+  final int month;
+  final num total;
+
+  MonthlyEarningEntity({
+    required this.year,
+    required this.month,
+    required this.total,
+  });
+}
+
+class YearlyEarningEntity {
+  final int year;
+  final num total;
+
+  YearlyEarningEntity({required this.year, required this.total});
+}
+
+class OwnerContractCardEntity {
+  final int contractId;
+  final ContractStatus contractStatus;
+  final DateTime expiryDate;
+  final String renterId;
+  final String renterName;
+  final int propertyId;
+  final String propertyTitle;
+
+  OwnerContractCardEntity({
+    required this.contractId,
+    required this.contractStatus,
+    required this.expiryDate,
+    required this.renterId,
+    required this.renterName,
+    required this.propertyId,
+    required this.propertyTitle,
+  });
+}
+
+class RenterContractCardEntity {
+  final int contractId;
+  final ContractStatus contractStatus;
+  final DateTime expiryDate;
+  final String ownerId;
+  final String ownerName;
+  final int propertyId;
+  final String propertyTitle;
+
+  RenterContractCardEntity({
+    required this.contractId,
+    required this.contractStatus,
+    required this.expiryDate,
+    required this.ownerId,
+    required this.ownerName,
+    required this.propertyId,
+    required this.propertyTitle,
+  });
+}
+
+class OwnerPendingBookingRequestEntity {
+  final int bookingRequestId;
+  final DateTime startDate;
+  final DateTime endDate;
+  final PaymentFrequency paymentFrequency;
+  final int propertyId;
+  final String propertyTitle;
+  final String renterId;
+  final String renterName;
+  final String? renterProfileImage;
+
+  OwnerPendingBookingRequestEntity({
+    required this.bookingRequestId,
+    required this.startDate,
+    required this.endDate,
+    required this.paymentFrequency,
+    required this.propertyId,
+    required this.propertyTitle,
+    required this.renterId,
+    required this.renterName,
+    this.renterProfileImage,
+  });
+}
+
+class RenterPendingBookingRequestEntity {
+  final int bookingRequestId;
+  final DateTime startDate;
+  final DateTime endDate;
+  final PaymentFrequency paymentFrequency;
+  final int propertyId;
+  final String propertyTitle;
+  final String ownerId;
+  final String ownerName;
+  final String? ownerProfileImage;
+
+  RenterPendingBookingRequestEntity({
+    required this.bookingRequestId,
+    required this.startDate,
+    required this.endDate,
+    required this.paymentFrequency,
+    required this.propertyId,
+    required this.propertyTitle,
+    required this.ownerId,
+    required this.ownerName,
+    this.ownerProfileImage,
+  });
+}
+
+class PaidPaymentEntity {
+  final num amountPaid;
+  final int contractId;
+  final DateTime paidAt;
+
+  PaidPaymentEntity({
+    required this.amountPaid,
+    required this.contractId,
+    required this.paidAt,
+  });
+}
+
+class ReceivedPaymentEntity {
+  final num amountReceived;
+  final int contractId;
+  final DateTime paidAt;
+  final DateTime availableAt;
+  final PaymentStatus status;
+
+  ReceivedPaymentEntity({
+    required this.amountReceived,
+    required this.contractId,
+    required this.paidAt,
+    required this.availableAt,
+    required this.status,
+  });
+}
+
+class OwnerPropertyContractEntity {
+  final int contractId;
+  final String renterId;
+  final String renterName;
+  final String? renterProfileImage;
+
+  OwnerPropertyContractEntity({
+    required this.contractId,
+    required this.renterId,
+    required this.renterName,
+    this.renterProfileImage,
   });
 }

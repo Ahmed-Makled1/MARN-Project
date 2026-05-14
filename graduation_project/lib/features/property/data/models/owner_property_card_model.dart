@@ -1,3 +1,4 @@
+import 'package:MARN/features/main_layout/data/models/dashboard_sub_models.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 
 class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
@@ -16,7 +17,7 @@ class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
     required super.averageRating,
     required super.ratings,
     required super.isActive,
-    required super.activeContracts,
+    super.activeContracts,
   });
 
   factory OwnerPropertyCardModel.fromJson(Map<String, dynamic> json) {
@@ -35,7 +36,12 @@ class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
       averageRating: json['averageRating'],
       ratings: json['ratings'],
       isActive: json['isActive'],
-      activeContracts: json['activeContracts'],
+      activeContracts: json['activeContracts'] != null
+          ? (json['activeContracts'] as List)
+              .map((e) => OwnerPropertyContractModel.fromJson(e))
+              .toList()
+          : null,
     );
   }
 }
+

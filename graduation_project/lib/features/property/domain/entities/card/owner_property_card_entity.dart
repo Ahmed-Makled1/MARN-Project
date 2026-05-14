@@ -1,3 +1,4 @@
+import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/base_property_card.dart';
 
 class OwnerPropertyCardEntity implements BasePropertyCard {
@@ -26,8 +27,8 @@ class OwnerPropertyCardEntity implements BasePropertyCard {
   final int totalPlaces;
   final int views;
   bool isActive;
-  // List<OwnerPropertyContractDto> ActiveContracts
-  final List activeContracts;
+  final List<OwnerPropertyContractEntity>? activeContracts;
+
   OwnerPropertyCardEntity({
     required this.id,
     required this.imagePath,

@@ -29,4 +29,5 @@ export 'rental_payment_status.dart';
 export 'rental_transaction_status.dart';
 export 'city.dart';
 export 'governorate.dart';
+export 'payment_schedule_status.dart';
 export 'property_sort_by_option.dart';

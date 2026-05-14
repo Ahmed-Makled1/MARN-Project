@@ -1,7 +1,10 @@
+import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/features/main_layout/data/models/dashboard_sub_models.dart';
 import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
 
 class OwnerDashboardModel extends DashboardEntity {
   OwnerDashboardModel({
+    super.propertiesCount,
     super.occupiedPlaces,
     super.vacantPlaces,
     super.totalViews,
@@ -11,38 +14,63 @@ class OwnerDashboardModel extends DashboardEntity {
     super.onHoldEarnings,
     super.averageRating,
     super.ratingsCount,
+    super.ownerAllContracts,
+    super.unreadNotificationsCount,
     super.pendingBookingRequestsCount,
+    super.ownerPendingBookingRequests,
+    super.accountStatus,
     super.receivedPayments,
     super.stripeAccountEnabled,
-    super.ownerPendingBookingRequests,
-    super.ownerAllContracts,
   });
 
   factory OwnerDashboardModel.fromJson(Map<String, dynamic> json) {
     return OwnerDashboardModel(
-      occupiedPlaces: json['occupiedPlaces'] ?? 0,
-      vacantPlaces: json['vacantPlaces'] ?? 0,
-      totalViews: json['totalViews'] ?? 0,
-      monthlyEarning: json['monthlyEarning'] ?? [],
-      yearlyEarning: json['yearlyEarning'] ?? [],
-      withdrawableEarnings: json['withdrawableEarnings'] ?? 0,
-      onHoldEarnings: json['onHoldEarnings'] ?? 0,
-      averageRating: json['averageRating'] ?? 0,
-      ratingsCount: json['ratingsCount'] ?? 0,
-      pendingBookingRequestsCount: json['pendingBookingRequestsCount'] ?? 0,
-      receivedPayments: json['receivedPayments'] ?? [],
-      stripeAccountEnabled: json['stripeAccountEnabled'] ?? false,
-      ownerPendingBookingRequests: json['ownerPendingBookingRequests'] ?? [],
-      ownerAllContracts: json['ownerAllContracts'] ?? [],
+      propertiesCount: json['propertiesCount'],
+      occupiedPlaces: json['occupiedPlaces'],
+      vacantPlaces: json['vacantPlaces'],
+      totalViews: json['totalViews'],
+      monthlyEarning: json['monthlyEarning'] != null
+          ? (json['monthlyEarning'] as List)
+                .map((e) => MonthlyEarningModel.fromJson(e))
+                .toList()
+          : null,
+      yearlyEarning: json['yearlyEarning'] != null
+          ? (json['yearlyEarning'] as List)
+                .map((e) => YearlyEarningModel.fromJson(e))
+                .toList()
+          : null,
+      withdrawableEarnings: json['withdrawableEarnings'],
+      onHoldEarnings: json['onHoldEarnings'],
+      averageRating: json['averageRating'],
+      ratingsCount: json['ratingsCount'],
+      ownerAllContracts: json['allContracts'] != null
+          ? (json['allContracts'] as List)
+                .map((e) => OwnerContractCardModel.fromJson(e))
+                .toList()
+          : null,
+      unreadNotificationsCount: json['unreadNotificationsCount'],
+      pendingBookingRequestsCount: json['pendingBookingRequestsCount'],
+      ownerPendingBookingRequests: json['pendingBookingRequests'] != null
+          ? (json['pendingBookingRequests'] as List)
+                .map((e) => OwnerPendingBookingRequestModel.fromJson(e))
+                .toList()
+          : null,
+      accountStatus: AccountStatusX.fromInt(json['accountStatus']),
+      receivedPayments: json['receivedPayments'] != null
+          ? (json['receivedPayments'] as List)
+                .map((e) => ReceivedPaymentModel.fromJson(e))
+                .toList()
+          : null,
+      stripeAccountEnabled: json['stripeAccountEnabled'],
     );
   }
 
-  addRenterStats(DashboardEntity renterStats) {
+  void addRenterStats(DashboardEntity renterStats) {
     activeRentalsCount = renterStats.activeRentalsCount;
     nextPayment = renterStats.nextPayment;
     activeRentals = renterStats.activeRentals;
     paidPayments = renterStats.paidPayments;
     renterPendingBookingRequests = renterStats.renterPendingBookingRequests;
-    renterAllContracts = renterStats.renterPendingBookingRequests;
+    renterAllContracts = renterStats.renterAllContracts;
   }
 }

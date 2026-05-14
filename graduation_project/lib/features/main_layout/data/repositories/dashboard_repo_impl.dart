@@ -18,10 +18,9 @@ class DashboardRepoImpl implements DashboardRepo {
         value,
       ) {
         if (ownerStats != null) {
-          return value.addOwnerStats(ownerStats!);
-        } else {
-          return value;
+          value.addOwnerStats(ownerStats!);
         }
+        return value;
       });
       dashboardStats = renterStats;
       return Right(dashboardStats!);
@@ -39,10 +38,9 @@ class DashboardRepoImpl implements DashboardRepo {
         value,
       ) {
         if (renterStats != null) {
-          return value.addRenterStats(renterStats!);
-        } else {
-          return value;
+          value.addRenterStats(renterStats!);
         }
+        return value;
       });
       dashboardStats = ownerStats;
       return Right(dashboardStats!);
