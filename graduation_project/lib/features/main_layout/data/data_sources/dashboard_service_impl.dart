@@ -16,7 +16,7 @@ class DashboardServiceImpl implements DashboardService {
         endPoint: ApiEndPoints.profileRenterDashboard,
       );
       if (response.statusCode == 200) {
-        return RenterDashboardModel.fromJson(response.data);
+        return RenterDashboardModel.fromJson(response.data['data']);
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -30,7 +30,7 @@ class DashboardServiceImpl implements DashboardService {
         endPoint: ApiEndPoints.profileOwnerDashboard,
       );
       if (response.statusCode == 200) {
-        return OwnerDashboardModel.fromJson(response.data);
+        return OwnerDashboardModel.fromJson(response.data['data']);
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

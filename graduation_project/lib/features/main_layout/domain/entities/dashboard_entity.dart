@@ -3,8 +3,8 @@ import 'package:MARN/core/enums/all_enums.dart';
 class DashboardEntity {
   // Renter specific
   int? activeRentalsCount;
+  int? savedPropertiesCount;
   RenterNextPaymentEntity? nextPayment;
-  int? unreadNotificationsCount;
   AccountStatus? accountStatus;
   List<ActiveRentalCardEntity>? activeRentals;
   List<RenterPendingBookingRequestEntity>? renterPendingBookingRequests;
@@ -30,8 +30,8 @@ class DashboardEntity {
 
   DashboardEntity({
     this.activeRentalsCount,
+    this.savedPropertiesCount,
     this.nextPayment,
-    this.unreadNotificationsCount,
     this.accountStatus,
     this.activeRentals,
     this.renterPendingBookingRequests,

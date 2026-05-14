@@ -5,8 +5,8 @@ import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart'
 class RenterDashboardModel extends DashboardEntity {
   RenterDashboardModel({
     super.activeRentalsCount,
+    super.savedPropertiesCount,
     super.nextPayment,
-    super.unreadNotificationsCount,
     super.accountStatus,
     super.activeRentals,
     super.renterPendingBookingRequests,
@@ -17,11 +17,11 @@ class RenterDashboardModel extends DashboardEntity {
   factory RenterDashboardModel.fromJson(Map<String, dynamic> json) {
     return RenterDashboardModel(
       activeRentalsCount: json['activeRentalsCount'],
+      savedPropertiesCount: json['savedPropertiesCount'],
       nextPayment: json['nextPayment'] != null
           ? RenterNextPaymentModel.fromJson(json['nextPayment'])
           : null,
-      unreadNotificationsCount: json['unreadNotificationsCount'],
-      accountStatus: AccountStatusX.fromInt(json['accountStatus']),
+      accountStatus: AccountStatusX.fromString(json['accountStatus']),
       activeRentals: json['activeRentals'] != null
           ? (json['activeRentals'] as List)
                 .map((e) => ActiveRentalCardModel.fromJson(e))

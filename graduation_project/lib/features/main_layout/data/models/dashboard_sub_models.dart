@@ -44,7 +44,9 @@ class ActiveRentalCardModel extends ActiveRentalCardEntity {
       propertyTitle: json['propertyTitle'] ?? '',
       propertyAddress: json['propertyAddress'] ?? '',
       propertyImageUrl: json['propertyImageUrl'] ?? '',
-      paymentFrequency: PaymentFrequencyX.fromInt(json['paymentFrequency']),
+      paymentFrequency: json['paymentFrequency'] is String
+          ? PaymentFrequencyX.fromString(json['paymentFrequency'])
+          : PaymentFrequencyX.fromInt(json['paymentFrequency']),
       nextPaymentScheduleDate: json['nextPaymentScheduleDate'] != null
           ? DateTime.parse(json['nextPaymentScheduleDate'])
           : null,
@@ -147,7 +149,9 @@ class OwnerPendingBookingRequestModel extends OwnerPendingBookingRequestEntity {
       bookingRequestId: json['bookingRequestId'],
       startDate: DateTime.parse(json['startDate']),
       endDate: DateTime.parse(json['endDate']),
-      paymentFrequency: PaymentFrequencyX.fromInt(json['paymentFrequency']),
+      paymentFrequency: json['paymentFrequency'] is String
+          ? PaymentFrequencyX.fromString(json['paymentFrequency'])
+          : PaymentFrequencyX.fromInt(json['paymentFrequency']),
       propertyId: json['propertyId'],
       propertyTitle: json['propertyTitle'] ?? '',
       renterId: json['renterId'].toString(),
@@ -176,7 +180,9 @@ class RenterPendingBookingRequestModel
       bookingRequestId: json['bookingRequestId'],
       startDate: DateTime.parse(json['startDate']),
       endDate: DateTime.parse(json['endDate']),
-      paymentFrequency: PaymentFrequencyX.fromInt(json['paymentFrequency']),
+      paymentFrequency: json['paymentFrequency'] is String
+          ? PaymentFrequencyX.fromString(json['paymentFrequency'])
+          : PaymentFrequencyX.fromInt(json['paymentFrequency']),
       propertyId: json['propertyId'],
       propertyTitle: json['propertyTitle'] ?? '',
       ownerId: json['ownerId'].toString(),

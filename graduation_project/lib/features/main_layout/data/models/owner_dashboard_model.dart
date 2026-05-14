@@ -15,7 +15,6 @@ class OwnerDashboardModel extends DashboardEntity {
     super.averageRating,
     super.ratingsCount,
     super.ownerAllContracts,
-    super.unreadNotificationsCount,
     super.pendingBookingRequestsCount,
     super.ownerPendingBookingRequests,
     super.accountStatus,
@@ -48,14 +47,15 @@ class OwnerDashboardModel extends DashboardEntity {
                 .map((e) => OwnerContractCardModel.fromJson(e))
                 .toList()
           : null,
-      unreadNotificationsCount: json['unreadNotificationsCount'],
       pendingBookingRequestsCount: json['pendingBookingRequestsCount'],
       ownerPendingBookingRequests: json['pendingBookingRequests'] != null
           ? (json['pendingBookingRequests'] as List)
                 .map((e) => OwnerPendingBookingRequestModel.fromJson(e))
                 .toList()
           : null,
-      accountStatus: AccountStatusX.fromInt(json['accountStatus']),
+      accountStatus: json['accountStatus'] is String
+          ? AccountStatusX.fromString(json['accountStatus'])
+          : AccountStatusX.fromInt(json['accountStatus']),
       receivedPayments: json['receivedPayments'] != null
           ? (json['receivedPayments'] as List)
                 .map((e) => ReceivedPaymentModel.fromJson(e))

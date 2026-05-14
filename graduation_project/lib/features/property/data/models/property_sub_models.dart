@@ -1,10 +1,7 @@
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 
 class PropertyViewMediaModel extends PropertyViewMediaEntity {
-  PropertyViewMediaModel({
-    required super.id,
-    required super.path,
-  });
+  PropertyViewMediaModel({required super.id, required super.path});
 
   factory PropertyViewMediaModel.fromJson(Map<String, dynamic> json) {
     return PropertyViewMediaModel(
@@ -16,15 +13,13 @@ class PropertyViewMediaModel extends PropertyViewMediaEntity {
 
 class PropertyViewRuleModel extends PropertyViewRuleEntity {
   PropertyViewRuleModel({required super.id, required super.text});
-
   factory PropertyViewRuleModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewRuleModel(id: json['id'] ?? 0, text: json['rule'] ?? '');
+    return PropertyViewRuleModel(id: json['id'] ?? 0, text: json['text'] ?? '');
   }
 }
 
 class PropertyViewAmenityModel extends PropertyViewAmenityEntity {
   PropertyViewAmenityModel({required super.id, required super.amenity});
-
   factory PropertyViewAmenityModel.fromJson(Map<String, dynamic> json) {
     return PropertyViewAmenityModel(
       id: json['id'] ?? 0,
