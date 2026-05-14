@@ -108,7 +108,7 @@ class ServerFailure extends Failure {
     final errors = [];
     if (statusCode == 404) {
       return ServerFailure(
-        errorMessage: 'Not found, please try later',
+        errorMessage: 'Request not found, please try later',
         errors: errors,
         action: action,
       );

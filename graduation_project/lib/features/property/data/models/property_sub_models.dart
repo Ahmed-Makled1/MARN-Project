@@ -70,24 +70,6 @@ class PropertyViewCommentUserModel extends PropertyViewCommentUserEntity {
   }
 }
 
-class PropertyViewBookingRequestModel extends PropertyViewBookingRequestEntity {
-  PropertyViewBookingRequestModel({
-    required super.id,
-    required super.status,
-    required super.createdAt,
-    required super.user,
-  });
-
-  factory PropertyViewBookingRequestModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewBookingRequestModel(
-      id: json['id'] ?? 0,
-      status: json['status'] ?? '',
-      createdAt: json['createdAt'] ?? '',
-      user: PropertyViewBookingRequestUserModel.fromJson(json['user'] ?? {}),
-    );
-  }
-}
-
 class PropertyViewBookingRequestUserModel
     extends PropertyViewBookingRequestUserEntity {
   PropertyViewBookingRequestUserModel({
@@ -171,8 +153,16 @@ class PropertyViewOwnerExtrasModel extends PropertyViewOwnerExtrasEntity {
   factory PropertyViewOwnerExtrasModel.fromJson(Map<String, dynamic> json) {
     return PropertyViewOwnerExtrasModel(
       propertyStatus: json['propertyStatus'] ?? '',
-      contractsHistory: json['contractsHistory'] ?? [],
-      pendingBookingRequests: json['pendingBookingRequests'] ?? [],
+      contractsHistory:
+          (json['contractsHistory'] as List<dynamic>?)
+              ?.map((e) => PropertyViewOwnerContractModel.fromJson(e))
+              .toList() ??
+          [],
+      pendingBookingRequests:
+          (json['pendingBookingRequests'] as List<dynamic>?)
+              ?.map((e) => PropertyViewOwnerBookingRequestModel.fromJson(e))
+              .toList() ??
+          [],
     );
   }
 }
@@ -226,21 +216,23 @@ class PropertyViewOwnerBookingRequestModel
     extends PropertyViewOwnerBookingRequestEntity {
   PropertyViewOwnerBookingRequestModel({
     required super.id,
-    required super.status,
-    required super.createdAt,
-    required super.user,
+    required super.startDate,
+    required super.endDate,
+    required super.renterId,
+    required super.renterName,
+    required super.renterProfileImage,
   });
 
   factory PropertyViewOwnerBookingRequestModel.fromJson(
     Map<String, dynamic> json,
   ) {
     return PropertyViewOwnerBookingRequestModel(
-      id: json['id'] ?? 0,
-      status: json['status'] ?? '',
-      createdAt: json['createdAt'] ?? '',
-      user: PropertyViewOwnerBookingRequestUserModel.fromJson(
-        json['user'] ?? {},
-      ),
+      id: json['bookingRequestId'] ?? 0,
+      startDate: json['startDate'] ?? '',
+      endDate: json['endDate'] ?? '',
+      renterId: json['renterId'] ?? '',
+      renterName: json['renterName'] ?? '',
+      renterProfileImage: json['renterProfileImage'],
     );
   }
 }

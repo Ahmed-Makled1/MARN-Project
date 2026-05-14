@@ -14,7 +14,7 @@ class DateParts {
 
   DateTime? toDateTime() {
     if (!isComplete) return null;
-    return DateTime(year!, month!, day!);
+    return DateTime.utc(year!, month!, day!);
   }
 }
 
@@ -95,7 +95,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
             1,
             _lastDayOfMonth(_endParts.year!, _endParts.month!),
           );
-          _endDt = DateTime(_endParts.year!, _endParts.month!, day);
+          _endDt = DateTime.utc(_endParts.year!, _endParts.month!, day);
         } else {
           _endDt = null;
         }
@@ -110,7 +110,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
             1,
             _lastDayOfMonth(_endParts.year!, _startParts.month!),
           );
-          _endDt = DateTime(_endParts.year!, _startParts.month!, day);
+          _endDt = DateTime.utc(_endParts.year!, _startParts.month!, day);
         } else {
           _endDt = null;
         }

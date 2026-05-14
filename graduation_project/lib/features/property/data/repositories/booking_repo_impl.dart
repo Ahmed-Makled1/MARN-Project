@@ -27,4 +27,30 @@ class BookingRepoImpl implements BookingRepo {
       return left(ServerFailure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, String>> cancel({required int bookingId}) async {
+    try {
+      var response = await bookingRequestService.cancel(bookingId: bookingId);
+      return right(response);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> startChat({required int bookingId}) async {
+    try {
+      var response = await bookingRequestService.startChat(
+        bookingId: bookingId,
+      );
+      return right(response);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 }

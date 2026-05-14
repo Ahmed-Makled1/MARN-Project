@@ -5,6 +5,6 @@ abstract class BookingRequestService {
     required String checkOutDate,
     required String paymentFrequency,
   });
-  Future<String> startChat(int bookingId);
-  Future<String> cancel(int bookingId);
+  Future<String> startChat({required int bookingId});
+  Future<String> cancel({required int bookingId});
 }

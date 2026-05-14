@@ -51,19 +51,6 @@ abstract class PropertyViewCommentUserEntity {
   });
 }
 
-abstract class PropertyViewBookingRequestEntity {
-  int id;
-  String status;
-  String createdAt;
-  PropertyViewBookingRequestUserEntity user;
-  PropertyViewBookingRequestEntity({
-    required this.id,
-    required this.status,
-    required this.createdAt,
-    required this.user,
-  });
-}
-
 abstract class PropertyViewBookingRequestUserEntity {
   int id;
   String fullName;
@@ -121,10 +108,8 @@ abstract class PropertyViewOwnerEntity {
 
 abstract class PropertyViewOwnerExtrasEntity {
   String propertyStatus;
-  // List<PropertyViewOwnerContractEntity> contractsHistory;
-  List contractsHistory;
-  // List<PropertyViewOwnerBookingRequestEntity> pendingBookingRequests;
-  List pendingBookingRequests;
+  List<PropertyViewOwnerContractEntity> contractsHistory;
+  List<PropertyViewOwnerBookingRequestEntity> pendingBookingRequests;
   PropertyViewOwnerExtrasEntity({
     required this.propertyStatus,
     required this.contractsHistory,
@@ -166,14 +151,18 @@ abstract class PropertyViewOwnerContractUserEntity {
 
 abstract class PropertyViewOwnerBookingRequestEntity {
   int id;
-  String status;
-  String createdAt;
-  PropertyViewOwnerBookingRequestUserEntity user;
+  String startDate;
+  String endDate;
+  String renterId;
+  String renterName;
+  String? renterProfileImage;
   PropertyViewOwnerBookingRequestEntity({
     required this.id,
-    required this.status,
-    required this.createdAt,
-    required this.user,
+    required this.startDate,
+    required this.endDate,
+    required this.renterId,
+    required this.renterName,
+    required this.renterProfileImage,
   });
 }
 

@@ -23,8 +23,32 @@ class BookingCubit extends Cubit<BookingState> {
       paymentFrequency: paymentFrequency,
     );
     response.fold(
-      (l) => emit(CreateBookingFailure(errorMessage: l.errorMessage)),
-      (r) => emit(CreateBookingSuccess(message: r)),
+      (failure) =>
+          emit(CreateBookingFailure(errorMessage: failure.errorMessage)),
+      (message) => emit(CreateBookingSuccess(message: message)),
+    );
+  }
+
+  Future<void> cancel({required int bookingId}) async {
+    emit(CancelBookingLoading());
+    Either<Failure, String> response = await bookingRepo.cancel(
+      bookingId: bookingId,
+    );
+    response.fold(
+      (failure) =>
+          emit(CancelBookingFailure(errorMessage: failure.errorMessage)),
+      (message) => emit(CancelBookingSuccess(message: message)),
+    );
+  }
+
+  Future<void> startChat({required int bookingId , required String chatUserId}) async {
+    emit(StartChatLoading());
+    Either<Failure, String> response = await bookingRepo.startChat(
+      bookingId: bookingId,
+    );
+    response.fold(
+      (failure) => emit(StartChatFailure(errorMessage: failure.errorMessage)),
+      (message) => emit(StartChatSuccess(message: message , chatUserId: chatUserId)),
     );
   }
 }

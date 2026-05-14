@@ -8,4 +8,6 @@ abstract class BookingRepo {
     required String checkOutDate,
     required String paymentFrequency,
   });
+  Future<Either<Failure, String>> cancel({required int bookingId});
+  Future<Either<Failure, String>> startChat({required int bookingId});
 }

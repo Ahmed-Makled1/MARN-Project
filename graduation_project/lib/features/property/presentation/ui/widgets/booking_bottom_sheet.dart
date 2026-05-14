@@ -33,12 +33,31 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
   String? endDate;
   late PaymentFrequency paymentFrequency;
 
+  List<PaymentFrequency> get _allowedPaymentFrequencies {
+    switch (widget.rentalUnit.toLowerCase()) {
+      case 'daily':
+        return [PaymentFrequency.oneTime];
+      case 'monthly':
+        return [PaymentFrequency.oneTime, PaymentFrequency.monthly];
+      case 'yearly':
+        return [
+          PaymentFrequency.oneTime,
+          PaymentFrequency.monthly,
+          PaymentFrequency.quarterly,
+          PaymentFrequency.yearly,
+        ];
+      default:
+        return PaymentFrequency.values;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
-    paymentFrequency = PaymentFrequency.values.firstWhere(
-      (e) => e.value == widget.rentalUnit,
-      orElse: () => PaymentFrequency.monthly,
+    final allowed = _allowedPaymentFrequencies;
+    paymentFrequency = allowed.firstWhere(
+      (e) => e.value.toLowerCase() == widget.rentalUnit.toLowerCase(),
+      orElse: () => allowed.last,
     );
   }
 
@@ -116,7 +135,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                     EnumSelectField<PaymentFrequency>(
                       initialValue: paymentFrequency,
                       itemLabel: (PaymentFrequency freq) => freq.value,
-                      items: PaymentFrequency.values,
+                      items: _allowedPaymentFrequencies,
                       onChanged: (val) {
                         if (val != null) setState(() => paymentFrequency = val);
                       },

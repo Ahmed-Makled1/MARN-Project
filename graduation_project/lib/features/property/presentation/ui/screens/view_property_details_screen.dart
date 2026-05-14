@@ -7,6 +7,7 @@ import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/booking_bottom_sheet.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
@@ -73,6 +74,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                           onPressed: _showBookingBottomSheet,
                           text: 'Book Now',
                         ),
+                        const SizedBox(height: 24),
+                      ],
+                      if (widget.property.ownerExtras != null) ...[
+                        _buildOwnerExtrasSection(),
                         const SizedBox(height: 24),
                       ],
                       // _buildReviewsSection(),
@@ -257,10 +262,16 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
-                    Icons.location_on_rounded,
-                    size: 20,
-                    color: AppColors.primary,
+                  IconButton(
+                    icon: const Icon(
+                      Icons.location_on_rounded,
+                      size: 20,
+                      color: AppColors.primary,
+                    ),
+                    onPressed: () {
+                      // lat: widget.property.location.coordinates[1],
+                      // lng: widget.property.location.coordinates[0],
+                    },
                   ),
                   const SizedBox(width: 6),
                   Expanded(
@@ -512,6 +523,158 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           rentalUnit: widget.property.rentalUnit,
         );
       },
+    );
+  }
+
+  Widget _buildOwnerExtrasSection() {
+    final extras = widget.property.ownerExtras!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Owner Workspace', style: AppTextStyles.titleLarge),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Property Status', style: AppTextStyles.bodyMedium),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.primarySoft,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  extras.propertyStatus,
+                  style: AppTextStyles.labelMedium.copyWith(
+                    color: AppColors.primaryDark,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (extras.pendingBookingRequests.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          Text(
+            'Pending Requests (${extras.pendingBookingRequests.length})',
+            style: AppTextStyles.titleMedium,
+          ),
+          const SizedBox(height: 16),
+          ...extras.pendingBookingRequests.map((request) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: CustomGeneralContainer(
+                margin: EdgeInsets.zero,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        ProfileImageWidget(
+                          imagePath: request.renterProfileImage,
+                          radius: 24,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            request.renterName,
+                            style: AppTextStyles.titleMedium,
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(
+                            Icons.message,
+                            color: AppColors.primary,
+                          ),
+                          onPressed: () {
+                            context.push(
+                              AppRoutes.chatScreen,
+                              extra: ChatScreenArguments(
+                                userId: request.renterId,
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Dates: ${request.startDate.split('T')[0]} to ${request.endDate.split('T')[0]}',
+                      style: AppTextStyles.bodyMedium,
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomGeneralButton(
+                            onPressed: () {},
+                            text: 'Accept',
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: CustomGeneralButton(
+                            onPressed: () {
+                              context.read<BookingCubit>().cancel(
+                                bookingId: request.id,
+                              );
+                              setState(() {
+                                extras.pendingBookingRequests.remove(request);
+                              });
+                            },
+                            text: 'Decline',
+                            backgroundColor: AppColors.surface,
+                            borderColor: AppColors.primary,
+                            textColor: AppColors.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }),
+        ],
+        if (extras.contractsHistory.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          Text(
+            'Contracts History (${extras.contractsHistory.length})',
+            style: AppTextStyles.titleMedium,
+          ),
+          const SizedBox(height: 16),
+          ...extras.contractsHistory.map((contract) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: CustomGeneralContainer(
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: ProfileImageWidget(
+                    imagePath: contract.user.profileImage,
+                    radius: 20,
+                  ),
+                  title: Text(
+                    contract.user.fullName,
+                    style: AppTextStyles.titleMedium,
+                  ),
+                  subtitle: Text('Status: ${contract.status}'),
+                ),
+              ),
+            );
+          }),
+        ],
+      ],
     );
   }
 

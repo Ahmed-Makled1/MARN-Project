@@ -1,13 +1,12 @@
-import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BookingRequestCard extends StatefulWidget {
   final dynamic request;
@@ -21,6 +20,7 @@ class BookingRequestCard extends StatefulWidget {
 class _BookingRequestCardState extends State<BookingRequestCard> {
   OwnerPendingBookingRequestEntity? ownerRequest;
   RenterPendingBookingRequestEntity? renterRequest;
+  bool isDeleted = false;
 
   @override
   void initState() {
@@ -37,6 +37,9 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
 
   @override
   Widget build(BuildContext context) {
+    if (isDeleted) {
+      return const SizedBox.shrink();
+    }
     return CustomGeneralContainer(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,11 +62,12 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
               IconButton(
                 icon: const Icon(Icons.message, color: AppColors.primary),
                 onPressed: () {
-                  context.push(
-                    AppRoutes.chatScreen,
-                    extra: ChatScreenArguments(
-                      userId: ownerRequest?.renterId ?? renterRequest!.ownerId,
-                    ),
+                  context.read<BookingCubit>().startChat(
+                    bookingId:
+                        ownerRequest?.bookingRequestId ??
+                        renterRequest!.bookingRequestId,
+                    chatUserId:
+                        ownerRequest?.renterId ?? renterRequest!.ownerId,
                   );
                 },
               ),
@@ -89,7 +93,20 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
               const SizedBox(width: 12),
               Expanded(
                 child: CustomGeneralButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context
+                        .read<BookingCubit>()
+                        .cancel(
+                          bookingId:
+                              ownerRequest?.bookingRequestId ??
+                              renterRequest!.bookingRequestId,
+                        )
+                        .then((value) {
+                          setState(() {
+                            isDeleted = true;
+                          });
+                        });
+                  },
                   text: ownerRequest != null ? 'Decline' : 'Cancel',
                   backgroundColor: AppColors.surface,
                   borderColor: AppColors.primary,

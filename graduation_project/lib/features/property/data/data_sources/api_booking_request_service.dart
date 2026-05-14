@@ -28,19 +28,37 @@ class ApiBookingRequestService implements BookingRequestService {
       if (response.statusCode == 200) {
         return response.data['message'];
       } else {
-        print("Error ${response.data} and ${response.statusCode}");
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
     });
   }
 
   @override
-  Future<String> cancel(int bookingId) {
-    throw UnimplementedError();
+  Future<String> cancel({required int bookingId}) async {
+    return await handleRequest(() async {
+      final response = await apiService.delete(
+        endPoint: '${ApiEndPoints.bookingRequestCancel}/$bookingId',
+      );
+      if (response.statusCode == 200) {
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
   }
 
   @override
-  Future<String> startChat(int bookingId) {
-    throw UnimplementedError();
+  Future<String> startChat({required int bookingId}) async {
+    return await handleRequest(() async {
+      final response = await apiService.post(
+        endPoint:
+            '${ApiEndPoints.bookingRequestStartChat}/$bookingId/start-chat',
+      );
+      if (response.statusCode == 200) {
+        return response.data['message'];
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
   }
 }
