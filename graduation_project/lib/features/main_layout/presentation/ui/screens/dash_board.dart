@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/features/main_layout/presentation/state_management/cubit/dashboard_cubit.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/dash_board_form.dart';
@@ -28,10 +29,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<DashboardCubit>().getRenterDashboardStats();
-    if (isOwner(context)) {
-      context.read<DashboardCubit>().getOwnerDashboardStats();
-    }
+    context.read<DashboardCubit>().getDashboardStats(isOwner: isOwner(context));
   }
 
   @override
@@ -41,21 +39,15 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
         if (state is DashboardFailure) {
           buildSnackBar(context, message: state.errorMessage, isError: true);
         }
-        if (state is RenterDashboardLoading) {
-          print('Renter Dashboard Loading');
-        }
-        if (state is OwnerDashboardLoading) {
-          print('Owner Dashboard Loading');
-        }
-        if (state is RenterDashboardSuccess) {
-          print(state.dashboardStats);
-        }
-        if (state is OwnerDashboardSuccess) {
-          print(state.dashboardStats);
-        }
       },
       builder: (context, state) {
-        return DashBoardForm();
+        if (state is DashboardLoaded) {
+          return DashBoardForm(
+            dashboardStats: state.dashboardStats,
+            isOwner: state.isOwner,
+          );
+        }
+        return buildLoading();
       },
     );
   }
