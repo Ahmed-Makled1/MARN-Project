@@ -5,10 +5,12 @@ import 'package:latlong2/latlong.dart';
 class ShowMap extends StatelessWidget {
   final MapController mapController;
   final LatLng selectedLocation;
+  final bool interactive;
   const ShowMap({
     super.key,
     required this.mapController,
     required this.selectedLocation,
+    this.interactive = false,
   });
 
   @override
@@ -18,8 +20,8 @@ class ShowMap extends StatelessWidget {
       options: MapOptions(
         initialCenter: selectedLocation,
         initialZoom: 13,
-        interactionOptions: const InteractionOptions(
-          flags: InteractiveFlag.none,
+        interactionOptions: InteractionOptions(
+          flags: interactive ? InteractiveFlag.all : InteractiveFlag.none,
         ),
       ),
       children: [

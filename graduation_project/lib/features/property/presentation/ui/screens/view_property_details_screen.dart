@@ -11,10 +11,13 @@ import 'package:MARN/features/property/presentation/state_management/cubit/booki
 import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/booking_bottom_sheet.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
+import 'package:MARN/features/property/presentation/ui/widgets/show_map.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 
 class ViewPropertyDetailsScreen extends StatefulWidget {
   final PropertyViewEntity property;
@@ -76,7 +79,8 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         ),
                         const SizedBox(height: 24),
                       ],
-                      if (widget.property.ownerExtras != null) ...[
+                      if (widget.property.ownerExtras != null &&
+                          widget.property.isPersonal) ...[
                         _buildOwnerExtrasSection(),
                         const SizedBox(height: 24),
                       ],
@@ -269,8 +273,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       color: AppColors.primary,
                     ),
                     onPressed: () {
-                      // lat: widget.property.location.coordinates[1],
-                      // lng: widget.property.location.coordinates[0],
+                      _showMapDialog(
+                        context,
+                        widget.property.latitude,
+                        widget.property.longitude,
+                      );
                     },
                   ),
                   const SizedBox(width: 6),
@@ -521,6 +528,46 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           propertyId: widget.property.id,
           price: widget.property.price,
           rentalUnit: widget.property.rentalUnit,
+        );
+      },
+    );
+  }
+
+  void _showMapDialog(BuildContext context, num lat, num lng) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height,
+              width: MediaQuery.of(context).size.width,
+              child: Stack(
+                children: [
+                  ShowMap(
+                    mapController: MapController(),
+                    selectedLocation: LatLng(lat.toDouble(), lng.toDouble()),
+                    interactive: true,
+                  ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: IconButton(
+                      icon: const Icon(Icons.close, color: Colors.black54),
+                      onPressed: () => Navigator.of(context).pop(),
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         );
       },
     );
