@@ -1,4 +1,5 @@
 import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
 
 class RenterNextPaymentModel extends RenterNextPaymentEntity {
@@ -43,7 +44,7 @@ class ActiveRentalCardModel extends ActiveRentalCardEntity {
       endDate: DateTime.parse(json['endDate']),
       propertyTitle: json['propertyTitle'] ?? '',
       propertyAddress: json['propertyAddress'] ?? '',
-      propertyImageUrl: json['propertyImageUrl'] ?? '',
+      propertyImageUrl: buildImageUrl(json['propertyImageUrl']) ?? '',
       paymentFrequency: json['paymentFrequency'] is String
           ? PaymentFrequencyX.fromString(json['paymentFrequency'])
           : PaymentFrequencyX.fromInt(json['paymentFrequency']),
@@ -156,7 +157,7 @@ class OwnerPendingBookingRequestModel extends OwnerPendingBookingRequestEntity {
       propertyTitle: json['propertyTitle'] ?? '',
       renterId: json['renterId'].toString(),
       renterName: json['renterName'] ?? '',
-      renterProfileImage: json['renterProfileImage'],
+      renterProfileImage: buildImageUrl(json['renterProfileImage']),
     );
   }
 }
@@ -187,7 +188,7 @@ class RenterPendingBookingRequestModel
       propertyTitle: json['propertyTitle'] ?? '',
       ownerId: json['ownerId'].toString(),
       ownerName: json['ownerName'] ?? '',
-      ownerProfileImage: json['ownerProfileImage'],
+      ownerProfileImage: buildImageUrl(json['ownerProfileImage']),
     );
   }
 }
@@ -241,7 +242,7 @@ class OwnerPropertyContractModel extends OwnerPropertyContractEntity {
       contractId: json['contractId'],
       renterId: json['renterId'].toString(),
       renterName: json['renterName'] ?? '',
-      renterProfileImage: json['renterProfileImage'],
+      renterProfileImage: buildImageUrl(json['renterProfileImage']),
     );
   }
 }

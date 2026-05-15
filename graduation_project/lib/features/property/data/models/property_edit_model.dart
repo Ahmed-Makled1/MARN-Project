@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/data/models/property_sub_models.dart';
 import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
 
@@ -54,11 +55,11 @@ class PropertyEditModel extends PropertyEditEntity {
       state: json['state'],
       zipCode: json['zipCode'],
       squareMeters: json['squareMeters'],
-      proofOfOwnershipUrl: json['proofOfOwnershipUrl'],
+      proofOfOwnershipUrl: buildImageUrl(json['proofOfOwnershipUrl']),
       latitude: json['latitude'],
       longitude: json['longitude'],
       price: json['price'],
-      primaryImageUrl: json['primaryImageUrl'],
+      primaryImageUrl: buildImageUrl(json['primaryImageUrl']),
       isActive: json['isActive'],
       media: json['media'] != null
           ? (json['media'] as List<dynamic>)

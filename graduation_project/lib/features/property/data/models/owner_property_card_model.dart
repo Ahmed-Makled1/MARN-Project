@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/main_layout/data/models/dashboard_sub_models.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 
@@ -23,7 +24,7 @@ class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
   factory OwnerPropertyCardModel.fromJson(Map<String, dynamic> json) {
     return OwnerPropertyCardModel(
       id: json['id'],
-      imagePath: json['imagePath'],
+      imagePath: buildImageUrl(json['imagePath'])!,
       title: json['title'],
       address: json['address'],
       type: json['type'],

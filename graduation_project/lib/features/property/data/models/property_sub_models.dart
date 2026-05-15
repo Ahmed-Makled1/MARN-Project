@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 
 class PropertyViewMediaModel extends PropertyViewMediaEntity {
@@ -6,7 +7,7 @@ class PropertyViewMediaModel extends PropertyViewMediaEntity {
   factory PropertyViewMediaModel.fromJson(Map<String, dynamic> json) {
     return PropertyViewMediaModel(
       id: json['id'] ?? 0,
-      path: json['path'] ?? '',
+      path: buildImageUrl(json['path']) ?? '',
     );
   }
 }
@@ -61,7 +62,7 @@ class PropertyViewCommentUserModel extends PropertyViewCommentUserEntity {
     return PropertyViewCommentUserModel(
       id: json['id'] ?? 0,
       fullName: json['fullName'] ?? '',
-      profileImage: json['profileImage'] ?? '',
+      profileImage: buildImageUrl(json['profileImage']) ?? '',
       isVerified: json['isVerified'] ?? false,
       averageRating: json['averageRating'] ?? 0,
       propertiesCount: json['propertiesCount'] ?? 0,
@@ -88,7 +89,7 @@ class PropertyViewBookingRequestUserModel
     return PropertyViewBookingRequestUserModel(
       id: json['id'] ?? 0,
       fullName: json['fullName'] ?? '',
-      profileImage: json['profileImage'] ?? '',
+      profileImage: buildImageUrl(json['profileImage']) ?? '',
       isVerified: json['isVerified'] ?? false,
       averageRating: json['averageRating'] ?? 0,
       propertiesCount: json['propertiesCount'] ?? 0,
@@ -112,7 +113,7 @@ class PropertyViewRenterModel extends PropertyViewRenterEntity {
     return PropertyViewRenterModel(
       id: json['id'] ?? 0,
       fullName: json['fullName'] ?? '',
-      profileImage: json['profileImage'] ?? '',
+      profileImage: buildImageUrl(json['profileImage']) ?? '',
       isVerified: json['isVerified'] ?? false,
       averageRating: json['averageRating'] ?? 0,
       propertiesCount: json['propertiesCount'] ?? 0,
@@ -135,7 +136,7 @@ class PropertyViewOwnerModel extends PropertyViewOwnerEntity {
     return PropertyViewOwnerModel(
       id: json['id'] ?? 0,
       fullName: json['fullName'] ?? '',
-      profileImage: json['profileImage'],
+      profileImage: buildImageUrl(json['profileImage']),
       averageRating: json['averageRating'] ?? 0,
       propertiesCount: json['propertiesCount'] ?? 0,
       bio: json['bio'],
@@ -203,7 +204,7 @@ class PropertyViewOwnerContractUserModel
     return PropertyViewOwnerContractUserModel(
       id: json['id'] ?? 0,
       fullName: json['fullName'] ?? '',
-      profileImage: json['profileImage'] ?? '',
+      profileImage: buildImageUrl(json['profileImage']) ?? '',
       isVerified: json['isVerified'] ?? false,
       averageRating: json['averageRating'] ?? 0,
       propertiesCount: json['propertiesCount'] ?? 0,
@@ -232,7 +233,7 @@ class PropertyViewOwnerBookingRequestModel
       endDate: json['endDate'] ?? '',
       renterId: json['renterId'] ?? '',
       renterName: json['renterName'] ?? '',
-      renterProfileImage: json['renterProfileImage'],
+      renterProfileImage: buildImageUrl(json['renterProfileImage']),
     );
   }
 }
@@ -255,7 +256,7 @@ class PropertyViewOwnerBookingRequestUserModel
     return PropertyViewOwnerBookingRequestUserModel(
       id: json['id'] ?? 0,
       fullName: json['fullName'] ?? '',
-      profileImage: json['profileImage'] ?? '',
+      profileImage: buildImageUrl(json['profileImage']) ?? '',
       isVerified: json['isVerified'] ?? false,
       averageRating: json['averageRating'] ?? 0,
       propertiesCount: json['propertiesCount'] ?? 0,
