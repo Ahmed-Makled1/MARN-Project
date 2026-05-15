@@ -1,3 +1,4 @@
+import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
@@ -12,6 +13,7 @@ import 'package:MARN/features/profile/presentation/state_management/cubit/profil
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
+import 'package:go_router/go_router.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
@@ -45,11 +47,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         MaterialPageRoute(builder: (context) => NotificationScreen()),
       );
     });
-    pages = [
-      DashBoardScreen(),
-      HomeScreen(),
-      ListChatsScreen(),
-    ];
+    pages = [DashBoardScreen(), HomeScreen(), ListChatsScreen()];
   }
 
   @override
@@ -111,6 +109,13 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             return SafeArea(child: pages[currentIndex]);
           }
         },
+      ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: AppColors.primary,
+        onPressed: () {
+          context.push(AppRoutes.chatBootScreen);
+        },
+        child: const Icon(Icons.smart_toy),
       ),
       bottomNavigationBar: CustomBottomNavBar(
         currentIndex: currentIndex,

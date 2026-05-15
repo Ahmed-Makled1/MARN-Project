@@ -43,4 +43,7 @@ abstract class AppRoutes {
 
   // dashboard screens
   static const dashboardScreen = "/dashboardScreen";
+
+  // chatBoot screen
+  static const chatBootScreen = "/chatBootScreen";
 }
