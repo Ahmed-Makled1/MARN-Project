@@ -22,6 +22,7 @@ class ViewerPropertyCardEntity implements BasePropertyCard {
   @override
   bool isSaved;
 
+  final bool availability;
   final int bedrooms;
   final int bathrooms;
   final int maxOccupants;
@@ -40,5 +41,6 @@ class ViewerPropertyCardEntity implements BasePropertyCard {
     required this.price,
     required this.rentalUnit,
     required this.isSaved,
+    required this.availability,
   });
 }

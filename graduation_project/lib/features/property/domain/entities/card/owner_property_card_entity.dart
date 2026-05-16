@@ -1,4 +1,4 @@
-import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
+import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/base_property_card.dart';
 
 class OwnerPropertyCardEntity implements BasePropertyCard {

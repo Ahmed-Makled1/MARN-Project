@@ -1,5 +1,5 @@
 import 'package:MARN/core/widgets/buildImage_url.dart';
-import 'package:MARN/features/main_layout/data/models/dashboard_sub_models.dart';
+import 'package:MARN/features/dashboard/data/models/dashboard_sub_models.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 
 class OwnerPropertyCardModel extends OwnerPropertyCardEntity {

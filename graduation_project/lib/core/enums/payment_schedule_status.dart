@@ -1,4 +1,4 @@
-enum PaymentScheduleStatus { pending, paid, overdue, cancelled }
+enum PaymentScheduleStatus { pending, paid, overdue, cancelled, notAvailableYet }
 
 extension PaymentScheduleStatusX on PaymentScheduleStatus {
   String get value {
@@ -11,6 +11,8 @@ extension PaymentScheduleStatusX on PaymentScheduleStatus {
         return "Overdue";
       case PaymentScheduleStatus.cancelled:
         return "Cancelled";
+      case PaymentScheduleStatus.notAvailableYet:
+        return "NotAvailableYet";
     }
   }
 
@@ -24,6 +26,8 @@ extension PaymentScheduleStatusX on PaymentScheduleStatus {
         return PaymentScheduleStatus.overdue;
       case "Cancelled":
         return PaymentScheduleStatus.cancelled;
+      case "NotAvailableYet":
+        return PaymentScheduleStatus.notAvailableYet;
       default:
         return PaymentScheduleStatus.pending;
     }

@@ -1,6 +1,6 @@
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
-import 'package:MARN/features/property/presentation/state_management/cubit/booking_contract_cubit.dart';
+import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/screens/view_property_details_screen.dart';
 import 'package:MARN/features/static_screens/presentation/screens/error404_screen.dart';
@@ -38,8 +38,14 @@ class _ViewPropertyDetailsManagerScreenState
       listeners: [
         BlocListener<BookingContractCubit, BookingContractState>(
           listener: (context, state) {
-            if (state is CreateBookingSuccess) {
+            if (state is CreateBookingSuccess ||
+                state is CreateContractSuccess ||
+                state is CancelContractSuccess) {
               getPropertyDetails();
+            } else if (state is CreateContractFailure) {
+              buildSnackBar(context, message: state.errorMessage, isError: true);
+            } else if (state is CancelContractFailure) {
+              buildSnackBar(context, message: state.errorMessage, isError: true);
             }
           },
         ),

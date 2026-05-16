@@ -15,13 +15,13 @@ class ViewerPropertyCard extends StatelessWidget {
       statusChip: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
-          color: AppColors.availableContainer,
+          color: AppColors.surfaceVariant,
           borderRadius: BorderRadius.circular(100),
         ),
-        child: const Text(
-          "Available",
+        child: Text(
+          property.availability ? "Available" : "Not Available",
           style: TextStyle(
-            color: AppColors.available,
+            color: property.availability ? AppColors.success : AppColors.error,
             fontSize: 12,
             fontWeight: FontWeight.w600,
           ),
@@ -45,10 +45,7 @@ class ViewerPropertyCard extends StatelessWidget {
           children: [
             const Icon(Icons.bed_outlined, size: 18),
             const SizedBox(width: 6),
-            Text(
-              "${property.bedrooms} Beds",
-              style: AppTextStyles.bodyMedium,
-            ),
+            Text("${property.bedrooms} Beds", style: AppTextStyles.bodyMedium),
           ],
         ),
         Row(

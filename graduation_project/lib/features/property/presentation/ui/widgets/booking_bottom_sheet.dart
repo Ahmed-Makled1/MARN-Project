@@ -6,7 +6,7 @@ import 'package:MARN/core/widgets/build_toster.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
-import 'package:MARN/features/property/presentation/state_management/cubit/booking_contract_cubit.dart';
+import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/smart_range_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -151,7 +151,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                           : () {
                               if (_formKey.currentState!.validate()) {
                                 _formKey.currentState!.save();
-                                context.read<BookingContractCubit>().add(
+                                context.read<BookingContractCubit>().addBooking(
                                   propertyId: widget.propertyId,
                                   checkInDate: startDate!,
                                   checkOutDate: endDate!,

@@ -9,7 +9,7 @@ import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
-import 'package:MARN/features/property/presentation/state_management/cubit/booking_contract_cubit.dart';
+import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/booking_bottom_sheet.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
@@ -652,7 +652,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                   const SizedBox(height: 16),
                   CustomGeneralButton(
                     onPressed: () {
-                      context.read<BookingContractCubit>().cancel(
+                      context.read<BookingContractCubit>().cancelBooking(
                         bookingId: request.bookingRequestId,
                       );
                       setState(() {
@@ -769,7 +769,16 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       children: [
                         Expanded(
                           child: CustomGeneralButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              context
+                                  .read<BookingContractCubit>()
+                                  .createContract(
+                                    bookingRequestId: request.bookingRequestId,
+                                  );
+                              setState(() {
+                                extras.pendingBookingRequests.remove(request);
+                              });
+                            },
                             text: 'Accept',
                           ),
                         ),
@@ -777,9 +786,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         Expanded(
                           child: CustomGeneralButton(
                             onPressed: () {
-                              context.read<BookingContractCubit>().cancel(
-                                bookingId: request.bookingRequestId,
-                              );
+                              context
+                                  .read<BookingContractCubit>()
+                                  .cancelBooking(
+                                    bookingId: request.bookingRequestId,
+                                  );
                               setState(() {
                                 extras.pendingBookingRequests.remove(request);
                               });
@@ -809,17 +820,48 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: CustomGeneralContainer(
-                child: ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const CircleAvatar(
-                    radius: 20,
-                    child: Icon(Icons.person),
-                  ),
-                  title: Text(
-                    contract.renterName,
-                    style: AppTextStyles.titleMedium,
-                  ),
-                  subtitle: Text('Status: ${contract.contractStatus.value}'),
+                child: Column(
+                  children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const CircleAvatar(
+                        radius: 20,
+                        child: Icon(Icons.person),
+                      ),
+                      title: Text(
+                        contract.renterName,
+                        style: AppTextStyles.titleMedium,
+                      ),
+                      subtitle: Text(
+                        'Status: ${contract.contractStatus.value}',
+                      ),
+                      trailing: IconButton(
+                        icon: const Icon(Icons.chat, color: AppColors.primary),
+                        onPressed: () {
+                          context.push(
+                            AppRoutes.chatScreen,
+                            extra: ChatScreenArguments(
+                              userId: contract.renterId,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    if (contract.contractStatus == ContractStatus.pending) ...[
+                      const SizedBox(height: 12),
+                      CustomGeneralButton(
+                        text: "Cancel Contract",
+                        onPressed: () {
+                          context.read<BookingContractCubit>().cancelContract(
+                            contractId: contract.contractId,
+                          );
+                        },
+                        backgroundColor: AppColors.surface,
+                        borderColor: AppColors.primary,
+                        textColor: AppColors.primary,
+                      ),
+                    ],
+                  ],
                 ),
               ),
             );
