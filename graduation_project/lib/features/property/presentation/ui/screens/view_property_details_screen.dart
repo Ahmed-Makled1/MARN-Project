@@ -7,6 +7,7 @@ import 'package:MARN/core/utilities/app_images.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
+import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart';
@@ -80,6 +81,8 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         ),
                         const SizedBox(height: 24),
                       ],
+                      _buildCurrentUserBookingRequests(),
+                      const SizedBox(height: 24),
                       if (widget.property.ownerExtras != null &&
                           widget.property.isPersonal) ...[
                         _buildOwnerExtrasSection(),
@@ -252,6 +255,55 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 widget.property.type.value,
                 style: AppTextStyles.labelSmall.copyWith(
                   color: AppColors.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.primaryContainer,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppColors.primarySoft),
+              ),
+              child: Text(
+                widget.property.isActive ? "Active" : "Inactive",
+                style: AppTextStyles.labelSmall.copyWith(
+                  color: widget.property.isActive
+                      ? AppColors.success
+                      : AppColors.error,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.primaryContainer,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppColors.primarySoft),
+              ),
+              child: Text(
+                widget.property.availability ? "Available" : "Not Available",
+                style: AppTextStyles.labelSmall.copyWith(
+                  color: widget.property.availability
+                      ? AppColors.success
+                      : AppColors.error,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.successContainer,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppColors.successSoft),
+              ),
+              child: Text(
+                "${widget.property.price} ${widget.property.rentalUnit.value}",
+                style: AppTextStyles.labelSmall.copyWith(
+                  color: AppColors.success,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -579,6 +631,48 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     );
   }
 
+  Widget _buildCurrentUserBookingRequests() {
+    List<PropertyBookingRequestEntity> currentUserBookingRequests =
+        widget.property.currentUserBookingRequests;
+    return Column(
+      children: [
+        ...currentUserBookingRequests.map((request) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: CustomGeneralContainer(
+              margin: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  Text('Payment Frequency: ${request.paymentFrequency.value}'),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Dates: ${request.startDate.toIso8601String().split('T')[0]} to ${request.endDate.toIso8601String().split('T')[0]}',
+                    style: AppTextStyles.bodyMedium,
+                  ),
+                  const SizedBox(height: 16),
+                  CustomGeneralButton(
+                    onPressed: () {
+                      context.read<BookingCubit>().cancel(
+                        bookingId: request.bookingRequestId,
+                      );
+                      setState(() {
+                        currentUserBookingRequests.remove(request);
+                      });
+                    },
+                    text: 'Cancel',
+                    backgroundColor: AppColors.surface,
+                    borderColor: AppColors.primary,
+                    textColor: AppColors.primary,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
   Widget _buildOwnerExtrasSection() {
     final extras = widget.property.ownerExtras!;
     return Column(
@@ -660,6 +754,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                           },
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Payment Frequency: ${request.paymentFrequency.value}',
                     ),
                     const SizedBox(height: 12),
                     Text(

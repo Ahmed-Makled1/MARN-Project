@@ -25,17 +25,18 @@ abstract class PropertyViewEntity {
   bool availability;
   DateTime createdAt;
   bool isSaved;
-  num averageRating;
-  int ratingsCount;
-  int commentsCount;
-  int? currentUserRating;
+
+  num averageRating;// TODO: check this again when Rating is done
+  int ratingsCount;// TODO: check this again when Rating is done
+  int commentsCount;// TODO: check this again when Rating is done
+  int? currentUserRating;// TODO: check this again when Rating is done
 
   List<PropertyAmenityItemEntity> amenities;
   List<PropertyRuleItemEntity> rules;
   List<PropertyMediaItemEntity> media;
-  List<PropertyCommentDetailsEntity> comments;
+  List<PropertyCommentDetailsEntity> comments; // TODO: check this again when Rating is done
   List<PropertyBookingRequestEntity> currentUserBookingRequests;
-  List<ActiveRenterEntity> activeRenters;
+  List<ActiveRenterEntity> activeRenters; // TODO: check this again when Contracts is done
 
   PropertyHostedByEntity hostedBy;
   OwnerPropertyExtrasEntity? ownerExtras;

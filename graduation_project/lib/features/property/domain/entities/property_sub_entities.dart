@@ -108,7 +108,7 @@ abstract class PropertyBookingRequestEntity {
 
 abstract class OwnerPropertyExtrasEntity {
   PropertyStatus? propertyStatus;
-  List<OwnerPropertyContractHistoryEntity> contractsHistory;
+  List<OwnerPropertyContractHistoryEntity> contractsHistory; // TODO: check this again when Contracts is done
   List<OwnerPropertyPendingBookingRequestEntity> pendingBookingRequests;
 
   OwnerPropertyExtrasEntity({
