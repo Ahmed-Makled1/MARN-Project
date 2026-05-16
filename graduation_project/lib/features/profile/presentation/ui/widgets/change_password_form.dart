@@ -68,6 +68,32 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
               controller: passwordController,
               labelText: "New Password",
               hintText: "Create a New Password",
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "Password is required";
+                }
+                if (!value.contains(RegExp(r"[A-Z]"))) {
+                  return "Password Must Contains at least one Upper Case";
+                }
+
+                if (!value.contains(RegExp(r"[a-z]"))) {
+                  return "Password Must Contains at least one Lower Case";
+                }
+
+                if (!value.contains(RegExp(r"[0-9]"))) {
+                  return "Password Must Contains at least one Number";
+                }
+
+                if (value.length < 6) {
+                  return "Password must be at least 6 characters";
+                }
+
+                if (value == currentPasswordController.text) {
+                  return "New Password cannot be the same as Current Password";
+                }
+
+                return null;
+              },
             ),
 
             const SizedBox(height: 6),

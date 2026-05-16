@@ -26,13 +26,7 @@ class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
         final validExisting = widget.property.existingAmenities.where(
           (e) => !widget.property.removedAmenityIds.contains(e.id),
         );
-        selectedAmenities.addAll(
-          validExisting.map(
-            (e) => AmenityType.values.firstWhere(
-              (element) => element.value == e.amenity,
-            ),
-          ),
-        );
+        selectedAmenities.addAll(validExisting.map((e) => e.amenity));
       }
       if (widget.property.addedAmenities.isNotEmpty) {
         selectedAmenities.addAll(
@@ -57,15 +51,14 @@ class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
   void updatePropertyState() {
     if (widget.property.isEdit) {
       widget.property.removedAmenityIds = widget.property.existingAmenities
-          .where((e) => !selectedAmenities.any((s) => s.value == e.amenity))
+          .where((e) => !selectedAmenities.contains(e.amenity))
           .map((e) => e.id)
           .toList();
 
       widget.property.addedAmenities = selectedAmenities
           .where(
-            (s) => !widget.property.existingAmenities.any(
-              (e) => e.amenity == s.value,
-            ),
+            (s) =>
+                !widget.property.existingAmenities.any((e) => e.amenity == s),
           )
           .map((e) => e.value)
           .toList();

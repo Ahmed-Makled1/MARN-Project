@@ -1,186 +1,155 @@
-abstract class PropertyViewMediaEntity {
+import 'package:MARN/core/enums/all_enums.dart';
+
+abstract class ActiveRenterEntity {
+  String id;
+  String name;
+  String? profilePhoto;
+  num? matchingPercentage;
+
+  ActiveRenterEntity({
+    required this.id,
+    required this.name,
+    this.profilePhoto,
+    this.matchingPercentage,
+  });
+}
+
+abstract class PropertyAmenityItemEntity {
+  int id;
+  AmenityType amenity;
+
+  PropertyAmenityItemEntity({required this.id, required this.amenity});
+}
+
+abstract class PropertyRuleItemEntity {
+  int id;
+  String text;
+
+  PropertyRuleItemEntity({required this.id, required this.text});
+}
+
+abstract class PropertyMediaItemEntity {
   int id;
   String path;
-  PropertyViewMediaEntity({
+  bool isPrimary;
+
+  PropertyMediaItemEntity({
     required this.id,
     required this.path,
+    required this.isPrimary,
   });
 }
 
-abstract class PropertyViewRuleEntity {
-  int id;
-  String text;
-  PropertyViewRuleEntity({required this.id, required this.text});
-}
-
-abstract class PropertyViewAmenityEntity {
-  int id;
-  String amenity;
-  PropertyViewAmenityEntity({required this.id, required this.amenity});
-}
-
-abstract class PropertyViewCommentEntity {
-  int id;
-  String text;
-  String createdAt;
-  PropertyViewCommentUserEntity user;
-  PropertyViewCommentEntity({
-    required this.id,
-    required this.text,
-    required this.createdAt,
-    required this.user,
-  });
-}
-
-abstract class PropertyViewCommentUserEntity {
-  int id;
-  String fullName;
-  String profileImage;
-  bool isVerified;
-  num averageRating;
-  int propertiesCount;
-  String bio;
-  PropertyViewCommentUserEntity({
-    required this.id,
-    required this.fullName,
-    required this.profileImage,
-    required this.isVerified,
-    required this.averageRating,
-    required this.propertiesCount,
-    required this.bio,
-  });
-}
-
-abstract class PropertyViewBookingRequestUserEntity {
-  int id;
-  String fullName;
-  String profileImage;
-  bool isVerified;
-  num averageRating;
-  int propertiesCount;
-  String bio;
-  PropertyViewBookingRequestUserEntity({
-    required this.id,
-    required this.fullName,
-    required this.profileImage,
-    required this.isVerified,
-    required this.averageRating,
-    required this.propertiesCount,
-    required this.bio,
-  });
-}
-
-abstract class PropertyViewRenterEntity {
-  int id;
-  String fullName;
-  String profileImage;
-  bool isVerified;
-  num averageRating;
-  int propertiesCount;
-  String bio;
-  PropertyViewRenterEntity({
-    required this.id,
-    required this.fullName,
-    required this.profileImage,
-    required this.isVerified,
-    required this.averageRating,
-    required this.propertiesCount,
-    required this.bio,
-  });
-}
-
-abstract class PropertyViewOwnerEntity {
+abstract class PropertyHostedByEntity {
   String id;
   String fullName;
   String? profileImage;
   num averageRating;
   int propertiesCount;
   String? bio;
-  PropertyViewOwnerEntity({
+
+  PropertyHostedByEntity({
     required this.id,
     required this.fullName,
-    required this.profileImage,
+    this.profileImage,
     required this.averageRating,
     required this.propertiesCount,
-    required this.bio,
+    this.bio,
   });
 }
 
-abstract class PropertyViewOwnerExtrasEntity {
-  String propertyStatus;
-  List<PropertyViewOwnerContractEntity> contractsHistory;
-  List<PropertyViewOwnerBookingRequestEntity> pendingBookingRequests;
-  PropertyViewOwnerExtrasEntity({
-    required this.propertyStatus,
+abstract class PropertyCommentDetailsEntity {
+  int commentId;
+  String commenterId;
+  String commenterFullName;
+  String? commenterProfileImage;
+  DateTime createdAt;
+  int? rating;
+  String content;
+  PropertyCommentStayInfoEntity stayInfo;
+
+  PropertyCommentDetailsEntity({
+    required this.commentId,
+    required this.commenterId,
+    required this.commenterFullName,
+    this.commenterProfileImage,
+    required this.createdAt,
+    this.rating,
+    required this.content,
+    required this.stayInfo,
+  });
+}
+
+abstract class PropertyCommentStayInfoEntity {
+  DateTime? checkIn;
+  DateTime? checkOut;
+  bool isContractActive;
+
+  PropertyCommentStayInfoEntity({
+    this.checkIn,
+    this.checkOut,
+    required this.isContractActive,
+  });
+}
+
+abstract class PropertyBookingRequestEntity {
+  int bookingRequestId;
+  DateTime startDate;
+  DateTime endDate;
+  PaymentFrequency paymentFrequency;
+
+  PropertyBookingRequestEntity({
+    required this.bookingRequestId,
+    required this.startDate,
+    required this.endDate,
+    required this.paymentFrequency,
+  });
+}
+
+abstract class OwnerPropertyExtrasEntity {
+  PropertyStatus? propertyStatus;
+  List<OwnerPropertyContractHistoryEntity> contractsHistory;
+  List<OwnerPropertyPendingBookingRequestEntity> pendingBookingRequests;
+
+  OwnerPropertyExtrasEntity({
+    this.propertyStatus,
     required this.contractsHistory,
     required this.pendingBookingRequests,
   });
 }
 
-abstract class PropertyViewOwnerContractEntity {
-  int id;
-  String status;
-  String createdAt;
-  PropertyViewOwnerContractUserEntity user;
-  PropertyViewOwnerContractEntity({
-    required this.id,
-    required this.status,
-    required this.createdAt,
-    required this.user,
+abstract class OwnerPropertyContractHistoryEntity {
+  int contractId;
+  ContractStatus contractStatus;
+  DateTime expiryDate;
+  String renterId;
+  String renterName;
+
+  OwnerPropertyContractHistoryEntity({
+    required this.contractId,
+    required this.contractStatus,
+    required this.expiryDate,
+    required this.renterId,
+    required this.renterName,
   });
 }
 
-abstract class PropertyViewOwnerContractUserEntity {
-  int id;
-  String fullName;
-  String profileImage;
-  bool isVerified;
-  num averageRating;
-  int propertiesCount;
-  String bio;
-  PropertyViewOwnerContractUserEntity({
-    required this.id,
-    required this.fullName,
-    required this.profileImage,
-    required this.isVerified,
-    required this.averageRating,
-    required this.propertiesCount,
-    required this.bio,
-  });
-}
-
-abstract class PropertyViewOwnerBookingRequestEntity {
-  int id;
-  String startDate;
-  String endDate;
+abstract class OwnerPropertyPendingBookingRequestEntity {
+  int bookingRequestId;
+  DateTime startDate;
+  DateTime endDate;
+  PaymentFrequency paymentFrequency;
   String renterId;
   String renterName;
   String? renterProfileImage;
-  PropertyViewOwnerBookingRequestEntity({
-    required this.id,
+
+  OwnerPropertyPendingBookingRequestEntity({
+    required this.bookingRequestId,
     required this.startDate,
     required this.endDate,
+    required this.paymentFrequency,
     required this.renterId,
     required this.renterName,
-    required this.renterProfileImage,
-  });
-}
-
-abstract class PropertyViewOwnerBookingRequestUserEntity {
-  int id;
-  String fullName;
-  String profileImage;
-  bool isVerified;
-  num averageRating;
-  int propertiesCount;
-  String bio;
-  PropertyViewOwnerBookingRequestUserEntity({
-    required this.id,
-    required this.fullName,
-    required this.profileImage,
-    required this.isVerified,
-    required this.averageRating,
-    required this.propertiesCount,
-    required this.bio,
+    this.renterProfileImage,
   });
 }

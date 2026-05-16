@@ -64,7 +64,7 @@ class PropertyEditModel extends PropertyEditEntity {
       media: json['media'] != null
           ? (json['media'] as List<dynamic>)
                 .map(
-                  (e) => PropertyViewMediaModel.fromJson(
+                  (e) => PropertyMediaItemModel.fromJson(
                     e as Map<String, dynamic>,
                   ),
                 )
@@ -74,14 +74,14 @@ class PropertyEditModel extends PropertyEditEntity {
           ? (json['rules'] as List<dynamic>)
                 .map(
                   (e) =>
-                      PropertyViewRuleModel.fromJson(e as Map<String, dynamic>),
+                      PropertyRuleItemModel.fromJson(e as Map<String, dynamic>),
                 )
                 .toList()
           : null,
       amenities: json['amenities'] != null
           ? (json['amenities'] as List<dynamic>)
                 .map(
-                  (e) => PropertyViewAmenityModel.fromJson(
+                  (e) => PropertyAmenityItemModel.fromJson(
                     e as Map<String, dynamic>,
                   ),
                 )

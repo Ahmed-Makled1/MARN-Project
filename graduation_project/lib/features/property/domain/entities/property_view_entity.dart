@@ -1,47 +1,44 @@
-import 'dart:io';
+import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 
 abstract class PropertyViewEntity {
   int id;
   String title;
   String description;
-  String type;
-  bool isShared;
+  PropertyType type;
   int maxOccupants;
+  bool isShared;
   int bedrooms;
   int beds;
   int bathrooms;
-  String rentalUnit;
+  num squareMeters;
+  int viewsCount;
+  num price;
+  RentalUnit rentalUnit;
   String address;
   String city;
   String state;
   String zipCode;
-  num squareMeters;
-  File proofOfOwnership;
   num latitude;
   num longitude;
-  int viewsCount;
-  num price;
   bool isActive;
   bool availability;
-  String createdAt;
+  DateTime createdAt;
   bool isSaved;
   num averageRating;
   int ratingsCount;
   int commentsCount;
-  int currentUserRating;
+  int? currentUserRating;
 
-  List<PropertyViewMediaEntity> media;
-  List<PropertyViewRuleEntity> rules;
-  List<PropertyViewAmenityEntity> amenities;
-  // List<PropertyViewCommentEntity> comments;
-  List comments;
-  // List<PropertyViewBookingRequestEntity> bookingRequests;
-  List bookingRequests;
-  // List<PropertyViewRenterEntity> renters;
-  List renters;
-  PropertyViewOwnerEntity owner;
-  PropertyViewOwnerExtrasEntity? ownerExtras;
+  List<PropertyAmenityItemEntity> amenities;
+  List<PropertyRuleItemEntity> rules;
+  List<PropertyMediaItemEntity> media;
+  List<PropertyCommentDetailsEntity> comments;
+  List<PropertyBookingRequestEntity> currentUserBookingRequests;
+  List<ActiveRenterEntity> activeRenters;
+
+  PropertyHostedByEntity hostedBy;
+  OwnerPropertyExtrasEntity? ownerExtras;
   bool isPersonal;
 
   PropertyViewEntity({
@@ -49,22 +46,21 @@ abstract class PropertyViewEntity {
     required this.title,
     required this.description,
     required this.type,
-    required this.isShared,
     required this.maxOccupants,
+    required this.isShared,
     required this.bedrooms,
     required this.beds,
     required this.bathrooms,
+    required this.squareMeters,
+    required this.viewsCount,
+    required this.price,
     required this.rentalUnit,
     required this.address,
     required this.city,
     required this.state,
     required this.zipCode,
-    required this.squareMeters,
-    required this.proofOfOwnership,
     required this.latitude,
     required this.longitude,
-    required this.viewsCount,
-    required this.price,
     required this.isActive,
     required this.availability,
     required this.createdAt,
@@ -72,15 +68,15 @@ abstract class PropertyViewEntity {
     required this.averageRating,
     required this.ratingsCount,
     required this.commentsCount,
-    required this.currentUserRating,
-    required this.media,
-    required this.rules,
+    this.currentUserRating,
     required this.amenities,
+    required this.rules,
+    required this.media,
     required this.comments,
-    required this.bookingRequests,
-    required this.renters,
-    required this.owner,
-    required this.ownerExtras,
+    required this.currentUserBookingRequests,
+    required this.activeRenters,
+    required this.hostedBy,
+    this.ownerExtras,
     required this.isPersonal,
   });
 }

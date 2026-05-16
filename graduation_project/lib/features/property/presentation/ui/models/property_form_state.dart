@@ -37,49 +37,48 @@ class PropertyFormState {
   String? existingProofOfOwnershipUrl;
 
   List<File> addedMediaFiles = [];
-  List<PropertyViewMediaEntity> existingMedia = [];
+  List<PropertyMediaItemEntity> existingMedia = [];
   List<int> removedMediaIds = [];
 
   // Amenities
   List<String> addedAmenities = [];
-  List<PropertyViewAmenityEntity> existingAmenities = [];
+  List<PropertyAmenityItemEntity> existingAmenities = [];
   List<int> removedAmenityIds = [];
 
   // Rules
   List<String> addedRules = [];
-  List<PropertyViewRuleEntity> existingRules = [];
+  List<PropertyRuleItemEntity> existingRules = [];
   List<int> removedRuleIds = [];
 
-  PropertyFormState.empty()
-      : isEdit = false,
-        propertyId = null;
+  PropertyFormState.empty() : isEdit = false, propertyId = null;
 
   PropertyFormState.fromEditEntity(PropertyEditEntity entity)
-      : isEdit = true,
-        propertyId = entity.id,
-        title = entity.title,
-        description = entity.description,
-        type = entity.type,
-        isShared = entity.isShared,
-        maxOccupants = entity.maxOccupants,
-        bedrooms = entity.bedrooms,
-        beds = entity.beds,
-        bathrooms = entity.bathrooms,
-        price = entity.price,
-        rentalUnit = entity.rentalUnit,
-        address = entity.address,
-        city = entity.city,
-        state = entity.state,
-        zipCode = entity.zipCode,
-        squareMeters = entity.squareMeters,
-        latitude = entity.latitude,
-        longitude = entity.longitude,
-        existingPrimaryImageUrl = entity.primaryImageUrl,
-        existingProofOfOwnershipUrl = entity.proofOfOwnershipUrl,
-        existingMedia = entity.media != null ? List.from(entity.media!) : [],
-        existingAmenities =
-            entity.amenities != null ? List.from(entity.amenities!) : [],
-        existingRules = entity.rules != null ? List.from(entity.rules!) : [];
+    : isEdit = true,
+      propertyId = entity.id,
+      title = entity.title,
+      description = entity.description,
+      type = entity.type,
+      isShared = entity.isShared,
+      maxOccupants = entity.maxOccupants,
+      bedrooms = entity.bedrooms,
+      beds = entity.beds,
+      bathrooms = entity.bathrooms,
+      price = entity.price,
+      rentalUnit = entity.rentalUnit,
+      address = entity.address,
+      city = entity.city,
+      state = entity.state,
+      zipCode = entity.zipCode,
+      squareMeters = entity.squareMeters,
+      latitude = entity.latitude,
+      longitude = entity.longitude,
+      existingPrimaryImageUrl = entity.primaryImageUrl,
+      existingProofOfOwnershipUrl = entity.proofOfOwnershipUrl,
+      existingMedia = entity.media != null ? List.from(entity.media!) : [],
+      existingAmenities = entity.amenities != null
+          ? List.from(entity.amenities!)
+          : [],
+      existingRules = entity.rules != null ? List.from(entity.rules!) : [];
 
   PropertyAddEntity toAddEntity() {
     return PropertyAddModel(

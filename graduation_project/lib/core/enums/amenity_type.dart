@@ -20,6 +20,21 @@ enum AmenityType {
 }
 
 extension AmenityTypeX on AmenityType {
+  static AmenityType fromInt(int? value) {
+    if (value == null || value < 0 || value >= AmenityType.values.length) {
+      return AmenityType.wifi; // Default fallback
+    }
+    return AmenityType.values[value];
+  }
+
+  static AmenityType fromString(String? value) {
+    if (value == null) return AmenityType.wifi;
+    return AmenityType.values.firstWhere(
+      (e) => e.value.toLowerCase() == value.toLowerCase(),
+      orElse: () => AmenityType.wifi,
+    );
+  }
+
   String get value {
     switch (this) {
       case AmenityType.wifi:

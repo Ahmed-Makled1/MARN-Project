@@ -1,140 +1,75 @@
+import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 
-class PropertyViewMediaModel extends PropertyViewMediaEntity {
-  PropertyViewMediaModel({required super.id, required super.path});
+class ActiveRenterModel extends ActiveRenterEntity {
+  ActiveRenterModel({
+    required super.id,
+    required super.name,
+    super.profilePhoto,
+    super.matchingPercentage,
+  });
 
-  factory PropertyViewMediaModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewMediaModel(
+  factory ActiveRenterModel.fromJson(Map<String, dynamic> json) {
+    return ActiveRenterModel(
+      id: json['id']?.toString() ?? '',
+      name: json['name'] ?? '',
+      profilePhoto: buildImageUrl(json['profilePhoto']),
+      matchingPercentage: json['matchingPercentage'],
+    );
+  }
+}
+
+class PropertyAmenityItemModel extends PropertyAmenityItemEntity {
+  PropertyAmenityItemModel({required super.id, required super.amenity});
+
+  factory PropertyAmenityItemModel.fromJson(Map<String, dynamic> json) {
+    return PropertyAmenityItemModel(
+      id: json['id'] ?? 0,
+      amenity: json['amenity'] is int
+          ? AmenityTypeX.fromInt(json['amenity'])
+          : AmenityTypeX.fromString(json['amenity']?.toString()),
+    );
+  }
+}
+
+class PropertyRuleItemModel extends PropertyRuleItemEntity {
+  PropertyRuleItemModel({required super.id, required super.text});
+
+  factory PropertyRuleItemModel.fromJson(Map<String, dynamic> json) {
+    return PropertyRuleItemModel(id: json['id'] ?? 0, text: json['text'] ?? '');
+  }
+}
+
+class PropertyMediaItemModel extends PropertyMediaItemEntity {
+  PropertyMediaItemModel({
+    required super.id,
+    required super.path,
+    required super.isPrimary,
+  });
+
+  factory PropertyMediaItemModel.fromJson(Map<String, dynamic> json) {
+    return PropertyMediaItemModel(
       id: json['id'] ?? 0,
       path: buildImageUrl(json['path']) ?? '',
+      isPrimary: json['isPrimary'] ?? false,
     );
   }
 }
 
-class PropertyViewRuleModel extends PropertyViewRuleEntity {
-  PropertyViewRuleModel({required super.id, required super.text});
-  factory PropertyViewRuleModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewRuleModel(id: json['id'] ?? 0, text: json['text'] ?? '');
-  }
-}
-
-class PropertyViewAmenityModel extends PropertyViewAmenityEntity {
-  PropertyViewAmenityModel({required super.id, required super.amenity});
-  factory PropertyViewAmenityModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewAmenityModel(
-      id: json['id'] ?? 0,
-      amenity: json['amenity'] ?? '',
-    );
-  }
-}
-
-class PropertyViewCommentModel extends PropertyViewCommentEntity {
-  PropertyViewCommentModel({
-    required super.id,
-    required super.text,
-    required super.createdAt,
-    required super.user,
-  });
-
-  factory PropertyViewCommentModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewCommentModel(
-      id: json['id'] ?? 0,
-      text: json['text'] ?? '',
-      createdAt: json['createdAt'] ?? '',
-      user: PropertyViewCommentUserModel.fromJson(json['user'] ?? {}),
-    );
-  }
-}
-
-class PropertyViewCommentUserModel extends PropertyViewCommentUserEntity {
-  PropertyViewCommentUserModel({
+class PropertyHostedByModel extends PropertyHostedByEntity {
+  PropertyHostedByModel({
     required super.id,
     required super.fullName,
-    required super.profileImage,
-    required super.isVerified,
+    super.profileImage,
     required super.averageRating,
     required super.propertiesCount,
-    required super.bio,
+    super.bio,
   });
 
-  factory PropertyViewCommentUserModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewCommentUserModel(
-      id: json['id'] ?? 0,
-      fullName: json['fullName'] ?? '',
-      profileImage: buildImageUrl(json['profileImage']) ?? '',
-      isVerified: json['isVerified'] ?? false,
-      averageRating: json['averageRating'] ?? 0,
-      propertiesCount: json['propertiesCount'] ?? 0,
-      bio: json['bio'] ?? '',
-    );
-  }
-}
-
-class PropertyViewBookingRequestUserModel
-    extends PropertyViewBookingRequestUserEntity {
-  PropertyViewBookingRequestUserModel({
-    required super.id,
-    required super.fullName,
-    required super.profileImage,
-    required super.isVerified,
-    required super.averageRating,
-    required super.propertiesCount,
-    required super.bio,
-  });
-
-  factory PropertyViewBookingRequestUserModel.fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return PropertyViewBookingRequestUserModel(
-      id: json['id'] ?? 0,
-      fullName: json['fullName'] ?? '',
-      profileImage: buildImageUrl(json['profileImage']) ?? '',
-      isVerified: json['isVerified'] ?? false,
-      averageRating: json['averageRating'] ?? 0,
-      propertiesCount: json['propertiesCount'] ?? 0,
-      bio: json['bio'] ?? '',
-    );
-  }
-}
-
-class PropertyViewRenterModel extends PropertyViewRenterEntity {
-  PropertyViewRenterModel({
-    required super.id,
-    required super.fullName,
-    required super.profileImage,
-    required super.isVerified,
-    required super.averageRating,
-    required super.propertiesCount,
-    required super.bio,
-  });
-
-  factory PropertyViewRenterModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewRenterModel(
-      id: json['id'] ?? 0,
-      fullName: json['fullName'] ?? '',
-      profileImage: buildImageUrl(json['profileImage']) ?? '',
-      isVerified: json['isVerified'] ?? false,
-      averageRating: json['averageRating'] ?? 0,
-      propertiesCount: json['propertiesCount'] ?? 0,
-      bio: json['bio'] ?? '',
-    );
-  }
-}
-
-class PropertyViewOwnerModel extends PropertyViewOwnerEntity {
-  PropertyViewOwnerModel({
-    required super.id,
-    required super.fullName,
-    required super.profileImage,
-    required super.averageRating,
-    required super.propertiesCount,
-    required super.bio,
-  });
-
-  factory PropertyViewOwnerModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewOwnerModel(
-      id: json['id'] ?? 0,
+  factory PropertyHostedByModel.fromJson(Map<String, dynamic> json) {
+    return PropertyHostedByModel(
+      id: json['id']?.toString() ?? '',
       fullName: json['fullName'] ?? '',
       profileImage: buildImageUrl(json['profileImage']),
       averageRating: json['averageRating'] ?? 0,
@@ -144,123 +79,166 @@ class PropertyViewOwnerModel extends PropertyViewOwnerEntity {
   }
 }
 
-class PropertyViewOwnerExtrasModel extends PropertyViewOwnerExtrasEntity {
-  PropertyViewOwnerExtrasModel({
-    required super.propertyStatus,
+class PropertyCommentDetailsModel extends PropertyCommentDetailsEntity {
+  PropertyCommentDetailsModel({
+    required super.commentId,
+    required super.commenterId,
+    required super.commenterFullName,
+    super.commenterProfileImage,
+    required super.createdAt,
+    super.rating,
+    required super.content,
+    required super.stayInfo,
+  });
+
+  factory PropertyCommentDetailsModel.fromJson(Map<String, dynamic> json) {
+    return PropertyCommentDetailsModel(
+      commentId: json['commentId'] ?? 0,
+      commenterId: json['commenterId']?.toString() ?? '',
+      commenterFullName: json['commenterFullName'] ?? '',
+      commenterProfileImage: buildImageUrl(json['commenterProfileImage']),
+      createdAt:
+          DateTime.tryParse(json['createdAt']?.toString() ?? '') ??
+          DateTime.now(),
+      rating: json['rating'],
+      content: json['content'] ?? '',
+      stayInfo: PropertyCommentStayInfoModel.fromJson(json['stayInfo'] ?? {}),
+    );
+  }
+}
+
+class PropertyCommentStayInfoModel extends PropertyCommentStayInfoEntity {
+  PropertyCommentStayInfoModel({
+    super.checkIn,
+    super.checkOut,
+    required super.isContractActive,
+  });
+
+  factory PropertyCommentStayInfoModel.fromJson(Map<String, dynamic> json) {
+    return PropertyCommentStayInfoModel(
+      checkIn: DateTime.tryParse(json['checkIn']?.toString() ?? ''),
+      checkOut: DateTime.tryParse(json['checkOut']?.toString() ?? ''),
+      isContractActive: json['isContractActive'] ?? false,
+    );
+  }
+}
+
+class PropertyBookingRequestModel extends PropertyBookingRequestEntity {
+  PropertyBookingRequestModel({
+    required super.bookingRequestId,
+    required super.startDate,
+    required super.endDate,
+    required super.paymentFrequency,
+  });
+
+  factory PropertyBookingRequestModel.fromJson(Map<String, dynamic> json) {
+    return PropertyBookingRequestModel(
+      bookingRequestId: json['bookingRequestId'] ?? 0,
+      startDate:
+          DateTime.tryParse(json['startDate']?.toString() ?? '') ??
+          DateTime.now(),
+      endDate:
+          DateTime.tryParse(json['endDate']?.toString() ?? '') ??
+          DateTime.now(),
+      paymentFrequency: json['paymentFrequency'] is int
+          ? PaymentFrequencyX.fromInt(json['paymentFrequency'])
+          : PaymentFrequencyX.fromString(
+              json['paymentFrequency']?.toString() ?? '',
+            ),
+    );
+  }
+}
+
+class OwnerPropertyExtrasModel extends OwnerPropertyExtrasEntity {
+  OwnerPropertyExtrasModel({
+    super.propertyStatus,
     required super.contractsHistory,
     required super.pendingBookingRequests,
   });
 
-  factory PropertyViewOwnerExtrasModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewOwnerExtrasModel(
-      propertyStatus: json['propertyStatus'] ?? '',
+  factory OwnerPropertyExtrasModel.fromJson(Map<String, dynamic> json) {
+    return OwnerPropertyExtrasModel(
+      propertyStatus: json['propertyStatus'] != null
+          ? (json['propertyStatus'] is int
+                ? PropertyStatusX.fromInt(json['propertyStatus'])
+                : PropertyStatusX.fromString(
+                    json['propertyStatus']?.toString() ?? '',
+                  ))
+          : null,
       contractsHistory:
           (json['contractsHistory'] as List<dynamic>?)
-              ?.map((e) => PropertyViewOwnerContractModel.fromJson(e))
+              ?.map((e) => OwnerPropertyContractHistoryModel.fromJson(e))
               .toList() ??
           [],
       pendingBookingRequests:
           (json['pendingBookingRequests'] as List<dynamic>?)
-              ?.map((e) => PropertyViewOwnerBookingRequestModel.fromJson(e))
+              ?.map((e) => OwnerPropertyPendingBookingRequestModel.fromJson(e))
               .toList() ??
           [],
     );
   }
 }
 
-class PropertyViewOwnerContractModel extends PropertyViewOwnerContractEntity {
-  PropertyViewOwnerContractModel({
-    required super.id,
-    required super.status,
-    required super.createdAt,
-    required super.user,
-  });
-
-  factory PropertyViewOwnerContractModel.fromJson(Map<String, dynamic> json) {
-    return PropertyViewOwnerContractModel(
-      id: json['id'] ?? 0,
-      status: json['status'] ?? '',
-      createdAt: json['createdAt'] ?? '',
-      user: PropertyViewOwnerContractUserModel.fromJson(json['user'] ?? {}),
-    );
-  }
-}
-
-class PropertyViewOwnerContractUserModel
-    extends PropertyViewOwnerContractUserEntity {
-  PropertyViewOwnerContractUserModel({
-    required super.id,
-    required super.fullName,
-    required super.profileImage,
-    required super.isVerified,
-    required super.averageRating,
-    required super.propertiesCount,
-    required super.bio,
-  });
-
-  factory PropertyViewOwnerContractUserModel.fromJson(
-    Map<String, dynamic> json,
-  ) {
-    return PropertyViewOwnerContractUserModel(
-      id: json['id'] ?? 0,
-      fullName: json['fullName'] ?? '',
-      profileImage: buildImageUrl(json['profileImage']) ?? '',
-      isVerified: json['isVerified'] ?? false,
-      averageRating: json['averageRating'] ?? 0,
-      propertiesCount: json['propertiesCount'] ?? 0,
-      bio: json['bio'] ?? '',
-    );
-  }
-}
-
-class PropertyViewOwnerBookingRequestModel
-    extends PropertyViewOwnerBookingRequestEntity {
-  PropertyViewOwnerBookingRequestModel({
-    required super.id,
-    required super.startDate,
-    required super.endDate,
+class OwnerPropertyContractHistoryModel
+    extends OwnerPropertyContractHistoryEntity {
+  OwnerPropertyContractHistoryModel({
+    required super.contractId,
+    required super.contractStatus,
+    required super.expiryDate,
     required super.renterId,
     required super.renterName,
-    required super.renterProfileImage,
   });
 
-  factory PropertyViewOwnerBookingRequestModel.fromJson(
+  factory OwnerPropertyContractHistoryModel.fromJson(
     Map<String, dynamic> json,
   ) {
-    return PropertyViewOwnerBookingRequestModel(
-      id: json['bookingRequestId'] ?? 0,
-      startDate: json['startDate'] ?? '',
-      endDate: json['endDate'] ?? '',
-      renterId: json['renterId'] ?? '',
+    return OwnerPropertyContractHistoryModel(
+      contractId: json['contractId'] ?? 0,
+      contractStatus: json['contractStatus'] is int
+          ? ContractStatusX.fromInt(json['contractStatus'])
+          : ContractStatusX.fromString(
+              json['contractStatus']?.toString() ?? '',
+            ),
+      expiryDate:
+          DateTime.tryParse(json['expiryDate']?.toString() ?? '') ??
+          DateTime.now(),
+      renterId: json['renterId']?.toString() ?? '',
       renterName: json['renterName'] ?? '',
-      renterProfileImage: buildImageUrl(json['renterProfileImage']),
     );
   }
 }
 
-class PropertyViewOwnerBookingRequestUserModel
-    extends PropertyViewOwnerBookingRequestUserEntity {
-  PropertyViewOwnerBookingRequestUserModel({
-    required super.id,
-    required super.fullName,
-    required super.profileImage,
-    required super.isVerified,
-    required super.averageRating,
-    required super.propertiesCount,
-    required super.bio,
+class OwnerPropertyPendingBookingRequestModel
+    extends OwnerPropertyPendingBookingRequestEntity {
+  OwnerPropertyPendingBookingRequestModel({
+    required super.bookingRequestId,
+    required super.startDate,
+    required super.endDate,
+    required super.paymentFrequency,
+    required super.renterId,
+    required super.renterName,
+    super.renterProfileImage,
   });
 
-  factory PropertyViewOwnerBookingRequestUserModel.fromJson(
+  factory OwnerPropertyPendingBookingRequestModel.fromJson(
     Map<String, dynamic> json,
   ) {
-    return PropertyViewOwnerBookingRequestUserModel(
-      id: json['id'] ?? 0,
-      fullName: json['fullName'] ?? '',
-      profileImage: buildImageUrl(json['profileImage']) ?? '',
-      isVerified: json['isVerified'] ?? false,
-      averageRating: json['averageRating'] ?? 0,
-      propertiesCount: json['propertiesCount'] ?? 0,
-      bio: json['bio'] ?? '',
+    return OwnerPropertyPendingBookingRequestModel(
+      bookingRequestId: json['bookingRequestId'] ?? 0,
+      startDate:
+          DateTime.tryParse(json['startDate']?.toString() ?? '') ??
+          DateTime.now(),
+      endDate:
+          DateTime.tryParse(json['endDate']?.toString() ?? '') ??
+          DateTime.now(),
+      paymentFrequency: json['paymentFrequency'] is int
+          ? PaymentFrequencyX.fromInt(json['paymentFrequency'])
+          : PaymentFrequencyX.fromString(
+              json['paymentFrequency']?.toString() ?? '',
+            ),
+      renterId: json['renterId']?.toString() ?? '',
+      renterName: json['renterName'] ?? '',
+      renterProfileImage: buildImageUrl(json['renterProfileImage']),
     );
   }
 }

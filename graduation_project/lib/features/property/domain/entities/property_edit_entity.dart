@@ -30,15 +30,15 @@ abstract class PropertyEditEntity {
   String? proofOfOwnershipUrl;
   File? newProofOfOwnership;
 
-  List<PropertyViewMediaEntity>? media;
+  List<PropertyMediaItemEntity>? media;
   List<int>? removedMediaIds;
   List<File>? addedMediaFiles;
 
-  List<PropertyViewRuleEntity>? rules;
+  List<PropertyRuleItemEntity>? rules;
   List<int>? removedRuleIds;
   List<String>? addedRuleTexts;
 
-  List<PropertyViewAmenityEntity>? amenities;
+  List<PropertyAmenityItemEntity>? amenities;
   List<int>? removedAmenityIds;
   List<String>? addedAmenityNames;
 

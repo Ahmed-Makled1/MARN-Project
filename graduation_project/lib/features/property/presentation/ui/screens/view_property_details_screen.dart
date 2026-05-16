@@ -1,4 +1,5 @@
 import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -248,7 +249,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 border: Border.all(color: AppColors.primarySoft),
               ),
               child: Text(
-                widget.property.type,
+                widget.property.type.value,
                 style: AppTextStyles.labelSmall.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.bold,
@@ -352,7 +353,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     ),
                   ),
                   Text(
-                    widget.property.createdAt.split('T').first,
+                    widget.property.createdAt
+                        .toIso8601String()
+                        .split('T')
+                        .first,
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textTertiary,
                       fontWeight: FontWeight.w500,
@@ -413,7 +417,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           children: widget.property.amenities
               .map(
                 (amenity) => AmenityBox(
-                  label: amenity.amenity,
+                  label: amenity.amenity.value,
                   borderColor: AppColors.primary,
                   boxColor: AppColors.onPrimary,
                 ),
@@ -434,10 +438,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           child: ListTile(
             contentPadding: EdgeInsets.zero,
             leading: ProfileImageWidget(
-              imagePath: widget.property.owner.profileImage,
+              imagePath: widget.property.hostedBy.profileImage,
             ),
             title: Text(
-              widget.property.owner.fullName,
+              widget.property.hostedBy.fullName,
               style: AppTextStyles.titleMedium,
             ),
             subtitle: Wrap(
@@ -445,11 +449,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               runSpacing: 8,
               children: [
                 Text(
-                  'rating ⭐: ${widget.property.owner.averageRating}',
+                  'rating ⭐: ${widget.property.hostedBy.averageRating}',
                   style: AppTextStyles.bodySmall,
                 ),
                 Text(
-                  'properties 🏠: ${widget.property.owner.propertiesCount}',
+                  'properties 🏠: ${widget.property.hostedBy.propertiesCount}',
                   style: AppTextStyles.bodySmall,
                 ),
               ],
@@ -458,7 +462,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               onPressed: () {
                 context.push(
                   AppRoutes.chatScreen,
-                  extra: ChatScreenArguments(userId: widget.property.owner.id),
+                  extra: ChatScreenArguments(
+                    userId: widget.property.hostedBy.id,
+                  ),
                 );
               },
               icon: const Icon(Icons.chat),
@@ -527,7 +533,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         return BookingBottomSheet(
           propertyId: widget.property.id,
           price: widget.property.price,
-          rentalUnit: widget.property.rentalUnit,
+          rentalUnit: widget.property.rentalUnit.value,
         );
       },
     );
@@ -601,7 +607,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  extras.propertyStatus,
+                  extras.propertyStatus?.value ?? '',
                   style: AppTextStyles.labelMedium.copyWith(
                     color: AppColors.primaryDark,
                     fontWeight: FontWeight.bold,
@@ -657,7 +663,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Dates: ${request.startDate.split('T')[0]} to ${request.endDate.split('T')[0]}',
+                      'Dates: ${request.startDate.toIso8601String().split('T')[0]} to ${request.endDate.toIso8601String().split('T')[0]}',
                       style: AppTextStyles.bodyMedium,
                     ),
                     const SizedBox(height: 16),
@@ -674,7 +680,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                           child: CustomGeneralButton(
                             onPressed: () {
                               context.read<BookingCubit>().cancel(
-                                bookingId: request.id,
+                                bookingId: request.bookingRequestId,
                               );
                               setState(() {
                                 extras.pendingBookingRequests.remove(request);
@@ -707,15 +713,15 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               child: CustomGeneralContainer(
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: ProfileImageWidget(
-                    imagePath: contract.user.profileImage,
+                  leading: const CircleAvatar(
                     radius: 20,
+                    child: Icon(Icons.person),
                   ),
                   title: Text(
-                    contract.user.fullName,
+                    contract.renterName,
                     style: AppTextStyles.titleMedium,
                   ),
-                  subtitle: Text('Status: ${contract.status}'),
+                  subtitle: Text('Status: ${contract.contractStatus.value}'),
                 ),
               ),
             );
