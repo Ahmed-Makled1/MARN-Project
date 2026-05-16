@@ -6,19 +6,19 @@ import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart'
 import 'package:flutter/material.dart';
 
 class ActiveBookingsList extends StatelessWidget {
-  final DashboardEntity dashboardStats;
+  final List<ActiveRentalCardEntity>? activeRentals;
 
-  const ActiveBookingsList({super.key, required this.dashboardStats});
+  const ActiveBookingsList({super.key, required this.activeRentals});
 
   @override
   Widget build(BuildContext context) {
-    if (dashboardStats.activeRentals == null ||
-        dashboardStats.activeRentals!.isEmpty) {
+    if (activeRentals == null ||
+        activeRentals!.isEmpty) {
       return const SliverToBoxAdapter();
     }
     return SliverList(
       delegate: SliverChildBuilderDelegate((context, index) {
-        final rental = dashboardStats.activeRentals![index];
+        final rental = activeRentals![index];
         return CustomGeneralContainer(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +120,7 @@ class ActiveBookingsList extends StatelessWidget {
             ],
           ),
         );
-      }, childCount: dashboardStats.activeRentals!.length),
+      }, childCount: activeRentals!.length),
     );
   }
 }

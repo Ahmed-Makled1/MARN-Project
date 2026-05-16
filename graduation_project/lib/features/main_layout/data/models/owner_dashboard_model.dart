@@ -2,7 +2,7 @@ import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/features/main_layout/data/models/dashboard_sub_models.dart';
 import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
 
-class OwnerDashboardModel extends DashboardEntity {
+class OwnerDashboardModel extends OwnerDashboardEntity {
   OwnerDashboardModel({
     super.propertiesCount,
     super.occupiedPlaces,
@@ -53,9 +53,11 @@ class OwnerDashboardModel extends DashboardEntity {
                 .map((e) => OwnerPendingBookingRequestModel.fromJson(e))
                 .toList()
           : null,
-      accountStatus: json['accountStatus'] is String
-          ? AccountStatusX.fromString(json['accountStatus'])
-          : AccountStatusX.fromInt(json['accountStatus']),
+      accountStatus: json['accountStatus'] != null
+          ? (json['accountStatus'] is String
+                ? AccountStatusX.fromString(json['accountStatus'])
+                : AccountStatusX.fromInt(json['accountStatus']))
+          : null,
       receivedPayments: json['receivedPayments'] != null
           ? (json['receivedPayments'] as List)
                 .map((e) => ReceivedPaymentModel.fromJson(e))
@@ -63,14 +65,5 @@ class OwnerDashboardModel extends DashboardEntity {
           : null,
       stripeAccountEnabled: json['stripeAccountEnabled'],
     );
-  }
-
-  void addRenterStats(DashboardEntity renterStats) {
-    activeRentalsCount = renterStats.activeRentalsCount;
-    nextPayment = renterStats.nextPayment;
-    activeRentals = renterStats.activeRentals;
-    paidPayments = renterStats.paidPayments;
-    renterPendingBookingRequests = renterStats.renterPendingBookingRequests;
-    renterAllContracts = renterStats.renterAllContracts;
   }
 }

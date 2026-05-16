@@ -4,16 +4,27 @@ part of 'dashboard_cubit.dart';
 sealed class DashboardState {}
 
 final class DashboardInitial extends DashboardState {}
+final class OwnerDashboardLoading extends DashboardState {}
 
-final class DashboardLoading extends DashboardState {}
-
-final class DashboardFailure extends DashboardState {
+final class OwnerDashboardFailure extends DashboardState {
   final String errorMessage;
-  DashboardFailure({required this.errorMessage});
+  OwnerDashboardFailure({required this.errorMessage});
 }
 
-final class DashboardLoaded extends DashboardState {
-  final DashboardEntity dashboardStats;
-  final bool isOwner;
-  DashboardLoaded({required this.dashboardStats, required this.isOwner});
+final class OwnerDashboardLoaded extends DashboardState {
+  final OwnerDashboardEntity dashboardStats;
+  OwnerDashboardLoaded({required this.dashboardStats});
+}
+
+
+final class RenterDashboardLoading extends DashboardState {}
+
+final class RenterDashboardFailure extends DashboardState {
+  final String errorMessage;
+  RenterDashboardFailure({required this.errorMessage});
+}
+
+final class RenterDashboardLoaded extends DashboardState {
+  final RenterDashboardEntity dashboardStats;
+  RenterDashboardLoaded({required this.dashboardStats});
 }

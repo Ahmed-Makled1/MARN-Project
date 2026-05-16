@@ -1,0 +1,69 @@
+import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
+import 'package:MARN/features/main_layout/presentation/ui/widgets/sub_widgets/booking_requests_section.dart';
+import 'package:MARN/features/main_layout/presentation/ui/widgets/sub_widgets/dashboard_general_info.dart';
+import 'package:MARN/features/main_layout/presentation/ui/widgets/sub_widgets/earning_section.dart';
+import 'package:MARN/features/main_layout/presentation/ui/widgets/sub_widgets/financial_and_contracts_section.dart';
+import 'package:MARN/features/main_layout/presentation/ui/widgets/sub_widgets/owner_details_section.dart';
+import 'package:MARN/features/main_layout/presentation/ui/widgets/sub_widgets/stat_card.dart';
+import 'package:flutter/material.dart';
+
+class OwnerDashBoardForm extends StatelessWidget {
+  final OwnerDashboardEntity dashboardStats;
+  const OwnerDashBoardForm({
+    super.key,
+    required this.dashboardStats,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('Owner Dashboard', style: AppTextStyles.titleLarge),
+              ],
+            ),
+          ),
+        ),
+
+        SliverToBoxAdapter(
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              spacing: 12,
+              children: buildOwnerStatCards(dashboardStats),
+            ),
+          ),
+        ),
+
+        DashboardGeneralInfo(accountStatus: dashboardStats.accountStatus),
+
+        OwnerDetailsSection(dashboardStats: dashboardStats),
+
+        SliverToBoxAdapter(
+          child: EarningSection(
+            monthlyEarning: dashboardStats.monthlyEarning ?? [],
+            yearlyEarning: dashboardStats.yearlyEarning ?? [],
+          ),
+        ),
+
+        BookingRequestsSection(
+          ownerPendingRequests: dashboardStats.ownerPendingBookingRequests,
+        ),
+
+        FinancialAndContractsSection(
+          receivedPayments: dashboardStats.receivedPayments,
+          ownerAllContracts: dashboardStats.ownerAllContracts,
+        ),
+
+        const SliverPadding(padding: EdgeInsets.only(bottom: 100)),
+      ],
+    );
+  }
+}

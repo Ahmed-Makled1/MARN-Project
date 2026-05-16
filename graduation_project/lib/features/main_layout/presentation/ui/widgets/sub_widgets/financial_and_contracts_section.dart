@@ -8,13 +8,17 @@ import 'package:MARN/features/main_layout/presentation/ui/widgets/sub_widgets/da
 import 'package:flutter/material.dart';
 
 class FinancialAndContractsSection extends StatelessWidget {
-  final DashboardEntity dashboardStats;
-  final bool isOwner;
+  final List<ReceivedPaymentEntity>? receivedPayments;
+  final List<PaidPaymentEntity>? paidPayments;
+  final List<OwnerContractCardEntity>? ownerAllContracts;
+  final List<RenterContractCardEntity>? renterAllContracts;
 
   const FinancialAndContractsSection({
     super.key,
-    required this.dashboardStats,
-    required this.isOwner,
+    this.receivedPayments,
+    this.paidPayments,
+    this.ownerAllContracts,
+    this.renterAllContracts,
   });
 
   @override
@@ -28,14 +32,12 @@ class FinancialAndContractsSection extends StatelessWidget {
     final List<Widget> slivers = [];
 
     // Owner Received Payments
-    if (isOwner &&
-        dashboardStats.receivedPayments != null &&
-        dashboardStats.receivedPayments!.isNotEmpty) {
+    if (receivedPayments != null && receivedPayments!.isNotEmpty) {
       slivers.add(const DashboardSectionHeader(title: 'Recent Received Payments'));
       slivers.add(
         SliverList(
           delegate: SliverChildBuilderDelegate((context, index) {
-            final payment = dashboardStats.receivedPayments![index];
+            final payment = receivedPayments![index];
             return CustomGeneralContainer(
               child: ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -66,19 +68,18 @@ class FinancialAndContractsSection extends StatelessWidget {
                 ),
               ),
             );
-          }, childCount: dashboardStats.receivedPayments!.length),
+          }, childCount: receivedPayments!.length),
         ),
       );
     }
 
     // Renter Paid Payments
-    if (dashboardStats.paidPayments != null &&
-        dashboardStats.paidPayments!.isNotEmpty) {
+    if (paidPayments != null && paidPayments!.isNotEmpty) {
       slivers.add(const DashboardSectionHeader(title: 'Payment History'));
       slivers.add(
         SliverList(
           delegate: SliverChildBuilderDelegate((context, index) {
-            final payment = dashboardStats.paidPayments![index];
+            final payment = paidPayments![index];
             return CustomGeneralContainer(
               child: ListTile(
                 leading: Container(
@@ -108,20 +109,18 @@ class FinancialAndContractsSection extends StatelessWidget {
                 ),
               ),
             );
-          }, childCount: dashboardStats.paidPayments!.length),
+          }, childCount: paidPayments!.length),
         ),
       );
     }
 
     // Owner All Contracts
-    if (isOwner &&
-        dashboardStats.ownerAllContracts != null &&
-        dashboardStats.ownerAllContracts!.isNotEmpty) {
+    if (ownerAllContracts != null && ownerAllContracts!.isNotEmpty) {
       slivers.add(const DashboardSectionHeader(title: 'All Contracts (Owner)'));
       slivers.add(
         SliverList(
           delegate: SliverChildBuilderDelegate((context, index) {
-            final contract = dashboardStats.ownerAllContracts![index];
+            final contract = ownerAllContracts![index];
             return CustomGeneralContainer(
               child: ListTile(
                 title: Text(
@@ -137,19 +136,18 @@ class FinancialAndContractsSection extends StatelessWidget {
                 ),
               ),
             );
-          }, childCount: dashboardStats.ownerAllContracts!.length),
+          }, childCount: ownerAllContracts!.length),
         ),
       );
     }
 
     // Renter All Contracts
-    if (dashboardStats.renterAllContracts != null &&
-        dashboardStats.renterAllContracts!.isNotEmpty) {
+    if (renterAllContracts != null && renterAllContracts!.isNotEmpty) {
       slivers.add(const DashboardSectionHeader(title: 'All Contracts (Renter)'));
       slivers.add(
         SliverList(
           delegate: SliverChildBuilderDelegate((context, index) {
-            final contract = dashboardStats.renterAllContracts![index];
+            final contract = renterAllContracts![index];
             return CustomGeneralContainer(
               child: ListTile(
                 title: Text(
@@ -165,7 +163,7 @@ class FinancialAndContractsSection extends StatelessWidget {
                 ),
               ),
             );
-          }, childCount: dashboardStats.renterAllContracts!.length),
+          }, childCount: renterAllContracts!.length),
         ),
       );
     }

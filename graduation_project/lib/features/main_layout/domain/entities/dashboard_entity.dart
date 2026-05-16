@@ -1,7 +1,6 @@
 import 'package:MARN/core/enums/all_enums.dart';
 
-class DashboardEntity {
-  // Renter specific
+class RenterDashboardEntity {
   int? activeRentalsCount;
   int? savedPropertiesCount;
   RenterNextPaymentEntity? nextPayment;
@@ -11,7 +10,19 @@ class DashboardEntity {
   List<RenterContractCardEntity>? renterAllContracts;
   List<PaidPaymentEntity>? paidPayments;
 
-  // Owner specific
+  RenterDashboardEntity({
+    this.activeRentalsCount,
+    this.savedPropertiesCount,
+    this.nextPayment,
+    this.accountStatus,
+    this.activeRentals,
+    this.renterPendingBookingRequests,
+    this.renterAllContracts,
+    this.paidPayments,
+  });
+}
+
+class OwnerDashboardEntity {
   int? propertiesCount;
   int? occupiedPlaces;
   int? vacantPlaces;
@@ -27,16 +38,9 @@ class DashboardEntity {
   List<OwnerPendingBookingRequestEntity>? ownerPendingBookingRequests;
   List<ReceivedPaymentEntity>? receivedPayments;
   bool? stripeAccountEnabled;
+  AccountStatus? accountStatus;
 
-  DashboardEntity({
-    this.activeRentalsCount,
-    this.savedPropertiesCount,
-    this.nextPayment,
-    this.accountStatus,
-    this.activeRentals,
-    this.renterPendingBookingRequests,
-    this.renterAllContracts,
-    this.paidPayments,
+  OwnerDashboardEntity({
     this.propertiesCount,
     this.occupiedPlaces,
     this.vacantPlaces,
@@ -52,6 +56,7 @@ class DashboardEntity {
     this.ownerPendingBookingRequests,
     this.receivedPayments,
     this.stripeAccountEnabled,
+    this.accountStatus,
   });
 }
 

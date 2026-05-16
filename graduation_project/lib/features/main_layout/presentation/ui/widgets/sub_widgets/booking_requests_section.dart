@@ -10,13 +10,13 @@ import 'package:MARN/core/routes/routes.dart';
 import 'package:go_router/go_router.dart';
 
 class BookingRequestsSection extends StatelessWidget {
-  final DashboardEntity dashboardStats;
-  final bool isOwner;
+  final List<OwnerPendingBookingRequestEntity>? ownerPendingRequests;
+  final List<RenterPendingBookingRequestEntity>? renterPendingRequests;
 
   const BookingRequestsSection({
     super.key,
-    required this.dashboardStats,
-    required this.isOwner,
+    this.ownerPendingRequests,
+    this.renterPendingRequests,
   });
 
   @override
@@ -52,40 +52,35 @@ class BookingRequestsSection extends StatelessWidget {
     final List<Widget> slivers = [];
 
     // Owner Pending Requests
-    if (isOwner &&
-        dashboardStats.ownerPendingBookingRequests != null &&
-        dashboardStats.ownerPendingBookingRequests!.isNotEmpty) {
+    if (ownerPendingRequests != null && ownerPendingRequests!.isNotEmpty) {
       slivers.add(
         DashboardSectionHeader(
-          title:
-              'Booking Requests (${dashboardStats.ownerPendingBookingRequests!.length})',
+          title: 'Booking Requests (${ownerPendingRequests!.length})',
         ),
       );
       slivers.add(
         SliverList(
           delegate: SliverChildBuilderDelegate((context, index) {
-            final request = dashboardStats.ownerPendingBookingRequests![index];
+            final request = ownerPendingRequests![index];
             return BookingRequestCard(request: request);
-          }, childCount: dashboardStats.ownerPendingBookingRequests!.length),
+          }, childCount: ownerPendingRequests!.length),
         ),
       );
     }
 
     // Renter Sent Requests
-    if (dashboardStats.renterPendingBookingRequests != null &&
-        dashboardStats.renterPendingBookingRequests!.isNotEmpty) {
+    if (renterPendingRequests != null && renterPendingRequests!.isNotEmpty) {
       slivers.add(
         DashboardSectionHeader(
-          title:
-              'Sent Booking Requests (${dashboardStats.renterPendingBookingRequests!.length})',
+          title: 'Sent Booking Requests (${renterPendingRequests!.length})',
         ),
       );
       slivers.add(
         SliverList(
           delegate: SliverChildBuilderDelegate((context, index) {
-            final request = dashboardStats.renterPendingBookingRequests![index];
+            final request = renterPendingRequests![index];
             return BookingRequestCard(request: request);
-          }, childCount: dashboardStats.renterPendingBookingRequests!.length),
+          }, childCount: renterPendingRequests!.length),
         ),
       );
     }

@@ -43,7 +43,8 @@ abstract class AppRoutes {
   static const editPropertyManageScreen = "/editPropertyManageScreen";
 
   // dashboard screens
-  static const dashboardScreen = "/dashboardScreen";
+  static const renterDashboardScreen = "/renterDashboardScreen";
+  static const ownerDashboardScreen = "/ownerDashboardScreen";
 
   // chatBoot screen
   static const chatBootScreen = "/chatBootScreen";

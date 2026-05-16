@@ -1,17 +1,17 @@
 import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
-import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
+
 import 'package:flutter/material.dart';
 
 class DashboardGeneralInfo extends StatelessWidget {
-  final DashboardEntity dashboardStats;
+  final AccountStatus? accountStatus;
 
-  const DashboardGeneralInfo({super.key, required this.dashboardStats});
+  const DashboardGeneralInfo({super.key, required this.accountStatus});
 
   @override
   Widget build(BuildContext context) {
-    if (dashboardStats.accountStatus == null) return const SliverToBoxAdapter();
+    if (accountStatus == null) return const SliverToBoxAdapter();
 
     return SliverToBoxAdapter(
       child: Padding(
@@ -38,10 +38,10 @@ class DashboardGeneralInfo extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(
-                      dashboardStats.accountStatus == AccountStatus.verified
-                          ? Icons.verified_user
-                          : Icons.warning_amber_rounded,
-                      color: dashboardStats.accountStatus == AccountStatus.verified
+                      accountStatus == AccountStatus.verified
+                          ? Icons.check
+                          : Icons.warning,
+                      color: accountStatus == AccountStatus.verified
                           ? AppColors.success
                           : AppColors.warning,
                       size: 20,
@@ -49,7 +49,7 @@ class DashboardGeneralInfo extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Status: ${dashboardStats.accountStatus!.value}',
+                        'Status: ${accountStatus!.value}',
                         style: AppTextStyles.bodyMedium,
                         overflow: TextOverflow.ellipsis,
                       ),

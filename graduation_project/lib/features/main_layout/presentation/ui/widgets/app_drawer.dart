@@ -85,6 +85,11 @@ class AppDrawer extends StatelessWidget {
                         title: "My Properties",
                         route: AppRoutes.myPropertiesScreen,
                       ),
+                      BuildSettingDrawerItem(
+                        icon: Icons.home_work,
+                        title: "Owner Dashboard",
+                        route: AppRoutes.ownerDashboardScreen,
+                      ),
                     ],
                     BuildSettingDrawerItem(
                       icon: Icons.favorite,
@@ -96,11 +101,11 @@ class AppDrawer extends StatelessWidget {
                       title: "Add Property",
                       route: AppRoutes.addPropertyManageScreen,
                     ),
-                    BuildSettingDrawerItem(
-                      icon: Icons.description,
-                      title: "Contracts",
-                      route: AppRoutes.blankScreen,
-                    ),
+                    // BuildSettingDrawerItem(
+                    //   icon: Icons.description,
+                    //   title: "Contracts",
+                    //   route: AppRoutes.blankScreen,
+                    // ),
                     BuildSettingDrawerItem(
                       icon: Icons.settings,
                       title: "Settings",

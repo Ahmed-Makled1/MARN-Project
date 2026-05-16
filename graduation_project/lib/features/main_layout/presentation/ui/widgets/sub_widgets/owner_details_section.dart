@@ -4,7 +4,7 @@ import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart'
 import 'package:flutter/material.dart';
 
 class OwnerDetailsSection extends StatelessWidget {
-  final DashboardEntity dashboardStats;
+  final OwnerDashboardEntity dashboardStats;
 
   const OwnerDetailsSection({super.key, required this.dashboardStats});
 

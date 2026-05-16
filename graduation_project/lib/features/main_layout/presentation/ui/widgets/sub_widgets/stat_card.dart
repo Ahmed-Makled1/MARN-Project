@@ -4,10 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
 import 'package:MARN/core/widgets/date_formatter.dart';
 
-List<Widget> buildStatCards(DashboardEntity dashboardStats, bool isOwner) {
+List<Widget> buildRenterStatCards(RenterDashboardEntity dashboardStats) {
   List<Widget> cards = [];
 
-  // Renter Stats (Always show if available)
   if (dashboardStats.nextPayment != null) {
     cards.add(
       StatCard(
@@ -46,48 +45,52 @@ List<Widget> buildStatCards(DashboardEntity dashboardStats, bool isOwner) {
     );
   }
 
-  if (isOwner) {
-    cards.add(
-      StatCard(
-        title: 'Total Revenue',
-        value:
-            '${dashboardStats.withdrawableEarnings?.toStringAsFixed(0) ?? '0'} EGP',
-        subtitle:
-            'On hold: ${dashboardStats.onHoldEarnings?.toStringAsFixed(0) ?? '0'} EGP',
-        icon: Icons.account_balance_wallet_outlined,
-        color: AppColors.success,
-        width: 200,
-      ),
-    );
-    cards.add(
-      StatCard(
-        title: 'My Properties',
-        value: dashboardStats.propertiesCount?.toString() ?? '0',
-        subtitle: '${dashboardStats.occupiedPlaces ?? 0} occupied',
-        icon: Icons.home_work_outlined,
-        color: AppColors.primary,
-        width: 170,
-      ),
-    );
-    cards.add(
-      StatCard(
-        title: 'Pending Requests',
-        value: dashboardStats.pendingBookingRequestsCount?.toString() ?? '0',
-        icon: Icons.pending_actions_outlined,
-        color: AppColors.warning,
-        width: 180,
-      ),
-    );
-    cards.add(
-      StatCard(
-        title: 'Total Views',
-        value: dashboardStats.totalViews?.toString() ?? '0',
-        icon: Icons.visibility_outlined,
-        color: AppColors.secondary,
-        width: 160,
-      ),
-    );
-  }
+  return cards;
+}
+
+List<Widget> buildOwnerStatCards(OwnerDashboardEntity dashboardStats) {
+  List<Widget> cards = [];
+
+  cards.add(
+    StatCard(
+      title: 'Total Revenue',
+      value:
+          '${dashboardStats.withdrawableEarnings?.toStringAsFixed(0) ?? '0'} EGP',
+      subtitle:
+          'On hold: ${dashboardStats.onHoldEarnings?.toStringAsFixed(0) ?? '0'} EGP',
+      icon: Icons.account_balance_wallet_outlined,
+      color: AppColors.success,
+      width: 200,
+    ),
+  );
+  cards.add(
+    StatCard(
+      title: 'My Properties',
+      value: dashboardStats.propertiesCount?.toString() ?? '0',
+      subtitle: '${dashboardStats.occupiedPlaces ?? 0} occupied',
+      icon: Icons.home_work_outlined,
+      color: AppColors.primary,
+      width: 170,
+    ),
+  );
+  cards.add(
+    StatCard(
+      title: 'Pending Requests',
+      value: dashboardStats.pendingBookingRequestsCount?.toString() ?? '0',
+      icon: Icons.pending_actions_outlined,
+      color: AppColors.warning,
+      width: 180,
+    ),
+  );
+  cards.add(
+    StatCard(
+      title: 'Total Views',
+      value: dashboardStats.totalViews?.toString() ?? '0',
+      icon: Icons.visibility_outlined,
+      color: AppColors.secondary,
+      width: 160,
+    ),
+  );
 
   return cards;
 }

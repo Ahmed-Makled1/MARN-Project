@@ -2,7 +2,7 @@ import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/features/main_layout/data/models/dashboard_sub_models.dart';
 import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
 
-class RenterDashboardModel extends DashboardEntity {
+class RenterDashboardModel extends RenterDashboardEntity {
   RenterDashboardModel({
     super.activeRentalsCount,
     super.savedPropertiesCount,
@@ -21,7 +21,11 @@ class RenterDashboardModel extends DashboardEntity {
       nextPayment: json['nextPayment'] != null
           ? RenterNextPaymentModel.fromJson(json['nextPayment'])
           : null,
-      accountStatus: AccountStatusX.fromString(json['accountStatus']),
+      accountStatus: json['accountStatus'] != null
+          ? (json['accountStatus'] is String
+                ? AccountStatusX.fromString(json['accountStatus'])
+                : AccountStatusX.fromInt(json['accountStatus']))
+          : null,
       activeRentals: json['activeRentals'] != null
           ? (json['activeRentals'] as List)
                 .map((e) => ActiveRentalCardModel.fromJson(e))
@@ -43,23 +47,5 @@ class RenterDashboardModel extends DashboardEntity {
                 .toList()
           : null,
     );
-  }
-
-  void addOwnerStats(DashboardEntity ownerStats) {
-    propertiesCount = ownerStats.propertiesCount;
-    occupiedPlaces = ownerStats.occupiedPlaces;
-    vacantPlaces = ownerStats.vacantPlaces;
-    totalViews = ownerStats.totalViews;
-    monthlyEarning = ownerStats.monthlyEarning;
-    yearlyEarning = ownerStats.yearlyEarning;
-    withdrawableEarnings = ownerStats.withdrawableEarnings;
-    onHoldEarnings = ownerStats.onHoldEarnings;
-    averageRating = ownerStats.averageRating;
-    ratingsCount = ownerStats.ratingsCount;
-    ownerAllContracts = ownerStats.ownerAllContracts;
-    pendingBookingRequestsCount = ownerStats.pendingBookingRequestsCount;
-    ownerPendingBookingRequests = ownerStats.ownerPendingBookingRequests;
-    receivedPayments = ownerStats.receivedPayments;
-    stripeAccountEnabled = ownerStats.stripeAccountEnabled;
   }
 }

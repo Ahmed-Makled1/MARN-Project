@@ -6,39 +6,28 @@ import 'package:meta/meta.dart';
 part 'dashboard_state.dart';
 
 class DashboardCubit extends Cubit<DashboardState> {
-  final DashboardRepo dashboardRepo;
   DashboardCubit({required this.dashboardRepo}) : super(DashboardInitial());
-  Future<void> getDashboardStats({required bool isOwner}) async {
-    emit(DashboardLoading());
-    if (isOwner) {
-      final result1 = await dashboardRepo.getRenterDashboardStats();
-      final result2 = await dashboardRepo.getOwnerDashboardStats();
-      result1.fold(
-        (failure) => emit(DashboardFailure(errorMessage: failure.errorMessage)),
-        (dashboardStats) {
-          emit(
-            DashboardLoaded(dashboardStats: dashboardStats, isOwner: isOwner),
-          );
-        },
-      );
-      result2.fold(
-        (failure) => emit(DashboardFailure(errorMessage: failure.errorMessage)),
-        (dashboardStats) {
-          emit(
-            DashboardLoaded(dashboardStats: dashboardStats, isOwner: isOwner),
-          );
-        },
-      );
-    } else {
-      final result = await dashboardRepo.getRenterDashboardStats();
-      result.fold(
-        (failure) => emit(DashboardFailure(errorMessage: failure.errorMessage)),
-        (dashboardStats) {
-          emit(
-            DashboardLoaded(dashboardStats: dashboardStats, isOwner: isOwner),
-          );
-        },
-      );
-    }
+  final DashboardRepo dashboardRepo;
+
+  Future<void> getOwnerDashboardStats() async {
+    emit(OwnerDashboardLoading());
+    final result = await dashboardRepo.getOwnerDashboardStats();
+    result.fold(
+      (failure) =>
+          emit(OwnerDashboardFailure(errorMessage: failure.errorMessage)),
+      (dashboardStats) =>
+          emit(OwnerDashboardLoaded(dashboardStats: dashboardStats)),
+    );
+  }
+
+  Future<void> getRenterDashboardStats() async {
+    emit(RenterDashboardLoading());
+    final result = await dashboardRepo.getRenterDashboardStats();
+    result.fold(
+      (failure) =>
+          emit(RenterDashboardFailure(errorMessage: failure.errorMessage)),
+      (dashboardStats) =>
+          emit(RenterDashboardLoaded(dashboardStats: dashboardStats)),
+    );
   }
 }

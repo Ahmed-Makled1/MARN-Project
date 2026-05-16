@@ -7,23 +7,13 @@ import 'package:MARN/features/main_layout/domain/repositories/dashboard_repo.dar
 class DashboardRepoImpl implements DashboardRepo {
   final DashboardService dashboardService;
   DashboardRepoImpl({required this.dashboardService});
-  DashboardEntity? dashboardStats;
-  DashboardEntity? renterStats;
-  DashboardEntity? ownerStats;
 
   @override
-  Future<Either<Failure, DashboardEntity>> getRenterDashboardStats() async {
+  Future<Either<Failure, RenterDashboardEntity>>
+  getRenterDashboardStats() async {
     try {
-      renterStats = await dashboardService.getRenterDashboardStats().then((
-        value,
-      ) {
-        if (ownerStats != null) {
-          value.addOwnerStats(ownerStats!);
-        }
-        return value;
-      });
-      dashboardStats = renterStats;
-      return Right(dashboardStats!);
+      final renterStats = await dashboardService.getRenterDashboardStats();
+      return Right(renterStats);
     } on Failure catch (e) {
       return Left(e);
     } catch (e) {
@@ -32,18 +22,10 @@ class DashboardRepoImpl implements DashboardRepo {
   }
 
   @override
-  Future<Either<Failure, DashboardEntity>> getOwnerDashboardStats() async {
+  Future<Either<Failure, OwnerDashboardEntity>> getOwnerDashboardStats() async {
     try {
-      ownerStats = await dashboardService.getOwnerDashboardStats().then((
-        value,
-      ) {
-        if (renterStats != null) {
-          value.addRenterStats(renterStats!);
-        }
-        return value;
-      });
-      dashboardStats = ownerStats;
-      return Right(dashboardStats!);
+      final ownerStats = await dashboardService.getOwnerDashboardStats();
+      return Right(ownerStats);
     } on Failure catch (e) {
       return Left(e);
     } catch (e) {
