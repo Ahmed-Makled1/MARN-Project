@@ -98,12 +98,12 @@ class OwnerContractCardModel extends OwnerContractCardEntity {
   factory OwnerContractCardModel.fromJson(Map<String, dynamic> json) {
     return OwnerContractCardModel(
       contractId: json['contractId'],
-      contractStatus: ContractStatusX.fromInt(json['contractStatus']),
+      contractStatus: ContractStatusX.fromString(json['contractStatus']),
       expiryDate: DateTime.parse(json['expiryDate']),
-      renterId: json['renterId'].toString(),
-      renterName: json['renterName'] ?? '',
+      renterId: json['renterId'],
+      renterName: json['renterName'],
       propertyId: json['propertyId'],
-      propertyTitle: json['propertyTitle'] ?? '',
+      propertyTitle: json['propertyTitle'],
     );
   }
 }
@@ -122,12 +122,12 @@ class RenterContractCardModel extends RenterContractCardEntity {
   factory RenterContractCardModel.fromJson(Map<String, dynamic> json) {
     return RenterContractCardModel(
       contractId: json['contractId'],
-      contractStatus: ContractStatusX.fromInt(json['contractStatus']),
+      contractStatus: ContractStatusX.fromString(json['contractStatus']),
       expiryDate: DateTime.parse(json['expiryDate']),
-      ownerId: json['ownerId'].toString(),
-      ownerName: json['ownerName'] ?? '',
+      ownerId: json['ownerId'],
+      ownerName: json['ownerName'],
       propertyId: json['propertyId'],
-      propertyTitle: json['propertyTitle'] ?? '',
+      propertyTitle: json['propertyTitle'],
     );
   }
 }
@@ -154,9 +154,9 @@ class OwnerPendingBookingRequestModel extends OwnerPendingBookingRequestEntity {
           ? PaymentFrequencyX.fromString(json['paymentFrequency'])
           : PaymentFrequencyX.fromInt(json['paymentFrequency']),
       propertyId: json['propertyId'],
-      propertyTitle: json['propertyTitle'] ?? '',
-      renterId: json['renterId'].toString(),
-      renterName: json['renterName'] ?? '',
+      propertyTitle: json['propertyTitle'],
+      renterId: json['renterId'],
+      renterName: json['renterName'],
       renterProfileImage: buildImageUrl(json['renterProfileImage']),
     );
   }

@@ -9,6 +9,7 @@ class CustomGeneralButton extends StatelessWidget {
   final Color? textColor;
   final Color? borderColor;
   final bool isLoading;
+  final bool isWidthLessThanDefault;
 
   const CustomGeneralButton({
     super.key,
@@ -18,12 +19,13 @@ class CustomGeneralButton extends StatelessWidget {
     this.textColor,
     this.borderColor,
     this.isLoading = false,
+    this.isWidthLessThanDefault = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: double.infinity,
+      width: isWidthLessThanDefault ? null : double.infinity,
       height: 48,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(

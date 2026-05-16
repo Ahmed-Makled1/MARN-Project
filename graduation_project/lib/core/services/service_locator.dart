@@ -29,9 +29,9 @@ import 'package:MARN/features/profile/data/repositories/profile_repo_impl.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
-import 'package:MARN/features/property/data/data_sources/api_booking_request_service.dart';
+import 'package:MARN/features/property/data/data_sources/api_booking_contract_request_service.dart';
 import 'package:MARN/features/property/data/data_sources/api_property_service.dart';
-import 'package:MARN/features/property/data/data_sources/booking_request_service.dart';
+import 'package:MARN/features/property/data/data_sources/booking_contract_request_service.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
 import 'package:MARN/features/property/data/repositories/booking_repo_impl.dart';
 import 'package:MARN/features/property/data/repositories/property_repo_impl.dart';
@@ -121,7 +121,7 @@ void setupServiceLocator() {
 
   // Booking Feature
   getIt.registerLazySingleton<BookingRequestService>(
-    () => ApiBookingRequestService(apiService: getIt<ApiService>()),
+    () => ApiBookingContractRequestService(apiService: getIt<ApiService>()),
   );
   getIt.registerLazySingleton<BookingRepo>(
     () =>

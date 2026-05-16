@@ -1,3 +1,5 @@
+import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
@@ -7,6 +9,7 @@ import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart'
 import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class BookingRequestCard extends StatefulWidget {
   final dynamic request;
@@ -86,35 +89,53 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
           const SizedBox(height: 16),
           Row(
             children: [
-              if (ownerRequest != null)
-                Expanded(
-                  child: CustomGeneralButton(onPressed: () {}, text: 'Accept'),
-                ),
-              const SizedBox(width: 12),
               Expanded(
                 child: CustomGeneralButton(
+                  text: "Show Property",
                   onPressed: () {
-                    context
-                        .read<BookingCubit>()
-                        .cancel(
-                          bookingId:
-                              ownerRequest?.bookingRequestId ??
-                              renterRequest!.bookingRequestId,
-                        )
-                        .then((value) {
-                          setState(() {
-                            isDeleted = true;
-                          });
-                        });
+                    context.push(
+                      AppRoutes.viewPropertyDetailsScreen,
+                      extra: ViewPropertyDetailsScreenArguments(
+                        id:
+                            ownerRequest?.propertyId ??
+                            renterRequest!.propertyId,
+                      ),
+                    );
                   },
-                  text: ownerRequest != null ? 'Decline' : 'Cancel',
-                  backgroundColor: AppColors.surface,
-                  borderColor: AppColors.primary,
-                  textColor: AppColors.primary,
                 ),
+              ),
+
+              const SizedBox(width: 12),
+
+              CustomGeneralButton(
+                onPressed: () {
+                  context
+                      .read<BookingCubit>()
+                      .cancel(
+                        bookingId:
+                            ownerRequest?.bookingRequestId ??
+                            renterRequest!.bookingRequestId,
+                      )
+                      .then((value) {
+                        setState(() {
+                          isDeleted = true;
+                        });
+                      });
+                },
+                text: ownerRequest != null ? 'Decline' : 'Cancel',
+                backgroundColor: AppColors.surface,
+                borderColor: AppColors.primary,
+                textColor: AppColors.primary,
+                isWidthLessThanDefault: true,
               ),
             ],
           ),
+
+          const SizedBox(height: 16),
+
+          if (ownerRequest != null) ...[
+            CustomGeneralButton(onPressed: () {}, text: 'Accept'),
+          ],
         ],
       ),
     );

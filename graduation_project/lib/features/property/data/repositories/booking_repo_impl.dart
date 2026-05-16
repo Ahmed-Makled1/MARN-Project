@@ -1,5 +1,5 @@
 import 'package:MARN/core/errors/failure.dart';
-import 'package:MARN/features/property/data/data_sources/booking_request_service.dart';
+import 'package:MARN/features/property/data/data_sources/booking_contract_request_service.dart';
 import 'package:MARN/features/property/domain/repositories/booking_repo.dart';
 import 'package:dartz/dartz.dart';
 
