@@ -1,5 +1,4 @@
 import 'package:MARN/core/errors/failure.dart';
-import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
 import 'package:MARN/features/property/data/models/owner_property_card_model.dart';
 import 'package:MARN/features/property/data/models/property_add_model.dart';
@@ -50,9 +49,6 @@ class PropertyRepoImpl implements PropertyRepo {
     try {
       List<OwnerPropertyCardModel> result = await propertyService
           .getUserProperties();
-      for (int i = 0; i < result.length; i++) {
-        result[i].imagePath = buildImageUrl(result[i].imagePath)!;
-      }
       return right(result);
     } on Failure catch (e) {
       return left(e);
@@ -67,9 +63,7 @@ class PropertyRepoImpl implements PropertyRepo {
   }) async {
     try {
       var result = await propertyService.getProperty(propertyId: propertyId);
-      for (int i = 0; i < result.media.length; i++) {
-        result.media[i].path = buildImageUrl(result.media[i].path)!;
-      }
+
       return right(result);
     } on Failure catch (e) {
       return left(e);
@@ -95,9 +89,7 @@ class PropertyRepoImpl implements PropertyRepo {
   getSavedProperties() async {
     try {
       var result = await propertyService.getSavedProperties();
-      for (int i = 0; i < result.length; i++) {
-        result[i].imagePath = buildImageUrl(result[i].imagePath)!;
-      }
+
       return right(result);
     } on Failure catch (e) {
       return left(e);
@@ -108,12 +100,10 @@ class PropertyRepoImpl implements PropertyRepo {
 
   @override
   Future<Either<Failure, List<ViewerPropertyCardEntity>>> searchProperties(
-      PropertySearchParameters params) async {
+    PropertySearchParameters params,
+  ) async {
     try {
       var result = await propertyService.searchProperties(params: params);
-      for (int i = 0; i < result.length; i++) {
-        result[i].imagePath = buildImageUrl(result[i].imagePath)!;
-      }
       return right(result);
     } on Failure catch (e) {
       return left(e);
@@ -130,12 +120,6 @@ class PropertyRepoImpl implements PropertyRepo {
       var result = await propertyService.getPropertyForEdit(
         propertyId: propertyId,
       );
-
-      result.primaryImageUrl = buildImageUrl(result.primaryImageUrl!);
-      result.proofOfOwnershipUrl = buildImageUrl(result.proofOfOwnershipUrl!);
-      result.media?.forEach((element) {
-        element.path = buildImageUrl(element.path)!;
-      });
 
       return right(result);
     } on Failure catch (e) {
@@ -182,7 +166,9 @@ class PropertyRepoImpl implements PropertyRepo {
     required int propertyId,
   }) async {
     try {
-      final result = await propertyService.deleteProperty(propertyId: propertyId);
+      final result = await propertyService.deleteProperty(
+        propertyId: propertyId,
+      );
       return right(result);
     } on Failure catch (e) {
       return left(e);

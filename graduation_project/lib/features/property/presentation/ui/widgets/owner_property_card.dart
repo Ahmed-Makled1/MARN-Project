@@ -73,6 +73,26 @@ class OwnerPropertyCard extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: property.status == "Verified"
+                  ? AppColors.primarySoft
+                  : AppColors.errorContainer,
+              borderRadius: BorderRadius.circular(100),
+            ),
+            child: Text(
+              property.status == "Verified" ? "Verified" : "Not Verified",
+              style: TextStyle(
+                color: property.status == "Verified"
+                    ? AppColors.primary
+                    : AppColors.error,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
         ],
       ),
       extraInfoRow: [

@@ -80,7 +80,7 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
   // ----------------------------
   // NAVIGATION
   // ----------------------------
-  void nextStep() {
+  Future<void> nextStep() async {
     if (!validateCurrentStep()) return;
 
     if (currentStep < 5) {
@@ -89,7 +89,7 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
         curve: Curves.ease,
       );
     } else {
-      submitProperty();
+      await submitProperty();
     }
   }
 
@@ -105,15 +105,16 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
   // ----------------------------
   // SUBMIT
   // ----------------------------
-  void submitProperty() {
+  Future<void> submitProperty() async {
     final bloc = context.read<PropertyCubit>();
 
     if (formState.isEdit) {
       bloc.editProperty(property: formState.toEditEntity());
     } else {
-      bloc.becomeOwner().then((_) {
-        bloc.addProperty(property: formState.toAddEntity());
-      });
+      print("we are here 0");
+      await bloc.becomeOwner();
+      print("we are here 1");
+      bloc.addProperty(property: formState.toAddEntity());
     }
   }
 

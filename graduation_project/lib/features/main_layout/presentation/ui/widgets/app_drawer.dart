@@ -12,100 +12,107 @@ import 'package:MARN/features/property/presentation/state_management/cubit/prope
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
 
-  bool becomeOwner(BuildContext context) =>
-      context.read<PropertyCubit>().state is PropertyBecomeOwnerSuccess;
-
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      child: BlocBuilder<ProfileCubit, ProfileState>(
-        builder: (context, state) {
-          if (state is ProfileLoaded) {
-            String status = state.profileEntity.accountStatus;
-            bool isOwner = state.profileEntity.isOwner;
-            Color color = status == "Verified"
-                ? AppColors.success
-                : status == "Pending"
-                ? AppColors.pending
-                : status == "Unverified"
-                ? AppColors.unverified
-                : AppColors.error;
-            return ListView(
-              padding: EdgeInsets.zero,
-              children: [
-                // Header
-                Stack(
-                  alignment: Alignment.center,
+      child: BlocBuilder<PropertyCubit, PropertyState>(
+        buildWhen: (previous, current) {
+          return current is PropertyBecomeOwnerSuccess;
+        },
+        builder: (context, propertyState) {
+          bool becomeOwner = propertyState is PropertyBecomeOwnerSuccess;
+          return BlocBuilder<ProfileCubit, ProfileState>(
+            builder: (context, state) {
+              if (state is ProfileLoaded) {
+                String status = state.profileEntity.accountStatus;
+                bool isOwner = state.profileEntity.isOwner;
+                Color color = status == "Verified"
+                    ? AppColors.success
+                    : status == "Pending"
+                    ? AppColors.pending
+                    : status == "Unverified"
+                    ? AppColors.unverified
+                    : AppColors.error;
+                return ListView(
+                  padding: EdgeInsets.zero,
                   children: [
-                    UserAccountsDrawerHeader(
-                      decoration: const BoxDecoration(color: AppColors.primary),
-                      accountName: Text(
-                        state.profileEntity.fullName.trim(),
-                        style: AppTextStyles.headlineSmall,
-                      ),
-                      accountEmail: Text(
-                        state.profileEntity.email.trim(),
-                        style: AppTextStyles.bodyMedium,
-                      ),
-                      currentAccountPicture: ProfileImageWidget(
-                        imagePath: state.profileEntity.profileImage,
-                      ),
+                    // Header
+                    Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        UserAccountsDrawerHeader(
+                          decoration: const BoxDecoration(
+                            color: AppColors.primary,
+                          ),
+                          accountName: Text(
+                            state.profileEntity.fullName.trim(),
+                            style: AppTextStyles.headlineSmall,
+                          ),
+                          accountEmail: Text(
+                            state.profileEntity.email.trim(),
+                            style: AppTextStyles.bodyMedium,
+                          ),
+                          currentAccountPicture: ProfileImageWidget(
+                            imagePath: state.profileEntity.profileImage,
+                          ),
+                        ),
+                        Container(
+                          decoration: BoxDecoration(
+                            color: color,
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(16),
+                            ),
+                          ),
+                          padding: const EdgeInsets.all(8),
+                          child: Text(
+                            status.toUpperCase(),
+                            style: AppTextStyles.labelSmall.copyWith(
+                              color: AppColors.white,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: color,
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(16),
-                        ),
+                    // Items
+                    BuildSettingDrawerItem(
+                      icon: Icons.person,
+                      title: "Show Profile",
+                      route: AppRoutes.profileScreen,
+                    ),
+                    if (isOwner || becomeOwner) ...[
+                      BuildSettingDrawerItem(
+                        icon: Icons.list,
+                        title: "My Properties",
+                        route: AppRoutes.myPropertiesScreen,
                       ),
-                      padding: const EdgeInsets.all(8),
-                      child: Text(
-                        status.toUpperCase(),
-                        style: AppTextStyles.labelSmall.copyWith(
-                          color: AppColors.white,
-                        ),
-                      ),
+                    ],
+                    BuildSettingDrawerItem(
+                      icon: Icons.favorite,
+                      title: "Favorites",
+                      route: AppRoutes.favoritesPropertyManageScreen,
+                    ),
+                    BuildSettingDrawerItem(
+                      icon: Icons.add,
+                      title: "Add Property",
+                      route: AppRoutes.addPropertyManageScreen,
+                    ),
+                    BuildSettingDrawerItem(
+                      icon: Icons.description,
+                      title: "Contracts",
+                      route: AppRoutes.blankScreen,
+                    ),
+                    BuildSettingDrawerItem(
+                      icon: Icons.settings,
+                      title: "Settings",
+                      route: AppRoutes.settingScreen,
                     ),
                   ],
-                ),
-                // Items
-                BuildSettingDrawerItem(
-                  icon: Icons.person,
-                  title: "Show Profile",
-                  route: AppRoutes.profileScreen,
-                ),
-                if (isOwner || becomeOwner(context)) ...[
-                  BuildSettingDrawerItem(
-                    icon: Icons.list,
-                    title: "My Properties",
-                    route: AppRoutes.myPropertiesScreen,
-                  ),
-                ],
-                BuildSettingDrawerItem(
-                  icon: Icons.favorite,
-                  title: "Favorites",
-                  route: AppRoutes.favoritesPropertyManageScreen,
-                ),
-                BuildSettingDrawerItem(
-                  icon: Icons.add,
-                  title: "Add Property",
-                  route: AppRoutes.addPropertyManageScreen,
-                ),
-                BuildSettingDrawerItem(
-                  icon: Icons.description,
-                  title: "Contracts",
-                  route: AppRoutes.blankScreen,
-                ),
-                BuildSettingDrawerItem(
-                  icon: Icons.settings,
-                  title: "Settings",
-                  route: AppRoutes.settingScreen,
-                ),
-              ],
-            );
-          } else {
-            return buildLoading();
-          }
+                );
+              } else {
+                return buildLoading();
+              }
+            },
+          );
         },
       ),
     );

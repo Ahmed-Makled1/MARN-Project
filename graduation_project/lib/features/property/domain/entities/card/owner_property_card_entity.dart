@@ -23,6 +23,7 @@ class OwnerPropertyCardEntity implements BasePropertyCard {
   @override
   bool isSaved;
 
+  final String status;
   final int occupiedPlaces;
   final int totalPlaces;
   final int views;
@@ -43,6 +44,7 @@ class OwnerPropertyCardEntity implements BasePropertyCard {
     required this.rentalUnit,
     required this.averageRating,
     required this.ratings,
+    required this.status,
     required this.activeContracts,
     required this.isActive,
   });

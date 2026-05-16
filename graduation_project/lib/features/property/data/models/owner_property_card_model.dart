@@ -18,6 +18,7 @@ class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
     required super.averageRating,
     required super.ratings,
     required super.isActive,
+    required super.status,
     super.activeContracts,
   });
 
@@ -37,12 +38,12 @@ class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
       averageRating: json['averageRating'],
       ratings: json['ratings'],
       isActive: json['isActive'],
+      status: json['status'],
       activeContracts: json['activeContracts'] != null
           ? (json['activeContracts'] as List)
-              .map((e) => OwnerPropertyContractModel.fromJson(e))
-              .toList()
+                .map((e) => OwnerPropertyContractModel.fromJson(e))
+                .toList()
           : null,
     );
   }
 }
-

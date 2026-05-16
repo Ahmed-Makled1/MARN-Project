@@ -142,17 +142,20 @@ class PropertyCubit extends Cubit<PropertyState> {
     emit(PropertySearchLoading());
     final result = await propertyRepo.searchProperties(params);
     result.fold(
-      (failure) => emit(PropertySearchFailure(errorMessage: failure.errorMessage)),
+      (failure) =>
+          emit(PropertySearchFailure(errorMessage: failure.errorMessage)),
       (properties) => emit(PropertySearchSuccess(properties: properties)),
     );
   }
-  
+
   Future<void> recommendedProperties(PropertySearchParameters params) async {
     emit(PropertyRecommendedPropertiesLoading());
     final result = await propertyRepo.searchProperties(params);
     result.fold(
       (failure) => emit(
-        PropertyRecommendedPropertiesFailure(errorMessage: failure.errorMessage),
+        PropertyRecommendedPropertiesFailure(
+          errorMessage: failure.errorMessage,
+        ),
       ),
       (properties) =>
           emit(PropertyRecommendedPropertiesSuccess(properties: properties)),
