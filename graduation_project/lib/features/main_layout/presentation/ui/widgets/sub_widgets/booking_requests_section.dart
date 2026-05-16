@@ -2,7 +2,7 @@ import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/sub_widgets/booking_request_card.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/sub_widgets/dashboard_section_header.dart';
-import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/core/routes/app_routes.dart';
@@ -21,7 +21,7 @@ class BookingRequestsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<BookingCubit, BookingState>(
+    return BlocConsumer<BookingContractCubit, BookingContractState>(
       listener: (context, state) {
         if (state is CancelBookingSuccess) {
           buildSnackBar(context, message: state.message);

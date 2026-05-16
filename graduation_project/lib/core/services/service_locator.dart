@@ -33,11 +33,11 @@ import 'package:MARN/features/property/data/data_sources/api_booking_contract_re
 import 'package:MARN/features/property/data/data_sources/api_property_service.dart';
 import 'package:MARN/features/property/data/data_sources/booking_contract_request_service.dart';
 import 'package:MARN/features/property/data/data_sources/property_service.dart';
-import 'package:MARN/features/property/data/repositories/booking_repo_impl.dart';
+import 'package:MARN/features/property/data/repositories/booking_contract_repo_impl.dart';
 import 'package:MARN/features/property/data/repositories/property_repo_impl.dart';
-import 'package:MARN/features/property/domain/repositories/booking_repo.dart';
+import 'package:MARN/features/property/domain/repositories/booking_contract_repo.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
-import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -120,15 +120,16 @@ void setupServiceLocator() {
   );
 
   // Booking Feature
-  getIt.registerLazySingleton<BookingRequestService>(
+  getIt.registerLazySingleton<BookingContractRequestService>(
     () => ApiBookingContractRequestService(apiService: getIt<ApiService>()),
   );
-  getIt.registerLazySingleton<BookingRepo>(
-    () =>
-        BookingRepoImpl(bookingRequestService: getIt<BookingRequestService>()),
+  getIt.registerLazySingleton<BookingContractRepo>(
+    () => BookingContractRepoImpl(
+      bookingRequestService: getIt<BookingContractRequestService>(),
+    ),
   );
-  getIt.registerFactory<BookingCubit>(
-    () => BookingCubit(bookingRepo: getIt<BookingRepo>()),
+  getIt.registerFactory<BookingContractCubit>(
+    () => BookingContractCubit(bookingRepo: getIt<BookingContractRepo>()),
   );
 
   // Dashboard Feature

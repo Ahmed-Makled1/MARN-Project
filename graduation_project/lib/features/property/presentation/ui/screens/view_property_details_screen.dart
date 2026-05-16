@@ -9,7 +9,7 @@ import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
-import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/booking_bottom_sheet.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
@@ -652,7 +652,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                   const SizedBox(height: 16),
                   CustomGeneralButton(
                     onPressed: () {
-                      context.read<BookingCubit>().cancel(
+                      context.read<BookingContractCubit>().cancel(
                         bookingId: request.bookingRequestId,
                       );
                       setState(() {
@@ -777,7 +777,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         Expanded(
                           child: CustomGeneralButton(
                             onPressed: () {
-                              context.read<BookingCubit>().cancel(
+                              context.read<BookingContractCubit>().cancel(
                                 bookingId: request.bookingRequestId,
                               );
                               setState(() {

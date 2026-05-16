@@ -6,7 +6,7 @@ import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/main_layout/domain/entities/dashboard_entity.dart';
-import 'package:MARN/features/property/presentation/state_management/cubit/booking_cubit.dart';
+import 'package:MARN/features/property/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -65,7 +65,7 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
               IconButton(
                 icon: const Icon(Icons.message, color: AppColors.primary),
                 onPressed: () {
-                  context.read<BookingCubit>().startChat(
+                  context.read<BookingContractCubit>().startChat(
                     bookingId:
                         ownerRequest?.bookingRequestId ??
                         renterRequest!.bookingRequestId,
@@ -110,7 +110,7 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
               CustomGeneralButton(
                 onPressed: () {
                   context
-                      .read<BookingCubit>()
+                      .read<BookingContractCubit>()
                       .cancel(
                         bookingId:
                             ownerRequest?.bookingRequestId ??
