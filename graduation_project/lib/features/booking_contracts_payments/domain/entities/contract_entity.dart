@@ -7,7 +7,7 @@ abstract class CreateAndSignContractEntity {
   CreateAndSignContractEntity({required this.message, required this.id});
 }
 
-class ContractDetailsEntity {
+abstract class ContractDetailsEntity {
   final ContractStatus contractStatus;
   final int contractId;
   final String duration;
@@ -31,7 +31,7 @@ class ContractDetailsEntity {
   });
 }
 
-class ContractPropertyInfoEntity {
+abstract class ContractPropertyInfoEntity {
   final int id;
   final String name;
   final String streetAddress;
@@ -51,7 +51,7 @@ class ContractPropertyInfoEntity {
   });
 }
 
-class ContractUserInfoEntity {
+abstract class ContractUserInfoEntity {
   final String id;
   final String? profileImage;
   final String fullName;
@@ -65,7 +65,7 @@ class ContractUserInfoEntity {
   });
 }
 
-class ContractProofVerificationEntity {
+abstract class ContractProofVerificationEntity {
   final bool match;
   final String message;
   final ContractStatus status;

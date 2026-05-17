@@ -8,7 +8,7 @@ class CreateAndSignContractModel extends CreateAndSignContractEntity {
   factory CreateAndSignContractModel.fromJson(Map<String, dynamic> json) {
     return CreateAndSignContractModel(
       message: json['message'],
-      id: json['data']['id'],
+      id: json['data'],
     );
   }
 }

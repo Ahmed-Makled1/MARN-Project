@@ -169,7 +169,10 @@ class ActiveRentalCard extends StatelessWidget {
                         text: "Contract",
                         icon: Icons.description,
                         onPressed: () {
-                          // TODO: Contract Action
+                          context.push(
+                            AppRoutes.contractScreen,
+                            extra: ContractScreenArguments(contractId: rental.contractId),
+                          );
                         },
                       ),
                     ),

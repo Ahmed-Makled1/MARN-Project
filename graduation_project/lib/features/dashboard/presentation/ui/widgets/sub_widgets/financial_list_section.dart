@@ -1,4 +1,6 @@
 import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/routes/app_routes.dart';
+import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
@@ -7,6 +9,7 @@ import 'package:MARN/core/widgets/date_formatter.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/dashboard_section_header.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class PaymentsListSection<T> extends StatelessWidget {
   final String title;
@@ -42,9 +45,9 @@ class PaymentsListSection<T> extends StatelessWidget {
                 ? (payment as ReceivedPaymentEntity).contractId
                 : (payment as PaidPaymentEntity).contractId;
 
-            final PaymentStatus status = isReceived
+            final PaymentStatus? status = isReceived
                 ? (payment as ReceivedPaymentEntity).status
-                : (payment as PaidPaymentEntity).status;
+                : null;
 
             final DateTime? availableAt = isReceived
                 ? (payment as ReceivedPaymentEntity).availableAt
@@ -88,19 +91,25 @@ class PaymentsListSection<T> extends StatelessWidget {
                       text: "View Contract",
                       isWidthLessThanDefault: true,
                       onPressed: () {
-                        // TODO contractId action
-                        contractId;
+                        context.push(
+                          AppRoutes.contractScreen,
+                          extra: ContractScreenArguments(
+                            contractId: contractId,
+                          ),
+                        );
                       },
                     ),
                   ],
                 ),
 
-                trailing: Text(
-                  status.name.toUpperCase(),
-                  style: AppTextStyles.labelSmall.copyWith(
-                    color: _getPaymentStatusColor(status),
-                  ),
-                ),
+                trailing: status != null
+                    ? Text(
+                        status.name.toUpperCase(),
+                        style: AppTextStyles.labelSmall.copyWith(
+                          color: _getPaymentStatusColor(status),
+                        ),
+                      )
+                    : SizedBox(),
               ),
             );
           }, childCount: payments.length),

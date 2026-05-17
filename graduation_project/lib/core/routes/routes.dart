@@ -1,5 +1,6 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/blank_screen.dart';
+import 'package:MARN/features/booking_contracts_payments/presentation/ui/screens/contract.dart';
 import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
@@ -238,6 +239,14 @@ List<GoRoute> routes = [
     path: AppRoutes.ownerDashboardScreen,
     builder: (context, state) => OwnerDashBoardScreen(),
   ),
+  // contract screen
+  GoRoute(
+    path: AppRoutes.contractScreen,
+    builder: (context, state) {
+      final args = state.extra as ContractScreenArguments;
+      return ContractScreen(contractId: args.contractId);
+    },
+  ),
   // chatBoot screen
   GoRoute(
     path: AppRoutes.chatBootScreen,
@@ -246,6 +255,11 @@ List<GoRoute> routes = [
 ];
 
 // arguments classes
+class ContractScreenArguments {
+  final int contractId;
+  ContractScreenArguments({required this.contractId});
+}
+
 class TwoFactorAuthArguments {
   final String email;
   final String password;

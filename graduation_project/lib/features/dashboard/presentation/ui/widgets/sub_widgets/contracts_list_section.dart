@@ -197,7 +197,10 @@ class ContractsListSection<T> extends StatelessWidget {
                   CustomGeneralButton(
                     text: "Contract Details",
                     onPressed: () {
-                      // TODO Contract Details
+                      context.push(
+                        AppRoutes.contractScreen,
+                        extra: ContractScreenArguments(contractId: contractId),
+                      );
                     },
                   ),
                 ],

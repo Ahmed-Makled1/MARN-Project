@@ -210,7 +210,6 @@ class PaidPaymentModel extends PaidPaymentEntity {
     required super.amountPaid,
     required super.contractId,
     required super.paidAt,
-    required super.status,
   });
 
   factory PaidPaymentModel.fromJson(Map<String, dynamic> json) {
@@ -218,7 +217,6 @@ class PaidPaymentModel extends PaidPaymentEntity {
       amountPaid: json['amountPaid'],
       contractId: json['contractId'],
       paidAt: DateTime.parse(json['paidAt']),
-      status: PaymentStatusX.fromInt(json['status']),
     );
   }
 }
