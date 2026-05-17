@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/booking_contracts_payments/domain/entities/contract_entity.dart';
 import 'package:MARN/features/booking_contracts_payments/domain/repositories/booking_contract_repo.dart';
@@ -88,6 +90,54 @@ class BookingContractCubit extends Cubit<BookingContractState> {
       (failure) =>
           emit(CancelContractFailure(errorMessage: failure.errorMessage)),
       (message) => emit(CancelContractSuccess(message: message)),
+    );
+  }
+
+  Future<void> getContract({required int contractId}) async {
+    emit(GetContractLoading());
+    Either<Failure, ContractDetailsEntity> response = await bookingRepo
+        .getContract(contractId: contractId);
+    response.fold(
+      (failure) => emit(GetContractFailure(errorMessage: failure.errorMessage)),
+      (contract) => emit(GetContractSuccess(contract: contract)),
+    );
+  }
+
+  Future<void> getContractPdf({required int contractId}) async {
+    emit(GetContractPdfLoading());
+    Either<Failure, void> response = await bookingRepo.getContractPdf(
+      contractId: contractId,
+    );
+    response.fold(
+      (failure) =>
+          emit(GetContractPdfFailure(errorMessage: failure.errorMessage)),
+      (pdf) => emit(GetContractPdfSuccess()),
+    );
+  }
+
+  Future<void> getContractProof({required int contractId}) async {
+    emit(GetContractProofLoading());
+    Either<Failure, void> response = await bookingRepo.getContractProof(
+      contractId: contractId,
+    );
+    response.fold(
+      (failure) =>
+          emit(GetContractProofFailure(errorMessage: failure.errorMessage)),
+      (proof) => emit(GetContractProofSuccess()),
+    );
+  }
+
+  Future<void> verifyContract({
+    required int contractId,
+    required File file,
+  }) async {
+    emit(VerifyContractLoading());
+    Either<Failure, ContractProofVerificationEntity> response =
+        await bookingRepo.verifyContract(contractId: contractId, file: file);
+    response.fold(
+      (failure) =>
+          emit(VerifyContractFailure(errorMessage: failure.errorMessage)),
+      (contract) => emit(VerifyContractSuccess(contract: contract)),
     );
   }
 }

@@ -77,3 +77,45 @@ final class CancelContractFailure extends BookingContractState {
   final String errorMessage;
   CancelContractFailure({required this.errorMessage});
 }
+
+final class GetContractLoading extends BookingContractState {}
+
+final class GetContractSuccess extends BookingContractState {
+  final ContractDetailsEntity contract;
+  GetContractSuccess({required this.contract});
+}
+
+final class GetContractFailure extends BookingContractState {
+  final String errorMessage;
+  GetContractFailure({required this.errorMessage});
+}
+
+final class GetContractPdfLoading extends BookingContractState {}
+
+final class GetContractPdfSuccess extends BookingContractState {}
+
+final class GetContractPdfFailure extends BookingContractState {
+  final String errorMessage;
+  GetContractPdfFailure({required this.errorMessage});
+}
+
+final class GetContractProofLoading extends BookingContractState {}
+
+final class GetContractProofSuccess extends BookingContractState {}
+
+final class GetContractProofFailure extends BookingContractState {
+  final String errorMessage;
+  GetContractProofFailure({required this.errorMessage});
+}
+
+final class VerifyContractLoading extends BookingContractState {}
+
+final class VerifyContractSuccess extends BookingContractState {
+  final ContractProofVerificationEntity contract;
+  VerifyContractSuccess({required this.contract});
+}
+
+final class VerifyContractFailure extends BookingContractState {
+  final String errorMessage;
+  VerifyContractFailure({required this.errorMessage});
+}

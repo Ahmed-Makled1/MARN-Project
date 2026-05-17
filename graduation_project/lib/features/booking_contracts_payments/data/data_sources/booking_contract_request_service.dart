@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:MARN/features/booking_contracts_payments/domain/entities/contract_entity.dart';
 
 abstract class BookingContractRequestService {
@@ -16,8 +17,11 @@ abstract class BookingContractRequestService {
   });
   Future<CreateAndSignContractEntity> signContract({required int contractId});
   Future<String> cancelContract({required int contractId});
-  // Future<String> getContract({required int contractId});
-  // Future<String> getContractProof({required int contractId});
-  // Future<String> getContractPdf({required int contractId});
-  // Future<String> verifyContract({required int contractId});
+  Future<ContractDetailsEntity> getContract({required int contractId});
+  Future<void> getContractPdf({required int contractId});
+  Future<void> getContractProof({required int contractId});
+  Future<ContractProofVerificationEntity> verifyContract({
+    required int contractId,
+    required File file,
+  });
 }

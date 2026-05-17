@@ -1,0 +1,105 @@
+import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/features/booking_contracts_payments/domain/entities/contract_entity.dart';
+import 'package:MARN/core/widgets/buildImage_url.dart';
+
+class CreateAndSignContractModel extends CreateAndSignContractEntity {
+  CreateAndSignContractModel({required super.message, required super.id});
+
+  factory CreateAndSignContractModel.fromJson(Map<String, dynamic> json) {
+    return CreateAndSignContractModel(
+      message: json['message'],
+      id: json['data']['id'],
+    );
+  }
+}
+
+class ContractDetailsModel extends ContractDetailsEntity {
+  ContractDetailsModel({
+    required super.contractStatus,
+    required super.contractId,
+    required super.duration,
+    required super.startDate,
+    required super.endDate,
+    required super.totalContractValue,
+    required super.propertyInfo,
+    required super.ownerInfo,
+    required super.renterInfo,
+  });
+
+  factory ContractDetailsModel.fromJson(Map<String, dynamic> json) {
+    return ContractDetailsModel(
+      contractStatus: ContractStatusX.fromString(json['contractStatus']),
+      contractId: json['contractId'],
+      duration: json['duration'],
+      startDate: DateTime.parse(json['startDate']),
+      endDate: DateTime.parse(json['endDate']),
+      totalContractValue: json['totalContractValue'],
+      propertyInfo: ContractPropertyInfoModel.fromJson(json['propertyInfo']),
+      ownerInfo: ContractUserInfoModel.fromJson(json['ownerInfo']),
+      renterInfo: ContractUserInfoModel.fromJson(json['renterInfo']),
+    );
+  }
+}
+
+class ContractPropertyInfoModel extends ContractPropertyInfoEntity {
+  ContractPropertyInfoModel({
+    required super.id,
+    required super.name,
+    required super.streetAddress,
+    required super.city,
+    required super.state,
+    required super.rentalDuration,
+    required super.price,
+  });
+
+  factory ContractPropertyInfoModel.fromJson(Map<String, dynamic> json) {
+    return ContractPropertyInfoModel(
+      id: json['id'],
+      name: json['name'],
+      streetAddress: json['streetAddress'],
+      city: json['city'],
+      state: json['state'],
+      rentalDuration: json['rentalDuration'],
+      price: json['price'],
+    );
+  }
+}
+
+class ContractUserInfoModel extends ContractUserInfoEntity {
+  ContractUserInfoModel({
+    required super.id,
+    super.profileImage,
+    required super.fullName,
+    required super.email,
+  });
+
+  factory ContractUserInfoModel.fromJson(Map<String, dynamic> json) {
+    return ContractUserInfoModel(
+      id: json['id'],
+      profileImage: buildImageUrl(json['profileImage']),
+      fullName: json['fullName'],
+      email: json['email'],
+    );
+  }
+}
+
+
+class ContractProofVerificationModel extends ContractProofVerificationEntity {
+  ContractProofVerificationModel({
+    required super.match,
+    required super.message,
+    required super.status,
+    required super.anchoringStatus,
+    required super.anchoredAt,
+  });
+
+  factory ContractProofVerificationModel.fromJson(Map<String, dynamic> json) {
+    return ContractProofVerificationModel(
+      match: json['match'],
+      message: json['message'],
+      status: ContractStatusX.fromString(json['status']),
+      anchoringStatus: json['anchoringStatus'],
+      anchoredAt: DateTime.parse(json['anchoredAt']),
+    );
+  }
+}
