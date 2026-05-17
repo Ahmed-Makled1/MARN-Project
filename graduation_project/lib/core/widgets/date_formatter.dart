@@ -12,6 +12,13 @@ class DateFormatter {
     );
     final difference = today.difference(messageDate).inDays;
     final time = DateFormat('h:mm a').format(localDate);
+    if (difference < 0) {
+      if (now.year == localDate.year) {
+        return DateFormat('d MMMM').format(localDate);
+      }
+
+      return DateFormat('d MMMM yyyy').format(localDate);
+    }
     if (difference == 0) {
       return time;
     }

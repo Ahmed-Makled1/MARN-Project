@@ -10,10 +10,10 @@ List<Widget> buildRenterStatCards(RenterDashboardEntity dashboardStats) {
   if (dashboardStats.nextPayment != null) {
     cards.add(
       StatCard(
-        title: 'Monthly Rent',
+        title: 'Next Payment Rent',
         value: '${dashboardStats.nextPayment!.amount.toStringAsFixed(0)} EGP',
         subtitle:
-            'Due: ${DateFormatter.format(dashboardStats.nextPayment!.date).split(' ')[0]}',
+            'Due: ${DateFormatter.format(dashboardStats.nextPayment!.date)}',
         icon: Icons.credit_card,
         color: AppColors.primary,
         width: 200,

@@ -10,6 +10,7 @@ class CustomGeneralButton extends StatelessWidget {
   final Color? borderColor;
   final bool isLoading;
   final bool isWidthLessThanDefault;
+  final IconData? icon;
 
   const CustomGeneralButton({
     super.key,
@@ -20,13 +21,13 @@ class CustomGeneralButton extends StatelessWidget {
     this.borderColor,
     this.isLoading = false,
     this.isWidthLessThanDefault = false,
+    this.icon,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: isWidthLessThanDefault ? null : double.infinity,
-      height: 48,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor ?? AppColors.primary,
@@ -45,11 +46,20 @@ class CustomGeneralButton extends StatelessWidget {
                   color: Colors.white,
                 ),
               )
-            : Text(
-                text,
-                style: AppTextStyles.button.copyWith(
-                  color: textColor ?? AppColors.white,
-                ),
+            : Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (icon != null)
+                    Icon(icon, color: textColor ?? AppColors.white, size: 20),
+                  if (icon != null) const SizedBox(width: 8),
+                  Text(
+                    text,
+                    style: AppTextStyles.button.copyWith(
+                      color: textColor ?? AppColors.white,
+                    ),
+                  ),
+                ],
               ),
       ),
     );

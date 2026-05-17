@@ -47,7 +47,6 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 8),
           Row(
             children: [
               ProfileImageWidget(
@@ -128,9 +127,8 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
             ],
           ),
 
-          const SizedBox(height: 16),
-
           if (ownerRequest != null) ...[
+            const SizedBox(height: 16),
             CustomGeneralButton(
               onPressed: () async {
                 await context.read<BookingContractCubit>().createContract(

@@ -1,0 +1,127 @@
+import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/theme/app_colors.dart';
+import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/core/widgets/custom_general_button.dart';
+import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/widgets/date_formatter.dart';
+import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
+import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/dashboard_section_header.dart';
+import 'package:flutter/material.dart';
+
+class PaymentsListSection<T> extends StatelessWidget {
+  final String title;
+  final List<T> payments;
+  final bool isReceived;
+
+  const PaymentsListSection({
+    super.key,
+    required this.title,
+    required this.payments,
+    required this.isReceived,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverMainAxisGroup(
+      slivers: [
+        DashboardSectionHeader(title: title),
+
+        SliverList(
+          delegate: SliverChildBuilderDelegate((context, index) {
+            final payment = payments[index];
+
+            final num amount = isReceived
+                ? (payment as ReceivedPaymentEntity).amountReceived
+                : (payment as PaidPaymentEntity).amountPaid;
+
+            final DateTime paidAt = isReceived
+                ? (payment as ReceivedPaymentEntity).paidAt
+                : (payment as PaidPaymentEntity).paidAt;
+
+            final int contractId = isReceived
+                ? (payment as ReceivedPaymentEntity).contractId
+                : (payment as PaidPaymentEntity).contractId;
+
+            final PaymentStatus status = isReceived
+                ? (payment as ReceivedPaymentEntity).status
+                : (payment as PaidPaymentEntity).status;
+
+            final DateTime? availableAt = isReceived
+                ? (payment as ReceivedPaymentEntity).availableAt
+                : null;
+
+            return CustomGeneralContainer(
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+
+                leading: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.successContainer,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    isReceived ? Icons.arrow_downward : Icons.check,
+                    color: AppColors.success,
+                    size: 20,
+                  ),
+                ),
+
+                title: Text(
+                  '${amount.toStringAsFixed(0)} EGP',
+                  style: AppTextStyles.titleMedium,
+                ),
+
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${isReceived ? "Received" : "Paid"} on ${DateFormatter.format(paidAt)}',
+                    ),
+
+                    if (availableAt != null)
+                      Text('Available on ${DateFormatter.format(availableAt)}'),
+
+                    const SizedBox(height: 8),
+
+                    CustomGeneralButton(
+                      text: "View Contract",
+                      isWidthLessThanDefault: true,
+                      onPressed: () {
+                        // TODO contractId action
+                        contractId;
+                      },
+                    ),
+                  ],
+                ),
+
+                trailing: Text(
+                  status.name.toUpperCase(),
+                  style: AppTextStyles.labelSmall.copyWith(
+                    color: _getPaymentStatusColor(status),
+                  ),
+                ),
+              ),
+            );
+          }, childCount: payments.length),
+        ),
+      ],
+    );
+  }
+
+  Color _getPaymentStatusColor(PaymentStatus status) {
+    switch (status) {
+      case PaymentStatus.succeeded:
+        return AppColors.success;
+
+      case PaymentStatus.pending:
+        return AppColors.pending;
+
+      case PaymentStatus.failed:
+        return AppColors.error;
+
+      case PaymentStatus.refunded:
+        return AppColors.grey;
+    }
+  }
+}

@@ -72,7 +72,7 @@ class BookingRequestsSection extends StatelessWidget {
     if (renterPendingRequests != null && renterPendingRequests!.isNotEmpty) {
       slivers.add(
         DashboardSectionHeader(
-          title: 'Sent Booking Requests (${renterPendingRequests!.length})',
+          title: 'Properties That I Booked (${renterPendingRequests!.length})',
         ),
       );
       slivers.add(

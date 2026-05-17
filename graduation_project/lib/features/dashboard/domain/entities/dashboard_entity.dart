@@ -215,11 +215,13 @@ class PaidPaymentEntity {
   final num amountPaid;
   final int contractId;
   final DateTime paidAt;
+  final PaymentStatus status;
 
   PaidPaymentEntity({
     required this.amountPaid,
     required this.contractId,
     required this.paidAt,
+    required this.status,
   });
 }
 

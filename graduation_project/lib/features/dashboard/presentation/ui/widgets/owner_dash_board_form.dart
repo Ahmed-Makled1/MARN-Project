@@ -1,19 +1,17 @@
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/booking_requests_section.dart';
+import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/contracts_list_section.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/dashboard_general_info.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/earning_section.dart';
-import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/financial_and_contracts_section.dart';
+import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/financial_list_section.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/owner_details_section.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/stat_card.dart';
 import 'package:flutter/material.dart';
 
 class OwnerDashBoardForm extends StatelessWidget {
   final OwnerDashboardEntity dashboardStats;
-  const OwnerDashBoardForm({
-    super.key,
-    required this.dashboardStats,
-  });
+  const OwnerDashBoardForm({super.key, required this.dashboardStats});
 
   @override
   Widget build(BuildContext context) {
@@ -57,12 +55,21 @@ class OwnerDashBoardForm extends StatelessWidget {
           ownerPendingRequests: dashboardStats.ownerPendingBookingRequests,
         ),
 
-        FinancialAndContractsSection(
-          receivedPayments: dashboardStats.receivedPayments,
-          ownerAllContracts: dashboardStats.ownerAllContracts,
+        ContractsListSection(
+          title: 'My Contracts as Owner',
+          contracts: dashboardStats.ownerAllContracts ?? [],
+          isOwner: true,
         ),
 
-        const SliverPadding(padding: EdgeInsets.only(bottom: 100)),
+        if (dashboardStats.receivedPayments != null &&
+            dashboardStats.receivedPayments!.isNotEmpty)
+          PaymentsListSection<ReceivedPaymentEntity>(
+            title: 'Recent Received Payments',
+            payments: dashboardStats.receivedPayments!,
+            isReceived: true,
+          ),
+
+        const SliverPadding(padding: EdgeInsets.only(bottom: 70)),
       ],
     );
   }
