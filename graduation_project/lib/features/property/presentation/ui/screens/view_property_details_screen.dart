@@ -1,11 +1,13 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/routes/routes.dart';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/utilities/app_images.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/widgets/date_formatter.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
@@ -70,6 +72,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       const SizedBox(height: 24),
                       if (widget.property.rules.isNotEmpty) ...[
                         _buildRulesSection(),
+                        const SizedBox(height: 24),
+                      ],
+                      if (widget.property.activeRenters.isNotEmpty) ...[
+                        _buildActiveRentersSection(),
                         const SizedBox(height: 24),
                       ],
                       if (!widget.property.isPersonal) ...[
@@ -527,6 +533,56 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     );
   }
 
+  Widget _buildActiveRentersSection() {
+    if (widget.property.activeRenters.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Active Renters', style: AppTextStyles.titleLarge),
+        const SizedBox(height: 12),
+        ...widget.property.activeRenters.map((renter) {
+          return CustomGeneralContainer(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: ProfileImageWidget(
+                imagePath: renter.profilePhoto,
+                radius: 25,
+              ),
+              title: Text(renter.name, style: AppTextStyles.titleMedium),
+              subtitle: renter.matchingPercentage != null
+                  ? Text(
+                      'Matching: ${renter.matchingPercentage!.toStringAsFixed(0)}%',
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.success,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  : null,
+              trailing:
+                  renter.id !=
+                      SharedPreferencesHelper.getString(
+                        LocalStorageVariables.userId,
+                      )
+                  ? IconButton(
+                      onPressed: () {
+                        context.push(
+                          AppRoutes.chatScreen,
+                          extra: ChatScreenArguments(userId: renter.id),
+                        );
+                      },
+                      icon: const Icon(Icons.chat),
+                    )
+                  : Text('You'),
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
   Widget _buildDetailRow(String label, String value) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -820,20 +876,24 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: CustomGeneralContainer(
+                margin: EdgeInsets.zero,
                 child: Column(
                   children: [
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: const CircleAvatar(
-                        radius: 20,
-                        child: Icon(Icons.person),
-                      ),
                       title: Text(
                         contract.renterName,
                         style: AppTextStyles.titleMedium,
                       ),
-                      subtitle: Text(
-                        'Status: ${contract.contractStatus.value}',
+                      subtitle: Wrap(
+                        spacing: 4,
+                        children: [
+                          Text('Status: ${contract.contractStatus.value}'),
+                          Text(' - '),
+                          Text(
+                            'Expiry Date: ${DateFormatter.format(contract.expiryDate)}',
+                          ),
+                        ],
                       ),
                       trailing: IconButton(
                         icon: const Icon(Icons.chat, color: AppColors.primary),
@@ -847,20 +907,43 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         },
                       ),
                     ),
-                    if (contract.contractStatus == ContractStatus.pending) ...[
-                      const SizedBox(height: 12),
-                      CustomGeneralButton(
-                        text: "Cancel Contract",
-                        onPressed: () {
-                          context.read<BookingContractCubit>().cancelContract(
-                            contractId: contract.contractId,
-                          );
-                        },
-                        backgroundColor: AppColors.surface,
-                        borderColor: AppColors.primary,
-                        textColor: AppColors.primary,
-                      ),
-                    ],
+
+                    Row(
+                      children: [
+                        if (contract.contractStatus ==
+                            ContractStatus.pending) ...[
+                          Expanded(
+                            child: CustomGeneralButton(
+                              text: "Cancel",
+                              onPressed: () {
+                                context
+                                    .read<BookingContractCubit>()
+                                    .cancelContract(
+                                      contractId: contract.contractId,
+                                    );
+                              },
+                              backgroundColor: AppColors.surface,
+                              borderColor: AppColors.primary,
+                              textColor: AppColors.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                        ],
+                        Expanded(
+                          child: CustomGeneralButton(
+                            text: "Contract",
+                            onPressed: () {
+                              context.push(
+                                AppRoutes.contractScreen,
+                                extra: ContractScreenArguments(
+                                  contractId: contract.contractId,
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),

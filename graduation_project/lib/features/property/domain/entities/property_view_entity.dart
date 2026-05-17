@@ -36,7 +36,7 @@ abstract class PropertyViewEntity {
   List<PropertyMediaItemEntity> media;
   List<PropertyCommentDetailsEntity> comments; // TODO: check this again when Rating is done
   List<PropertyBookingRequestEntity> currentUserBookingRequests;
-  List<ActiveRenterEntity> activeRenters; // TODO: check this again when Contracts is done
+  List<ActiveRenterEntity> activeRenters;
 
   PropertyHostedByEntity hostedBy;
   OwnerPropertyExtrasEntity? ownerExtras;

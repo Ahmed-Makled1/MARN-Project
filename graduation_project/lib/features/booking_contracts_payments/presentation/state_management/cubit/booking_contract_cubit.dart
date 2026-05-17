@@ -1,11 +1,13 @@
 import 'dart:io';
-
+import 'dart:typed_data';
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/booking_contracts_payments/domain/entities/contract_entity.dart';
 import 'package:MARN/features/booking_contracts_payments/domain/repositories/booking_contract_repo.dart';
 import 'package:bloc/bloc.dart';
-import 'package:dartz/dartz.dart';
+import 'package:dartz/dartz.dart' hide OpenFile;
 import 'package:meta/meta.dart';
+import 'package:open_file/open_file.dart';
+import 'package:path_provider/path_provider.dart';
 
 part 'booking_contract_state.dart';
 
@@ -105,25 +107,27 @@ class BookingContractCubit extends Cubit<BookingContractState> {
 
   Future<void> getContractPdf({required int contractId}) async {
     emit(GetContractPdfLoading());
-    Either<Failure, void> response = await bookingRepo.getContractPdf(
-      contractId: contractId,
-    );
+    var response = await bookingRepo.getContractPdf(contractId: contractId);
     response.fold(
       (failure) =>
           emit(GetContractPdfFailure(errorMessage: failure.errorMessage)),
-      (pdf) => emit(GetContractPdfSuccess()),
+      (pdf) async {
+        await saveAndOpenFile(pdf, "Contract_$contractId.pdf");
+        return emit(GetContractPdfSuccess());
+      },
     );
   }
 
   Future<void> getContractProof({required int contractId}) async {
     emit(GetContractProofLoading());
-    Either<Failure, void> response = await bookingRepo.getContractProof(
-      contractId: contractId,
-    );
+    var response = await bookingRepo.getContractProof(contractId: contractId);
     response.fold(
       (failure) =>
           emit(GetContractProofFailure(errorMessage: failure.errorMessage)),
-      (proof) => emit(GetContractProofSuccess()),
+      (proof) async {
+        await saveAndOpenFile(proof, "Contract_$contractId.ots");
+        return emit(GetContractProofSuccess());
+      },
     );
   }
 
@@ -139,5 +143,19 @@ class BookingContractCubit extends Cubit<BookingContractState> {
           emit(VerifyContractFailure(errorMessage: failure.errorMessage)),
       (contract) => emit(VerifyContractSuccess(contract: contract)),
     );
+  }
+
+  Future<void> saveAndOpenFile(Uint8List bytes, String fileName) async {
+    final dir = await getTemporaryDirectory();
+
+    final file = File('${dir.path}/$fileName');
+
+    await file.writeAsBytes(bytes);
+
+    final result = await OpenFile.open(file.path);
+
+    if (result.type != ResultType.done) {
+      throw Exception(result.message);
+    }
   }
 }

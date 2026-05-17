@@ -7,6 +7,7 @@ import 'package:MARN/features/booking_contracts_payments/presentation/ui/widgets
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
+import 'package:MARN/core/enums/all_enums.dart';
 
 class ContractScreen extends StatefulWidget {
   final int contractId;
@@ -43,14 +44,58 @@ class _ContractScreenState extends State<ContractScreen> {
             buildSnackBar(context, message: state.errorMessage, isError: true);
           }
           if (state is GetContractPdfSuccess) {
-            // handle PDF download success if needed (e.g. snackbar)
+            buildSnackBar(
+              context,
+              message: "Contract PDF downloaded and opened successfully!",
+              isError: false,
+            );
+          }
+          if (state is GetContractPdfFailure) {
+            buildSnackBar(context, message: state.errorMessage, isError: true);
+          }
+          if (state is GetContractProofSuccess) {
+            buildSnackBar(
+              context,
+              message: "Contract OTS proof downloaded and opened successfully!",
+              isError: false,
+            );
+          }
+          if (state is GetContractProofFailure) {
+            buildSnackBar(context, message: state.errorMessage, isError: true);
+          }
+          if (state is VerifyContractSuccess) {
+            final matchStr = state.contract.match ? "Matched" : "Did NOT Match";
+            buildSnackBar(
+              context,
+              message: "Verification Result: $matchStr\nStatus: ${state.contract.status.value}\nMessage: ${state.contract.message}",
+              isError: !state.contract.match,
+            );
+          }
+          if (state is VerifyContractFailure) {
+            buildSnackBar(context, message: state.errorMessage, isError: true);
           }
         },
         builder: (context, state) {
           if (contract == null) {
             return buildLoading();
           }
-          return ContractViewWidget(contract: contract!);
+
+          final isLoadingOverlay = state is GetContractPdfLoading ||
+              state is GetContractProofLoading ||
+              state is VerifyContractLoading;
+
+          return Stack(
+            children: [
+              ContractViewWidget(contract: contract!),
+              if (isLoadingOverlay)
+                Container(
+                  color: Colors.black.withOpacity(0.3),
+                  child: Center(
+                    child: buildLoading(),
+                  ),
+                ),
+            ],
+          );
         },
       ),
     );

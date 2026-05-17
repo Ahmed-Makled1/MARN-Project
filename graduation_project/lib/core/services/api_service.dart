@@ -11,6 +11,7 @@ class ApiService {
   Future<Response> get({
     required String endPoint,
     Map<String, dynamic>? queryParameters,
+    Options? options,
   }) async {
     Map<String, String> headers = {};
     final String? token = SharedPreferencesHelper.getString(
@@ -19,9 +20,14 @@ class ApiService {
     if (token != null) {
       headers.addAll({'Authorization': 'Bearer $token'});
     }
+    if (options != null && options.headers != null) {
+      headers.addAll(
+        options.headers!.map((key, value) => MapEntry(key, value.toString())),
+      );
+    }
     var response = await _dio.get(
       '$_baseUrl$endPoint',
-      options: Options(headers: headers),
+      options: (options ?? Options()).copyWith(headers: headers),
       queryParameters: queryParameters,
     );
     return response;

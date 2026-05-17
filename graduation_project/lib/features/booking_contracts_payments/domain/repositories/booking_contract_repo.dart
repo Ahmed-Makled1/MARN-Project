@@ -2,6 +2,7 @@ import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/booking_contracts_payments/domain/entities/contract_entity.dart';
 import 'package:dartz/dartz.dart';
 import 'dart:io';
+import 'dart:typed_data';
 
 abstract class BookingContractRepo {
   Future<Either<Failure, String>> addBooking({
@@ -23,8 +24,10 @@ abstract class BookingContractRepo {
   Future<Either<Failure, ContractDetailsEntity>> getContract({
     required int contractId,
   });
-  Future<Either<Failure, void>> getContractPdf({required int contractId});
-  Future<Either<Failure, void>> getContractProof({required int contractId});
+  Future<Either<Failure, Uint8List>> getContractPdf({required int contractId});
+  Future<Either<Failure, Uint8List>> getContractProof({
+    required int contractId,
+  });
   Future<Either<Failure, ContractProofVerificationEntity>> verifyContract({
     required int contractId,
     required File file,

@@ -27,9 +27,6 @@ class OwnerPropertyCard extends StatelessWidget {
       isActive = state.isActive;
     }
 
-    bool isOccupied =
-        property.activeContracts?.isNotEmpty ??
-        property.occupiedPlaces >= property.totalPlaces;
 
     return PropertyCardLayout(
       property: property,
@@ -50,24 +47,6 @@ class OwnerPropertyCard extends StatelessWidget {
               isActive ? "Active" : "Inactive",
               style: TextStyle(
                 color: isActive ? AppColors.onSuccess : AppColors.error,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: isOccupied
-                  ? AppColors.primarySoft
-                  : AppColors.availableContainer,
-              borderRadius: BorderRadius.circular(100),
-            ),
-            child: Text(
-              isOccupied ? "Occupied" : "Available",
-              style: TextStyle(
-                color: isOccupied ? AppColors.primary : AppColors.available,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),

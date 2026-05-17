@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -8,11 +9,19 @@ import 'package:MARN/features/booking_contracts_payments/domain/entities/contrac
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
+import 'package:file_picker/file_picker.dart' as fp;
 
-class ContractViewWidget extends StatelessWidget {
+class ContractViewWidget extends StatefulWidget {
   final ContractDetailsEntity contract;
 
   const ContractViewWidget({super.key, required this.contract});
+
+  @override
+  State<ContractViewWidget> createState() => _ContractViewWidgetState();
+}
+
+class _ContractViewWidgetState extends State<ContractViewWidget> {
+  File? _selectedFile;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +79,7 @@ class ContractViewWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
             ),
             child: Text(
-              contract.contractStatus.value,
+              widget.contract.contractStatus.value,
               style: AppTextStyles.labelMedium.copyWith(
                 color: AppColors.warning,
               ),
@@ -98,7 +107,7 @@ class ContractViewWidget extends StatelessWidget {
                   children: [
                     Text('Contract ID', style: AppTextStyles.labelSmall),
                     Text(
-                      contract.contractId.toString(),
+                      widget.contract.contractId.toString(),
                       style: AppTextStyles.titleSmall,
                     ),
                   ],
@@ -109,7 +118,10 @@ class ContractViewWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text('Duration', style: AppTextStyles.labelSmall),
-                    Text(contract.duration, style: AppTextStyles.titleSmall),
+                    Text(
+                      widget.contract.duration,
+                      style: AppTextStyles.titleSmall,
+                    ),
                   ],
                 ),
               ),
@@ -123,16 +135,16 @@ class ContractViewWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  contract.propertyInfo.name,
+                  widget.contract.propertyInfo.name,
                   style: AppTextStyles.titleSmall,
                 ),
                 Text(
-                  '${contract.propertyInfo.streetAddress}, ${contract.propertyInfo.city}, ${contract.propertyInfo.state}',
+                  '${widget.contract.propertyInfo.streetAddress}, ${widget.contract.propertyInfo.city}, ${widget.contract.propertyInfo.state}',
                   style: AppTextStyles.bodySmall,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'EGP ${contract.propertyInfo.price}/${contract.propertyInfo.rentalDuration}',
+                  'EGP ${widget.contract.propertyInfo.price}/${widget.contract.propertyInfo.rentalDuration}',
                   style: AppTextStyles.labelLarge.copyWith(
                     color: AppColors.primary,
                   ),
@@ -152,11 +164,11 @@ class ContractViewWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      contract.renterInfo.fullName,
+                      widget.contract.renterInfo.fullName,
                       style: AppTextStyles.titleSmall,
                     ),
                     Text(
-                      contract.renterInfo.email,
+                      widget.contract.renterInfo.email,
                       style: AppTextStyles.bodySmall,
                     ),
                   ],
@@ -169,11 +181,11 @@ class ContractViewWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      contract.ownerInfo.fullName,
+                      widget.contract.ownerInfo.fullName,
                       style: AppTextStyles.titleSmall,
                     ),
                     Text(
-                      contract.ownerInfo.email,
+                      widget.contract.ownerInfo.email,
                       style: AppTextStyles.bodySmall,
                     ),
                   ],
@@ -193,7 +205,7 @@ class ContractViewWidget extends StatelessWidget {
                     children: [
                       Text('Start Date', style: AppTextStyles.labelSmall),
                       Text(
-                        DateFormatter.format(contract.startDate),
+                        DateFormatter.format(widget.contract.startDate),
                         style: AppTextStyles.titleSmall,
                       ),
                     ],
@@ -205,7 +217,7 @@ class ContractViewWidget extends StatelessWidget {
                     children: [
                       Text('End Date', style: AppTextStyles.labelSmall),
                       Text(
-                        DateFormatter.format(contract.endDate),
+                        DateFormatter.format(widget.contract.endDate),
                         style: AppTextStyles.titleSmall,
                       ),
                     ],
@@ -234,7 +246,7 @@ class ContractViewWidget extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'EGP ${contract.totalContractValue}',
+                      'EGP ${widget.contract.totalContractValue}',
                       style: AppTextStyles.headlineSmall.copyWith(
                         color: AppColors.onPrimary,
                         fontWeight: FontWeight.bold,
@@ -257,7 +269,7 @@ class ContractViewWidget extends StatelessWidget {
   }) {
     return Container(
       padding: const EdgeInsets.all(12),
-      constraints: BoxConstraints(minHeight: 100),
+      constraints: const BoxConstraints(minHeight: 100),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
@@ -281,6 +293,7 @@ class ContractViewWidget extends StatelessWidget {
   }
 
   Widget _buildDownloadPdfContract(BuildContext context) {
+    final isPending = widget.contract.contractStatus == ContractStatus.pending;
     return CustomGeneralContainer(
       margin: EdgeInsets.zero,
       child: Column(
@@ -303,12 +316,13 @@ class ContractViewWidget extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppColors.primary.withValues(alpha: .1),
+                        color: (isPending ? AppColors.grey : AppColors.primary)
+                            .withValues(alpha: .1),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.picture_as_pdf,
-                        color: AppColors.primary,
+                        color: isPending ? AppColors.grey : AppColors.primary,
                         size: 32,
                       ),
                     ),
@@ -316,26 +330,33 @@ class ContractViewWidget extends StatelessWidget {
                     Expanded(
                       child: Text(
                         'Rental Agreement. PDF',
-                        style: AppTextStyles.titleSmall,
+                        style: AppTextStyles.titleSmall.copyWith(
+                          color: isPending ? AppColors.grey : null,
+                        ),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Download the rental contract, review all terms carefully, sign it, and upload the signed copy below.',
-                  style: AppTextStyles.bodySmall,
+                  isPending
+                      ? 'You cannot download the contract while it is pending.'
+                      : 'Download the rental contract, review all terms carefully, sign it, and upload the signed copy below.',
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: isPending ? AppColors.grey : null,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 CustomGeneralButton(
                   text: 'Download Contract',
                   icon: Icons.download,
-                  onPressed: () {
-                    // TODO: show a dialog to select where to save the file
-                    context.read<BookingContractCubit>().getContractPdf(
-                      contractId: contract.contractId,
-                    );
-                  },
+                  onPressed: isPending
+                      ? null
+                      : () {
+                          context.read<BookingContractCubit>().getContractPdf(
+                            contractId: widget.contract.contractId,
+                          );
+                        },
                 ),
               ],
             ),
@@ -346,6 +367,7 @@ class ContractViewWidget extends StatelessWidget {
   }
 
   Widget _buildDownloadProofContract(BuildContext context) {
+    final isPending = widget.contract.contractStatus == ContractStatus.pending;
     return CustomGeneralContainer(
       margin: EdgeInsets.zero,
       child: Column(
@@ -368,12 +390,13 @@ class ContractViewWidget extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppColors.primary.withValues(alpha: .1),
+                        color: (isPending ? AppColors.grey : AppColors.primary)
+                            .withValues(alpha: .1),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.picture_as_pdf,
-                        color: AppColors.primary,
+                        color: isPending ? AppColors.grey : AppColors.primary,
                         size: 32,
                       ),
                     ),
@@ -381,27 +404,34 @@ class ContractViewWidget extends StatelessWidget {
                     Expanded(
                       child: Text(
                         'OpenTimestamps Proof File',
-                        style: AppTextStyles.titleSmall,
+                        style: AppTextStyles.titleSmall.copyWith(
+                          color: isPending ? AppColors.grey : null,
+                        ),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Download the OpenTimestamps proof file associated with this contract. '
-                  'This file can be used to verify the timestamp and integrity of the contract on the blockchain.',
-                  style: AppTextStyles.bodySmall,
+                  isPending
+                      ? 'You cannot download the proof file while the contract is pending.'
+                      : 'Download the OpenTimestamps proof file associated with this contract. '
+                            'This file can be used to verify the timestamp and integrity of the contract on the blockchain.',
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: isPending ? AppColors.grey : null,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 CustomGeneralButton(
                   text: 'Download Proof',
                   icon: Icons.download,
-                  onPressed: () {
-                    // TODO: show a dialog to select where to save the file
-                    context.read<BookingContractCubit>().getContractProof(
-                      contractId: contract.contractId,
-                    );
-                  },
+                  onPressed: isPending
+                      ? null
+                      : () {
+                          context.read<BookingContractCubit>().getContractProof(
+                            contractId: widget.contract.contractId,
+                          );
+                        },
                 ),
               ],
             ),
@@ -412,6 +442,7 @@ class ContractViewWidget extends StatelessWidget {
   }
 
   Widget _buildUploadContract(BuildContext context) {
+    final isPending = widget.contract.contractStatus == ContractStatus.pending;
     return CustomGeneralContainer(
       margin: EdgeInsets.zero,
       child: Column(
@@ -420,14 +451,29 @@ class ContractViewWidget extends StatelessWidget {
           Text('Verify Contract', style: AppTextStyles.titleMedium),
           const SizedBox(height: 16),
           Text(
-            'Upload the signed contract to verify it on the blockchain.',
-            style: AppTextStyles.bodySmall,
+            isPending
+                ? 'You cannot upload or verify the contract while it is pending.'
+                : 'Upload the signed contract to verify it on the blockchain.',
+            style: AppTextStyles.bodySmall.copyWith(
+              color: isPending ? AppColors.grey : null,
+            ),
           ),
           const SizedBox(height: 8),
           GestureDetector(
-            onTap: () {
-              // TODO: Pick PDF file
-            },
+            onTap: isPending
+                ? null
+                : () async {
+                    fp.FilePickerResult? result = await fp.FilePicker.pickFiles(
+                      type: fp.FileType.custom,
+                      allowedExtensions: ['pdf'],
+                    );
+
+                    if (result != null && result.files.single.path != null) {
+                      setState(() {
+                        _selectedFile = File(result.files.single.path!);
+                      });
+                    }
+                  },
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 32),
@@ -435,51 +481,59 @@ class ContractViewWidget extends StatelessWidget {
                 color: AppColors.surface,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: AppColors.grey.withValues(alpha: .5),
+                  color: isPending
+                      ? AppColors.grey.withValues(alpha: .2)
+                      : AppColors.grey.withValues(alpha: .5),
                   style: BorderStyle.solid,
                 ),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.upload_file,
                     size: 48,
-                    color: AppColors.grey,
+                    color: isPending
+                        ? AppColors.grey.withValues(alpha: .5)
+                        : (_selectedFile != null
+                              ? AppColors.primary
+                              : AppColors.grey),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Click to upload signed contract',
-                    style: AppTextStyles.titleSmall,
+                    isPending
+                        ? 'Upload disabled (Contract Pending)'
+                        : (_selectedFile != null
+                              ? 'Selected: ${_selectedFile!.path.split('/').last.split('\\').last}'
+                              : 'Click to upload signed contract'),
+                    style: AppTextStyles.titleSmall.copyWith(
+                      color: isPending ? AppColors.grey : null,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                  Text('PDF format only', style: AppTextStyles.bodySmall),
+                  Text(
+                    _selectedFile != null ? 'PDF Format' : 'PDF format only',
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: isPending
+                          ? AppColors.grey.withValues(alpha: .5)
+                          : null,
+                    ),
+                  ),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              CustomGeneralButton(
-                text: 'Cancel',
-                isWidthLessThanDefault: true,
-                backgroundColor: AppColors.surface,
-                borderColor: AppColors.grey,
-                textColor: AppColors.grey,
-                onPressed: () {
-                  // TODO: Cancel action
-                },
-              ),
-              const SizedBox(width: 12),
-              CustomGeneralButton(
-                text: 'Submit Contract',
-                isWidthLessThanDefault: true,
-                onPressed: () {
-                  // TODO: Submit uploaded file
-                },
-              ),
-            ],
+          CustomGeneralButton(
+            text: 'Submit Contract',
+            onPressed: (isPending || _selectedFile == null)
+                ? null
+                : () {
+                    context.read<BookingContractCubit>().verifyContract(
+                      contractId: widget.contract.contractId,
+                      file: _selectedFile!,
+                    );
+                  },
           ),
         ],
       ),

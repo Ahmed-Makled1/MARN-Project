@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/booking_contracts_payments/data/data_sources/booking_contract_request_service.dart';
@@ -126,7 +127,7 @@ class BookingContractRepoImpl implements BookingContractRepo {
   }
 
   @override
-  Future<Either<Failure, void>> getContractPdf({
+  Future<Either<Failure, Uint8List>> getContractPdf({
     required int contractId,
   }) async {
     try {
@@ -142,7 +143,7 @@ class BookingContractRepoImpl implements BookingContractRepo {
   }
 
   @override
-  Future<Either<Failure, void>> getContractProof({
+  Future<Either<Failure, Uint8List>> getContractProof({
     required int contractId,
   }) async {
     try {
