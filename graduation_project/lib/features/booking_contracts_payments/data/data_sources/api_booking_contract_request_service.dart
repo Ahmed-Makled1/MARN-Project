@@ -107,8 +107,7 @@ class ApiBookingContractRequestService
         endPoint: '${ApiEndPoints.contractCancel}/$contractId',
       );
       if (response.statusCode == 200) {
-        // return response.data['message'];
-        return response.data['data'];
+        return response.data['message'];
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
