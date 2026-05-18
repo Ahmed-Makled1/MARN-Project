@@ -44,7 +44,7 @@ abstract class AppRoutes {
 
   // dashboard screens
   static const renterDashboardScreen = "/renterDashboardScreen";
-  static const ownerDashboardScreen = "/ownerDashboardScreen";
+  static const ownerDashboardScreen = "/owner-dashboard";
 
   // contract screen
   static const contractScreen = "/contractScreen";

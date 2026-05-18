@@ -236,7 +236,9 @@ class ReceivedPaymentModel extends ReceivedPaymentEntity {
       contractId: json['contractId'],
       paidAt: DateTime.parse(json['paidAt']),
       availableAt: DateTime.parse(json['availableAt']),
-      status: PaymentStatusX.fromInt(json['status']),
+      status: json['status'] is String
+          ? PaymentStatusX.fromString(json['status'])
+          : PaymentStatusX.fromInt(json['status']),
     );
   }
 }
