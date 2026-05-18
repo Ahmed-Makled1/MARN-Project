@@ -10,10 +10,13 @@ import 'package:MARN/features/main_layout/presentation/state_management/cubit/no
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
+import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/payment_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:MARN/core/utilities/api_keys.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -21,6 +24,7 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await SharedPreferencesHelper.init();
   setupServiceLocator();
+  Stripe.publishableKey = ApiKeys.stripePublicKey;
   runApp(
     MultiBlocProvider(
       providers: [
@@ -32,6 +36,7 @@ void main() async {
         BlocProvider(create: (_) => getIt<PropertyCubit>()),
         BlocProvider(create: (_) => getIt<BookingContractCubit>()),
         BlocProvider(create: (_) => getIt<DashboardCubit>()),
+        BlocProvider(create: (_) => getIt<PaymentCubit>()),
       ],
       child: const MyApp(),
     ),

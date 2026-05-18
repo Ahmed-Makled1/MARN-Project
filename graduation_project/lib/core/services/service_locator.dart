@@ -38,6 +38,11 @@ import 'package:MARN/features/property/data/repositories/property_repo_impl.dart
 import 'package:MARN/features/booking_contracts_payments/domain/repositories/booking_contract_repo.dart';
 import 'package:MARN/features/property/domain/repositories/property_repo.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
+import 'package:MARN/features/booking_contracts_payments/data/data_sources/api_payment_service.dart';
+import 'package:MARN/features/booking_contracts_payments/data/data_sources/payment_service.dart';
+import 'package:MARN/features/booking_contracts_payments/data/repositories/payment_repo_impl.dart';
+import 'package:MARN/features/booking_contracts_payments/domain/repositories/payment_repo.dart';
+import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/payment_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -130,6 +135,17 @@ void setupServiceLocator() {
   );
   getIt.registerFactory<BookingContractCubit>(
     () => BookingContractCubit(bookingRepo: getIt<BookingContractRepo>()),
+  );
+
+  // Payment Feature
+  getIt.registerLazySingleton<PaymentService>(
+    () => ApiPaymentService(apiService: getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<PaymentRepo>(
+    () => PaymentRepoImpl(paymentService: getIt<PaymentService>()),
+  );
+  getIt.registerFactory<PaymentCubit>(
+    () => PaymentCubit(paymentRepo: getIt<PaymentRepo>()),
   );
 
   // Dashboard Feature

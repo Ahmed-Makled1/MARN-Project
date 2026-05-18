@@ -10,6 +10,9 @@ import 'package:go_router/go_router.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:flutter/material.dart';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/payment_cubit.dart';
+
 class ActiveRentalCard extends StatelessWidget {
   final ActiveRentalCardEntity rental;
 
@@ -17,6 +20,13 @@ class ActiveRentalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final dueDate = rental.nextPaymentScheduleDate;
+    final canPay =
+        rental.nextPaymentScheduleId != null &&
+        (dueDate == null ||
+            dueDate.difference(now).inHours <= 168); // 7 days = 168 hours
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: CustomGeneralContainer(
@@ -181,20 +191,32 @@ class ActiveRentalCard extends StatelessWidget {
                   child: CustomGeneralButton(
                     text: "Payment",
                     icon: Icons.payment,
-                    onPressed: () {
-                      print("Payment : ${rental.nextPaymentScheduleId}");
-                      if (rental.nextPaymentScheduleId != null) {
-                        // TODO: add payment page 
-                        // context.push(
-                        //   AppRoutes.paymentScreen,
-                        //   extra: PaymentScreenArguments(paymentScheduleId: rental.nextPaymentScheduleId!),
-                        // );
-                      }
-                    },
+                    onPressed: canPay
+                        ? () {
+                            context.read<PaymentCubit>().paySchedule(
+                              paymentScheduleId: rental.nextPaymentScheduleId!,
+                            );
+                          }
+                        : null,
                   ),
                 ),
               ],
             ),
+            if (rental.nextPaymentScheduleId != null &&
+                !canPay &&
+                dueDate != null) ...[
+              const SizedBox(height: 8),
+              Center(
+                child: Text(
+                  'The payment is only available 7 days before the due date (starting from ${DateFormatter.format(dueDate.subtract(const Duration(days: 7)))})',
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: AppColors.error,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
             const SizedBox(height: 16),
             CustomGeneralButton(
               text: "Chat with the owner",

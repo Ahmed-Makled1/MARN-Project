@@ -7,6 +7,7 @@ import 'package:MARN/features/booking_contracts_payments/data/models/payment_mod
 class ApiPaymentService implements PaymentService {
   final ApiService apiService;
   const ApiPaymentService({required this.apiService});
+
   @override
   Future<StartPaymentModel> startPayment({
     required int paymentScheduleId,
@@ -18,6 +19,34 @@ class ApiPaymentService implements PaymentService {
       );
       if (response.statusCode == 200) {
         return StartPaymentModel.fromJson(response.data);
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<String> connectAccount() async {
+    return await handleRequest(() async {
+      final response = await apiService.post(
+        endPoint: ApiEndPoints.paymentConnectAccount,
+      );
+      if (response.statusCode == 200) {
+        return response.data['data'] ?? '';
+      } else {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<String> withdraw() async {
+    return await handleRequest(() async {
+      final response = await apiService.post(
+        endPoint: ApiEndPoints.paymentWithdraw,
+      );
+      if (response.statusCode == 200) {
+        return response.data['message'] ?? 'Withdrawal initiated successfully';
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

@@ -1,7 +1,10 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
+import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/payment_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class OwnerDetailsSection extends StatelessWidget {
   final OwnerDashboardEntity dashboardStats;
@@ -10,6 +13,10 @@ class OwnerDetailsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final stripeEnabled = dashboardStats.stripeAccountEnabled == true;
+    final withdrawable = dashboardStats.withdrawableEarnings ?? 0.0;
+    final onHold = dashboardStats.onHoldEarnings ?? 0.0;
+
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -29,7 +36,10 @@ class OwnerDetailsSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Owner Details', style: AppTextStyles.titleMedium),
+              Text(
+                'Owner Profile & Stripe Dashboard',
+                style: AppTextStyles.titleMedium,
+              ),
               const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -45,12 +55,80 @@ class OwnerDetailsSection extends StatelessWidget {
                   ),
                   _OwnerInfoItem(
                     label: 'Stripe Linked',
-                    value: dashboardStats.stripeAccountEnabled == true
-                        ? 'Yes'
-                        : 'No',
+                    value: stripeEnabled ? 'Yes' : 'No',
                   ),
                 ],
               ),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Divider(height: 1, color: AppColors.divider),
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Withdrawable Earnings',
+                          style: AppTextStyles.bodySmall.copyWith(
+                            color: AppColors.textTertiary,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'EGP ${withdrawable.toStringAsFixed(2)}',
+                          style: AppTextStyles.titleMedium.copyWith(
+                            color: AppColors.success,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'On Hold Earnings',
+                          style: AppTextStyles.bodySmall.copyWith(
+                            color: AppColors.textTertiary,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'EGP ${onHold.toStringAsFixed(2)}',
+                          style: AppTextStyles.titleMedium.copyWith(
+                            color: AppColors.warning,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              if (stripeEnabled) ...[
+                CustomGeneralButton(
+                  text: 'Withdraw Earnings',
+                  icon: Icons.account_balance_wallet,
+                  onPressed: withdrawable > 0
+                      ? () {
+                          context.read<PaymentCubit>().withdrawEarnings();
+                        }
+                      : null, // Disabled if there's nothing to withdraw
+                ),
+              ] else ...[
+                CustomGeneralButton(
+                  text: 'Setup / Complete Onboarding',
+                  icon: Icons.payment,
+                  onPressed: () {
+                    context.read<PaymentCubit>().connectStripeAccount();
+                  },
+                ),
+              ],
             ],
           ),
         ),
