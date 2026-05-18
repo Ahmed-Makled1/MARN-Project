@@ -193,6 +193,7 @@ class ActiveRentalCard extends StatelessWidget {
                     icon: Icons.payment,
                     onPressed: canPay
                         ? () {
+                            print("${rental.nextPaymentScheduleId}");
                             context.read<PaymentCubit>().paySchedule(
                               paymentScheduleId: rental.nextPaymentScheduleId!,
                             );

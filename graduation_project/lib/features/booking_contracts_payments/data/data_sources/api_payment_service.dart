@@ -15,7 +15,7 @@ class ApiPaymentService implements PaymentService {
     return await handleRequest(() async {
       final response = await apiService.post(
         endPoint: ApiEndPoints.startPayment,
-        body: {"paymentScheduleId": paymentScheduleId},
+        queryParameters: {"paymentScheduleId": paymentScheduleId},
       );
       if (response.statusCode == 200) {
         return StartPaymentModel.fromJson(response.data);

@@ -37,6 +37,7 @@ class ApiService {
     required String endPoint,
     dynamic body,
     Map<String, String>? headers,
+    Map<String, dynamic>? queryParameters,
   }) async {
     headers ??= {};
     final String? token = SharedPreferencesHelper.getString(
@@ -49,6 +50,7 @@ class ApiService {
       '$_baseUrl$endPoint',
       data: body,
       options: Options(headers: headers),
+      queryParameters: queryParameters,
     );
 
     return response;

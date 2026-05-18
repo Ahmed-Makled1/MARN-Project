@@ -39,6 +39,7 @@ class PaymentCubit extends Cubit<PaymentState> {
             ),
           );
         } catch (e) {
+          print(e.toString());
           emit(PaymentFailure(errorMessage: e.toString()));
         }
       },
