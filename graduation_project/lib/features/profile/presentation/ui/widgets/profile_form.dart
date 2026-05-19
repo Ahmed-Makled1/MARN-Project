@@ -8,6 +8,8 @@ import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/property_card.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/widgets/show_report_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -48,7 +50,13 @@ class ProfileForm extends StatelessWidget {
                         AppRoutes.chatScreen,
                         extra: ChatScreenArguments(userId: profileEntity.id),
                       );
-                    } else if (value == "Report") {}
+                    } else if (value == "Report") {
+                      showReportDialog(
+                        context,
+                        reportableType: ReportableType.user,
+                        reportableTargetId: profileEntity.id,
+                      );
+                    }
                   },
                   itemBuilder: (context) => [
                     PopupMenuItem(

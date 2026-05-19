@@ -1,4 +1,5 @@
 import 'package:MARN/core/services/api_service.dart';
+import 'package:MARN/core/services/report_service.dart';
 import 'package:MARN/features/auth/data/data_sources/api_auth_service.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:MARN/features/auth/data/repositories/auth_repo_imple.dart';
@@ -53,6 +54,11 @@ void setupServiceLocator() {
   // Networking
   getIt.registerSingleton<Dio>(Dio());
   getIt.registerSingleton<ApiService>(ApiService(getIt<Dio>()));
+
+  // Report Service
+  getIt.registerLazySingleton<ReportService>(
+    () => ReportService(getIt<ApiService>()),
+  );
 
   // Auth Feature
   getIt.registerLazySingleton<AuthService>(

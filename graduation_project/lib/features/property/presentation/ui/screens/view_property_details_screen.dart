@@ -21,6 +21,7 @@ import 'package:MARN/features/property/domain/entities/property_view_entity.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:MARN/core/widgets/show_report_dialog.dart';
 
 class ViewPropertyDetailsScreen extends StatefulWidget {
   final PropertyViewEntity property;
@@ -116,6 +117,17 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
       backgroundColor: AppColors.primarySecond,
       surfaceTintColor: AppColors.primary,
       actions: [
+        if (!widget.property.isPersonal)
+          IconButton(
+            icon: const Icon(Icons.report_outlined, color: AppColors.error),
+            onPressed: () {
+              showReportDialog(
+                context,
+                reportableType: ReportableType.property,
+                reportableTargetId: widget.property.id.toString(),
+              );
+            },
+          ),
         IconButton(
           icon: const Icon(Icons.share_outlined, color: AppColors.textPrimary),
           onPressed: () {},

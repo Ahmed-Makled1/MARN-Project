@@ -13,6 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/widgets/show_report_dialog.dart';
+
 class ChatScreen extends StatefulWidget {
   final String userId;
   const ChatScreen({super.key, required this.userId});
@@ -108,11 +111,17 @@ class _ChatScreenState extends State<ChatScreen> {
                   AppRoutes.profileScreen,
                   extra: ProfileScreenArguments(userId: widget.userId),
                 );
-              } else if (value == "Report") {}
+              } else if (value == "Report") {
+                showReportDialog(
+                  context,
+                  reportableType: ReportableType.user,
+                  reportableTargetId: widget.userId,
+                );
+              }
             },
             itemBuilder: (context) => const [
               PopupMenuItem(value: "ShowProfile", child: Text("Show Profile")),
-              PopupMenuItem(value: "Report", child: Text("Report")),
+              PopupMenuItem(value: "Report", child: Text("Report User")),
             ],
           ),
         ],

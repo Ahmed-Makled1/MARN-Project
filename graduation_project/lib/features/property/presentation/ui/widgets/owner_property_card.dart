@@ -151,7 +151,7 @@ class OwnerPropertyCard extends StatelessWidget {
     OwnerPropertyContractEntity contract,
   ) {
     return CustomGeneralContainer(
-      margin: EdgeInsets.zero,
+      margin: EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
           ProfileImageWidget(
