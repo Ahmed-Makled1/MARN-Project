@@ -47,7 +47,7 @@ class BuildFooter extends StatelessWidget {
                 title: "Terms of Use",
                 route: AppRoutes.termsOfUseScreen,
               ),
-              _FooterLink(title: "Contact", route: AppRoutes.contactScreen),
+              _FooterLink(title: "Contact Us", route: AppRoutes.contactScreen),
             ],
           ),
         ],

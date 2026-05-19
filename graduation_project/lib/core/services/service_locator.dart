@@ -1,5 +1,6 @@
 import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/core/services/report_service.dart';
+import 'package:MARN/features/static_screens/data/support_service.dart';
 import 'package:MARN/features/auth/data/data_sources/api_auth_service.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:MARN/features/auth/data/repositories/auth_repo_imple.dart';
@@ -58,6 +59,11 @@ void setupServiceLocator() {
   // Report Service
   getIt.registerLazySingleton<ReportService>(
     () => ReportService(getIt<ApiService>()),
+  );
+
+  // Support Service
+  getIt.registerLazySingleton<SupportService>(
+    () => SupportService(getIt<ApiService>()),
   );
 
   // Auth Feature
