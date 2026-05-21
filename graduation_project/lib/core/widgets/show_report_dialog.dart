@@ -1,4 +1,4 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/services/report_service.dart';
 import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_colors.dart';
@@ -9,7 +9,7 @@ import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 
 class ReportDialog extends StatefulWidget {
-  final ReportableType reportableType;
+  final EnumItem reportableType;
   final String reportableTargetId;
 
   const ReportDialog({
@@ -29,7 +29,7 @@ class _ReportDialogState extends State<ReportDialog> {
   bool _isLoading = false;
 
   List<String> get _predefinedReasons {
-    if (widget.reportableType == ReportableType.property) {
+    if (widget.reportableType.name.toLowerCase() == 'property') {
       return [
         'Inaccurate listing details',
         'Fraudulent or misleading listing',
@@ -143,7 +143,7 @@ class _ReportDialogState extends State<ReportDialog> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Report ${widget.reportableType.value}',
+                        'Report ${widget.reportableType.displayName.isNotEmpty ? widget.reportableType.displayName : widget.reportableType.name}',
                         style: AppTextStyles.titleLarge.copyWith(
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
@@ -271,9 +271,10 @@ class _ReportDialogState extends State<ReportDialog> {
 
 void showReportDialog(
   BuildContext context, {
-  required ReportableType reportableType,
+  required EnumItem reportableType,
   required String reportableTargetId,
 }) {
+
   showDialog(
     context: context,
     barrierDismissible: false,

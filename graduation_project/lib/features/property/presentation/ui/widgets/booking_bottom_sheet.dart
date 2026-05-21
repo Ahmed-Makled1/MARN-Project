@@ -1,4 +1,3 @@
-import 'package:MARN/core/enums/payment_frequency.dart';
 import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/theme/app_colors.dart';
@@ -34,21 +33,16 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
   String? startDate;
   String? endDate;
   EnumItem? paymentFrequency;
-  List<PaymentFrequency> get _allowedPaymentFrequencies {
+  List<String>? get _allowedPaymentFrequencies {
     switch (widget.rentalUnit.name.toLowerCase()) {
       case 'daily':
-        return [PaymentFrequency.oneTime];
+        return ['onetime'];
       case 'monthly':
-        return [PaymentFrequency.oneTime, PaymentFrequency.monthly];
+        return ['onetime', 'monthly'];
       case 'yearly':
-        return [
-          PaymentFrequency.oneTime,
-          PaymentFrequency.monthly,
-          PaymentFrequency.quarterly,
-          PaymentFrequency.yearly,
-        ];
+        return ['onetime', 'monthly', 'quarterly', 'yearly'];
       default:
-        return PaymentFrequency.values;
+        return null;
     }
   }
 
@@ -132,7 +126,11 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                     EnumSelectField(
                       enumType: EnumType.paymentFrequencies,
                       initialValue: paymentFrequency,
-                      filter: (item) => _allowedPaymentFrequencies.any((e) => e.name.toLowerCase() == item.name.toLowerCase()),
+                      filter: (item) {
+                        final allowed = _allowedPaymentFrequencies;
+                        if (allowed == null) return true;
+                        return allowed.contains(item.name.toLowerCase());
+                      },
                       onChanged: (val) {
                         if (val != null) setState(() => paymentFrequency = val);
                       },

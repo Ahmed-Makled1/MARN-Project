@@ -1,6 +1,9 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
@@ -8,7 +11,6 @@ import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/property_card.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
-import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/widgets/show_report_dialog.dart';
 import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:flutter/material.dart';
@@ -45,7 +47,19 @@ class ProfileForm extends StatelessWidget {
                     } else if (value == "Report") {
                       showReportDialog(
                         context,
-                        reportableType: ReportableType.user,
+                        reportableType:
+                            EnumHelper.getEnum(
+                              context,
+                              EnumType.reportableTypes,
+                            )?.firstWhere(
+                              (e) => e.name.toLowerCase() == 'user',
+                              orElse: () => EnumItem(
+                                id: 0,
+                                name: 'user',
+                                displayName: 'User',
+                              ),
+                            ) ??
+                            EnumItem(id: 0, name: 'user', displayName: 'User'),
                         reportableTargetId: profileEntity.id,
                       );
                     }

@@ -1,5 +1,7 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -124,7 +126,19 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
             onPressed: () {
               showReportDialog(
                 context,
-                reportableType: ReportableType.property,
+                reportableType:
+                    EnumHelper.getEnum(
+                      context,
+                      EnumType.reportableTypes,
+                    )?.firstWhere(
+                      (e) => e.name.toLowerCase() == 'property',
+                      orElse: () => EnumItem(
+                        id: 0,
+                        name: 'property',
+                        displayName: 'Property',
+                      ),
+                    ) ??
+                    EnumItem(id: 0, name: 'property', displayName: 'Property'),
                 reportableTargetId: widget.property.id.toString(),
               );
             },
@@ -705,7 +719,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               margin: EdgeInsets.zero,
               child: Column(
                 children: [
-                  Text('Payment Frequency: ${request.paymentFrequency.displayName}'),
+                  Text(
+                    'Payment Frequency: ${request.paymentFrequency.displayName}',
+                  ),
                   const SizedBox(height: 12),
                   Text(
                     'Dates: ${request.startDate.toIso8601String().split('T')[0]} to ${request.endDate.toIso8601String().split('T')[0]}',
@@ -901,8 +917,8 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
 
                     Row(
                       children: [
-                        if (contract.contractStatus ==
-                            ContractStatus.pending) ...[
+                        if (contract.contractStatus.name.toLowerCase() ==
+                            'pending') ...[
                           Expanded(
                             child: CustomGeneralButton(
                               text: "Cancel",
