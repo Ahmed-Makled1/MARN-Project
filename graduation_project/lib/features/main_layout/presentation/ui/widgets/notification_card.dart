@@ -1,4 +1,4 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/date_formatter.dart';
@@ -129,16 +129,16 @@ class _NotificationCardState extends State<NotificationCard> {
     );
   }
 
-  IconData _getIcon(NotificationActionType? type) {
-    switch (type) {
-      case NotificationActionType.property:
+  IconData _getIcon(EnumItem? actionType) {
+    switch (actionType?.name.toLowerCase()) {
+      case 'property':
         return Icons.home_outlined;
-      case NotificationActionType.chatUser:
+      case 'chatuser':
         return Icons.chat_bubble_outline;
-      case NotificationActionType.editProfile:
+      case 'editprofile':
         return Icons.edit;
-      case NotificationActionType.renterDashboard:
-      case NotificationActionType.ownerDashboard:
+      case 'renterdashboard':
+      case 'ownerdashboard':
         return Icons.dashboard_outlined;
       default:
         return Icons.notifications_none;

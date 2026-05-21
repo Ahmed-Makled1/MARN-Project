@@ -1,9 +1,9 @@
-import 'package:MARN/core/enums/notification_type.dart';
-import 'package:MARN/core/enums/notification_action_type.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/features/main_layout/domain/entities/notification_entity.dart';
 
 class NotificationModel extends NotificationEntity {
-  final NotificationType type;
+  final EnumItem type;
   final dynamic data;
   final String? actionId;
 
@@ -23,12 +23,12 @@ class NotificationModel extends NotificationEntity {
     print(json);
     return NotificationModel(
       id: json['id'],
-      type: NotificationTypeX.fromString(json['type']),
+      type: EnumItem.resolve(EnumType.notificationTypes, json['type']),
       title: json['title'],
       body: json['body'],
       data: json['data'],
       actionType: json['actionType'] != null
-          ? NotificationActionTypeX.fromString(json['actionType'])
+          ? EnumItem.resolve(EnumType.notificationActionTypes, json['actionType'])
           : null,
       actionId: json['actionId'],
       isRead: json['isRead'],
