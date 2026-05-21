@@ -9,6 +9,7 @@ import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:go_router/go_router.dart';
 
 class BookingRequestCard extends StatefulWidget {
@@ -24,6 +25,11 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
   OwnerPendingBookingRequestEntity? ownerRequest;
   RenterPendingBookingRequestEntity? renterRequest;
   bool isDeleted = false;
+
+  String? _displayName(EnumItem? item) {
+    if (item == null) return null;
+    return item.displayName.isNotEmpty ? item.displayName : item.name;
+  }
 
   @override
   void initState() {
@@ -80,7 +86,7 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
             style: AppTextStyles.bodyLarge,
           ),
           Text(
-            "Payment Frequency: ${ownerRequest?.paymentFrequency.name ?? renterRequest!.paymentFrequency.name}",
+            "Payment Frequency: ${_displayName(ownerRequest?.paymentFrequency) ?? _displayName(renterRequest?.paymentFrequency) ?? ''}",
           ),
           Text(
             ' 🗓 ${ownerRequest?.startDate.toString().split(' ')[0] ?? renterRequest!.startDate.toString().split(' ')[0]} to ${ownerRequest?.endDate.toString().split(' ')[0] ?? renterRequest!.endDate.toString().split(' ')[0]}',

@@ -4,6 +4,7 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_setting_drawer_item.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
+import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,15 +25,8 @@ class AppDrawer extends StatelessWidget {
           return BlocBuilder<ProfileCubit, ProfileState>(
             builder: (context, state) {
               if (state is ProfileLoaded) {
-                String status = state.profileEntity.accountStatus;
                 bool isOwner = state.profileEntity.isOwner;
-                Color color = status == "Verified"
-                    ? AppColors.success
-                    : status == "Pending"
-                    ? AppColors.pending
-                    : status == "Unverified"
-                    ? AppColors.unverified
-                    : AppColors.error;
+
                 return ListView(
                   padding: EdgeInsets.zero,
                   children: [
@@ -56,20 +50,8 @@ class AppDrawer extends StatelessWidget {
                             imagePath: state.profileEntity.profileImage,
                           ),
                         ),
-                        Container(
-                          decoration: BoxDecoration(
-                            color: color,
-                            borderRadius: const BorderRadius.all(
-                              Radius.circular(16),
-                            ),
-                          ),
-                          padding: const EdgeInsets.all(8),
-                          child: Text(
-                            status.toUpperCase(),
-                            style: AppTextStyles.labelSmall.copyWith(
-                              color: AppColors.white,
-                            ),
-                          ),
+                        StatusBadgeWidget(
+                          status: state.profileEntity.accountStatus,
                         ),
                       ],
                     ),

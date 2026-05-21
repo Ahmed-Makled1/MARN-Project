@@ -11,6 +11,7 @@ import 'package:MARN/features/profile/presentation/state_management/cubit/profil
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/payment_cubit.dart';
+import 'package:MARN/core/enums/cubit/enum_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -25,9 +26,13 @@ void main() async {
   await SharedPreferencesHelper.init();
   setupServiceLocator();
   Stripe.publishableKey = ApiKeys.stripePublicKey;
+  final enumCubit = getIt<EnumCubit>();
+  await enumCubit.loadEnums(forceRefresh: true);
+
   runApp(
     MultiBlocProvider(
       providers: [
+        BlocProvider.value(value: enumCubit),
         BlocProvider(create: (_) => getIt<AuthCubit>()),
         BlocProvider(create: (_) => getIt<ProfileCubit>()),
         BlocProvider(create: (_) => getIt<MessageCubit>()),

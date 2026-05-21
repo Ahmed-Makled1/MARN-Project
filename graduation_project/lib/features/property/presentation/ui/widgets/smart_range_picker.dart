@@ -1,4 +1,4 @@
-import 'package:MARN/core/enums/rental_unit.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -21,8 +21,7 @@ class DateParts {
 // ─── Widget ───────────────────────────────────────────────────────────────────
 
 class SmartRangePicker extends StatefulWidget {
-  /// Accepts the rental unit as a String: "Daily", "Monthly", or "Yearly"
-  final String rentalUnit;
+  final EnumItem rentalUnit;
 
   /// Called whenever a valid range is selected.
   /// Dates are formatted as UTC ISO 8601: "2026-05-31T18:51:22.966Z"
@@ -52,16 +51,12 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
   DateTime? _startDt;
   DateTime? _endDt;
 
-  late RentalUnit _unit;
+  late String _unit;
 
   @override
   void initState() {
     super.initState();
-    // Convert String → RentalUnit (same pattern used in property_pricing.dart)
-    _unit = RentalUnit.values.firstWhere(
-      (e) => e.value.toLowerCase() == widget.rentalUnit.toLowerCase(),
-      orElse: () => RentalUnit.monthly,
-    );
+    _unit = widget.rentalUnit.name.toLowerCase();
   }
 
   // ─── Helpers ──────────────────────────────────────────────────────────────
@@ -82,11 +77,11 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
     _startDt = _startParts.toDateTime();
 
     switch (_unit) {
-      case RentalUnit.daily:
+      case 'daily':
         _endDt = _endParts.toDateTime();
         break;
 
-      case RentalUnit.monthly:
+      case 'monthly':
         if (_endParts.month != null &&
             _endParts.year != null &&
             _startParts.day != null) {
@@ -101,7 +96,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
         }
         break;
 
-      case RentalUnit.yearly:
+      case 'yearly':
         if (_endParts.year != null &&
             _startParts.day != null &&
             _startParts.month != null) {
@@ -127,7 +122,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
 
   String _effectiveEndDay() {
     if (_startParts.day == null) return '--';
-    if (_unit == RentalUnit.monthly &&
+    if (_unit == 'monthly' &&
         _endParts.month != null &&
         _endParts.year != null) {
       final clamped = _startParts.day!.clamp(
@@ -136,7 +131,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
       );
       return clamped.toString().padLeft(2, '0');
     }
-    if (_unit == RentalUnit.yearly &&
+    if (_unit == 'yearly' &&
         _endParts.year != null &&
         _startParts.month != null) {
       final clamped = _startParts.day!.clamp(
@@ -527,7 +522,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
             Row(
               children: [
                 // Daily → all 3 active (user picks full date)
-                if (_unit == RentalUnit.daily) ...[
+                if (_unit == 'daily') ...[
                   _activeBox(
                     label: 'Day',
                     value: _fmtDay(_endParts),
@@ -555,7 +550,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
                 ],
 
                 // Monthly → Day derived from start (clamped), Month+Year active
-                if (_unit == RentalUnit.monthly) ...[
+                if (_unit == 'monthly') ...[
                   _derivedBox(label: 'Day', value: _effectiveEndDay()),
                   _activeBox(
                     label: 'Month',
@@ -576,7 +571,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
                 ],
 
                 // Yearly → Day+Month derived from start (day clamped), Year active
-                if (_unit == RentalUnit.yearly) ...[
+                if (_unit == 'yearly') ...[
                   _derivedBox(label: 'Day', value: _effectiveEndDay()),
                   _derivedBox(label: 'Month', value: _fmtMonth(_startParts)),
                   _activeBox(

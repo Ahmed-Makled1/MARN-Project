@@ -1,7 +1,9 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/chat/domain/entities/chat_message_entity.dart';
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/widgets/show_report_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -132,7 +134,16 @@ class MessageBubble extends StatelessWidget {
         } else if (result == 'report') {
           showReportDialog(
             context,
-            reportableType: ReportableType.message,
+            reportableType:
+                EnumHelper.getEnum(
+                  context,
+                  EnumType.reportableTypes,
+                )?.firstWhere(
+                  (e) => e.name.toLowerCase() == 'message',
+                  orElse: () =>
+                      EnumItem(id: 0, name: 'message', displayName: 'Message'),
+                ) ??
+                EnumItem(id: 0, name: 'message', displayName: 'Message'),
             reportableTargetId: message.id,
           );
         }

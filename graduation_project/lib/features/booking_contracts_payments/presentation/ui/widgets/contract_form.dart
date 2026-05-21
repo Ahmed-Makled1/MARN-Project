@@ -1,10 +1,10 @@
 import 'dart:io';
-import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/date_formatter.dart';
+import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:MARN/features/booking_contracts_payments/domain/entities/contract_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -72,19 +72,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
             ],
           ),
           const Spacer(),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.warning.withValues(alpha: .2),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Text(
-              widget.contract.contractStatus.value,
-              style: AppTextStyles.labelMedium.copyWith(
-                color: AppColors.warning,
-              ),
-            ),
-          ),
+          StatusBadgeWidget(status: widget.contract.contractStatus),
         ],
       ),
     );
@@ -293,7 +281,8 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
   }
 
   Widget _buildDownloadPdfContract(BuildContext context) {
-    final isPending = widget.contract.contractStatus == ContractStatus.pending;
+    final isPending =
+        widget.contract.contractStatus.name.toLowerCase() == 'pending';
     return CustomGeneralContainer(
       margin: EdgeInsets.zero,
       child: Column(
@@ -367,7 +356,8 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
   }
 
   Widget _buildDownloadProofContract(BuildContext context) {
-    final isPending = widget.contract.contractStatus == ContractStatus.pending;
+    final isPending =
+        widget.contract.contractStatus.name.toLowerCase() == 'pending';
     return CustomGeneralContainer(
       margin: EdgeInsets.zero,
       child: Column(
@@ -442,7 +432,8 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
   }
 
   Widget _buildUploadContract(BuildContext context) {
-    final isPending = widget.contract.contractStatus == ContractStatus.pending;
+    final isPending =
+        widget.contract.contractStatus.name.toLowerCase() == 'pending';
     return CustomGeneralContainer(
       margin: EdgeInsets.zero,
       child: Column(

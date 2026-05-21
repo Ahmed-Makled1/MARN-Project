@@ -1,11 +1,11 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 
 abstract class PropertyViewEntity {
   int id;
   String title;
   String description;
-  PropertyType type;
+  EnumItem type;
   int maxOccupants;
   bool isShared;
   int bedrooms;
@@ -14,9 +14,9 @@ abstract class PropertyViewEntity {
   num squareMeters;
   int viewsCount;
   num price;
-  RentalUnit rentalUnit;
+  EnumItem rentalUnit;
   String address;
-  String city;
+  EnumItem city;
   String state;
   String zipCode;
   num latitude;

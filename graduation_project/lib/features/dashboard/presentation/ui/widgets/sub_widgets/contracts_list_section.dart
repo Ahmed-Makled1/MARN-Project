@@ -1,4 +1,4 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
@@ -76,22 +76,7 @@ class ContractsListSection<T> extends StatelessWidget {
 
                     title: Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: .1),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            contractStatus.value,
-                            style: AppTextStyles.bodySmall.copyWith(
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ),
+                          StatusBadgeWidget(status: contractStatus),
 
                         const SizedBox(width: 12),
 
@@ -160,7 +145,7 @@ class ContractsListSection<T> extends StatelessWidget {
 
                   const SizedBox(height: 12),
 
-                  if (contractStatus == ContractStatus.pending) ...[
+                  if (contractStatus.name.toLowerCase() == 'pending') ...[
                     Row(
                       spacing: 8,
                       children: [

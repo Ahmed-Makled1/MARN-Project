@@ -12,8 +12,9 @@ import 'package:MARN/features/chat/presentation/ui/widgets/send_message_widget.d
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/widgets/show_report_dialog.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -114,7 +115,16 @@ class _ChatScreenState extends State<ChatScreen> {
               } else if (value == "Report") {
                 showReportDialog(
                   context,
-                  reportableType: ReportableType.user,
+                  reportableType:
+                      EnumHelper.getEnum(
+                        context,
+                        EnumType.reportableTypes,
+                      )?.firstWhere(
+                        (e) => e.name.toLowerCase() == 'user',
+                        orElse: () =>
+                            EnumItem(id: 0, name: 'user', displayName: 'User'),
+                      ) ??
+                      EnumItem(id: 0, name: 'user', displayName: 'User'),
                   reportableTargetId: widget.userId,
                 );
               }

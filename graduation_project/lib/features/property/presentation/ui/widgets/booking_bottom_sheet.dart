@@ -1,4 +1,5 @@
-import 'package:MARN/core/enums/payment_frequency.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
@@ -14,7 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class BookingBottomSheet extends StatefulWidget {
   final int propertyId;
   final num price;
-  final String rentalUnit;
+  final EnumItem rentalUnit;
 
   const BookingBottomSheet({
     super.key,
@@ -31,34 +32,24 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   String? startDate;
   String? endDate;
-  late PaymentFrequency paymentFrequency;
-
-  List<PaymentFrequency> get _allowedPaymentFrequencies {
-    switch (widget.rentalUnit.toLowerCase()) {
+  EnumItem? paymentFrequency;
+  List<String>? get _allowedPaymentFrequencies {
+    switch (widget.rentalUnit.name.toLowerCase()) {
       case 'daily':
-        return [PaymentFrequency.oneTime];
+        return ['onetime'];
       case 'monthly':
-        return [PaymentFrequency.oneTime, PaymentFrequency.monthly];
+        return ['onetime', 'monthly'];
       case 'yearly':
-        return [
-          PaymentFrequency.oneTime,
-          PaymentFrequency.monthly,
-          PaymentFrequency.quarterly,
-          PaymentFrequency.yearly,
-        ];
+        return ['onetime', 'monthly', 'quarterly', 'yearly'];
       default:
-        return PaymentFrequency.values;
+        return null;
     }
   }
 
   @override
   void initState() {
     super.initState();
-    final allowed = _allowedPaymentFrequencies;
-    paymentFrequency = allowed.firstWhere(
-      (e) => e.value.toLowerCase() == widget.rentalUnit.toLowerCase(),
-      orElse: () => allowed.last,
-    );
+    paymentFrequency = EnumItem.empty; // Initial value or logic to fetch
   }
 
   @override
@@ -103,7 +94,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            widget.rentalUnit,
+                            widget.rentalUnit.displayName,
                             style: AppTextStyles.labelMedium.copyWith(
                               color: AppColors.primaryDark,
                               fontWeight: FontWeight.bold,
@@ -132,10 +123,14 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    EnumSelectField<PaymentFrequency>(
+                    EnumSelectField(
+                      enumType: EnumType.paymentFrequencies,
                       initialValue: paymentFrequency,
-                      itemLabel: (PaymentFrequency freq) => freq.value,
-                      items: _allowedPaymentFrequencies,
+                      filter: (item) {
+                        final allowed = _allowedPaymentFrequencies;
+                        if (allowed == null) return true;
+                        return allowed.contains(item.name.toLowerCase());
+                      },
                       onChanged: (val) {
                         if (val != null) setState(() => paymentFrequency = val);
                       },
@@ -155,7 +150,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                                   propertyId: widget.propertyId,
                                   checkInDate: startDate!,
                                   checkOutDate: endDate!,
-                                  paymentFrequency: paymentFrequency.value,
+                                  paymentFrequency: paymentFrequency!,
                                 );
                               }
                             },

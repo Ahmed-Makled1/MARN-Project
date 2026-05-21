@@ -1,4 +1,5 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/features/dashboard/data/models/dashboard_sub_models.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 
@@ -22,9 +23,7 @@ class RenterDashboardModel extends RenterDashboardEntity {
           ? RenterNextPaymentModel.fromJson(json['nextPayment'])
           : null,
       accountStatus: json['accountStatus'] != null
-          ? (json['accountStatus'] is String
-                ? AccountStatusX.fromString(json['accountStatus'])
-                : AccountStatusX.fromInt(json['accountStatus']))
+          ? EnumItem.resolve(EnumType.accountStatuses, json['accountStatus'])
           : null,
       activeRentals: json['activeRentals'] != null
           ? (json['activeRentals'] as List)

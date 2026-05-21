@@ -1,4 +1,4 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 
 abstract class ActiveRenterEntity {
   String id;
@@ -16,7 +16,7 @@ abstract class ActiveRenterEntity {
 
 abstract class PropertyAmenityItemEntity {
   int id;
-  AmenityType amenity;
+  EnumItem amenity;
 
   PropertyAmenityItemEntity({required this.id, required this.amenity});
 }
@@ -96,7 +96,7 @@ abstract class PropertyBookingRequestEntity {
   int bookingRequestId;
   DateTime startDate;
   DateTime endDate;
-  PaymentFrequency paymentFrequency;
+  EnumItem paymentFrequency;
 
   PropertyBookingRequestEntity({
     required this.bookingRequestId,
@@ -107,7 +107,7 @@ abstract class PropertyBookingRequestEntity {
 }
 
 abstract class OwnerPropertyExtrasEntity {
-  PropertyStatus? propertyStatus;
+  EnumItem? propertyStatus;
   List<OwnerPropertyContractHistoryEntity> contractsHistory;
   List<OwnerPropertyPendingBookingRequestEntity> pendingBookingRequests;
 
@@ -120,7 +120,7 @@ abstract class OwnerPropertyExtrasEntity {
 
 abstract class OwnerPropertyContractHistoryEntity {
   int contractId;
-  ContractStatus contractStatus;
+  EnumItem contractStatus;
   DateTime expiryDate;
   String renterId;
   String renterName;
@@ -138,7 +138,7 @@ abstract class OwnerPropertyPendingBookingRequestEntity {
   int bookingRequestId;
   DateTime startDate;
   DateTime endDate;
-  PaymentFrequency paymentFrequency;
+  EnumItem paymentFrequency;
   String renterId;
   String renterName;
   String? renterProfileImage;

@@ -1,3 +1,5 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 
@@ -27,11 +29,11 @@ class ViewerPropertyCardModel extends ViewerPropertyCardEntity {
       bedrooms: json['bedrooms'],
       bathrooms: json['bathrooms'],
       maxOccupants: json['maxOccupants'],
-      type: json['type'],
+      type: EnumItem.resolve(EnumType.propertyTypes, json['type']),
       averageRating: json['averageRating'],
       ratings: json['ratings'],
       price: json['price'],
-      rentalUnit: json['rentalUnit'],
+      rentalUnit: EnumItem.resolve(EnumType.rentalUnits, json['rentalUnit']),
       isSaved: json['isSaved'],
     );
   }

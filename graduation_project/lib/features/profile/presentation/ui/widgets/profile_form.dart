@@ -1,6 +1,9 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
@@ -8,8 +11,8 @@ import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/property_card.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
-import 'package:MARN/core/enums/all_enums.dart';
 import 'package:MARN/core/widgets/show_report_dialog.dart';
+import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,15 +28,6 @@ class ProfileForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String status = profileEntity.accountStatus;
-    Color statusColor = status == "Verified"
-        ? AppColors.success
-        : status == "Pending"
-        ? AppColors.pending
-        : status == "Unverified"
-        ? AppColors.unverified
-        : AppColors.error;
-
     return Scaffold(
       backgroundColor: AppColors.transparent,
       appBar: appBarWidget(
@@ -53,7 +47,19 @@ class ProfileForm extends StatelessWidget {
                     } else if (value == "Report") {
                       showReportDialog(
                         context,
-                        reportableType: ReportableType.user,
+                        reportableType:
+                            EnumHelper.getEnum(
+                              context,
+                              EnumType.reportableTypes,
+                            )?.firstWhere(
+                              (e) => e.name.toLowerCase() == 'user',
+                              orElse: () => EnumItem(
+                                id: 0,
+                                name: 'user',
+                                displayName: 'User',
+                              ),
+                            ) ??
+                            EnumItem(id: 0, name: 'user', displayName: 'User'),
                         reportableTargetId: profileEntity.id,
                       );
                     }
@@ -98,21 +104,8 @@ class ProfileForm extends StatelessWidget {
                         if (isMyProfile)
                           Positioned(
                             bottom: 0,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: statusColor,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
-                              ),
-                              child: Text(
-                                status.toUpperCase(),
-                                style: AppTextStyles.labelSmall.copyWith(
-                                  color: AppColors.white,
-                                ),
-                              ),
+                            child: StatusBadgeWidget(
+                              status: profileEntity.accountStatus,
                             ),
                           ),
                       ],
@@ -178,9 +171,13 @@ class ProfileForm extends StatelessWidget {
               _buildInfoRow(
                 Icons.person_outline,
                 "Gender",
-                profileEntity.gender,
+                profileEntity.gender.displayName,
               ),
-              _buildInfoRow(Icons.public, "Country", profileEntity.country),
+              _buildInfoRow(
+                Icons.public,
+                "Country",
+                profileEntity.country.displayName,
+              ),
               _buildInfoRow(
                 Icons.calendar_today,
                 "Member Since",
@@ -204,17 +201,23 @@ class ProfileForm extends StatelessWidget {
                 _buildInfoRow(
                   Icons.nights_stay,
                   "Sleep Schedule",
-                  profileEntity.sleepSchedule ?? "N/A",
+                  profileEntity.sleepSchedule.displayName.isNotEmpty
+                      ? profileEntity.sleepSchedule.displayName
+                      : "N/A",
                 ),
                 _buildInfoRow(
                   Icons.school,
                   "Education Level",
-                  profileEntity.educationLevel ?? "N/A",
+                  profileEntity.educationLevel.displayName.isNotEmpty
+                      ? profileEntity.educationLevel.displayName
+                      : "N/A",
                 ),
                 _buildInfoRow(
                   Icons.book,
                   "Field of Study",
-                  profileEntity.fieldOfStudy ?? "N/A",
+                  profileEntity.fieldOfStudy.displayName.isNotEmpty
+                      ? profileEntity.fieldOfStudy.displayName
+                      : "N/A",
                 ),
                 _buildInfoRow(
                   Icons.volume_up,
@@ -224,17 +227,23 @@ class ProfileForm extends StatelessWidget {
                 _buildInfoRow(
                   Icons.people,
                   "Guests Frequency",
-                  profileEntity.guestsFrequency ?? "N/A",
+                  profileEntity.guestsFrequency.displayName.isNotEmpty
+                      ? profileEntity.guestsFrequency.displayName
+                      : "N/A",
                 ),
                 _buildInfoRow(
                   Icons.work,
                   "Work Schedule",
-                  profileEntity.workSchedule ?? "N/A",
+                  profileEntity.workSchedule.displayName.isNotEmpty
+                      ? profileEntity.workSchedule.displayName
+                      : "N/A",
                 ),
                 _buildInfoRow(
                   Icons.share,
                   "Sharing Level",
-                  profileEntity.sharingLevel ?? "N/A",
+                  profileEntity.sharingLevel.displayName.isNotEmpty
+                      ? profileEntity.sharingLevel.displayName
+                      : "N/A",
                 ),
                 _buildInfoRow(
                   Icons.attach_money,

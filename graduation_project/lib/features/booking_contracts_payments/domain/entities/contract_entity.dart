@@ -1,4 +1,4 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 
 abstract class CreateAndSignContractEntity {
   String message;
@@ -8,7 +8,7 @@ abstract class CreateAndSignContractEntity {
 }
 
 abstract class ContractDetailsEntity {
-  final ContractStatus contractStatus;
+  final EnumItem contractStatus;
   final int contractId;
   final String duration;
   final DateTime startDate;
@@ -68,7 +68,7 @@ abstract class ContractUserInfoEntity {
 abstract class ContractProofVerificationEntity {
   final bool match;
   final String message;
-  final ContractStatus status;
+  final EnumItem status;
   final String anchoringStatus;
   final DateTime anchoredAt;
 

@@ -1,10 +1,10 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 
 class NotificationEntity {
   final int id;
   final String title;
   final String body;
-  final NotificationActionType? actionType;
+  final EnumItem? actionType;
   final bool isRead;
   final DateTime createdAt;
 

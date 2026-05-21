@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
 import 'package:MARN/features/profile/domain/entities/profile_settings_entity.dart';
@@ -27,9 +28,9 @@ abstract class ProfileRepo {
     required String lastName,
     required String? phoneNumber,
     required DateTime? dateOfBirth,
-    required String gender,
-    required String language,
-    required String country,
+    required EnumItem gender,
+    required EnumItem language,
+    required EnumItem country,
     required String? bio,
     required File? profileImage,
   });
@@ -44,13 +45,13 @@ abstract class ProfileRepo {
     required bool roommatePreferencesEnabled,
     required bool? smoking,
     required bool? pets,
-    required String? sleepSchedule,
-    required String? educationLevel,
-    required String? fieldOfStudy,
+    required EnumItem? sleepSchedule,
+    required EnumItem? educationLevel,
+    required EnumItem? fieldOfStudy,
     required int? noiseTolerance,
-    required String? guestsFrequency,
-    required String? workSchedule,
-    required String? sharingLevel,
+    required EnumItem? guestsFrequency,
+    required EnumItem? workSchedule,
+    required EnumItem? sharingLevel,
     required num? budgetRangeMin,
     required num? budgetRangeMax,
   });

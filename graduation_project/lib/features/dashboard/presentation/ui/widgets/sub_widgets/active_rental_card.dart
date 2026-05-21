@@ -6,6 +6,7 @@ import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/date_formatter.dart';
 import 'package:MARN/core/widgets/image_card_widget.dart';
+import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:flutter/material.dart';
@@ -89,23 +90,7 @@ class ActiveRentalCard extends StatelessWidget {
 
                       const SizedBox(height: 12),
 
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.successContainer,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          rental.contractStatus.name,
-                          style: AppTextStyles.bodySmall.copyWith(
-                            color: AppColors.success,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
+                      StatusBadgeWidget(status: rental.contractStatus),
                     ],
                   ),
                 ),
@@ -144,7 +129,9 @@ class ActiveRentalCard extends StatelessWidget {
                 Expanded(
                   child: _RentalInfoItem(
                     label: 'Payment Frequency',
-                    value: rental.paymentFrequency.name,
+                    value: rental.paymentFrequency.displayName.isNotEmpty
+                    ? rental.paymentFrequency.displayName
+                    : rental.paymentFrequency.name,
                   ),
                 ),
 
@@ -164,7 +151,11 @@ class ActiveRentalCard extends StatelessWidget {
             // PAYMENT STATUS
             _RentalInfoItem(
               label: 'Payment Status',
-              value: rental.nextPaymentScheduleStatus?.name ?? 'Unknown',
+              value: rental.nextPaymentScheduleStatus != null
+                  ? (rental.nextPaymentScheduleStatus!.displayName.isNotEmpty
+                      ? rental.nextPaymentScheduleStatus!.displayName
+                      : rental.nextPaymentScheduleStatus!.name)
+                  : 'Unknown',
             ),
 
             const SizedBox(height: 20),

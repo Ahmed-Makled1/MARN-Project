@@ -1,4 +1,5 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/features/booking_contracts_payments/domain/entities/contract_entity.dart';
 import 'package:MARN/core/widgets/buildImage_url.dart';
 
@@ -28,7 +29,10 @@ class ContractDetailsModel extends ContractDetailsEntity {
 
   factory ContractDetailsModel.fromJson(Map<String, dynamic> json) {
     return ContractDetailsModel(
-      contractStatus: ContractStatusX.fromString(json['contractStatus']),
+      contractStatus: EnumItem.resolve(
+        EnumType.contractStatuses,
+        json['contractStatus'],
+      ),
       contractId: json['contractId'],
       duration: json['duration'],
       startDate: DateTime.parse(json['startDate']),
@@ -83,7 +87,6 @@ class ContractUserInfoModel extends ContractUserInfoEntity {
   }
 }
 
-
 class ContractProofVerificationModel extends ContractProofVerificationEntity {
   ContractProofVerificationModel({
     required super.match,
@@ -97,7 +100,7 @@ class ContractProofVerificationModel extends ContractProofVerificationEntity {
     return ContractProofVerificationModel(
       match: json['match'],
       message: json['message'],
-      status: ContractStatusX.fromString(json['status']),
+      status: EnumItem.resolve(EnumType.contractStatuses, json['status']),
       anchoringStatus: json['anchoringStatus'],
       anchoredAt: DateTime.parse(json['anchoredAt']),
     );

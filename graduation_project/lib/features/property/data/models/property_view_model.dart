@@ -1,4 +1,5 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/features/property/data/models/property_sub_models.dart';
 import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
@@ -48,11 +49,7 @@ class PropertyViewModel extends PropertyViewEntity {
       id: json['id'] ?? 0,
       title: json['title'] ?? '',
       description: json['description'] ?? '',
-      type: json['type'] != null
-          ? (json['type'] is int
-                ? PropertyTypeX.fromInt(json['type'])
-                : PropertyTypeX.fromString(json['type']?.toString()))
-          : PropertyType.apartment,
+      type: EnumItem.resolve(EnumType.propertyTypes, json['type']),
       maxOccupants: json['maxOccupants'] ?? 0,
       isShared: json['isShared'] ?? false,
       bedrooms: json['bedrooms'] ?? 0,
@@ -61,13 +58,9 @@ class PropertyViewModel extends PropertyViewEntity {
       squareMeters: json['squareMeters'] ?? 0,
       viewsCount: json['viewsCount'] ?? 0,
       price: json['price'] ?? 0,
-      rentalUnit: json['rentalUnit'] != null
-          ? (json['rentalUnit'] is int
-                ? RentalUnitX.fromInt(json['rentalUnit'])
-                : RentalUnitX.fromString(json['rentalUnit']?.toString()))
-          : RentalUnit.monthly,
+      rentalUnit: EnumItem.resolve(EnumType.rentalUnits, json['rentalUnit']),
       address: json['address'] ?? '',
-      city: json['city'] ?? '',
+      city: EnumItem.resolve(EnumType.cities, json['city']),
       state: json['state'] ?? '',
       zipCode: json['zipCode'] ?? '',
       latitude: json['latitude'] ?? 0.0,

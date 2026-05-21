@@ -20,7 +20,8 @@ class ApiPropertyService implements PropertyService {
       FormData formData = FormData.fromMap({
         if (property.title != null) "Title": property.title,
         if (property.description != null) "Description": property.description,
-        if (property.type != null) "Type": property.type,
+        if (property.type != null)
+          "Type": property.type!.toBackendValue().toString(),
         if (property.isShared != null) "IsShared": property.isShared,
         if (property.maxOccupants != null)
           "MaxOccupants": property.maxOccupants,
@@ -28,9 +29,11 @@ class ApiPropertyService implements PropertyService {
         if (property.beds != null) "Beds": property.beds,
         if (property.bathrooms != null) "Bathrooms": property.bathrooms,
         if (property.price != null) "Price": property.price,
-        if (property.rentalUnit != null) "RentalUnit": property.rentalUnit,
+        if (property.rentalUnit != null)
+          "RentalUnit": property.rentalUnit!.toBackendValue().toString(),
         if (property.address != null) "Address": property.address,
-        if (property.city != null) "City": property.city,
+        if (property.city != null)
+          "City": property.city!.toBackendValue().toString(),
         if (property.state != null) "State": property.state,
         if (property.zipCode != null) "ZipCode": property.zipCode,
         if (property.squareMeters != null)
@@ -67,7 +70,9 @@ class ApiPropertyService implements PropertyService {
 
       if (property.amenities != null) {
         for (var amenity in property.amenities!) {
-          formData.fields.add(MapEntry("Amenities", amenity));
+          formData.fields.add(
+            MapEntry("Amenities", amenity.toBackendValue().toString()),
+          );
         }
       }
 
@@ -223,16 +228,16 @@ class ApiPropertyService implements PropertyService {
       FormData formData = FormData.fromMap({
         "Title": property.title,
         "Description": property.description,
-        "Type": property.type,
+        "Type": property.type.toBackendValue().toString(),
         "IsShared": property.isShared,
         "MaxOccupants": property.maxOccupants,
         "Bedrooms": property.bedrooms,
         "Beds": property.beds,
         "Bathrooms": property.bathrooms,
         "Price": property.price,
-        "RentalUnit": property.rentalUnit,
+        "RentalUnit": property.rentalUnit.toBackendValue().toString(),
         "Address": property.address,
-        "City": property.city,
+        "City": property.city.toBackendValue().toString(),
         "State": property.state,
         "ZipCode": property.zipCode,
         "SquareMeters": property.squareMeters,
@@ -275,9 +280,11 @@ class ApiPropertyService implements PropertyService {
         }
       }
 
-      if (property.addedAmenityNames != null) {
-        for (var amenity in property.addedAmenityNames!) {
-          formData.fields.add(MapEntry("AddedAmenities", amenity));
+      if (property.addedAmenities != null) {
+        for (var amenity in property.addedAmenities!) {
+          formData.fields.add(
+            MapEntry("AddedAmenities", amenity.toBackendValue().toString()),
+          );
         }
       }
 

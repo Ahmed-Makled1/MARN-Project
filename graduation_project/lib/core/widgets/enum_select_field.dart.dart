@@ -1,28 +1,32 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-class EnumSelectField<T extends Enum> extends StatefulWidget {
+class EnumSelectField extends StatefulWidget {
   final String? labelText;
-  final List<T> items;
-  final T? initialValue;
-  final String Function(T) itemLabel;
-  final Function(T?) onChanged;
+  final EnumType enumType;
+  final EnumItem? initialValue;
+  final bool Function(EnumItem)? filter;
+  final Function(EnumItem?) onChanged;
 
   const EnumSelectField({
     super.key,
     this.labelText,
-    required this.items,
-    required this.itemLabel,
+    required this.enumType,
     required this.onChanged,
+    this.filter,
     this.initialValue,
   });
 
   @override
-  State<EnumSelectField<T>> createState() => _EnumSelectFieldState<T>();
+  State<EnumSelectField> createState() => _EnumSelectFieldState();
 }
 
-class _EnumSelectFieldState<T extends Enum> extends State<EnumSelectField<T>> {
-  T? selectedValue;
+class _EnumSelectFieldState extends State<EnumSelectField> {
+  EnumItem? selectedValue;
+  late List<EnumItem> items;
 
   @override
   void initState() {
@@ -31,11 +35,46 @@ class _EnumSelectFieldState<T extends Enum> extends State<EnumSelectField<T>> {
   }
 
   @override
-  void didUpdateWidget(covariant EnumSelectField<T> oldWidget) {
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadItemsAndMatchSelected();
+  }
+
+  @override
+  void didUpdateWidget(covariant EnumSelectField oldWidget) {
     super.didUpdateWidget(oldWidget);
 
+    if (widget.enumType != oldWidget.enumType) {
+      _loadItemsAndMatchSelected();
+    }
+
     if (widget.initialValue != oldWidget.initialValue) {
-      selectedValue = widget.initialValue;
+      if (widget.initialValue != null && widget.initialValue!.id != 0) {
+        selectedValue = items.firstWhere(
+          (e) => e.id == widget.initialValue!.id,
+          orElse: () => widget.initialValue!,
+        );
+      } else {
+        selectedValue = null;
+      }
+    }
+  }
+
+  void _loadItemsAndMatchSelected() {
+    items = EnumHelper.getEnum(context, widget.enumType) ?? [];
+    if (widget.filter != null) {
+      items = items.where(widget.filter!).toList();
+    }
+
+    // Ensure selectedValue matches the exact reference in the list for DropdownButton
+    if (selectedValue != null && selectedValue!.id != 0) {
+      try {
+        selectedValue = items.firstWhere((e) => e.id == selectedValue!.id);
+      } catch (e) {
+        // Not found in the list, fallback
+      }
+    } else {
+      selectedValue = null;
     }
   }
 
@@ -56,25 +95,24 @@ class _EnumSelectFieldState<T extends Enum> extends State<EnumSelectField<T>> {
             border: Border.all(color: Colors.grey.shade300),
           ),
           child: DropdownButtonHideUnderline(
-            child: DropdownButton<T>(
+            child: DropdownButton<EnumItem>(
               value: selectedValue,
               isExpanded: true,
               icon: const Icon(Icons.keyboard_arrow_down_rounded),
               hint: Text("Select", style: AppTextStyles.bodyHint),
-              items: widget.items.map((item) {
-                final isSelected = item == selectedValue;
+              items: items.map((item) {
+                final isSelected = item.id == selectedValue?.id;
 
-                return DropdownMenuItem<T>(
+                return DropdownMenuItem<EnumItem>(
                   value: item,
                   child: Text(
-                    widget.itemLabel(item),
+                    item.displayName.isNotEmpty ? item.displayName : item.name,
                     style: isSelected
                         ? AppTextStyles.bodyLarge
                         : AppTextStyles.bodyMedium,
                   ),
                 );
               }).toList(),
-
               onChanged: (value) {
                 setState(() => selectedValue = value);
                 widget.onChanged(value);
