@@ -7,7 +7,6 @@ import 'package:MARN/features/booking_contracts_payments/presentation/ui/widgets
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
-import 'package:MARN/core/enums/all_enums.dart';
 
 class ContractScreen extends StatefulWidget {
   final int contractId;
@@ -67,7 +66,7 @@ class _ContractScreenState extends State<ContractScreen> {
             final matchStr = state.contract.match ? "Matched" : "Did NOT Match";
             buildSnackBar(
               context,
-              message: "Verification Result: $matchStr\nStatus: ${state.contract.status.value}\nMessage: ${state.contract.message}",
+              message: "Verification Result: $matchStr\nStatus: ${state.contract.status.displayName.isNotEmpty ? state.contract.status.displayName : state.contract.status.name}\nMessage: ${state.contract.message}",
               isError: !state.contract.match,
             );
           }
