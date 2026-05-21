@@ -1,3 +1,5 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/data/models/property_sub_models.dart';
 import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
@@ -35,7 +37,7 @@ class PropertyEditModel extends PropertyEditEntity {
     super.newProofOfOwnership,
     super.addedRuleTexts,
     super.removedAmenityIds,
-    super.addedAmenityNames,
+    super.addedAmenities,
   });
 
   factory PropertyEditModel.fromJson(Map<String, dynamic> json) {
@@ -43,15 +45,15 @@ class PropertyEditModel extends PropertyEditEntity {
       id: json['id'],
       title: json['title'],
       description: json['description'],
-      type: json['type'],
+      type: EnumItem.resolve(EnumType.propertyTypes, json['type']),
       isShared: json['isShared'],
       maxOccupants: json['maxOccupants'],
       bedrooms: json['bedrooms'],
       beds: json['beds'],
       bathrooms: json['bathrooms'],
-      rentalUnit: json['rentalUnit'],
+      rentalUnit: EnumItem.resolve(EnumType.rentalUnits, json['rentalUnit']),
       address: json['address'],
-      city: json['city'],
+      city: EnumItem.resolve(EnumType.cities, json['city']),
       state: json['state'],
       zipCode: json['zipCode'],
       squareMeters: json['squareMeters'],

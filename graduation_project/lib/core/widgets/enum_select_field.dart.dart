@@ -8,6 +8,7 @@ class EnumSelectField extends StatefulWidget {
   final String? labelText;
   final EnumType enumType;
   final EnumItem? initialValue;
+  final bool Function(EnumItem)? filter;
   final Function(EnumItem?) onChanged;
 
   const EnumSelectField({
@@ -15,6 +16,7 @@ class EnumSelectField extends StatefulWidget {
     this.labelText,
     required this.enumType,
     required this.onChanged,
+    this.filter,
     this.initialValue,
   });
 
@@ -60,6 +62,9 @@ class _EnumSelectFieldState extends State<EnumSelectField> {
 
   void _loadItemsAndMatchSelected() {
     items = EnumHelper.getEnum(context, widget.enumType) ?? [];
+    if (widget.filter != null) {
+      items = items.where(widget.filter!).toList();
+    }
 
     // Ensure selectedValue matches the exact reference in the list for DropdownButton
     if (selectedValue != null && selectedValue!.id != 0) {

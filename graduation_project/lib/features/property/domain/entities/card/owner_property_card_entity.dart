@@ -1,3 +1,4 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/base_property_card.dart';
 
@@ -11,11 +12,11 @@ class OwnerPropertyCardEntity implements BasePropertyCard {
   @override
   final String address;
   @override
-  final String type;
+  final EnumItem type;
   @override
   final num price;
   @override
-  final String rentalUnit;
+  final EnumItem rentalUnit;
   @override
   final num averageRating;
   @override
@@ -23,7 +24,7 @@ class OwnerPropertyCardEntity implements BasePropertyCard {
   @override
   bool isSaved;
 
-  final String status;
+  final EnumItem status;
   final int occupiedPlaces;
   final int totalPlaces;
   final int views;

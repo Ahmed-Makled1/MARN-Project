@@ -81,7 +81,7 @@ class _PropertyCardLayoutState extends State<PropertyCardLayout> {
           ),
           const SizedBox(height: 6),
           Text(
-            "${widget.property.address} • ${widget.property.type}",
+            "${widget.property.address} • ${widget.property.type.displayName}",
             style: AppTextStyles.bodyMedium,
           ),
           const SizedBox(height: 14),
@@ -90,7 +90,7 @@ class _PropertyCardLayoutState extends State<PropertyCardLayout> {
             runSpacing: 12,
             children: [
               PropertyCardInfoItem(
-                title: "${widget.property.rentalUnit} Rent",
+                title: "${widget.property.rentalUnit.displayName} Rent",
                 value: "${widget.property.price} EGP",
                 isPrimary: true,
               ),

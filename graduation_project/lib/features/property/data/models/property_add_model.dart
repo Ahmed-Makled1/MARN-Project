@@ -1,3 +1,4 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
 class PropertyAddModel extends PropertyAddEntity {
@@ -55,16 +56,16 @@ class PropertyAddModel extends PropertyAddEntity {
     title: "5 Bedrooms Compound in New Cairo",
     description:
         "Spacious 5-bedroom house in a gated community with 24/7 security and shared amenities.",
-    type: "House",
+    type: const EnumItem(id: 1, name: "House", displayName: "House"),
     isShared: false,
     maxOccupants: 10,
     bedrooms: 5,
     beds: 6,
     bathrooms: 10,
     price: 4000,
-    rentalUnit: "Monthly",
+    rentalUnit: const EnumItem(id: 1, name: "Monthly", displayName: "Monthly"),
     address: "1 Address",
-    city: "Suez",
+    city: const EnumItem(id: 1, name: "Suez", displayName: "Suez"),
     state: "Suez Suez Suez Suez",
     zipCode: "123456",
     squareMeters: 100,

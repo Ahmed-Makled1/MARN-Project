@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/booking_contracts_payments/domain/entities/contract_entity.dart';
 import 'package:MARN/features/booking_contracts_payments/domain/repositories/booking_contract_repo.dart';
@@ -18,14 +19,14 @@ class BookingContractCubit extends Cubit<BookingContractState> {
     required int propertyId,
     required String checkInDate,
     required String checkOutDate,
-    required String paymentFrequency,
+    required EnumItem paymentFrequency,
   }) async {
     emit(CreateBookingLoading());
     Either<Failure, String> response = await bookingRepo.addBooking(
       propertyId: propertyId,
       checkInDate: checkInDate,
       checkOutDate: checkOutDate,
-      paymentFrequency: paymentFrequency,
+      paymentFrequency: paymentFrequency.name,
     );
     response.fold(
       (failure) =>

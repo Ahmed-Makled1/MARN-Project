@@ -15,6 +15,7 @@ import 'package:MARN/features/property/presentation/ui/widgets/amenity_box.dart'
 import 'package:MARN/features/property/presentation/ui/widgets/booking_bottom_sheet.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/show_map.dart';
+import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
@@ -269,7 +270,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 border: Border.all(color: AppColors.primarySoft),
               ),
               child: Text(
-                widget.property.type.value,
+                widget.property.type.displayName,
                 style: AppTextStyles.labelSmall.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.bold,
@@ -318,7 +319,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 border: Border.all(color: AppColors.successSoft),
               ),
               child: Text(
-                "${widget.property.price} ${widget.property.rentalUnit.value}",
+                "${widget.property.price} ${widget.property.rentalUnit.displayName}",
                 style: AppTextStyles.labelSmall.copyWith(
                   color: AppColors.success,
                   fontWeight: FontWeight.bold,
@@ -353,7 +354,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      '${widget.property.address}, ${widget.property.city}, ${widget.property.state} ${widget.property.zipCode}',
+                      '${widget.property.address}, ${widget.property.city.displayName}, ${widget.property.state} ${widget.property.zipCode}',
                       style: AppTextStyles.bodyMedium.copyWith(
                         color: AppColors.textSecondary,
                         height: 1.3,
@@ -486,7 +487,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           children: widget.property.amenities
               .map(
                 (amenity) => AmenityBox(
-                  label: amenity.amenity.value,
+                  label: amenity.amenity.displayName,
                   borderColor: AppColors.primary,
                   boxColor: AppColors.onPrimary,
                 ),
@@ -646,7 +647,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         return BookingBottomSheet(
           propertyId: widget.property.id,
           price: widget.property.price,
-          rentalUnit: widget.property.rentalUnit.value,
+          rentalUnit: widget.property.rentalUnit,
         );
       },
     );
@@ -704,7 +705,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               margin: EdgeInsets.zero,
               child: Column(
                 children: [
-                  Text('Payment Frequency: ${request.paymentFrequency.value}'),
+                  Text('Payment Frequency: ${request.paymentFrequency.displayName}'),
                   const SizedBox(height: 12),
                   Text(
                     'Dates: ${request.startDate.toIso8601String().split('T')[0]} to ${request.endDate.toIso8601String().split('T')[0]}',
@@ -752,23 +753,8 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Property Status', style: AppTextStyles.bodyMedium),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.primarySoft,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  extras.propertyStatus?.value ?? '',
-                  style: AppTextStyles.labelMedium.copyWith(
-                    color: AppColors.primaryDark,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
+              if (extras.propertyStatus != null)
+                StatusBadgeWidget(status: extras.propertyStatus!),
             ],
           ),
         ),
@@ -818,7 +804,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Payment Frequency: ${request.paymentFrequency.value}',
+                      'Payment Frequency: ${request.paymentFrequency.displayName}',
                     ),
                     const SizedBox(height: 12),
                     Text(
@@ -893,8 +879,8 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       subtitle: Wrap(
                         spacing: 4,
                         children: [
-                          Text('Status: ${contract.contractStatus.value}'),
-                          Text(' - '),
+                          StatusBadgeWidget(status: contract.contractStatus),
+                          const SizedBox(width: 8),
                           Text(
                             'Expiry Date: ${DateFormatter.format(contract.expiryDate)}',
                           ),

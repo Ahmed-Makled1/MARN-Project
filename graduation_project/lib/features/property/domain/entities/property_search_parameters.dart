@@ -1,12 +1,14 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
+
 class PropertySearchParameters {
   final String? keyword;
   final double? latitude;
   final double? longitude;
   final double? radiusKm;
-  final String? city;
-  final String? governorate;
-  final String? type;
-  final String? rentalUnit;
+  final EnumItem? city;
+  final EnumItem? governorate;
+  final EnumItem? type;
+  final EnumItem? rentalUnit;
   final bool? isShared;
   final double? minPrice;
   final double? maxPrice;
@@ -17,8 +19,8 @@ class PropertySearchParameters {
   final double? minSquareMeters;
   final double? maxSquareMeters;
   final double? minRating;
-  final List<String>? amenities;
-  final String? sortBy;
+  final List<EnumItem>? amenities;
+  final EnumItem? sortBy;
   final bool? sortAscending;
   final int? page;
   final int? pageSize;
@@ -55,10 +57,10 @@ class PropertySearchParameters {
     if (latitude != null) map['Latitude'] = latitude;
     if (longitude != null) map['Longitude'] = longitude;
     if (radiusKm != null) map['RadiusKm'] = radiusKm;
-    if (city != null) map['City'] = city;
-    if (governorate != null) map['Governorate'] = governorate;
-    if (type != null) map['Type'] = type;
-    if (rentalUnit != null) map['RentalUnit'] = rentalUnit;
+    if (city != null) map['City'] = city!.toBackendValue();
+    if (governorate != null) map['Governorate'] = governorate!.toBackendValue();
+    if (type != null) map['Type'] = type!.toBackendValue();
+    if (rentalUnit != null) map['RentalUnit'] = rentalUnit!.toBackendValue();
     if (isShared != null) map['IsShared'] = isShared;
     if (minPrice != null) map['MinPrice'] = minPrice;
     if (maxPrice != null) map['MaxPrice'] = maxPrice;
@@ -72,9 +74,9 @@ class PropertySearchParameters {
     // Dio automatically encodes list query parameters if added as List, but sometimes needs special handling depending on backend.
     // Usually List<String> is fine for typical setups. If it needs duplicate keys, we might need a custom serializer or just pass the list.
     if (amenities != null && amenities!.isNotEmpty) {
-      map['Amenities'] = amenities;
+      map['Amenities'] = amenities!.map((e) => e.toBackendValue()).toList();
     }
-    if (sortBy != null) map['SortBy'] = sortBy;
+    if (sortBy != null) map['SortBy'] = sortBy!.toBackendValue();
     if (sortAscending != null) map['SortAscending'] = sortAscending;
     if (page != null) map['Page'] = page;
     if (pageSize != null) map['PageSize'] = pageSize;

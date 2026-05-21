@@ -1,4 +1,6 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
@@ -29,11 +31,11 @@ class PropertyFilterBottomSheet extends StatefulWidget {
 
 class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
   late String? keyword;
-  late City? city;
-  late Governorate? governorate;
-  late PropertyType? type;
-  late RentalUnit? rentalUnit;
-  late PropertySortByOption? sortBy;
+  late EnumItem? city;
+  late EnumItem? governorate;
+  late EnumItem? type;
+  late EnumItem? rentalUnit;
+  late EnumItem? sortBy;
   late bool? sortAscending;
   late double? minPrice;
   late double? maxPrice;
@@ -48,59 +50,19 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
   late double? latitude;
   late double? longitude;
   late double? radiusKm;
-  List<String> selectedAmenities = [];
-
-  final List<String> amenitiesList = [
-    "Wifi",
-    "Parking",
-    "AirConditioning",
-    "Heating",
-    "Tv",
-    "Elevator",
-    "Pool",
-    "Gym",
-    "Kitchen",
-    "Dishwasher",
-    "Microwave",
-    "Refrigerator",
-    "Washer",
-    "Dryer",
-    "Balcony",
-    "HardwoodFloors",
-    "StorageSpace",
-    "SecuritySystem",
-  ];
+  List<EnumItem> selectedAmenities = [];
+  List<EnumItem> amenitiesList = [];
 
   @override
   void initState() {
     super.initState();
     keyword = widget.initialParams.keyword;
 
-    city = widget.initialParams.city != null
-        ? City.values
-              .where((e) => e.value == widget.initialParams.city)
-              .firstOrNull
-        : null;
-    governorate = widget.initialParams.governorate != null
-        ? Governorate.values
-              .where((e) => e.value == widget.initialParams.governorate)
-              .firstOrNull
-        : null;
-    type = widget.initialParams.type != null
-        ? PropertyType.values
-              .where((e) => e.value == widget.initialParams.type)
-              .firstOrNull
-        : null;
-    rentalUnit = widget.initialParams.rentalUnit != null
-        ? RentalUnit.values
-              .where((e) => e.value == widget.initialParams.rentalUnit)
-              .firstOrNull
-        : null;
-    sortBy = widget.initialParams.sortBy != null
-        ? PropertySortByOption.values
-              .where((e) => e.value == widget.initialParams.sortBy)
-              .firstOrNull
-        : null;
+    city = widget.initialParams.city;
+    governorate = widget.initialParams.governorate;
+    type = widget.initialParams.type;
+    rentalUnit = widget.initialParams.rentalUnit;
+    sortBy = widget.initialParams.sortBy;
 
     sortAscending = widget.initialParams.sortAscending;
     minPrice = widget.initialParams.minPrice;
@@ -119,6 +81,14 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
     selectedAmenities = widget.initialParams.amenities != null
         ? List.from(widget.initialParams.amenities!)
         : [];
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (amenitiesList.isEmpty) {
+      amenitiesList = EnumHelper.getEnum(context, EnumType.amenityTypes) ?? [];
+    }
   }
 
   void _pickLocation() async {
@@ -187,15 +157,14 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    // Expanded(
-                    //   child: EnumSelectField<PropertySortByOption>(
-                    //     labelText: "Sort By",
-                    //     items: PropertySortByOption.values,
-                    //     initialValue: sortBy,
-                    //     itemLabel: (e) => e.value,
-                    //     onChanged: (v) => setState(() => sortBy = v),
-                    //   ),
-                    // ),
+                    Expanded(
+                      child: EnumSelectField(
+                        labelText: "Sort By",
+                        enumType: EnumType.propertySortByOptions,
+                        initialValue: sortBy,
+                        onChanged: (v) => setState(() => sortBy = v),
+                      ),
+                    ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: _buildDropdown(
@@ -217,29 +186,27 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 const SizedBox(height: 24),
 
                 _buildSectionTitle("Location"),
-                // Row(
-                //   children: [
-                //     Expanded(
-                //       child: EnumSelectField<Governorate>(
-                //         labelText: "Governorate",
-                //         items: Governorate.values,
-                //         initialValue: governorate,
-                //         itemLabel: (e) => e.value.replaceAll('Governorate', ''),
-                //         onChanged: (v) => setState(() => governorate = v),
-                //       ),
-                //     ),
-                //     const SizedBox(width: 16),
-                //     Expanded(
-                //       child: EnumSelectField<City>(
-                //         labelText: "City",
-                //         items: City.values,
-                //         initialValue: city,
-                //         itemLabel: (e) => e.value,
-                //         onChanged: (v) => setState(() => city = v),
-                //       ),
-                //     ),
-                //   ],
-                // ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: EnumSelectField(
+                        labelText: "Governorate",
+                        enumType: EnumType.governorates,
+                        initialValue: governorate,
+                        onChanged: (v) => setState(() => governorate = v),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: EnumSelectField(
+                        labelText: "City",
+                        enumType: EnumType.cities,
+                        initialValue: city,
+                        onChanged: (v) => setState(() => city = v),
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 16),
                 Container(
                   padding: const EdgeInsets.all(12),
@@ -303,21 +270,19 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 const SizedBox(height: 24),
 
                 _buildSectionTitle("Property Details"),
-                // EnumSelectField<PropertyType>(
-                //   labelText: "Property Type",
-                //   items: PropertyType.values,
-                //   initialValue: type,
-                //   itemLabel: (e) => e.value,
-                //   onChanged: (v) => setState(() => type = v),
-                // ),
-                // const SizedBox(height: 16),
-                // EnumSelectField<RentalUnit>(
-                //   labelText: "Rental Unit",
-                //   items: RentalUnit.values,
-                //   initialValue: rentalUnit,
-                //   itemLabel: (e) => e.value,
-                //   onChanged: (v) => setState(() => rentalUnit = v),
-                // ),
+                EnumSelectField(
+                  labelText: "Property Type",
+                  enumType: EnumType.propertyTypes,
+                  initialValue: type,
+                  onChanged: (v) => setState(() => type = v),
+                ),
+                const SizedBox(height: 16),
+                EnumSelectField(
+                  labelText: "Rental Unit",
+                  enumType: EnumType.rentalUnits,
+                  initialValue: rentalUnit,
+                  onChanged: (v) => setState(() => rentalUnit = v),
+                ),
                 const SizedBox(height: 16),
                 SwitchListTile(
                   title: Text(
@@ -453,12 +418,12 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                   spacing: 12,
                   runSpacing: 12,
                   children: amenitiesList.map((amenity) {
-                    final isSelected = selectedAmenities.contains(amenity);
+                    final isSelected = selectedAmenities.any((e) => e.id == amenity.id);
                     return GestureDetector(
                       onTap: () {
                         setState(() {
                           if (isSelected) {
-                            selectedAmenities.remove(amenity);
+                            selectedAmenities.removeWhere((e) => e.id == amenity.id);
                           } else {
                             selectedAmenities.add(amenity);
                           }
@@ -468,7 +433,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                         children: [
                           Opacity(
                             opacity: isSelected ? 1.0 : 0.6,
-                            child: AmenityBox(label: amenity),
+                            child: AmenityBox(label: amenity.displayName.isNotEmpty ? amenity.displayName : amenity.name),
                           ),
                           if (isSelected)
                             Positioned(
@@ -537,11 +502,11 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                     onPressed: () {
                       final params = PropertySearchParameters(
                         keyword: keyword,
-                        city: city?.value,
-                        governorate: governorate?.value,
-                        type: type?.value,
-                        rentalUnit: rentalUnit?.value,
-                        sortBy: sortBy?.value,
+                        city: city,
+                        governorate: governorate,
+                        type: type,
+                        rentalUnit: rentalUnit,
+                        sortBy: sortBy,
                         sortAscending: sortAscending,
                         minPrice: minPrice,
                         maxPrice: maxPrice,

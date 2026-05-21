@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:MARN/core/enums/models/enum_item.dart';
 
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 
@@ -6,16 +7,16 @@ abstract class PropertyEditEntity {
   int id;
   String title;
   String description;
-  String type;
+  EnumItem type;
   bool isShared;
   int maxOccupants;
   int bedrooms;
   int beds;
   int bathrooms;
   num price;
-  String rentalUnit;
+  EnumItem rentalUnit;
   String address;
-  String city;
+  EnumItem city;
   String state;
   String zipCode;
   num squareMeters;
@@ -40,7 +41,7 @@ abstract class PropertyEditEntity {
 
   List<PropertyAmenityItemEntity>? amenities;
   List<int>? removedAmenityIds;
-  List<String>? addedAmenityNames;
+  List<EnumItem>? addedAmenities;
 
   PropertyEditEntity({
     required this.id,
@@ -73,7 +74,7 @@ abstract class PropertyEditEntity {
     required this.removedRuleIds,
     required this.addedRuleTexts,
     required this.removedAmenityIds,
-    required this.addedAmenityNames,
+    required this.addedAmenities,
     this.isActive,
   });
 }

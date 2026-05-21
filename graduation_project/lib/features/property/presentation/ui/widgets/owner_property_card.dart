@@ -4,6 +4,7 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
+import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
@@ -55,24 +56,10 @@ class OwnerPropertyCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Container(
+          StatusBadgeWidget(
+            status: property.status,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: property.status == "Verified"
-                  ? AppColors.primarySoft
-                  : AppColors.errorContainer,
-              borderRadius: BorderRadius.circular(100),
-            ),
-            child: Text(
-              property.status == "Verified" ? "Verified" : "Not Verified",
-              style: TextStyle(
-                color: property.status == "Verified"
-                    ? AppColors.primary
-                    : AppColors.error,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            borderRadius: 100,
           ),
         ],
       ),

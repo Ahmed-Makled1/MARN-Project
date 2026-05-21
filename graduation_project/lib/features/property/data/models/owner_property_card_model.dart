@@ -1,3 +1,5 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/dashboard/data/models/dashboard_sub_models.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
@@ -28,17 +30,17 @@ class OwnerPropertyCardModel extends OwnerPropertyCardEntity {
       imagePath: buildImageUrl(json['imagePath'])!,
       title: json['title'],
       address: json['address'],
-      type: json['type'],
+      type: EnumItem.resolve(EnumType.propertyTypes, json['type']),
       views: json['views'],
       isSaved: json['isSaved'],
       occupiedPlaces: json['occupiedPlaces'],
       totalPlaces: json['totalPlaces'],
       price: json['price'],
-      rentalUnit: json['rentalUnit'],
+      rentalUnit: EnumItem.resolve(EnumType.rentalUnits, json['rentalUnit']),
       averageRating: json['averageRating'],
       ratings: json['ratings'],
       isActive: json['isActive'],
-      status: json['status'],
+      status: EnumItem.resolve(EnumType.propertyStatuses, json['status']),
       activeContracts: json['activeContracts'] != null
           ? (json['activeContracts'] as List)
                 .map((e) => OwnerPropertyContractModel.fromJson(e))

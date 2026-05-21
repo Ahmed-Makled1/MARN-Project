@@ -1,4 +1,7 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/amenity_type.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/widgets/general_box_option.dart';
 import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
 import 'package:flutter/material.dart';
@@ -26,13 +29,23 @@ class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
         final validExisting = widget.property.existingAmenities.where(
           (e) => !widget.property.removedAmenityIds.contains(e.id),
         );
-        selectedAmenities.addAll(validExisting.map((e) => e.amenity));
+        selectedAmenities.addAll(
+          validExisting.map(
+            (e) => AmenityType.values.firstWhere(
+              (element) =>
+                  element.value.toLowerCase() == e.amenity.name.toLowerCase(),
+              orElse: () => AmenityType.wifi,
+            ),
+          ),
+        );
       }
       if (widget.property.addedAmenities.isNotEmpty) {
         selectedAmenities.addAll(
           widget.property.addedAmenities.map(
-            (e) =>
-                AmenityType.values.firstWhere((element) => element.value == e),
+            (e) => AmenityType.values.firstWhere(
+              (element) => element.value.toLowerCase() == e.name.toLowerCase(),
+              orElse: () => AmenityType.wifi,
+            ),
           ),
         );
       }
@@ -40,8 +53,10 @@ class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
       if (widget.property.addedAmenities.isNotEmpty) {
         selectedAmenities.addAll(
           widget.property.addedAmenities.map(
-            (e) =>
-                AmenityType.values.firstWhere((element) => element.value == e),
+            (e) => AmenityType.values.firstWhere(
+              (element) => element.value.toLowerCase() == e.name.toLowerCase(),
+              orElse: () => AmenityType.wifi,
+            ),
           ),
         );
       }
@@ -49,22 +64,38 @@ class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
   }
 
   void updatePropertyState() {
+    final availableAmenities =
+        EnumHelper.getEnum(context, EnumType.amenityTypes) ?? [];
+
+    EnumItem getEnumItem(AmenityType type) {
+      return availableAmenities.firstWhere(
+        (e) => e.name.toLowerCase() == type.value.toLowerCase(),
+        orElse: () =>
+            EnumItem(id: 0, name: type.value, displayName: type.value),
+      );
+    }
+
     if (widget.property.isEdit) {
       widget.property.removedAmenityIds = widget.property.existingAmenities
-          .where((e) => !selectedAmenities.contains(e.amenity))
+          .where(
+            (e) => !selectedAmenities.any(
+              (s) => s.value.toLowerCase() == e.amenity.name.toLowerCase(),
+            ),
+          )
           .map((e) => e.id)
           .toList();
 
       widget.property.addedAmenities = selectedAmenities
           .where(
-            (s) =>
-                !widget.property.existingAmenities.any((e) => e.amenity == s),
+            (s) => !widget.property.existingAmenities.any(
+              (e) => e.amenity.name.toLowerCase() == s.value.toLowerCase(),
+            ),
           )
-          .map((e) => e.value)
+          .map((e) => getEnumItem(e))
           .toList();
     } else {
       widget.property.addedAmenities = selectedAmenities
-          .map((e) => e.value)
+          .map((e) => getEnumItem(e))
           .toList();
     }
   }

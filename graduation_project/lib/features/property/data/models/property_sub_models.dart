@@ -1,4 +1,5 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 
@@ -26,9 +27,7 @@ class PropertyAmenityItemModel extends PropertyAmenityItemEntity {
   factory PropertyAmenityItemModel.fromJson(Map<String, dynamic> json) {
     return PropertyAmenityItemModel(
       id: json['id'] ?? 0,
-      amenity: json['amenity'] is int
-          ? AmenityTypeX.fromInt(json['amenity'])
-          : AmenityTypeX.fromString(json['amenity']?.toString()),
+      amenity: EnumItem.resolve(EnumType.amenityTypes, json['amenity']),
     );
   }
 }
@@ -140,11 +139,7 @@ class PropertyBookingRequestModel extends PropertyBookingRequestEntity {
       endDate:
           DateTime.tryParse(json['endDate']?.toString() ?? '') ??
           DateTime.now(),
-      paymentFrequency: json['paymentFrequency'] is int
-          ? PaymentFrequencyX.fromInt(json['paymentFrequency'])
-          : PaymentFrequencyX.fromString(
-              json['paymentFrequency']?.toString() ?? '',
-            ),
+      paymentFrequency: EnumItem.resolve(EnumType.paymentFrequencies, json['paymentFrequency']),
     );
   }
 }
@@ -158,12 +153,8 @@ class OwnerPropertyExtrasModel extends OwnerPropertyExtrasEntity {
 
   factory OwnerPropertyExtrasModel.fromJson(Map<String, dynamic> json) {
     return OwnerPropertyExtrasModel(
-      propertyStatus: json['propertyStatus'] != null
-          ? (json['propertyStatus'] is int
-                ? PropertyStatusX.fromInt(json['propertyStatus'])
-                : PropertyStatusX.fromString(
-                    json['propertyStatus']?.toString() ?? '',
-                  ))
+      propertyStatus: json['propertyStatus'] != null 
+          ? EnumItem.resolve(EnumType.propertyStatuses, json['propertyStatus'])
           : null,
       contractsHistory:
           (json['contractsHistory'] as List<dynamic>?)
@@ -194,11 +185,7 @@ class OwnerPropertyContractHistoryModel
   ) {
     return OwnerPropertyContractHistoryModel(
       contractId: json['contractId'] ?? 0,
-      contractStatus: json['contractStatus'] is int
-          ? ContractStatusX.fromInt(json['contractStatus'])
-          : ContractStatusX.fromString(
-              json['contractStatus']?.toString() ?? '',
-            ),
+      contractStatus: EnumItem.resolve(EnumType.contractStatuses, json['contractStatus']),
       expiryDate:
           DateTime.tryParse(json['expiryDate']?.toString() ?? '') ??
           DateTime.now(),
@@ -231,11 +218,7 @@ class OwnerPropertyPendingBookingRequestModel
       endDate:
           DateTime.tryParse(json['endDate']?.toString() ?? '') ??
           DateTime.now(),
-      paymentFrequency: json['paymentFrequency'] is int
-          ? PaymentFrequencyX.fromInt(json['paymentFrequency'])
-          : PaymentFrequencyX.fromString(
-              json['paymentFrequency']?.toString() ?? '',
-            ),
+      paymentFrequency: EnumItem.resolve(EnumType.paymentFrequencies, json['paymentFrequency']),
       renterId: json['renterId']?.toString() ?? '',
       renterName: json['renterName'] ?? '',
       renterProfileImage: buildImageUrl(json['renterProfileImage']),

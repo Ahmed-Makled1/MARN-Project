@@ -1,4 +1,4 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
@@ -25,24 +25,12 @@ class PropertyDetailsStep extends StatefulWidget {
 }
 
 class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
-  late PropertyType selectedType;
-  late City selectedCity;
   late final MapController _mapController;
   LatLng? _selectedLocation;
 
   @override
   void initState() {
     super.initState();
-    selectedType = PropertyType.values.firstWhere(
-      (e) => e.value == widget.property.type,
-      orElse: () => PropertyType.apartment,
-    );
-    selectedCity = City.values.firstWhere(
-      (e) => e.value == widget.property.city,
-      orElse: () => City.cairo,
-    );
-    widget.property.city = selectedCity.value;
-    widget.property.type = selectedType.value;
     _mapController = MapController();
     if (widget.property.latitude != null && widget.property.longitude != null) {
       _selectedLocation = LatLng(
@@ -79,17 +67,17 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
 
             const SizedBox(height: 12),
 
-            // EnumSelectField<PropertyType>(
-            //   items: PropertyType.values,
-            //   itemLabel: (value) => value.value,
-            //   initialValue: selectedType,
-            //   labelText: "Property Type",
-            //   onChanged: (value) {
-            //     selectedType = value!;
-            //     widget.property.type = selectedType.value;
-            //     setState(() {});
-            //   },
-            // ),
+            EnumSelectField(
+              enumType: EnumType.propertyTypes,
+              initialValue: widget.property.type,
+              labelText: "Property Type",
+              onChanged: (value) {
+                if (value != null) {
+                  widget.property.type = value;
+                  setState(() {});
+                }
+              },
+            ),
 
             const SizedBox(height: 12),
 
@@ -110,17 +98,17 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
 
             const SizedBox(height: 12),
 
-            // EnumSelectField<City>(
-            //   items: City.values,
-            //   itemLabel: (value) => value.value,
-            //   initialValue: selectedCity,
-            //   labelText: "City",
-            //   onChanged: (value) {
-            //     selectedCity = value!;
-            //     widget.property.city = selectedCity.value;
-            //     setState(() {});
-            //   },
-            // ),
+            EnumSelectField(
+              enumType: EnumType.cities,
+              initialValue: widget.property.city,
+              labelText: "City",
+              onChanged: (value) {
+                if (value != null) {
+                  widget.property.city = value;
+                  setState(() {});
+                }
+              },
+            ),
 
             const SizedBox(height: 12),
 

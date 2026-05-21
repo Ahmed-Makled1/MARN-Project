@@ -1,3 +1,4 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/features/property/domain/entities/card/owner_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 
@@ -6,9 +7,9 @@ abstract class BasePropertyCard {
   String get imagePath;
   String get title;
   String get address;
-  String get type;
+  EnumItem get type;
   num get price;
-  String get rentalUnit;
+  EnumItem get rentalUnit;
   num get averageRating;
   int get ratings;
   bool isSaved;

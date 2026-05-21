@@ -1,18 +1,19 @@
 import 'dart:io';
+import 'package:MARN/core/enums/models/enum_item.dart';
 
 abstract class PropertyAddEntity {
   String? title;
   String? description;
-  String? type;
+  EnumItem? type;
   bool? isShared;
   int? maxOccupants;
   int? bedrooms;
   int? beds;
   int? bathrooms;
   num? price;
-  String? rentalUnit;
+  EnumItem? rentalUnit;
   String? address;
-  String? city;
+  EnumItem? city;
   String? state;
   String? zipCode;
   num? squareMeters;
@@ -22,7 +23,7 @@ abstract class PropertyAddEntity {
   File? primaryImage;
 
   List<File>? mediaFiles;
-  List<String>? amenities;
+  List<EnumItem>? amenities;
   List<String>? rules;
   PropertyAddEntity({
     required this.title,

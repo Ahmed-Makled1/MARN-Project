@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:MARN/core/enums/models/enum_item.dart';
 
 import 'package:MARN/features/property/data/models/property_add_model.dart';
 import 'package:MARN/features/property/data/models/property_edit_model.dart';
@@ -13,16 +14,16 @@ class PropertyFormState {
   // Basic Info
   String? title;
   String? description;
-  String? type;
+  EnumItem? type;
   bool? isShared;
   int? maxOccupants;
   int? bedrooms;
   int? beds;
   int? bathrooms;
   num? price;
-  String? rentalUnit;
+  EnumItem? rentalUnit;
   String? address;
-  String? city;
+  EnumItem? city;
   String? state;
   String? zipCode;
   num? squareMeters;
@@ -41,7 +42,7 @@ class PropertyFormState {
   List<int> removedMediaIds = [];
 
   // Amenities
-  List<String> addedAmenities = [];
+  List<EnumItem> addedAmenities = [];
   List<PropertyAmenityItemEntity> existingAmenities = [];
   List<int> removedAmenityIds = [];
 
@@ -112,16 +113,16 @@ class PropertyFormState {
       id: propertyId!,
       title: title ?? '',
       description: description ?? '',
-      type: type ?? '',
+      type: type ?? EnumItem.empty,
       isShared: isShared ?? false,
       maxOccupants: maxOccupants ?? 0,
       bedrooms: bedrooms ?? 0,
       beds: beds ?? 0,
       bathrooms: bathrooms ?? 0,
       price: price?.toInt() ?? 0,
-      rentalUnit: rentalUnit ?? '',
+      rentalUnit: rentalUnit ?? EnumItem.empty,
       address: address ?? '',
-      city: city ?? '',
+      city: city ?? EnumItem.empty,
       state: state ?? '',
       zipCode: zipCode ?? '',
       squareMeters: squareMeters?.toInt() ?? 0,
@@ -135,7 +136,7 @@ class PropertyFormState {
       addedMediaFiles: addedMediaFiles.isEmpty ? null : addedMediaFiles,
       removedMediaIds: removedMediaIds.isEmpty ? null : removedMediaIds,
       amenities: existingAmenities.isEmpty ? null : existingAmenities,
-      addedAmenityNames: addedAmenities.isEmpty ? null : addedAmenities,
+      addedAmenities: addedAmenities.isEmpty ? null : addedAmenities,
       removedAmenityIds: removedAmenityIds.isEmpty ? null : removedAmenityIds,
       rules: existingRules.isEmpty ? null : existingRules,
       addedRuleTexts: addedRules.isEmpty ? null : addedRules,

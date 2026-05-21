@@ -1,3 +1,4 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/features/property/domain/entities/card/base_property_card.dart';
 
 class ViewerPropertyCardEntity implements BasePropertyCard {
@@ -10,11 +11,11 @@ class ViewerPropertyCardEntity implements BasePropertyCard {
   @override
   final String address;
   @override
-  final String type;
+  final EnumItem type;
   @override
   final num price;
   @override
-  final String rentalUnit;
+  final EnumItem rentalUnit;
   @override
   final num averageRating;
   @override
