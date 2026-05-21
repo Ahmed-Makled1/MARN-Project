@@ -1,3 +1,5 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/profile/domain/entities/profile_entity.dart';
 import 'package:MARN/features/property/data/models/viewer_property_card_model.dart';
@@ -40,10 +42,13 @@ class ProfileModel extends ProfileEntity {
       fullName: data['fullName'],
       email: data['email'],
       profileImage: buildImageUrl(data['profileImage']),
-      accountStatus: data['accountStatus'],
+      accountStatus: EnumItem.resolve(
+        EnumType.accountStatuses,
+        data['accountStatus'],
+      ),
       dateOfBirth: data['dateOfBirth'],
-      gender: data['gender'],
-      country: data['country'],
+      gender: EnumItem.resolve(EnumType.gender, data['gender']),
+      country: EnumItem.resolve(EnumType.countries, data['country']),
       memberSince: data['memberSince'],
       bio: data['bio'],
       isOwner: data['isOwner'],
@@ -58,13 +63,31 @@ class ProfileModel extends ProfileEntity {
       roommatePreferencesEnabled: data['roommatePreferencesEnabled'],
       smoking: data['smoking'],
       pets: data['pets'],
-      sleepSchedule: data['sleepSchedule'],
-      educationLevel: data['educationLevel'],
-      fieldOfStudy: data['fieldOfStudy'],
+      sleepSchedule: EnumItem.resolve(
+        EnumType.sleepSchedules,
+        data['sleepSchedule'],
+      ),
+      educationLevel: EnumItem.resolve(
+        EnumType.educationLevels,
+        data['educationLevel'],
+      ),
+      fieldOfStudy: EnumItem.resolve(
+        EnumType.fieldsOfStudy,
+        data['fieldOfStudy'],
+      ),
       noiseTolerance: data['noiseTolerance'],
-      guestsFrequency: data['guestsFrequency'],
-      workSchedule: data['workSchedule'],
-      sharingLevel: data['sharingLevel'],
+      guestsFrequency: EnumItem.resolve(
+        EnumType.guestsFrequencies,
+        data['guestsFrequency'],
+      ),
+      workSchedule: EnumItem.resolve(
+        EnumType.workSchedules,
+        data['workSchedule'],
+      ),
+      sharingLevel: EnumItem.resolve(
+        EnumType.sharingLevels,
+        data['sharingLevel'],
+      ),
       budgetRangeMin: data['budgetRangeMin'],
       budgetRangeMax: data['budgetRangeMax'],
     );

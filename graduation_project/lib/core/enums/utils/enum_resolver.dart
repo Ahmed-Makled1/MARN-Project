@@ -105,10 +105,10 @@ class EnumResolver {
     final item = findById(enumType, id);
     if (item != null) return item;
 
-    // Fallback to first item
+    // Fallback to first item if available, otherwise preserve the int as string
     final first = getFirst(enumType);
     return first ??
-        const EnumItem(id: 0, name: 'unknown', displayName: 'Unknown');
+        EnumItem(id: id, name: id.toString(), displayName: id.toString());
   }
 
   /// Convert string name to EnumItem with fallback
@@ -122,10 +122,10 @@ class EnumResolver {
     final item = findByName(enumType, name);
     if (item != null) return item;
 
-    // Fallback to first item
+    // Fallback to first item if available, otherwise preserve the name
     final first = getFirst(enumType);
     return first ??
-        const EnumItem(id: 0, name: 'unknown', displayName: 'Unknown');
+        EnumItem(id: 0, name: name, displayName: name);
   }
 
   /// Resolve dynamic value (can be int or string) safely from backend
@@ -151,7 +151,7 @@ class EnumResolver {
     
     // Fallback
     final first = getFirst(enumType);
-    return first ?? const EnumItem(id: 0, name: 'unknown', displayName: 'Unknown');
+    return first ?? EnumItem(id: 0, name: value.toString(), displayName: value.toString());
   }
 
   /// Get display name for dynamic value

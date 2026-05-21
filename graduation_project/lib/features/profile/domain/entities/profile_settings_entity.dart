@@ -1,3 +1,5 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
+
 abstract class ProfileSettingsEntity {
   // Basic Info
   final String id;
@@ -6,10 +8,10 @@ abstract class ProfileSettingsEntity {
   final String firstName;
   final String lastName;
   final String? dateOfBirth;
-  final String language;
+  final EnumItem language;
   final String? profileImage;
-  final String gender;
-  final String country;
+  final EnumItem gender;
+  final EnumItem country;
   final String? bio;
 
   // Verification Info
@@ -23,13 +25,13 @@ abstract class ProfileSettingsEntity {
   final bool roommatePreferencesEnabled;
   final bool? smoking;
   final bool? pets;
-  final String? sleepSchedule;
-  final String? educationLevel;
-  final String? fieldOfStudy;
+  final EnumItem? sleepSchedule;
+  final EnumItem? educationLevel;
+  final EnumItem? fieldOfStudy;
   final int? noiseTolerance;
-  final String? guestsFrequency;
-  final String? workSchedule;
-  final String? sharingLevel;
+  final EnumItem? guestsFrequency;
+  final EnumItem? workSchedule;
+  final EnumItem? sharingLevel;
   final num? budgetRangeMin;
   final num? budgetRangeMax;
 

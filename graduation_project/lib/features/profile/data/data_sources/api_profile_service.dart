@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/core/services/shared_preferences_helper.dart';
@@ -146,9 +147,9 @@ class ApiProfileService implements ProfileService {
     required String lastName,
     required String? phoneNumber,
     required DateTime? dateOfBirth,
-    required String gender,
-    required String language,
-    required String country,
+    required EnumItem gender,
+    required EnumItem language,
+    required EnumItem country,
     required String? bio,
     required File? profileImage,
   }) async {
@@ -159,9 +160,9 @@ class ApiProfileService implements ProfileService {
         "LastName": lastName,
         "PhoneNumber": phoneNumber,
         "DateOfBirth": dateOfBirth?.toIso8601String().split("T").first,
-        "Gender": gender,
-        "Language": language,
-        "Country": country,
+        "Gender": gender.toBackendValue(),
+        "Language": language.toBackendValue(),
+        "Country": country.toBackendValue(),
         "Bio": bio,
 
         if (profileImage != null)
@@ -226,13 +227,13 @@ class ApiProfileService implements ProfileService {
     required bool roommatePreferencesEnabled,
     required bool? smoking,
     required bool? pets,
-    required String? sleepSchedule,
-    required String? educationLevel,
-    required String? fieldOfStudy,
+    required EnumItem? sleepSchedule,
+    required EnumItem? educationLevel,
+    required EnumItem? fieldOfStudy,
     required int? noiseTolerance,
-    required String? guestsFrequency,
-    required String? workSchedule,
-    required String? sharingLevel,
+    required EnumItem? guestsFrequency,
+    required EnumItem? workSchedule,
+    required EnumItem? sharingLevel,
     required num? budgetRangeMin,
     required num? budgetRangeMax,
   }) async {
@@ -244,13 +245,13 @@ class ApiProfileService implements ProfileService {
           "RoommatePreferencesEnabled": roommatePreferencesEnabled,
           "smoking": smoking,
           "pets": pets,
-          "sleepSchedule": sleepSchedule,
-          "educationLevel": educationLevel,
-          "fieldOfStudy": fieldOfStudy,
+          "sleepSchedule": sleepSchedule?.toBackendValue(),
+          "educationLevel": educationLevel?.toBackendValue(),
+          "fieldOfStudy": fieldOfStudy?.toBackendValue(),
           "noiseTolerance": noiseTolerance,
-          "guestsFrequency": guestsFrequency,
-          "workSchedule": workSchedule,
-          "sharingLevel": sharingLevel,
+          "guestsFrequency": guestsFrequency?.toBackendValue(),
+          "workSchedule": workSchedule?.toBackendValue(),
+          "sharingLevel": sharingLevel?.toBackendValue(),
           "budgetRangeMin": budgetRangeMin,
           "budgetRangeMax": budgetRangeMax,
         },

@@ -79,17 +79,17 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
 
             const SizedBox(height: 12),
 
-            EnumSelectField<PropertyType>(
-              items: PropertyType.values,
-              itemLabel: (value) => value.value,
-              initialValue: selectedType,
-              labelText: "Property Type",
-              onChanged: (value) {
-                selectedType = value!;
-                widget.property.type = selectedType.value;
-                setState(() {});
-              },
-            ),
+            // EnumSelectField<PropertyType>(
+            //   items: PropertyType.values,
+            //   itemLabel: (value) => value.value,
+            //   initialValue: selectedType,
+            //   labelText: "Property Type",
+            //   onChanged: (value) {
+            //     selectedType = value!;
+            //     widget.property.type = selectedType.value;
+            //     setState(() {});
+            //   },
+            // ),
 
             const SizedBox(height: 12),
 
@@ -110,17 +110,17 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
 
             const SizedBox(height: 12),
 
-            EnumSelectField<City>(
-              items: City.values,
-              itemLabel: (value) => value.value,
-              initialValue: selectedCity,
-              labelText: "City",
-              onChanged: (value) {
-                selectedCity = value!;
-                widget.property.city = selectedCity.value;
-                setState(() {});
-              },
-            ),
+            // EnumSelectField<City>(
+            //   items: City.values,
+            //   itemLabel: (value) => value.value,
+            //   initialValue: selectedCity,
+            //   labelText: "City",
+            //   onChanged: (value) {
+            //     selectedCity = value!;
+            //     widget.property.city = selectedCity.value;
+            //     setState(() {});
+            //   },
+            // ),
 
             const SizedBox(height: 12),
 

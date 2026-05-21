@@ -187,15 +187,15 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Expanded(
-                      child: EnumSelectField<PropertySortByOption>(
-                        labelText: "Sort By",
-                        items: PropertySortByOption.values,
-                        initialValue: sortBy,
-                        itemLabel: (e) => e.value,
-                        onChanged: (v) => setState(() => sortBy = v),
-                      ),
-                    ),
+                    // Expanded(
+                    //   child: EnumSelectField<PropertySortByOption>(
+                    //     labelText: "Sort By",
+                    //     items: PropertySortByOption.values,
+                    //     initialValue: sortBy,
+                    //     itemLabel: (e) => e.value,
+                    //     onChanged: (v) => setState(() => sortBy = v),
+                    //   ),
+                    // ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: _buildDropdown(
@@ -217,29 +217,29 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 const SizedBox(height: 24),
 
                 _buildSectionTitle("Location"),
-                Row(
-                  children: [
-                    Expanded(
-                      child: EnumSelectField<Governorate>(
-                        labelText: "Governorate",
-                        items: Governorate.values,
-                        initialValue: governorate,
-                        itemLabel: (e) => e.value.replaceAll('Governorate', ''),
-                        onChanged: (v) => setState(() => governorate = v),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: EnumSelectField<City>(
-                        labelText: "City",
-                        items: City.values,
-                        initialValue: city,
-                        itemLabel: (e) => e.value,
-                        onChanged: (v) => setState(() => city = v),
-                      ),
-                    ),
-                  ],
-                ),
+                // Row(
+                //   children: [
+                //     Expanded(
+                //       child: EnumSelectField<Governorate>(
+                //         labelText: "Governorate",
+                //         items: Governorate.values,
+                //         initialValue: governorate,
+                //         itemLabel: (e) => e.value.replaceAll('Governorate', ''),
+                //         onChanged: (v) => setState(() => governorate = v),
+                //       ),
+                //     ),
+                //     const SizedBox(width: 16),
+                //     Expanded(
+                //       child: EnumSelectField<City>(
+                //         labelText: "City",
+                //         items: City.values,
+                //         initialValue: city,
+                //         itemLabel: (e) => e.value,
+                //         onChanged: (v) => setState(() => city = v),
+                //       ),
+                //     ),
+                //   ],
+                // ),
                 const SizedBox(height: 16),
                 Container(
                   padding: const EdgeInsets.all(12),
@@ -303,21 +303,21 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 const SizedBox(height: 24),
 
                 _buildSectionTitle("Property Details"),
-                EnumSelectField<PropertyType>(
-                  labelText: "Property Type",
-                  items: PropertyType.values,
-                  initialValue: type,
-                  itemLabel: (e) => e.value,
-                  onChanged: (v) => setState(() => type = v),
-                ),
-                const SizedBox(height: 16),
-                EnumSelectField<RentalUnit>(
-                  labelText: "Rental Unit",
-                  items: RentalUnit.values,
-                  initialValue: rentalUnit,
-                  itemLabel: (e) => e.value,
-                  onChanged: (v) => setState(() => rentalUnit = v),
-                ),
+                // EnumSelectField<PropertyType>(
+                //   labelText: "Property Type",
+                //   items: PropertyType.values,
+                //   initialValue: type,
+                //   itemLabel: (e) => e.value,
+                //   onChanged: (v) => setState(() => type = v),
+                // ),
+                // const SizedBox(height: 16),
+                // EnumSelectField<RentalUnit>(
+                //   labelText: "Rental Unit",
+                //   items: RentalUnit.values,
+                //   initialValue: rentalUnit,
+                //   itemLabel: (e) => e.value,
+                //   onChanged: (v) => setState(() => rentalUnit = v),
+                // ),
                 const SizedBox(height: 16),
                 SwitchListTile(
                   title: Text(

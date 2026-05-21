@@ -1,9 +1,5 @@
-import 'package:MARN/core/enums/education_level.dart';
-import 'package:MARN/core/enums/field_of_study.dart';
-import 'package:MARN/core/enums/guests_frequency.dart';
-import 'package:MARN/core/enums/sharing_level.dart';
-import 'package:MARN/core/enums/sleep_schedule.dart';
-import 'package:MARN/core/enums/work_schedule.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
@@ -37,12 +33,12 @@ class _EditRoommatePreferencesScreenState
   int budgetRangeMin = 1000;
   int budgetRangeMax = 1000_000_000;
 
-  EducationLevel selectedEducationLevel = EducationLevel.unknown;
-  FieldOfStudy selectedFieldOfStudy = FieldOfStudy.unknown;
-  GuestsFrequency selectedGuestsFrequency = GuestsFrequency.unknown;
-  SleepSchedule selectedSleepSchedule = SleepSchedule.unknown;
-  SharingLevel selectedSharingLevel = SharingLevel.unknown;
-  WorkSchedule selectedWorkSchedule = WorkSchedule.unknown;
+  EnumItem selectedEducationLevel = EnumItem.empty;
+  EnumItem selectedFieldOfStudy = EnumItem.empty;
+  EnumItem selectedGuestsFrequency = EnumItem.empty;
+  EnumItem selectedSleepSchedule = EnumItem.empty;
+  EnumItem selectedSharingLevel = EnumItem.empty;
+  EnumItem selectedWorkSchedule = EnumItem.empty;
 
   @override
   void initState() {
@@ -69,13 +65,13 @@ class _EditRoommatePreferencesScreenState
                       roommatePreferencesEnabled: roommatePreferencesEnabled,
                       smoking: smoking,
                       pets: pets,
-                      sleepSchedule: selectedSleepSchedule.value,
-                      educationLevel: selectedEducationLevel.value,
-                      fieldOfStudy: selectedFieldOfStudy.value,
+                      sleepSchedule: selectedSleepSchedule,
+                      educationLevel: selectedEducationLevel,
+                      fieldOfStudy: selectedFieldOfStudy,
                       noiseTolerance: noiseTolerance,
-                      guestsFrequency: selectedGuestsFrequency.value,
-                      workSchedule: selectedWorkSchedule.value,
-                      sharingLevel: selectedSharingLevel.value,
+                      guestsFrequency: selectedGuestsFrequency,
+                      workSchedule: selectedWorkSchedule,
+                      sharingLevel: selectedSharingLevel,
                       budgetRangeMin: budgetRangeMin,
                       budgetRangeMax: budgetRangeMax,
                     );
@@ -96,30 +92,12 @@ class _EditRoommatePreferencesScreenState
               smoking = data.smoking ?? false;
               pets = data.pets ?? false;
               noiseTolerance = data.noiseTolerance ?? 0;
-              selectedEducationLevel = EducationLevel.values.firstWhere(
-                (e) => e.value == data.educationLevel,
-                orElse: () => EducationLevel.unknown,
-              );
-              selectedFieldOfStudy = FieldOfStudy.values.firstWhere(
-                (e) => e.value == data.fieldOfStudy,
-                orElse: () => FieldOfStudy.unknown,
-              );
-              selectedGuestsFrequency = GuestsFrequency.values.firstWhere(
-                (e) => e.value == data.guestsFrequency,
-                orElse: () => GuestsFrequency.unknown,
-              );
-              selectedSleepSchedule = SleepSchedule.values.firstWhere(
-                (e) => e.value == data.sleepSchedule,
-                orElse: () => SleepSchedule.unknown,
-              );
-              selectedSharingLevel = SharingLevel.values.firstWhere(
-                (e) => e.value == data.sharingLevel,
-                orElse: () => SharingLevel.unknown,
-              );
-              selectedWorkSchedule = WorkSchedule.values.firstWhere(
-                (e) => e.value == data.workSchedule,
-                orElse: () => WorkSchedule.unknown,
-              );
+              selectedEducationLevel = data.educationLevel ?? EnumItem.empty;
+              selectedFieldOfStudy = data.fieldOfStudy ?? EnumItem.empty;
+              selectedGuestsFrequency = data.guestsFrequency ?? EnumItem.empty;
+              selectedSleepSchedule = data.sleepSchedule ?? EnumItem.empty;
+              selectedSharingLevel = data.sharingLevel ?? EnumItem.empty;
+              selectedWorkSchedule = data.workSchedule ?? EnumItem.empty;
             }
             if (state is SettingsError) {
               buildSnackBar(
@@ -265,11 +243,10 @@ class _EditRoommatePreferencesScreenState
 
                           const SizedBox(height: 10),
 
-                          EnumSelectField<SleepSchedule>(
+                          EnumSelectField(
                             labelText: "Sleep Schedule",
-                            items: SleepSchedule.values,
+                            enumType: EnumType.sleepSchedules,
                             initialValue: selectedSleepSchedule,
-                            itemLabel: (s) => s.name,
                             onChanged: (value) {
                               if (value != null) selectedSleepSchedule = value;
                             },
@@ -279,11 +256,10 @@ class _EditRoommatePreferencesScreenState
                           CustomDivider(text: "Education"),
                           SizedBox(height: 10),
 
-                          EnumSelectField<EducationLevel>(
+                          EnumSelectField(
                             labelText: "Education Level",
-                            items: EducationLevel.values,
+                            enumType: EnumType.educationLevels,
                             initialValue: selectedEducationLevel,
-                            itemLabel: (l) => l.name,
                             onChanged: (value) {
                               if (value != null) selectedEducationLevel = value;
                             },
@@ -291,11 +267,10 @@ class _EditRoommatePreferencesScreenState
 
                           const SizedBox(height: 10),
 
-                          EnumSelectField<FieldOfStudy>(
+                          EnumSelectField(
                             labelText: "Field of Study",
-                            items: FieldOfStudy.values,
+                            enumType: EnumType.fieldsOfStudy,
                             initialValue: selectedFieldOfStudy,
-                            itemLabel: (f) => f.name,
                             onChanged: (value) {
                               if (value != null) selectedFieldOfStudy = value;
                             },
@@ -316,45 +291,38 @@ class _EditRoommatePreferencesScreenState
 
                           const SizedBox(height: 8),
 
-                          SegmentedButton<int>(
-                            segments: [
-                              ButtonSegment(
-                                value: 0,
+                          Wrap(
+                            spacing: 8,
+                            children: List.generate(5, (index) {
+                              final value = index + 1;
+
+                              return ChoiceChip(
                                 label: Text(
-                                  "Low",
-                                  style: AppTextStyles.bodyMedium,
+                                  value.toString(),
+                                  style: AppTextStyles.bodyMedium.copyWith(
+                                    color: noiseTolerance == value
+                                        ? Colors.white
+                                        : Theme.of(
+                                            context,
+                                          ).colorScheme.onSurface,
+                                  ),
                                 ),
-                              ),
-                              ButtonSegment(
-                                value: 1,
-                                label: Text(
-                                  "Medium",
-                                  style: AppTextStyles.bodyMedium,
-                                ),
-                              ),
-                              ButtonSegment(
-                                value: 2,
-                                label: Text(
-                                  "High",
-                                  style: AppTextStyles.bodyMedium,
-                                ),
-                              ),
-                            ],
-                            selected: <int>{noiseTolerance},
-                            onSelectionChanged: (Set<int> newSelection) {
-                              setState(() {
-                                noiseTolerance = newSelection.first;
-                              });
-                            },
+                                selected: noiseTolerance == value,
+                                onSelected: (_) {
+                                  setState(() {
+                                    noiseTolerance = value;
+                                  });
+                                },
+                              );
+                            }),
                           ),
 
                           const SizedBox(height: 10),
 
-                          EnumSelectField<GuestsFrequency>(
+                          EnumSelectField(
                             labelText: "Guests Frequency",
-                            items: GuestsFrequency.values,
+                            enumType: EnumType.guestsFrequencies,
                             initialValue: selectedGuestsFrequency,
-                            itemLabel: (g) => g.name,
                             onChanged: (value) {
                               if (value != null) {
                                 selectedGuestsFrequency = value;
@@ -364,11 +332,10 @@ class _EditRoommatePreferencesScreenState
 
                           const SizedBox(height: 10),
 
-                          EnumSelectField<SharingLevel>(
+                          EnumSelectField(
                             labelText: "Sharing Level",
-                            items: SharingLevel.values,
+                            enumType: EnumType.sharingLevels,
                             initialValue: selectedSharingLevel,
-                            itemLabel: (s) => s.name,
                             onChanged: (value) {
                               if (value != null) selectedSharingLevel = value;
                             },
@@ -376,11 +343,10 @@ class _EditRoommatePreferencesScreenState
 
                           const SizedBox(height: 10),
 
-                          EnumSelectField<WorkSchedule>(
+                          EnumSelectField(
                             labelText: "Work Schedule",
-                            items: WorkSchedule.values,
+                            enumType: EnumType.workSchedules,
                             initialValue: selectedWorkSchedule,
-                            itemLabel: (w) => w.name,
                             onChanged: (value) {
                               if (value != null) selectedWorkSchedule = value;
                             },

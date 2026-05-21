@@ -26,12 +26,13 @@ void main() async {
   await SharedPreferencesHelper.init();
   setupServiceLocator();
   Stripe.publishableKey = ApiKeys.stripePublicKey;
+  final enumCubit = getIt<EnumCubit>();
+  await enumCubit.loadEnums(forceRefresh: true);
+
   runApp(
     MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (_) => getIt<EnumCubit>()..loadEnums(forceRefresh: true),
-        ),
+        BlocProvider.value(value: enumCubit),
         BlocProvider(create: (_) => getIt<AuthCubit>()),
         BlocProvider(create: (_) => getIt<ProfileCubit>()),
         BlocProvider(create: (_) => getIt<MessageCubit>()),

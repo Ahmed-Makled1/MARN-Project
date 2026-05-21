@@ -1,11 +1,10 @@
 import 'dart:io';
-import 'package:MARN/core/enums/gender.dart';
-import 'package:MARN/core/widgets/enum_select_field.dart.dart';
-import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:MARN/core/enums/country.dart';
-import 'package:MARN/core/enums/language.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/widgets/enum_select_field.dart.dart';
+import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
@@ -32,9 +31,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   late final TextEditingController bioController;
   File? profileImage;
   String? profileImagePath;
-  Country selectedCountry = Country.unknown;
-  Language selectedLanguage = Language.english;
-  Gender selectedGender = Gender.unknown;
+  EnumItem selectedCountry = EnumItem.empty;
+  EnumItem selectedLanguage = EnumItem.empty;
+  EnumItem selectedGender = EnumItem.empty;
   DateTime? dateOfBirth;
 
   @override
@@ -76,9 +75,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   dateOfBirth: dateOfBirth,
                   bio: bioController.text.trim(),
                   profileImage: profileImage,
-                  country: selectedCountry.value,
-                  language: selectedLanguage.value,
-                  gender: selectedGender.value,
+                  country: selectedCountry,
+                  language: selectedLanguage,
+                  gender: selectedGender,
                 );
               }
             },
@@ -97,18 +96,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               dateOfBirth = DateTime.tryParse(data.dateOfBirth ?? "");
               profileImagePath = data.profileImage;
               bioController.text = data.bio ?? "";
-              selectedGender = Gender.values.firstWhere(
-                (e) => e.value == data.gender,
-                orElse: () => Gender.unknown,
-              );
-              selectedCountry = Country.values.firstWhere(
-                (e) => e.value == data.country,
-                orElse: () => Country.unknown,
-              );
-              selectedLanguage = Language.values.firstWhere(
-                (e) => e.value == data.language,
-                orElse: () => Language.english,
-              );
+              selectedGender = data.gender;
+              selectedCountry = data.country;
+              selectedLanguage = data.language;
             }
             if (state is SettingsError) {
               buildSnackBar(
@@ -218,11 +208,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                           const SizedBox(height: 10),
 
-                          EnumSelectField<Language>(
+                          EnumSelectField(
                             labelText: "Language",
-                            items: Language.values,
+                            enumType: EnumType.languages,
                             initialValue: selectedLanguage,
-                            itemLabel: (l) => l.name,
                             onChanged: (value) {
                               if (value != null) selectedLanguage = value;
                             },
@@ -230,11 +219,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                           const SizedBox(height: 10),
 
-                          EnumSelectField<Country>(
+                          EnumSelectField(
                             labelText: "Country",
-                            items: Country.values,
+                            enumType: EnumType.countries,
                             initialValue: selectedCountry,
-                            itemLabel: (c) => c.name,
                             onChanged: (value) {
                               if (value != null) selectedCountry = value;
                             },

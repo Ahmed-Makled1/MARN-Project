@@ -39,19 +39,19 @@ class _PropertyPricingStepState extends State<PropertyPricingStep> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            EnumSelectField<RentalUnit>(
-              items: RentalUnit.values,
-              itemLabel: (value) => value.value,
-              initialValue: selectedRentalUnit,
-              labelText: "Billing Cycle",
-              onChanged: (value) {
-                if (value != null) {
-                  selectedRentalUnit = value;
-                  widget.property.rentalUnit = selectedRentalUnit.value;
-                  setState(() {});
-                }
-              },
-            ),
+            // EnumSelectField<RentalUnit>(
+            //   items: RentalUnit.values,
+            //   itemLabel: (value) => value.value,
+            //   initialValue: selectedRentalUnit,
+            //   labelText: "Billing Cycle",
+            //   onChanged: (value) {
+            //     if (value != null) {
+            //       selectedRentalUnit = value;
+            //       widget.property.rentalUnit = selectedRentalUnit.value;
+            //       setState(() {});
+            //     }
+            //   },
+            // ),
 
             const SizedBox(height: 12),
 

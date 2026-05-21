@@ -132,14 +132,14 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    EnumSelectField<PaymentFrequency>(
-                      initialValue: paymentFrequency,
-                      itemLabel: (PaymentFrequency freq) => freq.value,
-                      items: _allowedPaymentFrequencies,
-                      onChanged: (val) {
-                        if (val != null) setState(() => paymentFrequency = val);
-                      },
-                    ),
+                    // EnumSelectField<PaymentFrequency>(
+                    //   initialValue: paymentFrequency,
+                    //   itemLabel: (PaymentFrequency freq) => freq.value,
+                    //   items: _allowedPaymentFrequencies,
+                    //   onChanged: (val) {
+                    //     if (val != null) setState(() => paymentFrequency = val);
+                    //   },
+                    // ),
                     const SizedBox(height: 32),
                     CustomGeneralButton(
                       text: state is CreateBookingLoading
