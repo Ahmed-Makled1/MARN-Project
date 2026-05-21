@@ -1,3 +1,4 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/errors/failure.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:MARN/features/auth/data/models/auth_user_model.dart';
@@ -15,7 +16,7 @@ class AuthRepoImpl implements AuthRepo {
     String dateOfBirth,
     String password,
     String confirmPassword,
-    String gender,
+    EnumItem gender,
   ) async {
     try {
       var response = await authService.register(

@@ -1,3 +1,4 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ class AuthCubit extends Cubit<AuthState> {
     required String dateOfBirth,
     required String password,
     required String confirmPassword,
-    required String gender,
+    required EnumItem gender,
   }) async {
     emit(AuthLoading());
     var result = await authRepo.register(

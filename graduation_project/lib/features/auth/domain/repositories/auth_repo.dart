@@ -1,3 +1,4 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/errors/failure.dart';
 import 'package:dartz/dartz.dart';
 
@@ -9,7 +10,7 @@ abstract class AuthRepo {
     String dateOfBirth,
     String password,
     String confirmPassword,
-    String gender,
+    EnumItem gender,
   );
   Future<Either<Failure, String>> login(
     String email,

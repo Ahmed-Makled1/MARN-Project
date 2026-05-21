@@ -1,4 +1,5 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/features/auth/domain/entities/auth_user_entity.dart';
 
 class AuthUserModel extends AuthUserEntity {
@@ -16,7 +17,7 @@ class AuthUserModel extends AuthUserEntity {
     super.dateOfBirth = "",
     super.password = "",
     super.confirmPassword = "",
-    super.gender = "Unknown",
+    super.gender = EnumItem.empty,
     super.rememberMe = false,
     this.token = "",
     this.expiration = "",
@@ -34,7 +35,7 @@ class AuthUserModel extends AuthUserEntity {
       dateOfBirth: json['dateOfBirth'] ?? "",
       password: json['password'] ?? "",
       confirmPassword: json['confirmPassword'] ?? "",
-      gender: json['gender'] ?? Gender.unknown.value,
+      gender: EnumItem.resolve(EnumType.gender, json['gender']),
       rememberMe: json['rememberMe'] ?? false,
       token: json['data']['token'] ?? "",
       expiration: json['data']['expiration'] ?? "",
@@ -45,22 +46,8 @@ class AuthUserModel extends AuthUserEntity {
     );
   }
 
-  // factory UserModel.fromEntity(UserEntity user) {
-  //   return UserModel(
-  //     firstName: user.firstName ?? "",
-  //     lastName: user.lastName ?? "",
-  //     email: user.email ?? "",
-  //     dateOfBirth: user.dateOfBirth ?? "",
-  //     password: user.password ?? "",
-  //     confirmPassword: user.confirmPassword ?? "",
-  //     gender: user.gender ?? Gender.unknown.value,
-  //     rememberMe: user.rememberMe ?? false,
-  //     token: user.token ?? "",
-  //     expiration: user.expiration ?? "",
-  //   );
-  // }
-
   Map<String, dynamic> toJsonRegister() {
+    print("gender: ${gender?.toBackendValue()}");
     return {
       'firstName': firstName,
       'lastName': lastName,
@@ -68,7 +55,7 @@ class AuthUserModel extends AuthUserEntity {
       'dateOfBirth': dateOfBirth,
       'password': password,
       'confirmPassword': confirmPassword,
-      'gender': gender,
+      'gender': gender?.toBackendValue(),
     };
   }
 

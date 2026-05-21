@@ -1,4 +1,6 @@
-import 'package:MARN/core/enums/gender.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -33,7 +35,7 @@ class _SignUpFormState extends State<SignUpForm> {
   final confirmPasswordController = TextEditingController();
 
   bool termsAndServices = false;
-  String selectedGender = "";
+  EnumItem? selectedGender;
   String selectedBirthdate = "";
 
   @override
@@ -137,10 +139,20 @@ class _SignUpFormState extends State<SignUpForm> {
                   label: 'Male',
                   icon: Icons.male,
                   isMultiple: true,
-                  isSelected: selectedGender == Gender.male.value,
+                  isSelected:
+                      selectedGender?.id ==
+                      EnumHelper.findByName(
+                        context,
+                        EnumType.gender,
+                        "Male",
+                      )?.id,
                   onTap: () {
                     setState(() {
-                      selectedGender = Gender.male.value;
+                      selectedGender = EnumHelper.findByName(
+                        context,
+                        EnumType.gender,
+                        "Male",
+                      );
                     });
                   },
                 ),
@@ -148,16 +160,26 @@ class _SignUpFormState extends State<SignUpForm> {
                   label: 'Female',
                   icon: Icons.female,
                   isMultiple: true,
-                  isSelected: selectedGender == Gender.female.value,
+                  isSelected:
+                      selectedGender?.id ==
+                      EnumHelper.findByName(
+                        context,
+                        EnumType.gender,
+                        "Female",
+                      )?.id,
                   onTap: () {
                     setState(() {
-                      selectedGender = Gender.female.value;
+                      selectedGender = EnumHelper.findByName(
+                        context,
+                        EnumType.gender,
+                        "Female",
+                      );
                     });
                   },
                 ),
               ],
             ),
-            selectedGender.isEmpty
+            selectedGender == null
                 ? ErrorMessage(message: "Please select the Gender.")
                 : const SizedBox(),
 
@@ -227,7 +249,7 @@ class _SignUpFormState extends State<SignUpForm> {
               onPressed: () {
                 if (_formKey.currentState!.validate() &&
                     termsAndServices &&
-                    selectedGender != "" &&
+                    selectedGender != null &&
                     selectedBirthdate != "") {
                   context.read<AuthCubit>().register(
                     firstName: firstNameController.text.trim(),
@@ -235,7 +257,7 @@ class _SignUpFormState extends State<SignUpForm> {
                     email: emailController.text.trim(),
                     password: passwordController.text.trim(),
                     confirmPassword: confirmPasswordController.text.trim(),
-                    gender: selectedGender,
+                    gender: selectedGender!,
                     dateOfBirth: selectedBirthdate,
                   );
                 }
