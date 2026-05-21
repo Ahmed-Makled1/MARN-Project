@@ -1,3 +1,5 @@
+import 'package:MARN/core/enums/data/enum_repository.dart';
+import 'package:MARN/core/enums/cubit/enum_cubit.dart';
 import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/core/services/report_service.dart';
 import 'package:MARN/features/static_screens/data/support_service.dart';
@@ -64,6 +66,14 @@ void setupServiceLocator() {
   // Support Service
   getIt.registerLazySingleton<SupportService>(
     () => SupportService(getIt<ApiService>()),
+  );
+
+  // Enum Feature
+  getIt.registerLazySingleton<EnumRepository>(
+    () => EnumRepository(getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<EnumCubit>(
+    () => EnumCubit(getIt<EnumRepository>()),
   );
 
   // Auth Feature
