@@ -1,11 +1,11 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 
 import 'package:flutter/material.dart';
 
 class DashboardGeneralInfo extends StatelessWidget {
-  final AccountStatus? accountStatus;
+  final EnumItem? accountStatus;
 
   const DashboardGeneralInfo({super.key, required this.accountStatus});
 
@@ -38,10 +38,10 @@ class DashboardGeneralInfo extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(
-                      accountStatus == AccountStatus.verified
+                      accountStatus?.name.toLowerCase() == 'verified'
                           ? Icons.check
                           : Icons.warning,
-                      color: accountStatus == AccountStatus.verified
+                      color: accountStatus?.name.toLowerCase() == 'verified'
                           ? AppColors.success
                           : AppColors.warning,
                       size: 20,
@@ -49,7 +49,7 @@ class DashboardGeneralInfo extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Status: ${accountStatus!.value}',
+                        'Status: ${accountStatus!.displayName.isNotEmpty ? accountStatus!.displayName : accountStatus!.name}',
                         style: AppTextStyles.bodyMedium,
                         overflow: TextOverflow.ellipsis,
                       ),

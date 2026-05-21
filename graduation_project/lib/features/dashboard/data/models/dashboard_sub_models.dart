@@ -1,4 +1,5 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 
@@ -39,29 +40,19 @@ class ActiveRentalCardModel extends ActiveRentalCardEntity {
   factory ActiveRentalCardModel.fromJson(Map<String, dynamic> json) {
     return ActiveRentalCardModel(
       contractId: json['contractId'],
-      contractStatus: json['contractStatus'] is String
-          ? ContractStatusX.fromString(json['contractStatus'])
-          : ContractStatusX.fromInt(json['contractStatus']),
+      contractStatus: EnumItem.resolve(EnumType.contractStatuses, json['contractStatus']),
       startDate: DateTime.parse(json['startDate']),
       endDate: DateTime.parse(json['endDate']),
       propertyTitle: json['propertyTitle'] ?? '',
       propertyAddress: json['propertyAddress'] ?? '',
       propertyImageUrl: buildImageUrl(json['propertyImageUrl']) ?? '',
-      paymentFrequency: json['paymentFrequency'] is String
-          ? PaymentFrequencyX.fromString(json['paymentFrequency'])
-          : PaymentFrequencyX.fromInt(json['paymentFrequency']),
+      paymentFrequency: EnumItem.resolve(EnumType.paymentFrequencies, json['paymentFrequency']),
       nextPaymentScheduleDate: json['nextPaymentScheduleDate'] != null
           ? DateTime.parse(json['nextPaymentScheduleDate'])
           : null,
       nextPaymentScheduleId: json['nextPaymentScheduleId'],
       nextPaymentScheduleStatus: json['nextPaymentScheduleStatus'] != null
-          ? (json['nextPaymentScheduleStatus'] is String
-                ? PaymentScheduleStatusX.fromString(
-                    json['nextPaymentScheduleStatus'],
-                  )
-                : PaymentScheduleStatusX.fromInt(
-                    json['nextPaymentScheduleStatus'],
-                  ))
+          ? EnumItem.resolve(EnumType.paymentScheduleStatuses, json['nextPaymentScheduleStatus'])
           : null,
       ownerId: json['ownerId'].toString(),
     );
@@ -106,9 +97,7 @@ class OwnerContractCardModel extends OwnerContractCardEntity {
   factory OwnerContractCardModel.fromJson(Map<String, dynamic> json) {
     return OwnerContractCardModel(
       contractId: json['contractId'],
-      contractStatus: json['contractStatus'] is String
-          ? ContractStatusX.fromString(json['contractStatus'])
-          : ContractStatusX.fromInt(json['contractStatus']),
+      contractStatus: EnumItem.resolve(EnumType.contractStatuses, json['contractStatus']),
       expiryDate: DateTime.parse(json['expiryDate']),
       renterId: json['renterId'],
       renterName: json['renterName'],
@@ -132,9 +121,7 @@ class RenterContractCardModel extends RenterContractCardEntity {
   factory RenterContractCardModel.fromJson(Map<String, dynamic> json) {
     return RenterContractCardModel(
       contractId: json['contractId'],
-      contractStatus: json['contractStatus'] is String
-          ? ContractStatusX.fromString(json['contractStatus'])
-          : ContractStatusX.fromInt(json['contractStatus']),
+      contractStatus: EnumItem.resolve(EnumType.contractStatuses, json['contractStatus']),
       expiryDate: DateTime.parse(json['expiryDate']),
       ownerId: json['ownerId'],
       ownerName: json['ownerName'],
@@ -162,9 +149,7 @@ class OwnerPendingBookingRequestModel extends OwnerPendingBookingRequestEntity {
       bookingRequestId: json['bookingRequestId'],
       startDate: DateTime.parse(json['startDate']),
       endDate: DateTime.parse(json['endDate']),
-      paymentFrequency: json['paymentFrequency'] is String
-          ? PaymentFrequencyX.fromString(json['paymentFrequency'])
-          : PaymentFrequencyX.fromInt(json['paymentFrequency']),
+      paymentFrequency: EnumItem.resolve(EnumType.paymentFrequencies, json['paymentFrequency']),
       propertyId: json['propertyId'],
       propertyTitle: json['propertyTitle'],
       renterId: json['renterId'],
@@ -193,9 +178,7 @@ class RenterPendingBookingRequestModel
       bookingRequestId: json['bookingRequestId'],
       startDate: DateTime.parse(json['startDate']),
       endDate: DateTime.parse(json['endDate']),
-      paymentFrequency: json['paymentFrequency'] is String
-          ? PaymentFrequencyX.fromString(json['paymentFrequency'])
-          : PaymentFrequencyX.fromInt(json['paymentFrequency']),
+      paymentFrequency: EnumItem.resolve(EnumType.paymentFrequencies, json['paymentFrequency']),
       propertyId: json['propertyId'],
       propertyTitle: json['propertyTitle'] ?? '',
       ownerId: json['ownerId'].toString(),
@@ -236,9 +219,7 @@ class ReceivedPaymentModel extends ReceivedPaymentEntity {
       contractId: json['contractId'],
       paidAt: DateTime.parse(json['paidAt']),
       availableAt: DateTime.parse(json['availableAt']),
-      status: json['status'] is String
-          ? PaymentStatusX.fromString(json['status'])
-          : PaymentStatusX.fromInt(json['status']),
+      status: EnumItem.resolve(EnumType.paymentStatuses, json['status']),
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
@@ -45,7 +45,7 @@ class PaymentsListSection<T> extends StatelessWidget {
                 ? (payment as ReceivedPaymentEntity).contractId
                 : (payment as PaidPaymentEntity).contractId;
 
-            final PaymentStatus? status = isReceived
+            final EnumItem? status = isReceived
                 ? (payment as ReceivedPaymentEntity).status
                 : null;
 
@@ -109,7 +109,7 @@ class PaymentsListSection<T> extends StatelessWidget {
                           color: _getPaymentStatusColor(status),
                         ),
                       )
-                    : SizedBox(),
+                    : const SizedBox(),
               ),
             );
           }, childCount: payments.length),
@@ -118,18 +118,17 @@ class PaymentsListSection<T> extends StatelessWidget {
     );
   }
 
-  Color _getPaymentStatusColor(PaymentStatus status) {
-    switch (status) {
-      case PaymentStatus.succeeded:
+  Color _getPaymentStatusColor(EnumItem status) {
+    switch (status.name.toLowerCase()) {
+      case 'succeeded':
         return AppColors.success;
-
-      case PaymentStatus.pending:
+      case 'pending':
         return AppColors.pending;
-
-      case PaymentStatus.failed:
+      case 'failed':
         return AppColors.error;
-
-      case PaymentStatus.refunded:
+      case 'refunded':
+        return AppColors.grey;
+      default:
         return AppColors.grey;
     }
   }

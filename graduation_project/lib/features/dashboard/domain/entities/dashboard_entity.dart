@@ -1,10 +1,10 @@
-import 'package:MARN/core/enums/all_enums.dart';
+import 'package:MARN/core/enums/models/enum_item.dart';
 
 class RenterDashboardEntity {
   int? activeRentalsCount;
   int? savedPropertiesCount;
   RenterNextPaymentEntity? nextPayment;
-  AccountStatus? accountStatus;
+  EnumItem? accountStatus;
   List<ActiveRentalCardEntity>? activeRentals;
   List<RenterPendingBookingRequestEntity>? renterPendingBookingRequests;
   List<RenterContractCardEntity>? renterAllContracts;
@@ -38,7 +38,7 @@ class OwnerDashboardEntity {
   List<OwnerPendingBookingRequestEntity>? ownerPendingBookingRequests;
   List<ReceivedPaymentEntity>? receivedPayments;
   bool? stripeAccountEnabled;
-  AccountStatus? accountStatus;
+  EnumItem? accountStatus;
 
   OwnerDashboardEntity({
     this.propertiesCount,
@@ -76,16 +76,16 @@ class RenterNextPaymentEntity {
 
 class ActiveRentalCardEntity {
   final int contractId;
-  final ContractStatus contractStatus;
+  final EnumItem contractStatus;
   final DateTime startDate;
   final DateTime endDate;
   final String propertyTitle;
   final String propertyAddress;
   final String propertyImageUrl;
-  final PaymentFrequency paymentFrequency;
+  final EnumItem paymentFrequency;
   final DateTime? nextPaymentScheduleDate;
   final int? nextPaymentScheduleId;
-  final PaymentScheduleStatus? nextPaymentScheduleStatus;
+  final EnumItem? nextPaymentScheduleStatus;
   final String ownerId;
 
   ActiveRentalCardEntity({
@@ -125,7 +125,7 @@ class YearlyEarningEntity {
 
 class OwnerContractCardEntity {
   final int contractId;
-  final ContractStatus contractStatus;
+  final EnumItem contractStatus;
   final DateTime expiryDate;
   final String renterId;
   final String renterName;
@@ -145,7 +145,7 @@ class OwnerContractCardEntity {
 
 class RenterContractCardEntity {
   final int contractId;
-  final ContractStatus contractStatus;
+  final EnumItem contractStatus;
   final DateTime expiryDate;
   final String ownerId;
   final String ownerName;
@@ -167,7 +167,7 @@ class OwnerPendingBookingRequestEntity {
   final int bookingRequestId;
   final DateTime startDate;
   final DateTime endDate;
-  final PaymentFrequency paymentFrequency;
+  final EnumItem paymentFrequency;
   final int propertyId;
   final String propertyTitle;
   final String renterId;
@@ -191,7 +191,7 @@ class RenterPendingBookingRequestEntity {
   final int bookingRequestId;
   final DateTime startDate;
   final DateTime endDate;
-  final PaymentFrequency paymentFrequency;
+  final EnumItem paymentFrequency;
   final int propertyId;
   final String propertyTitle;
   final String ownerId;
@@ -230,7 +230,7 @@ class ReceivedPaymentEntity {
   final int contractId;
   final DateTime paidAt;
   final DateTime availableAt;
-  final PaymentStatus status;
+  final EnumItem status;
 
   ReceivedPaymentEntity({
     required this.amountReceived,
