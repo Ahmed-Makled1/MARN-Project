@@ -85,6 +85,7 @@ class LocalStorageVariables {
   static const String user = "user";
   static const String profileSettings = "profileSettings";
   static const String userId = "userId";
+  static const String language = "app_language";
 }
 
 void saveLocalData(
