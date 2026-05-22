@@ -752,5 +752,74 @@
       "markAsRead": "Mark as Read",
       "action": "Action"
     }
+  },
+  "staticScreens": {
+    "titles": {
+      "aboutMarn": "About MARN",
+      "howItWorks": "How MARN works",
+      "faq": "Frequently Asked Questions",
+      "privacyPolicy": "Privacy Policy",
+      "termsOfUse": "Terms of Use",
+      "contactUs": "Contact Us",
+      "pageNotFound": "Page Not Found",
+      "ourMission": "Our Mission",
+      "ourValues": "Our Values",
+      "meetOurTeam": "Meet Our Team",
+      "stillHaveQuestions": "Still Have Questions?",
+      "questionsAboutPrivacy": "Questions about Privacy Policy?",
+      "questionsAboutTerms": "Questions about Terms of Use?",
+      "faqForTenants": "For Tenants",
+      "faqForPropertyOwners": "For Property Owners",
+      "faqSafetyAndSecurity": "Safety & Security",
+      "faqPaymentsAndBilling": "Payments & Billing",
+      "whyChooseUs": "Why Choose MARN?"
+    },
+    "subtitles": {
+      "aboutMarn": "Learn more about MARN and our mission to simplify the rental process.",
+      "howItWorks": "Your complete guide to finding the perfect rental or listing your property",
+      "faq": "Find answers to common questions about using MARN",
+      "contactUs": "Get in touch with us for any inquiries or support.",
+      "pageNotFound": "The page you are looking for does not exist or has been moved.",
+      "ourValues": "The principles that guide everything we do",
+      "meetOurTeam": "Meet the talented individuals behind MARN",
+      "stillHaveQuestions": "Our support team is here to help you out",
+      "questionsAboutPrivacy": "Contact us for any questions or concerns about our privacy policy",
+      "questionsAboutTerms": "Contact us for any questions or concerns about our terms of use",
+      "privacyPolicy": "Your privacy is important to us.",
+      "termsOfUse": "Please read these terms carefully before using MARN."
+    },
+    "placeholders": {
+      "searchFaq": "Search FAQ",
+      "fullName": "Full Name",
+      "emailAddress": "Email Address",
+      "phoneNumber": "Phone Number",
+      "subject": "Subject",
+      "message": "Message"
+    },
+    "validation": {
+      "fullNameRequired": "Please enter your full name",
+      "emailRequired": "Please enter your email address",
+      "emailInvalid": "Please enter a valid email address",
+      "phoneNumberRequired": "Please enter your phone number",
+      "subjectRequired": "Please enter a subject",
+      "messageRequired": "Please enter your message"
+    },
+    "buttons": {
+      "backToHome": "Back to Home",
+      "contactSupport": "Contact Support",
+      "sendMessage": "Send Message"
+    },
+    "messages": {
+      "messageSentSuccess": "Your message was sent successfully!",
+      "messageSentError": "Failed to send message. Please try again later."
+    },
+    "labels": {
+      "phone": "Phone",
+      "email": "Email",
+      "location": "Location",
+      "whatsapp": "WhatsApp",
+      "locationValue": "Egypt, Damietta"
+    },
+    "lastUpdated": "Last updated: {}"
   }
 }

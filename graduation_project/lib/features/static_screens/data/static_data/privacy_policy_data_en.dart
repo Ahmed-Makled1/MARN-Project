@@ -1,9 +1,9 @@
 import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
 import 'package:flutter/material.dart';
 
-const String privacyPolicyLastUpdated = "April 15, 2026";
+const String privacyPolicyLastUpdatedEn = "April 15, 2026";
 
-final List<ExpansionModel> privacyPolicyData = const [
+final List<ExpansionModel> privacyPolicyDataEn = const [
   ExpansionModel(
     icon: Icon(Icons.privacy_tip),
     title: "1. What information do we collect?",

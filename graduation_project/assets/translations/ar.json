@@ -752,5 +752,74 @@
       "markAsRead": "تحديد كمقروء",
       "action": "الإجراء"
     }
+  },
+  "staticScreens": {
+    "titles": {
+      "aboutMarn": "عن MARN",
+      "howItWorks": "كيف يعمل MARN",
+      "faq": "الأسئلة الشائعة",
+      "privacyPolicy": "سياسة الخصوصية",
+      "termsOfUse": "شروط الاستخدام",
+      "contactUs": "اتصل بنا",
+      "pageNotFound": "الصفحة غير موجودة",
+      "ourMission": "مهمتنا",
+      "ourValues": "قيمنا",
+      "meetOurTeam": "فريق العمل",
+      "stillHaveQuestions": "هل ما زال لديك أسئلة؟",
+      "questionsAboutPrivacy": "هل لديك أسئلة حول سياسة الخصوصية؟",
+      "questionsAboutTerms": "هل لديك أسئلة حول شروط الاستخدام؟",
+      "faqForTenants": "للمستأجرين",
+      "faqForPropertyOwners": "لمالكي العقارات",
+      "faqSafetyAndSecurity": "الأمان والحماية",
+      "faqPaymentsAndBilling": "المدفوعات والفواتير",
+      "whyChooseUs": "لماذا تختار MARN؟"
+    },
+    "subtitles": {
+      "aboutMarn": "تعرف على المزيد حول MARN ومهمتنا لتبسيط عملية الإيجار.",
+      "howItWorks": "دليلك الكامل للعثور على المسكن المثالي أو إدراج عقارك",
+      "faq": "ابحث عن إجابات للأسئلة الشائعة حول استخدام MARN",
+      "contactUs": "تواصل معنا لأي استفسارات أو دعم.",
+      "pageNotFound": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+      "ourValues": "المبادئ التي توجه كل ما نقوم به",
+      "meetOurTeam": "تعرف على الأفراد الموهوبين خلف MARN",
+      "stillHaveQuestions": "فريق الدعم لدينا هنا لمساعدتك",
+      "questionsAboutPrivacy": "اتصل بنا لأي أسئلة أو مخاوف بشأن سياسة الخصوصية الخاصة بنا",
+      "questionsAboutTerms": "اتصل بنا لأي أسئلة أو مخاوف بشأن شروط الاستخدام الخاصة بنا",
+      "privacyPolicy": "خصوصيتك مهمة بالنسبة لنا.",
+      "termsOfUse": "يرجى قراءة هذه الشروط بعناية قبل استخدام MARN."
+    },
+    "placeholders": {
+      "searchFaq": "البحث في الأسئلة الشائعة",
+      "fullName": "الاسم الكامل",
+      "emailAddress": "البريد الإلكتروني",
+      "phoneNumber": "رقم الهاتف",
+      "subject": "الموضوع",
+      "message": "الرسالة"
+    },
+    "validation": {
+      "fullNameRequired": "يرجى إدخال اسمك الكامل",
+      "emailRequired": "يرجى إدخال بريدك الإلكتروني",
+      "emailInvalid": "يرجى إدخال بريد إلكتروني صالح",
+      "phoneNumberRequired": "يرجى إدخال رقم هاتفك",
+      "subjectRequired": "يرجى إدخال الموضوع",
+      "messageRequired": "يرجى إدخال رسالتك"
+    },
+    "buttons": {
+      "backToHome": "العودة للرئيسية",
+      "contactSupport": "الاتصال بالدعم",
+      "sendMessage": "إرسال الرسالة"
+    },
+    "messages": {
+      "messageSentSuccess": "تم إرسال رسالتك بنجاح!",
+      "messageSentError": "فشل إرسال الرسالة. يرجى المحاولة مرة أخرى لاحقًا."
+    },
+    "labels": {
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "location": "الموقع",
+      "whatsapp": "واتساب",
+      "locationValue": "مصر، دمياط"
+    },
+    "lastUpdated": "آخر تحديث: {}"
   }
 }

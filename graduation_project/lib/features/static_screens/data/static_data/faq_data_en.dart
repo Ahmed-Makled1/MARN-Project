@@ -1,6 +1,6 @@
 import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
 
-final List<ExpansionModel> forTenants = const [
+final List<ExpansionModel> forTenantsEn = const [
   ExpansionModel(
     title: "How do I search for properties?",
     result:

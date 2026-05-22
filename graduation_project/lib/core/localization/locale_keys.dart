@@ -646,4 +646,63 @@ class LocaleKeys {
 
   static const mainLayoutNotificationsMarkAsRead = 'mainLayout.notifications.markAsRead';
   static const mainLayoutNotificationsAction = 'mainLayout.notifications.action';
+
+  static const staticScreensTitlesAboutMarn = 'staticScreens.titles.aboutMarn';
+  static const staticScreensTitlesHowItWorks = 'staticScreens.titles.howItWorks';
+  static const staticScreensTitlesFaq = 'staticScreens.titles.faq';
+  static const staticScreensTitlesPrivacyPolicy = 'staticScreens.titles.privacyPolicy';
+  static const staticScreensTitlesTermsOfUse = 'staticScreens.titles.termsOfUse';
+  static const staticScreensTitlesContactUs = 'staticScreens.titles.contactUs';
+  static const staticScreensTitlesPageNotFound = 'staticScreens.titles.pageNotFound';
+  static const staticScreensTitlesOurMission = 'staticScreens.titles.ourMission';
+  static const staticScreensTitlesOurValues = 'staticScreens.titles.ourValues';
+  static const staticScreensTitlesMeetOurTeam = 'staticScreens.titles.meetOurTeam';
+  static const staticScreensTitlesStillHaveQuestions = 'staticScreens.titles.stillHaveQuestions';
+  static const staticScreensTitlesQuestionsAboutPrivacy = 'staticScreens.titles.questionsAboutPrivacy';
+  static const staticScreensTitlesQuestionsAboutTerms = 'staticScreens.titles.questionsAboutTerms';
+  static const staticScreensTitlesFaqForTenants = 'staticScreens.titles.faqForTenants';
+  static const staticScreensTitlesFaqForPropertyOwners = 'staticScreens.titles.faqForPropertyOwners';
+  static const staticScreensTitlesFaqSafetyAndSecurity = 'staticScreens.titles.faqSafetyAndSecurity';
+  static const staticScreensTitlesFaqPaymentsAndBilling = 'staticScreens.titles.faqPaymentsAndBilling';
+  static const staticScreensTitlesWhyChooseUs = 'staticScreens.titles.whyChooseUs';
+
+  static const staticScreensSubtitlesAboutMarn = 'staticScreens.subtitles.aboutMarn';
+  static const staticScreensSubtitlesHowItWorks = 'staticScreens.subtitles.howItWorks';
+  static const staticScreensSubtitlesFaq = 'staticScreens.subtitles.faq';
+  static const staticScreensSubtitlesContactUs = 'staticScreens.subtitles.contactUs';
+  static const staticScreensSubtitlesPageNotFound = 'staticScreens.subtitles.pageNotFound';
+  static const staticScreensSubtitlesOurValues = 'staticScreens.subtitles.ourValues';
+  static const staticScreensSubtitlesMeetOurTeam = 'staticScreens.subtitles.meetOurTeam';
+  static const staticScreensSubtitlesStillHaveQuestions = 'staticScreens.subtitles.stillHaveQuestions';
+  static const staticScreensSubtitlesQuestionsAboutPrivacy = 'staticScreens.subtitles.questionsAboutPrivacy';
+  static const staticScreensSubtitlesQuestionsAboutTerms = 'staticScreens.subtitles.questionsAboutTerms';
+  static const staticScreensSubtitlesPrivacyPolicy = 'staticScreens.subtitles.privacyPolicy';
+  static const staticScreensSubtitlesTermsOfUse = 'staticScreens.subtitles.termsOfUse';
+
+  static const staticScreensPlaceholdersSearchFaq = 'staticScreens.placeholders.searchFaq';
+  static const staticScreensPlaceholdersFullName = 'staticScreens.placeholders.fullName';
+  static const staticScreensPlaceholdersEmailAddress = 'staticScreens.placeholders.emailAddress';
+  static const staticScreensPlaceholdersPhoneNumber = 'staticScreens.placeholders.phoneNumber';
+  static const staticScreensPlaceholdersSubject = 'staticScreens.placeholders.subject';
+  static const staticScreensPlaceholdersMessage = 'staticScreens.placeholders.message';
+
+  static const staticScreensValidationFullNameRequired = 'staticScreens.validation.fullNameRequired';
+  static const staticScreensValidationEmailRequired = 'staticScreens.validation.emailRequired';
+  static const staticScreensValidationEmailInvalid = 'staticScreens.validation.emailInvalid';
+  static const staticScreensValidationPhoneNumberRequired = 'staticScreens.validation.phoneNumberRequired';
+  static const staticScreensValidationSubjectRequired = 'staticScreens.validation.subjectRequired';
+  static const staticScreensValidationMessageRequired = 'staticScreens.validation.messageRequired';
+
+  static const staticScreensButtonsBackToHome = 'staticScreens.buttons.backToHome';
+  static const staticScreensButtonsContactSupport = 'staticScreens.buttons.contactSupport';
+  static const staticScreensButtonsSendMessage = 'staticScreens.buttons.sendMessage';
+
+  static const staticScreensMessagesMessageSentSuccess = 'staticScreens.messages.messageSentSuccess';
+  static const staticScreensMessagesMessageSentError = 'staticScreens.messages.messageSentError';
+  static const staticScreensLabelsPhone = 'staticScreens.labels.phone';
+  static const staticScreensLabelsEmail = 'staticScreens.labels.email';
+  static const staticScreensLabelsLocation = 'staticScreens.labels.location';
+  static const staticScreensLabelsWhatsapp = 'staticScreens.labels.whatsapp';
+  static const staticScreensLabelsLocationValue = 'staticScreens.labels.locationValue';
+  static const staticScreensLastUpdated = 'staticScreens.lastUpdated';
 }
