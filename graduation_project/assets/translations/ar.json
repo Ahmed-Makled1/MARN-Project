@@ -67,7 +67,7 @@
     "report_target": "إبلاغ عن {}"
   },
   "static": {
-    "about_marn": "حول مَارن",
+    "about_marn": "حول MARN",
     "how_it_works": "كيف يعمل",
     "faq": "الأسئلة الشائعة",
     "privacy_policy": "سياسة الخصوصية",
@@ -85,7 +85,7 @@
       "orContinueWith": "أو الاستمرار باستخدام"
     },
     "signUp": {
-      "headerTitle": "انضم إلى مَارن",
+      "headerTitle": "انضم إلى MARN",
       "headerSubtitle": "ابدأ إدارة عقاراتك اليوم",
       "formTitle": "إنشاء حساب",
       "alreadyHaveAccount": "لديك حساب بالفعل؟ ",
@@ -627,9 +627,9 @@
     "placeholders": {},
     "dialogs": {},
     "messages": {
-      "welcome_greeting": "مرحباً! أنا المساعد الافتراضي لـ مَارن. كيف يمكنني مساعدتك اليوم؟",
+      "welcome_greeting": "مرحباً! أنا المساعد الافتراضي لـ MARN. كيف يمكنني مساعدتك اليوم؟",
       "help_header": "كيف يمكنني مساعدتك اليوم؟",
-      "help_desc": "اسألني عن أي شيء يخص العثور على عقارات، جدولة الجولات، أو استخدام مَارن"
+      "help_desc": "اسألني عن أي شيء يخص العثور على عقارات، جدولة الجولات، أو استخدام MARN"
     },
     "prompts": {
       "find_properties": "البحث عن عقارات",
@@ -638,7 +638,7 @@
       "pricing_info": "معلومات الأسعار"
     },
     "status": {
-      "bot_name": "مساعد مَارن",
+      "bot_name": "مساعد MARN",
       "always_here": "مستعد للمساعدة دائماً"
     }
   },
@@ -699,7 +699,7 @@
   },
   "payments": {
     "checkout": {
-      "merchant_display_name": "دفع إيجار مَارن"
+      "merchant_display_name": "دفع إيجار MARN"
     },
     "errors": {
       "payment_cancelled": "تم إلغاء عملية الدفع"
