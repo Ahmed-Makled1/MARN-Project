@@ -436,4 +436,92 @@ class LocaleKeys {
   static const propertyFormStepsPricing = 'property.form.steps.pricing';
   static const propertyFormStepsRules = 'property.form.steps.rules';
   static const propertyFormStepsLegal = 'property.form.steps.legal';
+
+  static const dashboardOwnerDashboard = 'dashboard.ownerDashboard';
+  static const dashboardMyDashboard = 'dashboard.myDashboard';
+  static const dashboardActiveRentals = 'dashboard.activeRentals';
+  static const dashboardMyContractsAsOwner = 'dashboard.myContractsAsOwner';
+  static const dashboardMyContractsAsRenter = 'dashboard.myContractsAsRenter';
+  static const dashboardRecentReceivedPayments = 'dashboard.recentReceivedPayments';
+  static const dashboardRecentPaidPayments = 'dashboard.recentPaidPayments';
+  static const dashboardStripeSetupLaunchError = 'dashboard.stripeSetupLaunchError';
+  static const dashboardStripeSetupError = 'dashboard.stripeSetupError';
+
+  static const dashboardStatusAccountStatus = 'dashboard.status.accountStatus';
+  static const dashboardStatusYes = 'dashboard.status.yes';
+  static const dashboardStatusNo = 'dashboard.status.no';
+
+  static const dashboardButtonsShowProperty = 'dashboard.buttons.showProperty';
+  static const dashboardButtonsDecline = 'dashboard.buttons.decline';
+  static const dashboardButtonsCancel = 'dashboard.buttons.cancel';
+  static const dashboardButtonsAccept = 'dashboard.buttons.accept';
+  static const dashboardButtonsSign = 'dashboard.buttons.sign';
+  static const dashboardButtonsContractDetails = 'dashboard.buttons.contractDetails';
+  static const dashboardButtonsViewContract = 'dashboard.buttons.viewContract';
+  static const dashboardButtonsWithdrawEarnings = 'dashboard.buttons.withdrawEarnings';
+  static const dashboardButtonsSetupStripe = 'dashboard.buttons.setupStripe';
+
+  static const dashboardStatisticsNextPaymentRent = 'dashboard.statistics.nextPaymentRent';
+  static const dashboardStatisticsActiveRentals = 'dashboard.statistics.activeRentals';
+  static const dashboardStatisticsSavedProperties = 'dashboard.statistics.savedProperties';
+  static const dashboardStatisticsTotalRevenue = 'dashboard.statistics.totalRevenue';
+  static const dashboardStatisticsOnHoldAmount = 'dashboard.statistics.onHoldAmount';
+  static const dashboardStatisticsMyProperties = 'dashboard.statistics.myProperties';
+  static const dashboardStatisticsOccupied = 'dashboard.statistics.occupied';
+  static const dashboardStatisticsPendingRequests = 'dashboard.statistics.pendingRequests';
+  static const dashboardStatisticsTotalViews = 'dashboard.statistics.totalViews';
+
+  static const dashboardReportsReceivedOn = 'dashboard.reports.receivedOn';
+  static const dashboardReportsPaidOn = 'dashboard.reports.paidOn';
+  static const dashboardReportsAvailableOn = 'dashboard.reports.availableOn';
+  static const dashboardReportsAmountEgp = 'dashboard.reports.amountEgp';
+  static const dashboardReportsDue = 'dashboard.reports.due';
+  static const dashboardReportsEarningsOverview = 'dashboard.reports.earningsOverview';
+  static const dashboardReportsShowingMonthlyGrowth = 'dashboard.reports.showingMonthlyGrowth';
+  static const dashboardReportsShowingYearlyGrowth = 'dashboard.reports.showingYearlyGrowth';
+  static const dashboardReportsEarningsLegend = 'dashboard.reports.earningsLegend';
+  static const dashboardReportsNoData = 'dashboard.reports.noData';
+
+  static const dashboardManagementPaymentFrequency = 'dashboard.management.paymentFrequency';
+  static const dashboardManagementBookingRequestsCount = 'dashboard.management.bookingRequestsCount';
+  static const dashboardManagementPropertiesBookedCount = 'dashboard.management.propertiesBookedCount';
+  static const dashboardManagementRenterLabel = 'dashboard.management.renterLabel';
+  static const dashboardManagementOwnerLabel = 'dashboard.management.ownerLabel';
+  static const dashboardManagementExpiryDate = 'dashboard.management.expiryDate';
+  static const dashboardManagementPaymentOnlyAvailableSevenDays = 'dashboard.management.paymentOnlyAvailableSevenDays';
+  static const dashboardManagementChatWithOwner = 'dashboard.management.chatWithOwner';
+  static const dashboardManagementOwnerProfileStripe = 'dashboard.management.ownerProfileStripe';
+  static const dashboardManagementVacantPlaces = 'dashboard.management.vacantPlaces';
+  static const dashboardManagementRating = 'dashboard.management.rating';
+  static const dashboardManagementStripeLinked = 'dashboard.management.stripeLinked';
+  static const dashboardManagementWithdrawableEarnings = 'dashboard.management.withdrawableEarnings';
+  static const dashboardManagementOnHoldEarnings = 'dashboard.management.onHoldEarnings';
+  static const dashboardManagementPaymentFrequencyLabel = 'dashboard.management.paymentFrequencyLabel';
+  static const dashboardManagementNextPayment = 'dashboard.management.nextPayment';
+  static const dashboardManagementNoSchedule = 'dashboard.management.noSchedule';
+  static const dashboardManagementPaymentStatusLabel = 'dashboard.management.paymentStatusLabel';
+  static const dashboardManagementUnknown = 'dashboard.management.unknown';
+  static const dashboardManagementContract = 'dashboard.management.contract';
+  static const dashboardManagementPayment = 'dashboard.management.payment';
+  static const dashboardManagementDatesRange = 'dashboard.management.datesRange';
+
+  static const dashboardReportsMonthlyToggle = 'dashboard.reports.monthlyToggle';
+  static const dashboardReportsYearlyToggle = 'dashboard.reports.yearlyToggle';
+  static const dashboardReportsJan = 'dashboard.reports.jan';
+  static const dashboardReportsFeb = 'dashboard.reports.feb';
+  static const dashboardReportsMar = 'dashboard.reports.mar';
+  static const dashboardReportsApr = 'dashboard.reports.apr';
+  static const dashboardReportsMay = 'dashboard.reports.may';
+  static const dashboardReportsJun = 'dashboard.reports.jun';
+  static const dashboardReportsJul = 'dashboard.reports.jul';
+  static const dashboardReportsAug = 'dashboard.reports.aug';
+  static const dashboardReportsSep = 'dashboard.reports.sep';
+  static const dashboardReportsOct = 'dashboard.reports.oct';
+  static const dashboardReportsNov = 'dashboard.reports.nov';
+  static const dashboardReportsDec = 'dashboard.reports.dec';
+
+  static const dashboardStatusSucceeded = 'dashboard.status.succeeded';
+  static const dashboardStatusPending = 'dashboard.status.pending';
+  static const dashboardStatusFailed = 'dashboard.status.failed';
+  static const dashboardStatusRefunded = 'dashboard.status.refunded';
 }

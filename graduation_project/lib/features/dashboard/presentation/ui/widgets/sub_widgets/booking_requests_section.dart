@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/booking_request_card.dart';
@@ -55,7 +57,9 @@ class BookingRequestsSection extends StatelessWidget {
     if (ownerPendingRequests != null && ownerPendingRequests!.isNotEmpty) {
       slivers.add(
         DashboardSectionHeader(
-          title: 'Booking Requests (${ownerPendingRequests!.length})',
+          title: LocaleKeys.dashboardManagementBookingRequestsCount.tr(
+            namedArgs: {'count': ownerPendingRequests!.length.toString()},
+          ),
         ),
       );
       slivers.add(
@@ -72,7 +76,9 @@ class BookingRequestsSection extends StatelessWidget {
     if (renterPendingRequests != null && renterPendingRequests!.isNotEmpty) {
       slivers.add(
         DashboardSectionHeader(
-          title: 'Properties That I Booked (${renterPendingRequests!.length})',
+          title: LocaleKeys.dashboardManagementPropertiesBookedCount.tr(
+            namedArgs: {'count': renterPendingRequests!.length.toString()},
+          ),
         ),
       );
       slivers.add(

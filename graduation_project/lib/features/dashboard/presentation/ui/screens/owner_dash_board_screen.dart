@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
@@ -91,7 +93,7 @@ class _OwnerDashBoardScreenState extends State<OwnerDashBoardScreen> {
                   if (!launched && context.mounted) {
                     buildSnackBar(
                       context,
-                      message: 'Could not launch Stripe setup link',
+                      message: LocaleKeys.dashboardStripeSetupLaunchError.tr(),
                       isError: true,
                     );
                   }
@@ -99,7 +101,7 @@ class _OwnerDashBoardScreenState extends State<OwnerDashBoardScreen> {
                   if (context.mounted) {
                     buildSnackBar(
                       context,
-                      message: 'Error launching setup link: $e',
+                      message: LocaleKeys.dashboardStripeSetupError.tr(namedArgs: {'error': e.toString()}),
                       isError: true,
                     );
                   }

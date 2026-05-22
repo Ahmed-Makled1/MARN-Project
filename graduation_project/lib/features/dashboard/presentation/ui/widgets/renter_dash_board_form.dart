@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/active_bookings_list.dart';
@@ -22,7 +24,7 @@ class RenterDashBoardForm extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [Text('My Dashboard', style: AppTextStyles.titleLarge)],
+              children: [Text(LocaleKeys.dashboardMyDashboard.tr(), style: AppTextStyles.titleLarge)],
             ),
           ),
         ),
@@ -42,7 +44,7 @@ class RenterDashBoardForm extends StatelessWidget {
 
         if (dashboardStats.activeRentals != null &&
             dashboardStats.activeRentals!.isNotEmpty) ...[
-          const DashboardSectionHeader(title: 'Active Rentals'),
+          DashboardSectionHeader(title: LocaleKeys.dashboardActiveRentals.tr()),
           ActiveRentalsList(activeRentals: dashboardStats.activeRentals),
         ],
 
@@ -51,7 +53,7 @@ class RenterDashBoardForm extends StatelessWidget {
         ),
 
         ContractsListSection(
-          title: 'My Contracts as Renter',
+          title: LocaleKeys.dashboardMyContractsAsRenter.tr(),
           contracts: dashboardStats.renterAllContracts ?? [],
           isOwner: false,
         ),
@@ -59,7 +61,7 @@ class RenterDashBoardForm extends StatelessWidget {
         if (dashboardStats.paidPayments != null &&
             dashboardStats.paidPayments!.isNotEmpty)
           PaymentsListSection<PaidPaymentEntity>(
-            title: 'Recent Paid Payments',
+            title: LocaleKeys.dashboardRecentPaidPayments.tr(),
             payments: dashboardStats.paidPayments!,
             isReceived: false,
           ),

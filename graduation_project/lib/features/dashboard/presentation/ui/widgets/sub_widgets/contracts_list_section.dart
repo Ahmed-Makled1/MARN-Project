@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -118,7 +120,9 @@ class ContractsListSection<T> extends StatelessWidget {
 
                             Expanded(
                               child: Text(
-                                '${isOwner ? "Renter" : "Owner"}: $userName',
+                                isOwner
+                                    ? LocaleKeys.dashboardManagementRenterLabel.tr(namedArgs: {'name': userName})
+                                    : LocaleKeys.dashboardManagementOwnerLabel.tr(namedArgs: {'name': userName}),
                               ),
                             ),
 
@@ -138,7 +142,9 @@ class ContractsListSection<T> extends StatelessWidget {
                           ],
                         ),
 
-                        Text('Expires: ${DateFormatter.format(expiryDate)}'),
+                        Text(
+                          LocaleKeys.dashboardManagementExpiryDate.tr(namedArgs: {'date': DateFormatter.format(expiryDate)}),
+                        ),
                       ],
                     ),
                   ),
@@ -151,7 +157,7 @@ class ContractsListSection<T> extends StatelessWidget {
                       children: [
                         Expanded(
                           child: CustomGeneralButton(
-                            text: "Cancel",
+                            text: LocaleKeys.dashboardButtonsCancel.tr(),
                             onPressed: () {
                               context
                                   .read<BookingContractCubit>()
@@ -165,7 +171,7 @@ class ContractsListSection<T> extends StatelessWidget {
 
                         Expanded(
                           child: CustomGeneralButton(
-                            text: "Sign",
+                            text: LocaleKeys.dashboardButtonsSign.tr(),
                             onPressed: () {
                               context.read<BookingContractCubit>().signContract(
                                 contractId: contractId,
@@ -180,7 +186,7 @@ class ContractsListSection<T> extends StatelessWidget {
                   ],
 
                   CustomGeneralButton(
-                    text: "Contract Details",
+                    text: LocaleKeys.dashboardButtonsContractDetails.tr(),
                     onPressed: () {
                       context.push(
                         AppRoutes.contractScreen,

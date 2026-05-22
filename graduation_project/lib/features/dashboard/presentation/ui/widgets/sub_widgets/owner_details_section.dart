@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
@@ -37,7 +39,7 @@ class OwnerDetailsSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Owner Profile & Stripe Dashboard',
+                LocaleKeys.dashboardManagementOwnerProfileStripe.tr(),
                 style: AppTextStyles.titleMedium,
               ),
               const SizedBox(height: 12),
@@ -45,17 +47,19 @@ class OwnerDetailsSection extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   _OwnerInfoItem(
-                    label: 'Vacant Places',
+                    label: LocaleKeys.dashboardManagementVacantPlaces.tr(),
                     value: dashboardStats.vacantPlaces?.toString() ?? '0',
                   ),
                   _OwnerInfoItem(
-                    label: 'Rating',
+                    label: LocaleKeys.dashboardManagementRating.tr(),
                     value:
                         '${dashboardStats.averageRating?.toStringAsFixed(1) ?? '0.0'} (${dashboardStats.ratingsCount ?? 0})',
                   ),
                   _OwnerInfoItem(
-                    label: 'Stripe Linked',
-                    value: stripeEnabled ? 'Yes' : 'No',
+                    label: LocaleKeys.dashboardManagementStripeLinked.tr(),
+                    value: stripeEnabled
+                        ? LocaleKeys.dashboardStatusYes.tr()
+                        : LocaleKeys.dashboardStatusNo.tr(),
                   ),
                 ],
               ),
@@ -70,14 +74,14 @@ class OwnerDetailsSection extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Withdrawable Earnings',
+                          LocaleKeys.dashboardManagementWithdrawableEarnings.tr(),
                           style: AppTextStyles.bodySmall.copyWith(
                             color: AppColors.textTertiary,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'EGP ${withdrawable.toStringAsFixed(2)}',
+                          LocaleKeys.dashboardReportsAmountEgp.tr(namedArgs: {'amount': withdrawable.toStringAsFixed(2)}),
                           style: AppTextStyles.titleMedium.copyWith(
                             color: AppColors.success,
                             fontWeight: FontWeight.bold,
@@ -91,14 +95,14 @@ class OwnerDetailsSection extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'On Hold Earnings',
+                          LocaleKeys.dashboardManagementOnHoldEarnings.tr(),
                           style: AppTextStyles.bodySmall.copyWith(
                             color: AppColors.textTertiary,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'EGP ${onHold.toStringAsFixed(2)}',
+                          LocaleKeys.dashboardReportsAmountEgp.tr(namedArgs: {'amount': onHold.toStringAsFixed(2)}),
                           style: AppTextStyles.titleMedium.copyWith(
                             color: AppColors.warning,
                             fontWeight: FontWeight.bold,
@@ -112,7 +116,7 @@ class OwnerDetailsSection extends StatelessWidget {
               const SizedBox(height: 16),
               if (stripeEnabled) ...[
                 CustomGeneralButton(
-                  text: 'Withdraw Earnings',
+                  text: LocaleKeys.dashboardButtonsWithdrawEarnings.tr(),
                   icon: Icons.account_balance_wallet,
                   onPressed: withdrawable > 0
                       ? () {
@@ -122,7 +126,7 @@ class OwnerDetailsSection extends StatelessWidget {
                 ),
               ] else ...[
                 CustomGeneralButton(
-                  text: 'Setup / Complete Onboarding',
+                  text: LocaleKeys.dashboardButtonsSetupStripe.tr(),
                   icon: Icons.payment,
                   onPressed: () {
                     context.read<PaymentCubit>().connectStripeAccount();
