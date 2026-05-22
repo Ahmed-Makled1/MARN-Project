@@ -2,6 +2,8 @@ import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/image_card_widget.dart';
 import 'package:MARN/features/property/domain/entities/card/base_property_card.dart';
@@ -90,13 +92,17 @@ class _PropertyCardLayoutState extends State<PropertyCardLayout> {
             runSpacing: 12,
             children: [
               PropertyCardInfoItem(
-                title: "${widget.property.rentalUnit.displayName} Rent",
+                title: LocaleKeys.propertyDetailsRentLabel.tr(
+                  namedArgs: {
+                    'unit': widget.property.rentalUnit.displayName,
+                  },
+                ),
                 value: "${widget.property.price} EGP",
                 isPrimary: true,
               ),
               ...widget.extraInfoRow,
               PropertyCardInfoItem(
-                title: "Rating",
+                title: LocaleKeys.propertyDetailsRatingLabel.tr(),
                 value:
                     "${widget.property.averageRating} (${widget.property.ratings})",
                 icon: Icons.star_outline,
@@ -124,7 +130,7 @@ class _PropertyCardLayoutState extends State<PropertyCardLayout> {
                       });
                     }
                   },
-                  child: const Text("View"),
+                  child: Text(LocaleKeys.propertyButtonsView.tr()),
                 ),
               ),
             ],

@@ -3,6 +3,8 @@ import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/my_show_dialog.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/features/property/domain/entities/property_edit_entity.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
@@ -111,9 +113,7 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
     if (formState.isEdit) {
       bloc.editProperty(property: formState.toEditEntity());
     } else {
-      print("we are here 0");
       await bloc.becomeOwner();
-      print("we are here 1");
       bloc.addProperty(property: formState.toAddEntity());
     }
   }
@@ -132,12 +132,11 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
             IconButton(
               onPressed: () => myShowDialog(
                 context,
-                title: "Toggle Property Active Status",
-                content:
-                    "Are you sure you want to toggle the property active status?",
+                title: LocaleKeys.propertyDialogsToggleActiveTitle.tr(),
+                content: LocaleKeys.propertyDialogsToggleActiveContent.tr(),
                 confirmText: widget.propertyToEdit!.isActive!
-                    ? "Deactivate"
-                    : "Activate",
+                    ? LocaleKeys.propertyDialogsDeactivate.tr()
+                    : LocaleKeys.propertyDialogsActivate.tr(),
                 onConfirm: () {
                   context.read<PropertyCubit>().togglePropertyActiveStatus(
                     propertyId: widget.propertyToEdit!.id,
@@ -155,9 +154,9 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
             IconButton(
               onPressed: () => myShowDialog(
                 context,
-                title: "Delete Property",
-                content: "Are you sure you want to delete the property?",
-                confirmText: "Delete",
+                title: LocaleKeys.propertyDialogsDeleteTitle.tr(),
+                content: LocaleKeys.propertyDialogsDeleteContent.tr(),
+                confirmText: LocaleKeys.propertyButtonsDelete.tr(),
                 onConfirm: () {
                   context.read<PropertyCubit>().deleteProperty(
                     propertyId: widget.propertyToEdit!.id,
@@ -220,14 +219,16 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
                   if (currentStep > 0)
                     Expanded(
                       child: CustomGeneralButton(
-                        text: "Back",
+                        text: LocaleKeys.propertyButtonsBack.tr(),
                         onPressed: previousStep,
                       ),
                     ),
                   if (currentStep > 0) const SizedBox(width: 10),
                   Expanded(
                     child: CustomGeneralButton(
-                      text: currentStep == 5 ? "Submit" : "Next",
+                      text: currentStep == 5
+                          ? LocaleKeys.propertyButtonsSubmit.tr()
+                          : LocaleKeys.propertyButtonsNext.tr(),
                       onPressed: nextStep,
                     ),
                   ),

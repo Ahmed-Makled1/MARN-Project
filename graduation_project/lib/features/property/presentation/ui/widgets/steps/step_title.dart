@@ -1,5 +1,7 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class StepTitle extends StatelessWidget {
@@ -9,17 +11,17 @@ class StepTitle extends StatelessWidget {
   String _getTitle(int stepNumber) {
     switch (stepNumber) {
       case 0:
-        return "Details";
+        return LocaleKeys.propertyFormStepsDetails.tr();
       case 1:
-        return "Amenities";
+        return LocaleKeys.propertyFormStepsAmenities.tr();
       case 2:
-        return "Photos";
+        return LocaleKeys.propertyFormStepsPhotos.tr();
       case 3:
-        return "Pricing";
+        return LocaleKeys.propertyFormStepsPricing.tr();
       case 4:
-        return "Rules";
+        return LocaleKeys.propertyFormStepsRules.tr();
       case 5:
-        return "Legal";
+        return LocaleKeys.propertyFormStepsLegal.tr();
       default:
         return "";
     }

@@ -1,6 +1,8 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class PropertyRulesStep extends StatefulWidget {
@@ -49,8 +51,8 @@ class _PropertyRulesStepState extends State<PropertyRulesStep> {
                   width: MediaQuery.of(context).size.width * 0.6,
                   child: CustomTextFormField(
                     controller: ruleController,
-                    labelText: "Add Rule",
-                    hintText: "Enter house rule",
+                    labelText: LocaleKeys.propertyFormRulesAddRule.tr(),
+                    hintText: LocaleKeys.propertyFormRulesRuleHint.tr(),
                     type: CustomTextFormFieldType.text,
                     minLines: 1,
                     maxLines: 3,
@@ -104,7 +106,7 @@ class _PropertyRulesStepState extends State<PropertyRulesStep> {
                     title: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Rule ${index + 1}"),
+                        Text(LocaleKeys.propertyFormRulesRuleIndex.tr(namedArgs: {"index": "${index + 1}"})),
                         IconButton(
                           onPressed: () {
                             if (isExisting) {

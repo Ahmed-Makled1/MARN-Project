@@ -3,6 +3,8 @@ import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
@@ -47,7 +49,7 @@ class OwnerPropertyCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(100),
             ),
             child: Text(
-              isActive ? "Active" : "Inactive",
+              isActive ? LocaleKeys.propertyStatusActive.tr() : LocaleKeys.propertyStatusInactive.tr(),
               style: TextStyle(
                 color: isActive ? AppColors.onSuccess : AppColors.error,
                 fontSize: 12,
@@ -65,7 +67,7 @@ class OwnerPropertyCard extends StatelessWidget {
       ),
       extraInfoRow: [
         PropertyCardInfoItem(
-          title: "Views",
+          title: LocaleKeys.propertyCardViewsLabel.tr(),
           value: property.views.toString(),
           icon: Icons.remove_red_eye_outlined,
         ),
@@ -81,7 +83,12 @@ class OwnerPropertyCard extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Text(
-              "Occupied: ${property.occupiedPlaces} / ${property.totalPlaces}",
+              LocaleKeys.propertyCardOccupied.tr(
+                namedArgs: {
+                  'occupied': property.occupiedPlaces.toString(),
+                  'total': property.totalPlaces.toString(),
+                },
+              ),
               style: AppTextStyles.bodyMedium.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -99,7 +106,7 @@ class OwnerPropertyCard extends StatelessWidget {
                 const Divider(),
                 const SizedBox(height: 4),
                 Text(
-                  "Active Contracts",
+                  LocaleKeys.propertyCardActiveContracts.tr(),
                   style: AppTextStyles.bodyMedium.copyWith(
                     fontWeight: FontWeight.bold,
                     color: AppColors.primary,
@@ -125,7 +132,7 @@ class OwnerPropertyCard extends StatelessWidget {
                 ),
               );
             },
-            child: const Text("Edit"),
+            child: Text(LocaleKeys.propertyButtonsEdit.tr()),
           ),
         ),
         const SizedBox(width: 10),
