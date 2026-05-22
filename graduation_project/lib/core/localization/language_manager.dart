@@ -29,11 +29,15 @@ class LanguageManager {
     String languageCode,
   ) async {
     await saveLanguage(languageCode);
-    await context.setLocale(Locale(languageCode));
+
     if (context.mounted) {
       try {
         await context.read<EnumCubit>().switchLanguage(languageCode);
       } catch (_) {}
+    }
+
+    if (context.mounted) {
+      await context.setLocale(Locale(languageCode));
     }
   }
 

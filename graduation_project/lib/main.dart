@@ -20,30 +20,42 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:MARN/core/utilities/api_keys.dart';
 import 'firebase_options.dart';
 
+import 'package:MARN/core/localization/language_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await EasyLocalization.ensureInitialized();
   await SharedPreferencesHelper.init();
   setupServiceLocator();
   Stripe.publishableKey = ApiKeys.stripePublicKey;
   final enumCubit = getIt<EnumCubit>();
   await enumCubit.loadEnums(forceRefresh: true);
 
+  final initialLocale = await LanguageManager.getInitialLocale();
+
   runApp(
-    MultiBlocProvider(
-      providers: [
-        BlocProvider.value(value: enumCubit),
-        BlocProvider(create: (_) => getIt<AuthCubit>()),
-        BlocProvider(create: (_) => getIt<ProfileCubit>()),
-        BlocProvider(create: (_) => getIt<MessageCubit>()),
-        BlocProvider(create: (_) => getIt<ProfileSettingCubit>()),
-        BlocProvider(create: (_) => getIt<NotificationCubit>()),
-        BlocProvider(create: (_) => getIt<PropertyCubit>()),
-        BlocProvider(create: (_) => getIt<BookingContractCubit>()),
-        BlocProvider(create: (_) => getIt<DashboardCubit>()),
-        BlocProvider(create: (_) => getIt<PaymentCubit>()),
-      ],
-      child: const MyApp(),
+    EasyLocalization(
+      supportedLocales: LanguageManager.getSupportedLocales(),
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      startLocale: initialLocale,
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: enumCubit),
+          BlocProvider(create: (_) => getIt<AuthCubit>()),
+          BlocProvider(create: (_) => getIt<ProfileCubit>()),
+          BlocProvider(create: (_) => getIt<MessageCubit>()),
+          BlocProvider(create: (_) => getIt<ProfileSettingCubit>()),
+          BlocProvider(create: (_) => getIt<NotificationCubit>()),
+          BlocProvider(create: (_) => getIt<PropertyCubit>()),
+          BlocProvider(create: (_) => getIt<BookingContractCubit>()),
+          BlocProvider(create: (_) => getIt<DashboardCubit>()),
+          BlocProvider(create: (_) => getIt<PaymentCubit>()),
+        ],
+        child: const MyApp(),
+      ),
     ),
   );
 }
@@ -58,6 +70,9 @@ class MyApp extends StatelessWidget {
       title: 'MARN',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
       builder: (context, child) {
         return Container(
           decoration: const BoxDecoration(

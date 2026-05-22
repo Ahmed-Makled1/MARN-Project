@@ -34,15 +34,6 @@ class _SettingScreenState extends State<SettingScreen> {
     final newLang = value ? 'ar' : 'en';
     setState(() => _isArabic = value);
     await LanguageManager.changeLanguage(context, newLang);
-    if (mounted) {
-      buildSnackBar(
-        context,
-        message: value
-            ? 'Language changed to Arabic'
-            : 'Language changed to English',
-        isError: false,
-      );
-    }
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 void myShowDialog(
   BuildContext context, {
   required String title,
@@ -14,7 +15,7 @@ void myShowDialog(
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text("Cancel"),
+        child: Text(LocaleKeys.commonCancel.tr()),
       ),
       TextButton(
         onPressed: () {
