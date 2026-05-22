@@ -176,5 +176,122 @@
     "confirmEmail": {
       "pleaseLoginAgain": "Please login again"
     }
+  },
+  "profile": {
+    "title": "Profile",
+    "editTitle": "Edit Profile",
+    "changePassword": {
+      "title": "Set New Password",
+      "subtitle": "Change Password",
+      "currentPassword": "Current Password",
+      "currentPasswordHint": "Enter your current password",
+      "newPassword": "New Password",
+      "newPasswordHint": "Create a New Password",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordHint": "Confirm your password"
+    },
+    "toggle2fa": {
+      "securityLayer": "Add an extra layer of security to your account",
+      "enabledSubtitle": "Two-Factor Authentication is Enabled.Enter your password to disable it",
+      "disabledSubtitle": "Two-Factor Authentication is Disabled.Enter your password to enable it",
+      "passwordLabel": "Password",
+      "passwordHint": "Enter your password"
+    },
+    "placeholders": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "phone": "Phone",
+      "phoneHint": "Phone",
+      "bio": "Bio",
+      "bioHint": "Bio",
+      "language": "Language",
+      "country": "Country"
+    },
+    "validation": {
+      "phoneRequired": "Phone is required",
+      "dobRequired": "Date of Birth is required",
+      "passwordRequired": "Password is required",
+      "passwordUppercase": "Password Must Contains at least one Upper Case",
+      "passwordLowercase": "Password Must Contains at least one Lower Case",
+      "passwordNumber": "Password Must Contains at least one Number",
+      "passwordMinLength": "Password must be at least 6 characters",
+      "passwordSameAsCurrent": "New Password cannot be the same as Current Password",
+      "confirmPasswordRequired": "Confirm Password is required",
+      "passwordsDoNotMatch": "Confirm Password do not match"
+    },
+    "errors": {
+      "noUserData": "No user data found",
+      "noSettingsData": "No profile settings data found"
+    },
+    "buttons": {
+      "changePasswordButton": "Change Password",
+      "enable": "Enable",
+      "disable": "Disable"
+    },
+    "menu": {
+      "chat": "Chat",
+      "report": "Report"
+    },
+    "statistics": {
+      "reviewsCount": "{} ({}) reviews",
+      "propertiesCount": "{} Properties"
+    },
+    "sections": {
+      "aboutMe": "About Me",
+      "generalInfo": "General Information",
+      "roommatePreferences": "Roommate Preferences",
+      "properties": "Properties"
+    },
+    "info": {
+      "dob": "Date of Birth",
+      "gender": "Gender",
+      "country": "Country",
+      "memberSince": "Member Since",
+      "smoking": "Smoking",
+      "pets": "Pets",
+      "sleepSchedule": "Sleep Schedule",
+      "educationLevel": "Education Level",
+      "fieldOfStudy": "Field of Study",
+      "noiseTolerance": "Noise Tolerance",
+      "guestsFrequency": "Guests Frequency",
+      "workSchedule": "Work Schedule",
+      "sharingLevel": "Sharing Level",
+      "budgetRange": "Budget Range",
+      "yes": "Yes",
+      "no": "No",
+      "na": "N/A"
+    },
+    "roommate": {
+      "visibilityTitle": "Roommate Preferences Visibility",
+      "visibilitySubtitle": "Enable visibility to help potential roommates find you.",
+      "budgetRange": "Budget Range",
+      "budgetValue": "{} - {} EGP",
+      "preferencesLifestyle": "Preferences & Lifestyle",
+      "smokingLabel": "Smoking",
+      "iSmoke": "I Smoke",
+      "nonSmoker": "Non-Smoker",
+      "petsLabel": "Pets",
+      "petFriendly": "I am pet friendly",
+      "notPetFriendly": "Not pet friendly",
+      "education": "Education",
+      "educationLevel": "Education Level",
+      "fieldOfStudy": "Field of Study",
+      "socialWork": "Social & Work",
+      "noiseTolerance": "Noise Tolerance",
+      "guestsFrequency": "Guests Frequency",
+      "sharingLevel": "Sharing Level",
+      "workSchedule": "Work Schedule"
+    },
+    "verification": {
+      "frontIdCard": "Front of ID Card",
+      "frontIdRequired": "Front of ID Card is required",
+      "backIdCard": "Back of ID Card",
+      "backIdRequired": "Back of ID Card is required",
+      "arabicAddress": "Arabic Address",
+      "arabicFullName": "Arabic Full Name",
+      "nationalId": "National ID Number",
+      "nationalIdRequired": "Please enter your national ID number",
+      "nationalIdLength": "National ID number must be 14 digits"
+    }
   }
 }

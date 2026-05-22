@@ -176,5 +176,122 @@
     "confirmEmail": {
       "pleaseLoginAgain": "يرجى تسجيل الدخول مرة أخرى"
     }
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "editTitle": "تعديل الملف الشخصي",
+    "changePassword": {
+      "title": "تعيين كلمة مرور جديدة",
+      "subtitle": "تغيير كلمة المرور",
+      "currentPassword": "كلمة المرور الحالية",
+      "currentPasswordHint": "أدخل كلمة المرور الحالية",
+      "newPassword": "كلمة المرور الجديدة",
+      "newPasswordHint": "أنشئ كلمة مرور جديدة",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "confirmPasswordHint": "تأكيد كلمة المرور الخاصة بك"
+    },
+    "toggle2fa": {
+      "securityLayer": "إضافة طبقة حماية إضافية لحسابك",
+      "enabledSubtitle": "المصادقة الثنائية مفعّلة. أدخل كلمة المرور لتعطيلها",
+      "disabledSubtitle": "المصادقة الثنائية معطّلة. أدخل كلمة المرور لتفعيلها",
+      "passwordLabel": "كلمة المرور",
+      "passwordHint": "أدخل كلمة المرور الخاصة بك"
+    },
+    "placeholders": {
+      "firstName": "الاسم الأول",
+      "lastName": "الاسم الأخير",
+      "phone": "الهاتف",
+      "phoneHint": "رقم الهاتف",
+      "bio": "نبذة عني",
+      "bioHint": "نبذة عني",
+      "language": "اللغة",
+      "country": "البلد"
+    },
+    "validation": {
+      "phoneRequired": "رقم الهاتف مطلوب",
+      "dobRequired": "تاريخ الميلاد مطلوب",
+      "passwordRequired": "كلمة المرور مطلوبة",
+      "passwordUppercase": "يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل",
+      "passwordLowercase": "يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل",
+      "passwordNumber": "يجب أن تحتوي كلمة المرور على رقم واحد على الأقل",
+      "passwordMinLength": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+      "passwordSameAsCurrent": "لا يمكن أن تكون كلمة المرور الجديدة مطابقة لكلمة المرور الحالية",
+      "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
+      "passwordsDoNotMatch": "كلمات المرور غير متطابقة"
+    },
+    "errors": {
+      "noUserData": "لم يتم العثور على بيانات المستخدم",
+      "noSettingsData": "لم يتم العثور على بيانات إعدادات الملف الشخصي"
+    },
+    "buttons": {
+      "changePasswordButton": "تغيير كلمة المرور",
+      "enable": "تفعيل",
+      "disable": "تعطيل"
+    },
+    "menu": {
+      "chat": "محادثة",
+      "report": "إبلاغ"
+    },
+    "statistics": {
+      "reviewsCount": "{} ({}) تقييمات",
+      "propertiesCount": "{} عقارات"
+    },
+    "sections": {
+      "aboutMe": "نبذة عني",
+      "generalInfo": "معلومات عامة",
+      "roommatePreferences": "تفضيلات شريك السكن",
+      "properties": "العقارات"
+    },
+    "info": {
+      "dob": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "country": "البلد",
+      "memberSince": "عضو منذ",
+      "smoking": "التدخين",
+      "pets": "الحيوانات الأليفة",
+      "sleepSchedule": "جدول النوم",
+      "educationLevel": "المستوى التعليمي",
+      "fieldOfStudy": "مجال الدراسة",
+      "noiseTolerance": "تحمل الضوضاء",
+      "guestsFrequency": "تردد استقبال الضيوف",
+      "workSchedule": "جدول العمل",
+      "sharingLevel": "مستوى المشاركة",
+      "budgetRange": "نطاق الميزانية",
+      "yes": "نعم",
+      "no": "لا",
+      "na": "غير متوفر"
+    },
+    "roommate": {
+      "visibilityTitle": "رؤية تفضيلات شريك السكن",
+      "visibilitySubtitle": "تفعيل الرؤية لمساعدة شركاء السكن المحتملين في العثور عليك.",
+      "budgetRange": "نطاق الميزانية",
+      "budgetValue": "{} - {} ج.م",
+      "preferencesLifestyle": "التفضيلات وأسلوب الحياة",
+      "smokingLabel": "التدخين",
+      "iSmoke": "أنا أدخن",
+      "nonSmoker": "غير مدخن",
+      "petsLabel": "الحيوانات الأليفة",
+      "petFriendly": "أليف مع الحيوانات",
+      "notPetFriendly": "غير أليف مع الحيوانات",
+      "education": "التعليم",
+      "educationLevel": "المستوى التعليمي",
+      "fieldOfStudy": "مجال الدراسة",
+      "socialWork": "العمل والتواصل الاجتماعي",
+      "noiseTolerance": "تحمل الضوضاء",
+      "guestsFrequency": "تردد استقبال الضيوف",
+      "sharingLevel": "مستوى المشاركة",
+      "workSchedule": "جدول العمل"
+    },
+    "verification": {
+      "frontIdCard": "وجه بطاقة الهوية",
+      "frontIdRequired": "صورة وجه الهوية مطلوبة",
+      "backIdCard": "ظهر بطاقة الهوية",
+      "backIdRequired": "صورة ظهر الهوية مطلوبة",
+      "arabicAddress": "العنوان باللغة العربية",
+      "arabicFullName": "الاسم الكامل باللغة العربية",
+      "nationalId": "الرقم القومي",
+      "nationalIdRequired": "يرجى إدخال الرقم القومي الخاص بك",
+      "nationalIdLength": "يجب أن يتكون الرقم القومي من 14 رقماً"
+    }
   }
 }

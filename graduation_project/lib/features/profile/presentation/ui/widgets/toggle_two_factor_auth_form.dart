@@ -5,6 +5,8 @@ import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -47,7 +49,7 @@ class _ToggleTwoFactorAuthFormState extends State<ToggleTwoFactorAuthForm> {
           children: [
             /// TITLE
             Text(
-              "Add an extra layer of security to your account",
+              LocaleKeys.profileToggle2faSecurityLayer.tr(),
               style: AppTextStyles.headlineSmall,
             ),
 
@@ -55,8 +57,8 @@ class _ToggleTwoFactorAuthFormState extends State<ToggleTwoFactorAuthForm> {
 
             Text(
               isTwoFactorAuthenticationEnabled
-                  ? "Two-Factor Authentication is Enabled.Enter your password to disable it"
-                  : "Two-Factor Authentication is Disabled.Enter your password to enable it",
+                  ? LocaleKeys.profileToggle2faEnabledSubtitle.tr()
+                  : LocaleKeys.profileToggle2faDisabledSubtitle.tr(),
               style: AppTextStyles.bodyMedium,
             ),
             const SizedBox(height: 18),
@@ -65,14 +67,16 @@ class _ToggleTwoFactorAuthFormState extends State<ToggleTwoFactorAuthForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.password,
               controller: passwordController,
-              labelText: "Password",
-              hintText: "Enter your password",
+              labelText: LocaleKeys.profileToggle2faPasswordLabel.tr(),
+              hintText: LocaleKeys.profileToggle2faPasswordHint.tr(),
             ),
 
             const SizedBox(height: 20),
 
             CustomGeneralButton(
-              text: isTwoFactorAuthenticationEnabled ? "Disable" : "Enable",
+              text: isTwoFactorAuthenticationEnabled 
+                  ? LocaleKeys.profileButtonsDisable.tr() 
+                  : LocaleKeys.profileButtonsEnable.tr(),
               backgroundColor: isTwoFactorAuthenticationEnabled
                   ? AppColors.errorSoft
                   : AppColors.successSoft,

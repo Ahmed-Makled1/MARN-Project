@@ -151,4 +151,108 @@ class LocaleKeys {
   static const authSocialGoogle = 'auth.social.google';
 
   static const authConfirmEmailPleaseLoginAgain = 'auth.confirmEmail.pleaseLoginAgain';
+
+  static const profileTitle = 'profile.title';
+  static const profileEditTitle = 'profile.editTitle';
+
+  static const profileChangePasswordTitle = 'profile.changePassword.title';
+  static const profileChangePasswordSubtitle = 'profile.changePassword.subtitle';
+  static const profileChangePasswordCurrentPassword = 'profile.changePassword.currentPassword';
+  static const profileChangePasswordCurrentPasswordHint = 'profile.changePassword.currentPasswordHint';
+  static const profileChangePasswordNewPassword = 'profile.changePassword.newPassword';
+  static const profileChangePasswordNewPasswordHint = 'profile.changePassword.newPasswordHint';
+  static const profileChangePasswordConfirmPassword = 'profile.changePassword.confirmPassword';
+  static const profileChangePasswordConfirmPasswordHint = 'profile.changePassword.confirmPasswordHint';
+
+  static const profileToggle2faSecurityLayer = 'profile.toggle2fa.securityLayer';
+  static const profileToggle2faEnabledSubtitle = 'profile.toggle2fa.enabledSubtitle';
+  static const profileToggle2faDisabledSubtitle = 'profile.toggle2fa.disabledSubtitle';
+  static const profileToggle2faPasswordLabel = 'profile.toggle2fa.passwordLabel';
+  static const profileToggle2faPasswordHint = 'profile.toggle2fa.passwordHint';
+
+  static const profilePlaceholdersFirstName = 'profile.placeholders.firstName';
+  static const profilePlaceholdersLastName = 'profile.placeholders.lastName';
+  static const profilePlaceholdersPhone = 'profile.placeholders.phone';
+  static const profilePlaceholdersPhoneHint = 'profile.placeholders.phoneHint';
+  static const profilePlaceholdersBio = 'profile.placeholders.bio';
+  static const profilePlaceholdersBioHint = 'profile.placeholders.bioHint';
+  static const profilePlaceholdersLanguage = 'profile.placeholders.language';
+  static const profilePlaceholdersCountry = 'profile.placeholders.country';
+
+  static const profileValidationPhoneRequired = 'profile.validation.phoneRequired';
+  static const profileValidationDobRequired = 'profile.validation.dobRequired';
+  static const profileValidationPasswordRequired = 'profile.validation.passwordRequired';
+  static const profileValidationPasswordUppercase = 'profile.validation.passwordUppercase';
+  static const profileValidationPasswordLowercase = 'profile.validation.passwordLowercase';
+  static const profileValidationPasswordNumber = 'profile.validation.passwordNumber';
+  static const profileValidationPasswordMinLength = 'profile.validation.passwordMinLength';
+  static const profileValidationPasswordSameAsCurrent = 'profile.validation.passwordSameAsCurrent';
+  static const profileValidationConfirmPasswordRequired = 'profile.validation.confirmPasswordRequired';
+  static const profileValidationPasswordsDoNotMatch = 'profile.validation.passwordsDoNotMatch';
+
+  static const profileErrorsNoUserData = 'profile.errors.noUserData';
+  static const profileErrorsNoSettingsData = 'profile.errors.noSettingsData';
+
+  static const profileButtonsChangePasswordButton = 'profile.buttons.changePasswordButton';
+  static const profileButtonsEnable = 'profile.buttons.enable';
+  static const profileButtonsDisable = 'profile.buttons.disable';
+
+  static const profileMenuChat = 'profile.menu.chat';
+  static const profileMenuReport = 'profile.menu.report';
+
+  static const profileStatisticsReviewsCount = 'profile.statistics.reviewsCount';
+  static const profileStatisticsPropertiesCount = 'profile.statistics.propertiesCount';
+
+  static const profileSectionsAboutMe = 'profile.sections.aboutMe';
+  static const profileSectionsGeneralInfo = 'profile.sections.generalInfo';
+  static const profileSectionsRoommatePreferences = 'profile.sections.roommatePreferences';
+  static const profileSectionsProperties = 'profile.sections.properties';
+
+  static const profileInfoDob = 'profile.info.dob';
+  static const profileInfoGender = 'profile.info.gender';
+  static const profileInfoCountry = 'profile.info.country';
+  static const profileInfoMemberSince = 'profile.info.memberSince';
+  static const profileInfoSmoking = 'profile.info.smoking';
+  static const profileInfoPets = 'profile.info.pets';
+  static const profileInfoSleepSchedule = 'profile.info.sleepSchedule';
+  static const profileInfoEducationLevel = 'profile.info.educationLevel';
+  static const profileInfoFieldOfStudy = 'profile.info.fieldOfStudy';
+  static const profileInfoNoiseTolerance = 'profile.info.noiseTolerance';
+  static const profileInfoGuestsFrequency = 'profile.info.guestsFrequency';
+  static const profileInfoWorkSchedule = 'profile.info.workSchedule';
+  static const profileInfoSharingLevel = 'profile.info.sharingLevel';
+  static const profileInfoBudgetRange = 'profile.info.budgetRange';
+  static const profileInfoYes = 'profile.info.yes';
+  static const profileInfoNo = 'profile.info.no';
+  static const profileInfoNa = 'profile.info.na';
+
+  static const profileRoommateVisibilityTitle = 'profile.roommate.visibilityTitle';
+  static const profileRoommateVisibilitySubtitle = 'profile.roommate.visibilitySubtitle';
+  static const profileRoommateBudgetRange = 'profile.roommate.budgetRange';
+  static const profileRoommateBudgetValue = 'profile.roommate.budgetValue';
+  static const profileRoommatePreferencesLifestyle = 'profile.roommate.preferencesLifestyle';
+  static const profileRoommateSmokingLabel = 'profile.roommate.smokingLabel';
+  static const profileRoommateISmoke = 'profile.roommate.iSmoke';
+  static const profileRoommateNonSmoker = 'profile.roommate.nonSmoker';
+  static const profileRoommatePetsLabel = 'profile.roommate.petsLabel';
+  static const profileRoommatePetFriendly = 'profile.roommate.petFriendly';
+  static const profileRoommateNotPetFriendly = 'profile.roommate.notPetFriendly';
+  static const profileRoommateEducation = 'profile.roommate.education';
+  static const profileRoommateEducationLevel = 'profile.roommate.educationLevel';
+  static const profileRoommateFieldOfStudy = 'profile.roommate.fieldOfStudy';
+  static const profileRoommateSocialWork = 'profile.roommate.socialWork';
+  static const profileRoommateNoiseTolerance = 'profile.roommate.noiseTolerance';
+  static const profileRoommateGuestsFrequency = 'profile.roommate.guestsFrequency';
+  static const profileRoommateSharingLevel = 'profile.roommate.sharingLevel';
+  static const profileRoommateWorkSchedule = 'profile.roommate.workSchedule';
+
+  static const profileVerificationFrontIdCard = 'profile.verification.frontIdCard';
+  static const profileVerificationFrontIdRequired = 'profile.verification.frontIdRequired';
+  static const profileVerificationBackIdCard = 'profile.verification.backIdCard';
+  static const profileVerificationBackIdRequired = 'profile.verification.backIdRequired';
+  static const profileVerificationArabicAddress = 'profile.verification.arabicAddress';
+  static const profileVerificationArabicFullName = 'profile.verification.arabicFullName';
+  static const profileVerificationNationalId = 'profile.verification.nationalId';
+  static const profileVerificationNationalIdRequired = 'profile.verification.nationalIdRequired';
+  static const profileVerificationNationalIdLength = 'profile.verification.nationalIdLength';
 }

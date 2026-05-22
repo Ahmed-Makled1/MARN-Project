@@ -10,6 +10,8 @@ import 'package:MARN/features/profile/data/model/profile_model.dart';
 import 'package:MARN/features/profile/data/data_sources/profile_service.dart';
 import 'package:MARN/features/profile/data/model/profile_settings_model.dart';
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ApiProfileService implements ProfileService {
   final ApiService apiService;
@@ -46,7 +48,7 @@ class ApiProfileService implements ProfileService {
       if (response != null) {
         return ProfileModel.fromJson(jsonDecode(response));
       } else {
-        throw ServerFailure(errorMessage: "No user data found");
+        throw ServerFailure(errorMessage: LocaleKeys.profileErrorsNoUserData.tr());
       }
     });
   }
@@ -136,7 +138,7 @@ class ApiProfileService implements ProfileService {
       if (response != null) {
         return ProfileSettingsModel.fromJson(jsonDecode(response));
       } else {
-        throw ServerFailure(errorMessage: "No profile settings data found");
+        throw ServerFailure(errorMessage: LocaleKeys.profileErrorsNoSettingsData.tr());
       }
     });
   }

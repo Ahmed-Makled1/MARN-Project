@@ -15,6 +15,8 @@ import 'package:MARN/core/widgets/show_report_dialog.dart';
 import 'package:MARN/core/widgets/status_badge_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ProfileForm extends StatelessWidget {
   final ProfileEntity profileEntity;
@@ -69,7 +71,7 @@ class ProfileForm extends StatelessWidget {
                       value: "ChatWith",
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [Text("Chat"), Icon(Icons.chat)],
+                        children: [Text(LocaleKeys.profileMenuChat.tr()), const Icon(Icons.chat)],
                       ),
                     ),
 
@@ -77,7 +79,7 @@ class ProfileForm extends StatelessWidget {
                       value: "Report",
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [Text("Report"), Icon(Icons.report)],
+                        children: [Text(LocaleKeys.profileMenuReport.tr()), const Icon(Icons.report)],
                       ),
                     ),
                   ],
@@ -130,7 +132,10 @@ class ProfileForm extends StatelessWidget {
                           const Icon(Icons.star, color: Colors.amber, size: 20),
                           const SizedBox(width: 4),
                           Text(
-                            "${profileEntity.averageRating ?? 0} (${profileEntity.ratingsCount ?? 0} reviews)",
+                            LocaleKeys.profileStatisticsReviewsCount.tr(args: [
+                              (profileEntity.averageRating ?? 0).toString(),
+                              (profileEntity.ratingsCount ?? 0).toString(),
+                            ]),
                             style: AppTextStyles.labelLarge,
                           ),
                           const SizedBox(width: 16),
@@ -141,7 +146,9 @@ class ProfileForm extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            "${profileEntity.ownedPropertiesCount ?? 0} Properties",
+                            LocaleKeys.profileStatisticsPropertiesCount.tr(args: [
+                              (profileEntity.ownedPropertiesCount ?? 0).toString(),
+                            ]),
                             style: AppTextStyles.labelLarge,
                           ),
                         ],
@@ -155,107 +162,110 @@ class ProfileForm extends StatelessWidget {
               // Info
               if (profileEntity.bio != null &&
                   profileEntity.bio!.isNotEmpty) ...[
-                _buildSectionTitle("About Me"),
+                _buildSectionTitle(LocaleKeys.profileSectionsAboutMe.tr()),
                 const SizedBox(height: 8),
                 Text(profileEntity.bio!, style: AppTextStyles.bodyMedium),
                 const SizedBox(height: 24),
               ],
 
-              _buildSectionTitle("General Information"),
+              _buildSectionTitle(LocaleKeys.profileSectionsGeneralInfo.tr()),
               const SizedBox(height: 8),
               _buildInfoRow(
                 Icons.cake,
-                "Date of Birth",
-                profileEntity.dateOfBirth?.split('T').first ?? "N/A",
+                LocaleKeys.profileInfoDob.tr(),
+                profileEntity.dateOfBirth?.split('T').first ?? LocaleKeys.profileInfoNa.tr(),
               ),
               _buildInfoRow(
                 Icons.person_outline,
-                "Gender",
+                LocaleKeys.profileInfoGender.tr(),
                 profileEntity.gender.displayName,
               ),
               _buildInfoRow(
                 Icons.public,
-                "Country",
+                LocaleKeys.profileInfoCountry.tr(),
                 profileEntity.country.displayName,
               ),
               _buildInfoRow(
                 Icons.calendar_today,
-                "Member Since",
+                LocaleKeys.profileInfoMemberSince.tr(),
                 profileEntity.memberSince.split('T').first,
               ),
 
               if (profileEntity.roommatePreferencesEnabled) ...[
                 const SizedBox(height: 24),
-                _buildSectionTitle("Roommate Preferences"),
+                _buildSectionTitle(LocaleKeys.profileSectionsRoommatePreferences.tr()),
                 const SizedBox(height: 8),
                 _buildInfoRow(
                   Icons.smoking_rooms,
-                  "Smoking",
-                  profileEntity.smoking == true ? "Yes" : "No",
+                  LocaleKeys.profileInfoSmoking.tr(),
+                  profileEntity.smoking == true ? LocaleKeys.profileInfoYes.tr() : LocaleKeys.profileInfoNo.tr(),
                 ),
                 _buildInfoRow(
                   Icons.pets,
-                  "Pets",
-                  profileEntity.pets == true ? "Yes" : "No",
+                  LocaleKeys.profileInfoPets.tr(),
+                  profileEntity.pets == true ? LocaleKeys.profileInfoYes.tr() : LocaleKeys.profileInfoNo.tr(),
                 ),
                 _buildInfoRow(
                   Icons.nights_stay,
-                  "Sleep Schedule",
+                  LocaleKeys.profileInfoSleepSchedule.tr(),
                   profileEntity.sleepSchedule.displayName.isNotEmpty
                       ? profileEntity.sleepSchedule.displayName
-                      : "N/A",
+                      : LocaleKeys.profileInfoNa.tr(),
                 ),
                 _buildInfoRow(
                   Icons.school,
-                  "Education Level",
+                  LocaleKeys.profileInfoEducationLevel.tr(),
                   profileEntity.educationLevel.displayName.isNotEmpty
                       ? profileEntity.educationLevel.displayName
-                      : "N/A",
+                      : LocaleKeys.profileInfoNa.tr(),
                 ),
                 _buildInfoRow(
                   Icons.book,
-                  "Field of Study",
+                  LocaleKeys.profileInfoFieldOfStudy.tr(),
                   profileEntity.fieldOfStudy.displayName.isNotEmpty
                       ? profileEntity.fieldOfStudy.displayName
-                      : "N/A",
+                      : LocaleKeys.profileInfoNa.tr(),
                 ),
                 _buildInfoRow(
                   Icons.volume_up,
-                  "Noise Tolerance",
-                  profileEntity.noiseTolerance?.toString() ?? "N/A",
+                  LocaleKeys.profileInfoNoiseTolerance.tr(),
+                  profileEntity.noiseTolerance?.toString() ?? LocaleKeys.profileInfoNa.tr(),
                 ),
                 _buildInfoRow(
                   Icons.people,
-                  "Guests Frequency",
+                  LocaleKeys.profileInfoGuestsFrequency.tr(),
                   profileEntity.guestsFrequency.displayName.isNotEmpty
                       ? profileEntity.guestsFrequency.displayName
-                      : "N/A",
+                      : LocaleKeys.profileInfoNa.tr(),
                 ),
                 _buildInfoRow(
                   Icons.work,
-                  "Work Schedule",
+                  LocaleKeys.profileInfoWorkSchedule.tr(),
                   profileEntity.workSchedule.displayName.isNotEmpty
                       ? profileEntity.workSchedule.displayName
-                      : "N/A",
+                      : LocaleKeys.profileInfoNa.tr(),
                 ),
                 _buildInfoRow(
                   Icons.share,
-                  "Sharing Level",
+                  LocaleKeys.profileInfoSharingLevel.tr(),
                   profileEntity.sharingLevel.displayName.isNotEmpty
                       ? profileEntity.sharingLevel.displayName
-                      : "N/A",
+                      : LocaleKeys.profileInfoNa.tr(),
                 ),
                 _buildInfoRow(
                   Icons.attach_money,
-                  "Budget Range",
-                  "${profileEntity.budgetRangeMin ?? 0} - ${profileEntity.budgetRangeMax ?? 0}",
+                  LocaleKeys.profileInfoBudgetRange.tr(),
+                  LocaleKeys.profileRoommateBudgetValue.tr(args: [
+                    (profileEntity.budgetRangeMin ?? 0).toString(),
+                    (profileEntity.budgetRangeMax ?? 0).toString(),
+                  ]),
                 ),
               ],
 
               if (profileEntity.ownedProperties != null &&
                   profileEntity.ownedProperties!.isNotEmpty) ...[
                 const SizedBox(height: 24),
-                _buildSectionTitle("Properties"),
+                _buildSectionTitle(LocaleKeys.profileSectionsProperties.tr()),
                 const SizedBox(height: 16),
                 ListView.separated(
                   shrinkWrap: true,

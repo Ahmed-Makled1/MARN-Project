@@ -13,6 +13,8 @@ import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class EditRoommatePreferencesScreen extends StatefulWidget {
   const EditRoommatePreferencesScreen({super.key});
@@ -124,11 +126,11 @@ class _EditRoommatePreferencesScreenState
                           SwitchListTile(
                             contentPadding: EdgeInsets.zero,
                             title: Text(
-                              "Roommate Preferences Visibility",
+                              LocaleKeys.profileRoommateVisibilityTitle.tr(),
                               style: AppTextStyles.bodyLarge,
                             ),
                             subtitle: Text(
-                              "Enable visibility to help potential roommates find you.",
+                              LocaleKeys.profileRoommateVisibilitySubtitle.tr(),
                               style: AppTextStyles.bodySmall,
                             ),
                             value: roommatePreferencesEnabled,
@@ -139,15 +141,15 @@ class _EditRoommatePreferencesScreenState
                             },
                           ),
 
-                          SizedBox(height: 10),
-                          CustomDivider(text: "Budget Range"),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
+                          CustomDivider(text: LocaleKeys.profileRoommateBudgetRange.tr()),
+                          const SizedBox(height: 10),
 
                           Wrap(
                             spacing: 10,
                             children: [
                               Text(
-                                "Budget Range",
+                                LocaleKeys.profileRoommateBudgetRange.tr(),
                                 style: AppTextStyles.bodyLarge,
                               ),
                               Container(
@@ -160,7 +162,10 @@ class _EditRoommatePreferencesScreenState
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Text(
-                                  "${formatPrice(budgetRangeMin)} - ${formatPrice(budgetRangeMax)} EGP",
+                                  LocaleKeys.profileRoommateBudgetValue.tr(args: [
+                                    formatPrice(budgetRangeMin),
+                                    formatPrice(budgetRangeMax),
+                                  ]),
                                   style: AppTextStyles.numberSmall,
                                 ),
                               ),
@@ -189,16 +194,19 @@ class _EditRoommatePreferencesScreenState
                             },
                           ),
 
-                          SizedBox(height: 10),
-                          CustomDivider(text: "Preferences & Lifestyle"),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
+                          CustomDivider(text: LocaleKeys.profileRoommatePreferencesLifestyle.tr()),
+                          const SizedBox(height: 10),
 
                           SwitchListTile(
                             contentPadding: EdgeInsets.zero,
                             title: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text("Smoking", style: AppTextStyles.bodyLarge),
+                                Text(
+                                  LocaleKeys.profileRoommateSmokingLabel.tr(),
+                                  style: AppTextStyles.bodyLarge,
+                                ),
                                 Icon(
                                   smoking
                                       ? Icons.smoking_rooms
@@ -207,7 +215,9 @@ class _EditRoommatePreferencesScreenState
                               ],
                             ),
                             subtitle: Text(
-                              smoking ? "I Smoke" : "Non-Smoker",
+                              smoking
+                                  ? LocaleKeys.profileRoommateISmoke.tr()
+                                  : LocaleKeys.profileRoommateNonSmoker.tr(),
                               style: AppTextStyles.bodySmall,
                             ),
                             value: smoking,
@@ -225,12 +235,17 @@ class _EditRoommatePreferencesScreenState
                             title: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text("Pets", style: AppTextStyles.bodyLarge),
+                                Text(
+                                  LocaleKeys.profileRoommatePetsLabel.tr(),
+                                  style: AppTextStyles.bodyLarge,
+                                ),
                                 Icon(pets ? Icons.pets : Icons.block),
                               ],
                             ),
                             subtitle: Text(
-                              pets ? "I am pet friendly" : "Not pet friendly",
+                              pets
+                                  ? LocaleKeys.profileRoommatePetFriendly.tr()
+                                  : LocaleKeys.profileRoommateNotPetFriendly.tr(),
                               style: AppTextStyles.bodySmall,
                             ),
                             value: pets,
@@ -244,7 +259,7 @@ class _EditRoommatePreferencesScreenState
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: "Sleep Schedule",
+                            labelText: LocaleKeys.profileInfoSleepSchedule.tr(),
                             enumType: EnumType.sleepSchedules,
                             initialValue: selectedSleepSchedule,
                             onChanged: (value) {
@@ -252,12 +267,12 @@ class _EditRoommatePreferencesScreenState
                             },
                           ),
 
-                          SizedBox(height: 10),
-                          CustomDivider(text: "Education"),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
+                          CustomDivider(text: LocaleKeys.profileRoommateEducation.tr()),
+                          const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: "Education Level",
+                            labelText: LocaleKeys.profileRoommateEducationLevel.tr(),
                             enumType: EnumType.educationLevels,
                             initialValue: selectedEducationLevel,
                             onChanged: (value) {
@@ -268,7 +283,7 @@ class _EditRoommatePreferencesScreenState
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: "Field of Study",
+                            labelText: LocaleKeys.profileRoommateFieldOfStudy.tr(),
                             enumType: EnumType.fieldsOfStudy,
                             initialValue: selectedFieldOfStudy,
                             onChanged: (value) {
@@ -276,14 +291,14 @@ class _EditRoommatePreferencesScreenState
                             },
                           ),
 
-                          SizedBox(height: 10),
-                          CustomDivider(text: "Social & Work"),
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
+                          CustomDivider(text: LocaleKeys.profileRoommateSocialWork.tr()),
+                          const SizedBox(height: 10),
 
                           Row(
                             children: [
                               Text(
-                                "Noise Tolerance",
+                                LocaleKeys.profileRoommateNoiseTolerance.tr(),
                                 style: AppTextStyles.bodyLarge,
                               ),
                             ],
@@ -320,7 +335,7 @@ class _EditRoommatePreferencesScreenState
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: "Guests Frequency",
+                            labelText: LocaleKeys.profileRoommateGuestsFrequency.tr(),
                             enumType: EnumType.guestsFrequencies,
                             initialValue: selectedGuestsFrequency,
                             onChanged: (value) {
@@ -333,7 +348,7 @@ class _EditRoommatePreferencesScreenState
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: "Sharing Level",
+                            labelText: LocaleKeys.profileRoommateSharingLevel.tr(),
                             enumType: EnumType.sharingLevels,
                             initialValue: selectedSharingLevel,
                             onChanged: (value) {
@@ -344,7 +359,7 @@ class _EditRoommatePreferencesScreenState
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: "Work Schedule",
+                            labelText: LocaleKeys.profileRoommateWorkSchedule.tr(),
                             enumType: EnumType.workSchedules,
                             initialValue: selectedWorkSchedule,
                             onChanged: (value) {
