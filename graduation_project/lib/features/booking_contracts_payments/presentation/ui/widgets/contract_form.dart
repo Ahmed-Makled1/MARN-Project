@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:file_picker/file_picker.dart' as fp;
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ContractViewWidget extends StatefulWidget {
   final ContractDetailsEntity contract;
@@ -29,7 +31,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       padding: const EdgeInsets.all(16),
       children: [
         Text(
-          'Download, sign, and upload your rental agreement',
+          LocaleKeys.contractsPlaceholdersInstructions.tr(),
           style: AppTextStyles.titleMedium,
           textAlign: TextAlign.center,
         ),
@@ -67,8 +69,8 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Contract Status', style: AppTextStyles.titleMedium),
-              Text('awaiting signatures', style: AppTextStyles.bodySmall),
+              Text(LocaleKeys.contractsStatusTitle.tr(), style: AppTextStyles.titleMedium),
+              Text(LocaleKeys.contractsStatusAwaitingSignatures.tr(), style: AppTextStyles.bodySmall),
             ],
           ),
           const Spacer(),
@@ -84,7 +86,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Contract Details', style: AppTextStyles.titleLarge),
+          Text(LocaleKeys.contractsPlaceholdersDetailsTitle.tr(), style: AppTextStyles.titleLarge),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -93,7 +95,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text('Contract ID', style: AppTextStyles.labelSmall),
+                    Text(LocaleKeys.contractsPlaceholdersIdLabel.tr(), style: AppTextStyles.labelSmall),
                     Text(
                       widget.contract.contractId.toString(),
                       style: AppTextStyles.titleSmall,
@@ -105,7 +107,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text('Duration', style: AppTextStyles.labelSmall),
+                    Text(LocaleKeys.contractsPlaceholdersDurationLabel.tr(), style: AppTextStyles.labelSmall),
                     Text(
                       widget.contract.duration,
                       style: AppTextStyles.titleSmall,
@@ -118,7 +120,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
           const SizedBox(height: 16),
           _buildInfoContainer(
             icon: Icons.business,
-            title: 'Property',
+            title: LocaleKeys.contractsPlaceholdersPropertyLabel.tr(),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -132,7 +134,10 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'EGP ${widget.contract.propertyInfo.price}/${widget.contract.propertyInfo.rentalDuration}',
+                  LocaleKeys.contractsPlaceholdersPricePerDuration.tr(namedArgs: {
+                    "price": widget.contract.propertyInfo.price.toString(),
+                    "duration": widget.contract.propertyInfo.rentalDuration,
+                  }),
                   style: AppTextStyles.labelLarge.copyWith(
                     color: AppColors.primary,
                   ),
@@ -147,7 +152,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
             children: [
               _buildInfoContainer(
                 icon: Icons.person_outline,
-                title: 'Tenant',
+                title: LocaleKeys.contractsPlaceholdersTenantLabel.tr(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -164,7 +169,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
               ),
               _buildInfoContainer(
                 icon: Icons.person_outline,
-                title: 'Owner',
+                title: LocaleKeys.contractsPlaceholdersOwnerLabel.tr(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -184,14 +189,14 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
           const SizedBox(height: 12),
           _buildInfoContainer(
             icon: Icons.calendar_today,
-            title: 'Rental Period',
+            title: LocaleKeys.contractsPlaceholdersRentalPeriodLabel.tr(),
             child: Row(
               children: [
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Start Date', style: AppTextStyles.labelSmall),
+                      Text(LocaleKeys.contractsPlaceholdersStartDateLabel.tr(), style: AppTextStyles.labelSmall),
                       Text(
                         DateFormatter.format(widget.contract.startDate),
                         style: AppTextStyles.titleSmall,
@@ -203,7 +208,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('End Date', style: AppTextStyles.labelSmall),
+                      Text(LocaleKeys.contractsPlaceholdersEndDateLabel.tr(), style: AppTextStyles.labelSmall),
                       Text(
                         DateFormatter.format(widget.contract.endDate),
                         style: AppTextStyles.titleSmall,
@@ -228,13 +233,13 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Total Contract Value',
+                      LocaleKeys.contractsPlaceholdersTotalValueLabel.tr(),
                       style: AppTextStyles.labelSmall.copyWith(
                         color: AppColors.onPrimary,
                       ),
                     ),
                     Text(
-                      'EGP ${widget.contract.totalContractValue}',
+                      LocaleKeys.contractsPlaceholdersTotalValueAmount.tr(namedArgs: {"amount": widget.contract.totalContractValue.toString()}),
                       style: AppTextStyles.headlineSmall.copyWith(
                         color: AppColors.onPrimary,
                         fontWeight: FontWeight.bold,
@@ -288,7 +293,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Download Contract', style: AppTextStyles.titleMedium),
+          Text(LocaleKeys.contractsButtonsDownloadContractTitle.tr(), style: AppTextStyles.titleMedium),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
@@ -318,7 +323,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Rental Agreement. PDF',
+                        LocaleKeys.contractsPlaceholdersRentalAgreementPdf.tr(),
                         style: AppTextStyles.titleSmall.copyWith(
                           color: isPending ? AppColors.grey : null,
                         ),
@@ -329,15 +334,15 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                 const SizedBox(height: 4),
                 Text(
                   isPending
-                      ? 'You cannot download the contract while it is pending.'
-                      : 'Download the rental contract, review all terms carefully, sign it, and upload the signed copy below.',
+                      ? LocaleKeys.contractsStatusDownloadDisabledPending.tr()
+                      : LocaleKeys.contractsPlaceholdersDownloadDesc.tr(),
                   style: AppTextStyles.bodySmall.copyWith(
                     color: isPending ? AppColors.grey : null,
                   ),
                 ),
                 const SizedBox(height: 12),
                 CustomGeneralButton(
-                  text: 'Download Contract',
+                  text: LocaleKeys.contractsButtonsDownloadContract.tr(),
                   icon: Icons.download,
                   onPressed: isPending
                       ? null
@@ -363,7 +368,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Download Proof', style: AppTextStyles.titleMedium),
+          Text(LocaleKeys.contractsButtonsDownloadProofTitle.tr(), style: AppTextStyles.titleMedium),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
@@ -393,7 +398,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'OpenTimestamps Proof File',
+                        LocaleKeys.contractsPlaceholdersProofFile.tr(),
                         style: AppTextStyles.titleSmall.copyWith(
                           color: isPending ? AppColors.grey : null,
                         ),
@@ -404,16 +409,15 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                 const SizedBox(height: 4),
                 Text(
                   isPending
-                      ? 'You cannot download the proof file while the contract is pending.'
-                      : 'Download the OpenTimestamps proof file associated with this contract. '
-                            'This file can be used to verify the timestamp and integrity of the contract on the blockchain.',
+                      ? LocaleKeys.contractsStatusProofDisabledPending.tr()
+                      : LocaleKeys.contractsPlaceholdersProofDesc.tr(),
                   style: AppTextStyles.bodySmall.copyWith(
                     color: isPending ? AppColors.grey : null,
                   ),
                 ),
                 const SizedBox(height: 12),
                 CustomGeneralButton(
-                  text: 'Download Proof',
+                  text: LocaleKeys.contractsButtonsDownloadProof.tr(),
                   icon: Icons.download,
                   onPressed: isPending
                       ? null
@@ -439,12 +443,12 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Verify Contract', style: AppTextStyles.titleMedium),
+          Text(LocaleKeys.contractsButtonsVerifyContractTitle.tr(), style: AppTextStyles.titleMedium),
           const SizedBox(height: 16),
           Text(
             isPending
-                ? 'You cannot upload or verify the contract while it is pending.'
-                : 'Upload the signed contract to verify it on the blockchain.',
+                ? LocaleKeys.contractsStatusUploadDisabledPending.tr()
+                : LocaleKeys.contractsPlaceholdersUploadDesc.tr(),
             style: AppTextStyles.bodySmall.copyWith(
               color: isPending ? AppColors.grey : null,
             ),
@@ -493,17 +497,17 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                   const SizedBox(height: 8),
                   Text(
                     isPending
-                        ? 'Upload disabled (Contract Pending)'
+                        ? LocaleKeys.contractsStatusUploadDisabledLabel.tr()
                         : (_selectedFile != null
-                              ? 'Selected: ${_selectedFile!.path.split('/').last.split('\\').last}'
-                              : 'Click to upload signed contract'),
+                              ? LocaleKeys.contractsPlaceholdersSelectedFile.tr(namedArgs: {"fileName": _selectedFile!.path.split('/').last.split('\\').last})
+                              : LocaleKeys.contractsPlaceholdersClickToUpload.tr()),
                     style: AppTextStyles.titleSmall.copyWith(
                       color: isPending ? AppColors.grey : null,
                     ),
                     textAlign: TextAlign.center,
                   ),
                   Text(
-                    _selectedFile != null ? 'PDF Format' : 'PDF format only',
+                    _selectedFile != null ? LocaleKeys.contractsPlaceholdersPdfFormat.tr() : LocaleKeys.contractsPlaceholdersPdfFormatOnly.tr(),
                     style: AppTextStyles.bodySmall.copyWith(
                       color: isPending
                           ? AppColors.grey.withValues(alpha: .5)
@@ -516,7 +520,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
           ),
           const SizedBox(height: 16),
           CustomGeneralButton(
-            text: 'Submit Contract',
+            text: LocaleKeys.contractsButtonsSubmitContract.tr(),
             onPressed: (isPending || _selectedFile == null)
                 ? null
                 : () {
@@ -543,26 +547,26 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Important Notes',
+            LocaleKeys.contractsPlaceholdersImportantNotesTitle.tr(),
             style: AppTextStyles.titleMedium.copyWith(
               color: const Color(0xFF8D6E63),
             ),
           ),
           const SizedBox(height: 12),
           _buildBulletPoint(
-            'Please read the entire contract carefully before signing',
+            LocaleKeys.contractsPlaceholdersNoteReadCarefully.tr(),
           ),
           _buildBulletPoint(
-            'Both parties must sign the contract for it to be valid',
+            LocaleKeys.contractsPlaceholdersNoteBothParties.tr(),
           ),
           _buildBulletPoint(
-            'Keep a copy of the signed contract for your records',
+            LocaleKeys.contractsPlaceholdersNoteKeepCopy.tr(),
           ),
           _buildBulletPoint(
-            'Contact support if you have any questions or concerns',
+            LocaleKeys.contractsPlaceholdersNoteContactSupport.tr(),
           ),
           _buildBulletPoint(
-            'The contract becomes effective on the start date specified',
+            LocaleKeys.contractsPlaceholdersNoteEffectiveDate.tr(),
           ),
         ],
       ),

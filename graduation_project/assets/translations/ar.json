@@ -641,5 +641,68 @@
       "bot_name": "مساعد مَارن",
       "always_here": "مستعد للمساعدة دائماً"
     }
+  },
+  "contracts": {
+    "placeholders": {
+      "instructions": "قم بتحميل، توقيع، ورفع عقد الإيجار الخاص بك",
+      "details_title": "تفاصيل العقد",
+      "id_label": "معرف العقد",
+      "duration_label": "المدة",
+      "property_label": "العقار",
+      "price_per_duration": "{price} ج.م/{duration}",
+      "tenant_label": "المستأجر",
+      "owner_label": "المالك",
+      "rental_period_label": "فترة الإيجار",
+      "start_date_label": "تاريخ البدء",
+      "end_date_label": "تاريخ الانتهاء",
+      "total_value_label": "إجمالي قيمة العقد",
+      "total_value_amount": "{amount} ج.م",
+      "rental_agreement_pdf": "اتفاقية الإيجار.PDF",
+      "download_desc": "قم بتحميل عقد الإيجار، مراجعة كافة الشروط بدقة، توقيعه، ثم رفع النسخة الموقعة أدناه.",
+      "proof_file": "ملف إثبات OpenTimestamps",
+      "proof_desc": "قم بتحميل ملف إثبات OpenTimestamps المرتبط بهذا العقد. يمكن استخدام هذا الملف للتحقق من الطابع الزمني وسلامة العقد على البلوكشين.",
+      "upload_desc": "قم برفع العقد الموقع للتحقق منه على البلوكشين.",
+      "selected_file": "تم اختيار: {fileName}",
+      "click_to_upload": "اضغط لرفع العقد الموقع",
+      "pdf_format": "صيغة PDF",
+      "pdf_format_only": "صيغة PDF فقط",
+      "important_notes_title": "ملاحظات هامة",
+      "note_read_carefully": "يرجى قراءة العقد بالكامل بعناية قبل التوقيع",
+      "note_both_parties": "يجب على كلا الطرفين توقيع العقد ليكون صالحاً",
+      "note_keep_copy": "احتفظ بنسخة من العقد الموقع لسجلاتك الخاصة",
+      "note_contact_support": "اتصل بالدعم الفني إذا كان لديك أي أسئلة أو استفسارات",
+      "note_effective_date": "يصبح العقد سارياً في تاريخ البدء المحدد"
+    },
+    "status": {
+      "title": "حالة العقد",
+      "awaiting_signatures": "في انتظار التوقيعات",
+      "download_disabled_pending": "لا يمكنك تحميل العقد أثناء كونه قيد الانتظار.",
+      "proof_disabled_pending": "لا يمكنك تحميل ملف الإثبات أثناء كون العقد قيد الانتظار.",
+      "upload_disabled_pending": "لا يمكنك رفع أو التحقق من العقد أثناء كونه قيد الانتظار.",
+      "upload_disabled_label": "الرفع غير متاح (العقد قيد الانتظار)",
+      "pdf_download_success": "تم تحميل وفتح ملف عقد PDF بنجاح!",
+      "proof_download_success": "تم تحميل وفتح وثيقة إثبات OTS بنجاح!",
+      "matched": "متطابق",
+      "not_matched": "غير متطابق"
+    },
+    "buttons": {
+      "download_contract_title": "تحميل العقد",
+      "download_contract": "تحميل العقد",
+      "download_proof_title": "تحميل وثيقة الإثبات",
+      "download_proof": "تحميل الإثبات",
+      "verify_contract_title": "التحقق من العقد",
+      "submit_contract": "إرسال العقد"
+    },
+    "dialogs": {
+      "verification_result": "نتيجة التحقق: {match}\nالحالة: {status}\nالرسالة: {message}"
+    }
+  },
+  "payments": {
+    "checkout": {
+      "merchant_display_name": "دفع إيجار مَارن"
+    },
+    "errors": {
+      "payment_cancelled": "تم إلغاء عملية الدفع"
+    }
   }
 }

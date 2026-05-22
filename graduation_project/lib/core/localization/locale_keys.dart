@@ -553,4 +553,55 @@ class LocaleKeys {
   static const chatbotPromptsPricingInfo = 'chatbot.prompts.pricing_info';
   static const chatbotStatusBotName = 'chatbot.status.bot_name';
   static const chatbotStatusAlwaysHere = 'chatbot.status.always_here';
+
+  // Contracts Feature
+  static const contractsPlaceholdersInstructions = 'contracts.placeholders.instructions';
+  static const contractsStatusTitle = 'contracts.status.title';
+  static const contractsStatusAwaitingSignatures = 'contracts.status.awaiting_signatures';
+  static const contractsPlaceholdersDetailsTitle = 'contracts.placeholders.details_title';
+  static const contractsPlaceholdersIdLabel = 'contracts.placeholders.id_label';
+  static const contractsPlaceholdersDurationLabel = 'contracts.placeholders.duration_label';
+  static const contractsPlaceholdersPropertyLabel = 'contracts.placeholders.property_label';
+  static const contractsPlaceholdersPricePerDuration = 'contracts.placeholders.price_per_duration';
+  static const contractsPlaceholdersTenantLabel = 'contracts.placeholders.tenant_label';
+  static const contractsPlaceholdersOwnerLabel = 'contracts.placeholders.owner_label';
+  static const contractsPlaceholdersRentalPeriodLabel = 'contracts.placeholders.rental_period_label';
+  static const contractsPlaceholdersStartDateLabel = 'contracts.placeholders.start_date_label';
+  static const contractsPlaceholdersEndDateLabel = 'contracts.placeholders.end_date_label';
+  static const contractsPlaceholdersTotalValueLabel = 'contracts.placeholders.total_value_label';
+  static const contractsPlaceholdersTotalValueAmount = 'contracts.placeholders.total_value_amount';
+  static const contractsButtonsDownloadContractTitle = 'contracts.buttons.download_contract_title';
+  static const contractsPlaceholdersRentalAgreementPdf = 'contracts.placeholders.rental_agreement_pdf';
+  static const contractsStatusDownloadDisabledPending = 'contracts.status.download_disabled_pending';
+  static const contractsPlaceholdersDownloadDesc = 'contracts.placeholders.download_desc';
+  static const contractsButtonsDownloadContract = 'contracts.buttons.download_contract';
+  static const contractsButtonsDownloadProofTitle = 'contracts.buttons.download_proof_title';
+  static const contractsPlaceholdersProofFile = 'contracts.placeholders.proof_file';
+  static const contractsStatusProofDisabledPending = 'contracts.status.proof_disabled_pending';
+  static const contractsPlaceholdersProofDesc = 'contracts.placeholders.proof_desc';
+  static const contractsButtonsDownloadProof = 'contracts.buttons.download_proof';
+  static const contractsButtonsVerifyContractTitle = 'contracts.buttons.verify_contract_title';
+  static const contractsStatusUploadDisabledPending = 'contracts.status.upload_disabled_pending';
+  static const contractsPlaceholdersUploadDesc = 'contracts.placeholders.upload_desc';
+  static const contractsStatusUploadDisabledLabel = 'contracts.status.upload_disabled_label';
+  static const contractsPlaceholdersSelectedFile = 'contracts.placeholders.selected_file';
+  static const contractsPlaceholdersClickToUpload = 'contracts.placeholders.click_to_upload';
+  static const contractsPlaceholdersPdfFormat = 'contracts.placeholders.pdf_format';
+  static const contractsPlaceholdersPdfFormatOnly = 'contracts.placeholders.pdf_format_only';
+  static const contractsButtonsSubmitContract = 'contracts.buttons.submit_contract';
+  static const contractsPlaceholdersImportantNotesTitle = 'contracts.placeholders.important_notes_title';
+  static const contractsPlaceholdersNoteReadCarefully = 'contracts.placeholders.note_read_carefully';
+  static const contractsPlaceholdersNoteBothParties = 'contracts.placeholders.note_both_parties';
+  static const contractsPlaceholdersNoteKeepCopy = 'contracts.placeholders.note_keep_copy';
+  static const contractsPlaceholdersNoteContactSupport = 'contracts.placeholders.note_contact_support';
+  static const contractsPlaceholdersNoteEffectiveDate = 'contracts.placeholders.note_effective_date';
+  static const contractsStatusPdfDownloadSuccess = 'contracts.status.pdf_download_success';
+  static const contractsStatusProofDownloadSuccess = 'contracts.status.proof_download_success';
+  static const contractsStatusMatched = 'contracts.status.matched';
+  static const contractsStatusNotMatched = 'contracts.status.not_matched';
+  static const contractsDialogsVerificationResult = 'contracts.dialogs.verification_result';
+
+  // Payments Feature
+  static const paymentsCheckoutMerchantDisplayName = 'payments.checkout.merchant_display_name';
+  static const paymentsErrorsPaymentCancelled = 'payments.errors.payment_cancelled';
 }

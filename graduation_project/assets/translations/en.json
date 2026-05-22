@@ -641,5 +641,68 @@
       "bot_name": "MARN Assistant",
       "always_here": "Always here to help"
     }
+  },
+  "contracts": {
+    "placeholders": {
+      "instructions": "Download, sign, and upload your rental agreement",
+      "details_title": "Contract Details",
+      "id_label": "Contract ID",
+      "duration_label": "Duration",
+      "property_label": "Property",
+      "price_per_duration": "EGP {price}/{duration}",
+      "tenant_label": "Tenant",
+      "owner_label": "Owner",
+      "rental_period_label": "Rental Period",
+      "start_date_label": "Start Date",
+      "end_date_label": "End Date",
+      "total_value_label": "Total Contract Value",
+      "total_value_amount": "EGP {amount}",
+      "rental_agreement_pdf": "Rental Agreement. PDF",
+      "download_desc": "Download the rental contract, review all terms carefully, sign it, and upload the signed copy below.",
+      "proof_file": "OpenTimestamps Proof File",
+      "proof_desc": "Download the OpenTimestamps proof file associated with this contract. This file can be used to verify the timestamp and integrity of the contract on the blockchain.",
+      "upload_desc": "Upload the signed contract to verify it on the blockchain.",
+      "selected_file": "Selected: {fileName}",
+      "click_to_upload": "Click to upload signed contract",
+      "pdf_format": "PDF Format",
+      "pdf_format_only": "PDF format only",
+      "important_notes_title": "Important Notes",
+      "note_read_carefully": "Please read the entire contract carefully before signing",
+      "note_both_parties": "Both parties must sign the contract for it to be valid",
+      "note_keep_copy": "Keep a copy of the signed contract for your records",
+      "note_contact_support": "Contact support if you have any questions or concerns",
+      "note_effective_date": "The contract becomes effective on the start date specified"
+    },
+    "status": {
+      "title": "Contract Status",
+      "awaiting_signatures": "awaiting signatures",
+      "download_disabled_pending": "You cannot download the contract while it is pending.",
+      "proof_disabled_pending": "You cannot download the proof file while the contract is pending.",
+      "upload_disabled_pending": "You cannot upload or verify the contract while it is pending.",
+      "upload_disabled_label": "Upload disabled (Contract Pending)",
+      "pdf_download_success": "Contract PDF downloaded and opened successfully!",
+      "proof_download_success": "Contract OTS proof downloaded and opened successfully!",
+      "matched": "Matched",
+      "not_matched": "Did NOT Match"
+    },
+    "buttons": {
+      "download_contract_title": "Download Contract",
+      "download_contract": "Download Contract",
+      "download_proof_title": "Download Proof",
+      "download_proof": "Download Proof",
+      "verify_contract_title": "Verify Contract",
+      "submit_contract": "Submit Contract"
+    },
+    "dialogs": {
+      "verification_result": "Verification Result: {match}\nStatus: {status}\nMessage: {message}"
+    }
+  },
+  "payments": {
+    "checkout": {
+      "merchant_display_name": "MARN Rent Payment"
+    },
+    "errors": {
+      "payment_cancelled": "Payment cancelled"
+    }
   }
 }
