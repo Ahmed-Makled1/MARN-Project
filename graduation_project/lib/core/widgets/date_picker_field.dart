@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:intl/intl.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class DatePickerField extends StatefulWidget {
   final String hintText;
@@ -81,7 +83,8 @@ class _DatePickerFieldState extends State<DatePickerField> {
       initialValue: selectedDate,
       validator: (value) {
         if (widget.isRequired && value == null) {
-          return widget.requiredMessage ?? "This field is required";
+          return widget.requiredMessage ??
+              LocaleKeys.validationRequiredField.tr();
         }
         return null;
       },

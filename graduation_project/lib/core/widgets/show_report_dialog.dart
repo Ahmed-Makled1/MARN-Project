@@ -7,6 +7,8 @@ import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ReportDialog extends StatefulWidget {
   final EnumItem reportableType;
@@ -31,19 +33,18 @@ class _ReportDialogState extends State<ReportDialog> {
   List<String> get _predefinedReasons {
     if (widget.reportableType.name.toLowerCase() == 'property') {
       return [
-        'Inaccurate listing details',
-        'Fraudulent or misleading listing',
-        'Unresponsive or suspicious host',
-        'Pricing issues / Scam',
-        'Other',
+        LocaleKeys.reportInaccurateListing.tr(),
+        LocaleKeys.reportFraudulentListing.tr(),
+        LocaleKeys.reportSuspiciousHost.tr(),
+        LocaleKeys.reportOther.tr(),
       ];
     } else {
       return [
-        'Harassment or bullying',
-        'Spam or scams',
-        'Hate speech or symbols',
-        'Inappropriate content',
-        'Other',
+        LocaleKeys.reportHarassment.tr(),
+        LocaleKeys.reportSpam.tr(),
+        LocaleKeys.reportHateSpeech.tr(),
+        LocaleKeys.reportInappropriateContent.tr(),
+        LocaleKeys.reportOther.tr(),
       ];
     }
   }
@@ -61,7 +62,7 @@ class _ReportDialogState extends State<ReportDialog> {
     if (selection == null && otherText.isEmpty) {
       buildSnackBar(
         context,
-        message: 'Please select a reason or type one',
+        message: LocaleKeys.reportPleaseSelectReason.tr(),
         isError: true,
       );
       return;
@@ -90,12 +91,14 @@ class _ReportDialogState extends State<ReportDialog> {
           buildSnackBar(
             context,
             message:
-                response.data["message"] ?? 'Report submitted successfully.',
+                response.data["message"] ??
+                LocaleKeys.commonSave
+                    .tr(), // Using something general if fallback is needed, though response handles success
             isError: false,
           );
         }
       } else {
-        throw Exception('Failed with status: ${response.statusCode}');
+        throw Exception(LocaleKeys.reportFailedWithStatus.tr(args: [response.statusCode.toString()]));
       }
     } catch (e) {
       if (mounted) {
@@ -104,7 +107,7 @@ class _ReportDialogState extends State<ReportDialog> {
         });
         buildSnackBar(
           context,
-          message: 'Failed to submit report. Please try again later.',
+          message: LocaleKeys.commonSomethingWentWrong.tr(),
           isError: true,
         );
       }
@@ -143,7 +146,7 @@ class _ReportDialogState extends State<ReportDialog> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Report ${widget.reportableType.displayName.isNotEmpty ? widget.reportableType.displayName : widget.reportableType.name}',
+                        LocaleKeys.reportReportTarget.tr(args: [widget.reportableType.displayName.isNotEmpty ? widget.reportableType.displayName : widget.reportableType.name]),
                         style: AppTextStyles.titleLarge.copyWith(
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
@@ -154,7 +157,7 @@ class _ReportDialogState extends State<ReportDialog> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Select a reason that best describes this issue (Optional):',
+                  LocaleKeys.reportPleaseSelectReason.tr(),
                   style: AppTextStyles.bodyMedium.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -211,7 +214,7 @@ class _ReportDialogState extends State<ReportDialog> {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Write details/reason below:',
+                  LocaleKeys.reportPleaseSelectReason.tr(),
                   style: AppTextStyles.bodyMedium.copyWith(
                     fontWeight: FontWeight.bold,
                     color: AppColors.textPrimary,
@@ -220,7 +223,7 @@ class _ReportDialogState extends State<ReportDialog> {
                 const SizedBox(height: 8),
                 CustomTextFormField(
                   controller: _reasonController,
-                  hintText: 'Please describe the issue in detail...',
+                  hintText: LocaleKeys.reportPleaseSelectReason.tr(),
                   type: CustomTextFormFieldType.text,
                   maxLines: 4,
                   minLines: 2,
@@ -241,7 +244,7 @@ class _ReportDialogState extends State<ReportDialog> {
                             ? null
                             : () => Navigator.pop(context),
                         child: Text(
-                          'Cancel',
+                          LocaleKeys.commonCancel.tr(),
                           style: AppTextStyles.button.copyWith(
                             color: AppColors.textSecondary,
                           ),
@@ -251,7 +254,7 @@ class _ReportDialogState extends State<ReportDialog> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: CustomGeneralButton(
-                        text: 'Submit',
+                        text: LocaleKeys.commonSave.tr(),
                         onPressed: _submitReport,
                         isLoading: _isLoading,
                         backgroundColor: AppColors.error,
@@ -274,7 +277,6 @@ void showReportDialog(
   required EnumItem reportableType,
   required String reportableTargetId,
 }) {
-
   showDialog(
     context: context,
     barrierDismissible: false,

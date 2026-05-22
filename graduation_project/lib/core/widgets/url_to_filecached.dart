@@ -3,10 +3,12 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:crypto/crypto.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 Future<File> urlToFileCached(String imageUrl) async {
   if (imageUrl.isEmpty) {
-    throw Exception("Empty image url");
+    throw Exception(LocaleKeys.errorsEmptyImageUrl.tr());
   }
 
   final uri = Uri.tryParse(imageUrl);
@@ -29,6 +31,6 @@ Future<File> urlToFileCached(String imageUrl) async {
     await file.writeAsBytes(response.bodyBytes);
     return file;
   } else {
-    throw Exception('Failed to download image: ${response.statusCode}');
+    throw Exception(LocaleKeys.errorsFailedToDownloadImage.tr(args: [response.statusCode.toString()]));
   }
 }

@@ -1,6 +1,8 @@
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/theme/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 enum CustomTextFormFieldType { email, name, password, text, number }
 
@@ -136,12 +138,12 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
               widget.validator ??
                   (value) {
                     if (value == null || value.isEmpty) {
-                      return "Email is required";
+                      return LocaleKeys.validationEmailRequired.tr();
                     }
                     if (!RegExp(
                       r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
                     ).hasMatch(value)) {
-                      return "Enter a valid email";
+                      return LocaleKeys.validationInvalidEmail.tr();
                     }
                     return null;
                   },
@@ -149,10 +151,10 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
               widget.validator ??
                   (value) {
                     if (value == null || value.isEmpty) {
-                      return "${widget.labelText} is required";
+                      return LocaleKeys.validationFieldIsRequired.tr(args: [widget.labelText ?? ""]);
                     }
                     if (value.length < 2 || value.length > 50) {
-                      return "${widget.labelText} must be between 2 and 50 characters.";
+                      return LocaleKeys.validationFieldLengthBetween2And50.tr(args: [widget.labelText ?? ""]);
                     }
                     return null;
                   },
@@ -160,22 +162,22 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
               widget.validator ??
                   (value) {
                     if (value == null || value.isEmpty) {
-                      return "Password is required";
+                      return LocaleKeys.validationPasswordRequired.tr();
                     }
                     if (!value.contains(RegExp(r"[A-Z]"))) {
-                      return "Password Must Contains at least one Upper Case";
+                      return LocaleKeys.validationPasswordUppercase.tr();
                     }
 
                     if (!value.contains(RegExp(r"[a-z]"))) {
-                      return "Password Must Contains at least one Lower Case";
+                      return LocaleKeys.validationPasswordLowercase.tr();
                     }
 
                     if (!value.contains(RegExp(r"[0-9]"))) {
-                      return "Password Must Contains at least one Number";
+                      return LocaleKeys.validationPasswordNumber.tr();
                     }
 
                     if (value.length < 6) {
-                      return "Password must be at least 6 characters";
+                      return LocaleKeys.validationPasswordMinLength.tr();
                     }
                     return null;
                   },

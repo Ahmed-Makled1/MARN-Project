@@ -10,7 +10,28 @@
     "enable": "تفعيل",
     "disable": "تعطيل",
     "retry": "إعادة المحاولة",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "yesterday_time": "أمس {}",
+    "price_million": "{} مليون",
+    "price_thousand": "{} ألف"
+  },
+  "errors": {
+    "empty_image_url": "رابط الصورة فارغ",
+    "failed_to_download_image": "فشل تحميل الصورة: {}"
+  },
+  "api_errors": {
+    "connection_timeout": "انتهت مهلة الاتصال بالخادم",
+    "send_timeout": "فشل إرسال الطلب إلى الخادم",
+    "receive_timeout": "فشل استقبال الاستجابة من الخادم",
+    "bad_certificate": "تم استلام شهادة غير صالحة",
+    "no_response": "لا توجد استجابة من الخادم",
+    "request_cancelled": "تم إلغاء الطلب، يرجى المحاولة مرة أخرى",
+    "no_internet": "لا يوجد اتصال بالإنترنت، يرجى المحاولة مرة أخرى",
+    "unexpected_error": "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى",
+    "request_not_found": "لم يتم العثور على الطلب، يرجى المحاولة لاحقاً",
+    "server_error": "خطأ في الخادم، يرجى المحاولة لاحقاً",
+    "server_update": "يتم تحديث الخادم الآن، يرجى المحاولة لاحقاً",
+    "unexpected_failure": "فشل غير متوقع"
   },
   "validation": {
     "required_field": "هذا الحقل مطلوب",
@@ -24,6 +45,33 @@
     "front_of_id_card_required": "صورة وجه الهوية مطلوبة",
     "back_of_id_card_required": "صورة ظهر الهوية مطلوبة",
     "national_id_required": "الرقم القومي مطلوب",
-    "national_id_must_be_14_digits": "الرقم القومي يجب أن يتكون من 14 رقماً"
+    "national_id_must_be_14_digits": "الرقم القومي يجب أن يتكون من 14 رقماً",
+    "id_card_image_required": "صورة الهوية مطلوبة",
+    "email_required": "البريد الإلكتروني مطلوب",
+    "password_required": "كلمة المرور مطلوبة",
+    "password_min_length": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+    "field_is_required": "{} مطلوب",
+    "field_length_between_2_and_50": "يجب أن يتكون {} من 2 إلى 50 حرفاً"
+  },
+  "report": {
+    "inaccurate_listing": "تفاصيل العقار غير دقيقة",
+    "fraudulent_listing": "إعلان احتيالي أو مضلل",
+    "suspicious_host": "مضيف غير مستجيب أو مشبوه",
+    "other": "أخرى",
+    "harassment": "مضايقة أو تنمر",
+    "spam": "رسائل غير مرغوب فيها أو احتيال",
+    "hate_speech": "خطاب كراهية أو رموز غير لائقة",
+    "inappropriate_content": "محتوى غير لائق",
+    "please_select_reason": "يرجى اختيار سبب أو كتابة سبب",
+    "failed_with_status": "فشل مع الحالة: {}",
+    "report_target": "إبلاغ عن {}"
+  },
+  "static": {
+    "about_marn": "حول مَارن",
+    "how_it_works": "كيف يعمل",
+    "faq": "الأسئلة الشائعة",
+    "privacy_policy": "سياسة الخصوصية",
+    "terms_of_use": "شروط الاستخدام",
+    "contact_us": "اتصل بنا"
   }
 }

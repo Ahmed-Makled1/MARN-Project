@@ -10,7 +10,28 @@
     "enable": "Enable",
     "disable": "Disable",
     "retry": "Retry",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "yesterday_time": "Yesterday {}",
+    "price_million": "{}M",
+    "price_thousand": "{}K"
+  },
+  "errors": {
+    "empty_image_url": "Empty image url",
+    "failed_to_download_image": "Failed to download image: {}"
+  },
+  "api_errors": {
+    "connection_timeout": "Connection timeout with server",
+    "send_timeout": "Failed to send request to server",
+    "receive_timeout": "Failed to receive response from server",
+    "bad_certificate": "Bad certificate received",
+    "no_response": "No response from server",
+    "request_cancelled": "Request was cancelled, please try again",
+    "no_internet": "No internet connection, please try again",
+    "unexpected_error": "Unexpected error, please try again",
+    "request_not_found": "Request not found, please try later",
+    "server_error": "Server error, please try again later",
+    "server_update": "Server Update now, please try again later",
+    "unexpected_failure": "Unexpected Failure"
   },
   "validation": {
     "required_field": "This field is required",
@@ -24,6 +45,33 @@
     "front_of_id_card_required": "Front of ID card is required",
     "back_of_id_card_required": "Back of ID card is required",
     "national_id_required": "National ID is required",
-    "national_id_must_be_14_digits": "National ID must be 14 digits"
+    "national_id_must_be_14_digits": "National ID must be 14 digits",
+    "id_card_image_required": "ID card image is required",
+    "email_required": "Email is required",
+    "password_required": "Password is required",
+    "password_min_length": "Password must be at least 6 characters",
+    "field_is_required": "{} is required",
+    "field_length_between_2_and_50": "{} must be between 2 and 50 characters"
+  },
+  "report": {
+    "inaccurate_listing": "Inaccurate listing details",
+    "fraudulent_listing": "Fraudulent or misleading listing",
+    "suspicious_host": "Unresponsive or suspicious host",
+    "other": "Other",
+    "harassment": "Harassment or bullying",
+    "spam": "Spam or scams",
+    "hate_speech": "Hate speech or symbols",
+    "inappropriate_content": "Inappropriate content",
+    "please_select_reason": "Please select a reason or type one",
+    "failed_with_status": "Failed with status: {}",
+    "report_target": "Report {}"
+  },
+  "static": {
+    "about_marn": "About MARN",
+    "how_it_works": "How it Works",
+    "faq": "FAQ",
+    "privacy_policy": "Privacy Policy",
+    "terms_of_use": "Terms of Use",
+    "contact_us": "Contact Us"
   }
 }
