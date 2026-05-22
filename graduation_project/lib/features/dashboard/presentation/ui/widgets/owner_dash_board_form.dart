@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/dashboard/domain/entities/dashboard_entity.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/booking_requests_section.dart';
@@ -23,7 +25,7 @@ class OwnerDashBoardForm extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('Owner Dashboard', style: AppTextStyles.titleLarge),
+                Text(LocaleKeys.dashboardOwnerDashboard.tr(), style: AppTextStyles.titleLarge),
               ],
             ),
           ),
@@ -56,7 +58,7 @@ class OwnerDashBoardForm extends StatelessWidget {
         ),
 
         ContractsListSection(
-          title: 'My Contracts as Owner',
+          title: LocaleKeys.dashboardMyContractsAsOwner.tr(),
           contracts: dashboardStats.ownerAllContracts ?? [],
           isOwner: true,
         ),
@@ -64,7 +66,7 @@ class OwnerDashBoardForm extends StatelessWidget {
         if (dashboardStats.receivedPayments != null &&
             dashboardStats.receivedPayments!.isNotEmpty)
           PaymentsListSection<ReceivedPaymentEntity>(
-            title: 'Recent Received Payments',
+            title: LocaleKeys.dashboardRecentReceivedPayments.tr(),
             payments: dashboardStats.receivedPayments!,
             isReceived: true,
           ),

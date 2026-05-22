@@ -1,3 +1,4 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -5,6 +6,7 @@ import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -67,15 +69,15 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
                     const SizedBox(height: 20),
                     Text(
                       state is AuthError
-                          ? "Something went wrong"
-                          : "Please wait...",
+                          ? LocaleKeys.commonSomethingWentWrong.tr()
+                          : LocaleKeys.commonPleaseWait.tr(),
                       style: AppTextStyles.headlineMedium,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 10),
                     if (state is AuthError) ...[
                       Text(
-                        "${state.errorMessage}\n Please login again",
+                        "${state.errorMessage}\n ${LocaleKeys.authConfirmEmailPleaseLoginAgain.tr()}",
                         style: AppTextStyles.headlineSmall,
                         textAlign: TextAlign.center,
                       ),

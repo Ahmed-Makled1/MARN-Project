@@ -7,6 +7,8 @@ import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/widgets/show_report_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class MessageBubble extends StatelessWidget {
   final ChatMessageEntity message;
@@ -101,7 +103,7 @@ class MessageBubble extends StatelessWidget {
                     size: 20,
                   ),
                   const SizedBox(width: 12),
-                  Text('Copy', style: AppTextStyles.bodyMedium),
+                  Text(LocaleKeys.chatMessagesCopy.tr(), style: AppTextStyles.bodyMedium),
                 ],
               ),
             ),
@@ -117,7 +119,7 @@ class MessageBubble extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     Text(
-                      'Report',
+                      LocaleKeys.chatMessagesReport.tr(),
                       style: AppTextStyles.bodyMedium.copyWith(
                         color: AppColors.error,
                       ),

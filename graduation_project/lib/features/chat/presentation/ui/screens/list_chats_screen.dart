@@ -11,6 +11,8 @@ import 'package:MARN/features/chat/presentation/ui/widgets/chat_user_card.dart';
 import 'package:MARN/features/profile/data/model/profile_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ListChatsScreen extends StatefulWidget {
   const ListChatsScreen({super.key});
@@ -112,7 +114,7 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
             return Column(
               children: [
                 SearchWidget(
-                  hintText: "Search Users",
+                  hintText: LocaleKeys.chatPlaceholdersSearchUsers.tr(),
                   controller: searchController,
                   onPressed: (value) {
                     context.read<MessageCubit>().searchUsers(query: value);
@@ -126,13 +128,13 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                 if (state is GetUsersLoaded)
                   Expanded(
                     child: users.isEmpty
-                        ? const Center(child: Text("No chats yet"))
-                        : ListView.builder(
-                            itemCount: users.length,
-                            itemBuilder: (context, index) {
-                              return ChatUserCard(user: users[index]);
-                            },
-                          ),
+                      ? Center(child: Text(LocaleKeys.chatPlaceholdersNoChatsYet.tr()))
+                      : ListView.builder(
+                          itemCount: users.length,
+                          itemBuilder: (context, index) {
+                            return ChatUserCard(user: users[index]);
+                          },
+                        ),
                   ),
                 if (state is SearchLoaded)
                   Expanded(child: _buildSearchResults(state.users)),
@@ -161,22 +163,22 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
 
     return ListView(
       children: [
-        const CustomDivider(text: "Recent Chats"),
+        CustomDivider(text: LocaleKeys.chatPlaceholdersRecentChats.tr()),
         if (recentChats.isEmpty)
-          const Center(
+          Center(
             child: Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Text("No recent chats"),
+              padding: const EdgeInsets.all(8.0),
+              child: Text(LocaleKeys.chatPlaceholdersNoRecentChats.tr()),
             ),
           )
         else
           ...recentChats.map((user) => ChatUserCard(user: user)),
-        const CustomDivider(text: "Other Users"),
+        CustomDivider(text: LocaleKeys.chatPlaceholdersOtherUsers.tr()),
         if (otherUsers.isEmpty)
-          const Center(
+          Center(
             child: Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Text("No other users"),
+              padding: const EdgeInsets.all(8.0),
+              child: Text(LocaleKeys.chatPlaceholdersNoOtherUsers.tr()),
             ),
           )
         else

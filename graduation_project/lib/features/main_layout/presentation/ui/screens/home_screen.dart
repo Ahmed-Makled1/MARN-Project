@@ -10,6 +10,8 @@ import 'package:MARN/features/property/presentation/ui/widgets/property_card.dar
 import 'package:MARN/features/property/presentation/ui/widgets/property_filter_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -69,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           children: [
             SearchWidget(
-              hintText: "Search Properties",
+              hintText: LocaleKeys.mainLayoutHomeSearchProperties.tr(),
               controller: searchController,
               actionWidget: IconButton(
                 icon: const Icon(Icons.filter_list, color: AppColors.primary),
@@ -140,7 +142,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             itemCount: searchedProperties.length + 1,
                             itemBuilder: (context, index) {
                               if (index == 0) {
-                                return _title("Search Result");
+                                return _title(LocaleKeys.mainLayoutHomeSearchResult.tr());
                               }
 
                               final property = searchedProperties[index - 1];
@@ -160,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             itemCount: recommendedProperties.length + 1,
                             itemBuilder: (context, index) {
                               if (index == 0) {
-                                return _title("Recommended For You");
+                                return _title(LocaleKeys.mainLayoutHomeRecommendedForYou.tr());
                               }
 
                               final property = recommendedProperties[index - 1];

@@ -17,6 +17,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class SignUpForm extends StatefulWidget {
   const SignUpForm({super.key});
@@ -47,21 +49,21 @@ class _SignUpFormState extends State<SignUpForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text("Create Account", style: AppTextStyles.headlineMedium),
+            Text(LocaleKeys.authSignUpFormTitle.tr(), style: AppTextStyles.headlineMedium),
 
             const SizedBox(height: 6),
 
             Row(
               children: [
                 Text(
-                  "Already have an account? ",
+                  LocaleKeys.authSignUpAlreadyHaveAccount.tr(),
                   style: AppTextStyles.bodySmall,
                 ),
                 InkWell(
                   onTap: () {
                     context.pop();
                   },
-                  child: Text("Sign In", style: AppTextStyles.bodyBold),
+                  child: Text(LocaleKeys.authButtonsSignIn.tr(), style: AppTextStyles.bodyBold),
                 ),
               ],
             ),
@@ -72,8 +74,8 @@ class _SignUpFormState extends State<SignUpForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.name,
               controller: firstNameController,
-              labelText: "First Name",
-              hintText: "First name",
+              labelText: LocaleKeys.authPlaceholdersFirstName.tr(),
+              hintText: LocaleKeys.authPlaceholdersFirstNameHint.tr(),
             ),
 
             const SizedBox(height: 6),
@@ -82,8 +84,8 @@ class _SignUpFormState extends State<SignUpForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.name,
               controller: lastNameController,
-              labelText: "Last Name",
-              hintText: "Sir name",
+              labelText: LocaleKeys.authPlaceholdersLastName.tr(),
+              hintText: LocaleKeys.authPlaceholdersLastNameHint.tr(),
             ),
 
             const SizedBox(height: 6),
@@ -92,8 +94,8 @@ class _SignUpFormState extends State<SignUpForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.email,
               controller: emailController,
-              labelText: "Email Address",
-              hintText: "you@example.com",
+              labelText: LocaleKeys.authPlaceholdersEmailAddress.tr(),
+              hintText: LocaleKeys.authPlaceholdersEmailHint.tr(),
             ),
 
             const SizedBox(height: 6),
@@ -102,10 +104,10 @@ class _SignUpFormState extends State<SignUpForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.password,
               controller: passwordController,
-              labelText: "Password",
-              hintText: "Create a password",
+              labelText: LocaleKeys.authPlaceholdersPassword.tr(),
+              hintText: LocaleKeys.authPlaceholdersCreatePasswordHint.tr(),
               helperText:
-                  "Must be at least 8 characters with a mix of letters and numbers",
+                  LocaleKeys.authValidationPasswordHelper.tr(),
             ),
 
             const SizedBox(height: 6),
@@ -114,14 +116,14 @@ class _SignUpFormState extends State<SignUpForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.password,
               controller: confirmPasswordController,
-              labelText: "Confirm Password",
-              hintText: "Confirm your password",
+              labelText: LocaleKeys.authPlaceholdersConfirmPassword.tr(),
+              hintText: LocaleKeys.authPlaceholdersConfirmPasswordHint.tr(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return "Confirm Password is required";
+                  return LocaleKeys.authValidationConfirmPasswordRequired.tr();
                 }
                 if (value != passwordController.text) {
-                  return "Confirm Password do not match";
+                  return LocaleKeys.authValidationPasswordsDoNotMatch.tr();
                 }
                 return null;
               },
@@ -130,13 +132,13 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             /// GENDER
-            Text("Gender", style: AppTextStyles.bodyLarge),
+            Text(LocaleKeys.authPlaceholdersGender.tr(), style: AppTextStyles.bodyLarge),
             const SizedBox(height: 6),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 GeneralBoxOption(
-                  label: 'Male',
+                  label: LocaleKeys.authSignUpMale.tr(),
                   icon: Icons.male,
                   isMultiple: true,
                   isSelected:
@@ -157,7 +159,7 @@ class _SignUpFormState extends State<SignUpForm> {
                   },
                 ),
                 GeneralBoxOption(
-                  label: 'Female',
+                  label: LocaleKeys.authSignUpFemale.tr(),
                   icon: Icons.female,
                   isMultiple: true,
                   isSelected:
@@ -180,13 +182,13 @@ class _SignUpFormState extends State<SignUpForm> {
               ],
             ),
             selectedGender == null
-                ? ErrorMessage(message: "Please select the Gender.")
+                ? ErrorMessage(message: LocaleKeys.authValidationGenderRequired.tr())
                 : const SizedBox(),
 
             const SizedBox(height: 6),
             DatePickerField(
-              labelText: "BirthDate",
-              hintText: 'Select your birthdate',
+              labelText: LocaleKeys.authPlaceholdersBirthDate.tr(),
+              hintText: LocaleKeys.authPlaceholdersBirthDateHint.tr(),
               onDateSelected: (date) {
                 setState(() {
                   selectedBirthdate = DateFormat('yyyy-MM-dd').format(date);
@@ -194,7 +196,7 @@ class _SignUpFormState extends State<SignUpForm> {
               },
             ),
             selectedBirthdate.isEmpty
-                ? ErrorMessage(message: "Please select the Birthdate.")
+                ? ErrorMessage(message: LocaleKeys.authValidationBirthDateRequired.tr())
                 : const SizedBox(),
             const SizedBox(height: 6),
 
@@ -213,23 +215,23 @@ class _SignUpFormState extends State<SignUpForm> {
                 Expanded(
                   child: Wrap(
                     children: [
-                      Text("I agree to the ", style: AppTextStyles.bodyLarge),
+                      Text(LocaleKeys.authSignUpAgreeTo.tr(), style: AppTextStyles.bodyLarge),
                       GestureDetector(
                         onTap: () {
                           context.go(AppRoutes.termsOfUseScreen);
                         },
                         child: Text(
-                          "Terms of Service",
+                          LocaleKeys.authSignUpTermsOfService.tr(),
                           style: AppTextStyles.bodyBold,
                         ),
                       ),
-                      Text(" and ", style: AppTextStyles.bodyLarge),
+                      Text(LocaleKeys.authSignUpAnd.tr(), style: AppTextStyles.bodyLarge),
                       GestureDetector(
                         onTap: () {
                           context.go(AppRoutes.privacyPolicyScreen);
                         },
                         child: Text(
-                          "Privacy Policy",
+                          LocaleKeys.authSignUpPrivacyPolicy.tr(),
                           style: AppTextStyles.bodyBold,
                         ),
                       ),
@@ -239,13 +241,13 @@ class _SignUpFormState extends State<SignUpForm> {
               ],
             ),
             !termsAndServices
-                ? ErrorMessage(message: "Please accept the terms to continue.")
+                ? ErrorMessage(message: LocaleKeys.authValidationAcceptTermsRequired.tr())
                 : const SizedBox(),
             const SizedBox(height: 6),
 
             /// SIGN UP BUTTON
             CustomGeneralButton(
-              text: "Sign Up",
+              text: LocaleKeys.authButtonsSignUp.tr(),
               onPressed: () {
                 if (_formKey.currentState!.validate() &&
                     termsAndServices &&
@@ -267,7 +269,7 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             /// DIVIDER
-            const CustomDivider(text: "Or continue with"),
+            CustomDivider(text: LocaleKeys.authLoginOrContinueWith.tr()),
 
             const SizedBox(height: 6),
 

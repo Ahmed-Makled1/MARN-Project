@@ -9,6 +9,8 @@ import 'package:MARN/features/profile/presentation/state_management/cubit/profil
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -58,29 +60,29 @@ class AppDrawer extends StatelessWidget {
                     // Items
                     BuildSettingDrawerItem(
                       icon: Icons.person,
-                      title: "Show Profile",
+                      title: LocaleKeys.mainLayoutDrawerShowProfile.tr(),
                       route: AppRoutes.profileScreen,
                     ),
                     if (isOwner || becomeOwner) ...[
                       BuildSettingDrawerItem(
                         icon: Icons.list,
-                        title: "My Properties",
+                        title: LocaleKeys.mainLayoutDrawerMyProperties.tr(),
                         route: AppRoutes.myPropertiesScreen,
                       ),
                       BuildSettingDrawerItem(
                         icon: Icons.home_work,
-                        title: "Owner Dashboard",
+                        title: LocaleKeys.mainLayoutDrawerOwnerDashboard.tr(),
                         route: AppRoutes.ownerDashboardScreen,
                       ),
                     ],
                     BuildSettingDrawerItem(
                       icon: Icons.favorite,
-                      title: "Favorites",
+                      title: LocaleKeys.mainLayoutDrawerFavorites.tr(),
                       route: AppRoutes.favoritesPropertyManageScreen,
                     ),
                     BuildSettingDrawerItem(
                       icon: Icons.add,
-                      title: "Add Property",
+                      title: LocaleKeys.mainLayoutDrawerAddProperty.tr(),
                       route: AppRoutes.addPropertyManageScreen,
                     ),
                     // BuildSettingDrawerItem(
@@ -90,7 +92,7 @@ class AppDrawer extends StatelessWidget {
                     // ),
                     BuildSettingDrawerItem(
                       icon: Icons.settings,
-                      title: "Settings",
+                      title: LocaleKeys.mainLayoutDrawerSettings.tr(),
                       route: AppRoutes.settingScreen,
                     ),
                   ],

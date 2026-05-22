@@ -1,7 +1,9 @@
 import 'dart:io';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/image_card_widget.dart';
 import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class PropertyPhotosStep extends StatefulWidget {
@@ -39,7 +41,7 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
               initialValue: widget.property.newPrimaryImage,
               validator: (value) {
                 if (value == null && widget.property.existingPrimaryImageUrl == null) {
-                  return "Primary Image is required";
+                  return LocaleKeys.propertyFormPhotosPrimaryRequired.tr();
                 }
                 return null;
               },
@@ -47,7 +49,7 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                 return ImageCardWidget(
                   imagePath: widget.property.newPrimaryImage?.path ??
                       widget.property.existingPrimaryImageUrl,
-                  labelText: "Primary Image",
+                  labelText: LocaleKeys.propertyFormPhotosPrimaryLabel.tr(),
                   width: 300,
                   height: 175,
                   isEditable: true,
@@ -114,7 +116,7 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                           .contains(file.path)) {
                         buildSnackBar(
                           context,
-                          message: "this image is already added",
+                          message: LocaleKeys.propertyFormPhotosAlreadyAdded.tr(),
                         );
                         return;
                       }

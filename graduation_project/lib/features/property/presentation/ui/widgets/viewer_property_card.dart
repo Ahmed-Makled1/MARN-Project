@@ -1,3 +1,5 @@
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/property_card_layout.dart';
@@ -19,7 +21,7 @@ class ViewerPropertyCard extends StatelessWidget {
             const Icon(Icons.people_outline, size: 18),
             const SizedBox(width: 6),
             Text(
-              "Max Occupants: ${property.maxOccupants}",
+              "${LocaleKeys.propertyDetailsMaxOccupants.tr()}: ${property.maxOccupants}",
               style: AppTextStyles.bodyMedium,
             ),
           ],
@@ -29,7 +31,10 @@ class ViewerPropertyCard extends StatelessWidget {
           children: [
             const Icon(Icons.bed_outlined, size: 18),
             const SizedBox(width: 6),
-            Text("${property.bedrooms} Beds", style: AppTextStyles.bodyMedium),
+            Text(
+              "${property.bedrooms} ${LocaleKeys.propertyDetailsBeds.tr()}",
+              style: AppTextStyles.bodyMedium,
+            ),
           ],
         ),
         Row(
@@ -38,7 +43,7 @@ class ViewerPropertyCard extends StatelessWidget {
             const Icon(Icons.bathtub_outlined, size: 18),
             const SizedBox(width: 6),
             Text(
-              "${property.bathrooms} Baths",
+              "${property.bathrooms} ${LocaleKeys.propertyDetailsBaths.tr()}",
               style: AppTextStyles.bodyMedium,
             ),
           ],

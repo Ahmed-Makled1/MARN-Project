@@ -22,9 +22,10 @@ class EnumCubit extends Cubit<EnumState> {
 
   /// Load enums for a specific language
   Future<void> loadEnums({String language = 'en', bool forceRefresh = false}) async {
+    final bool isSameLanguage = _currentLanguage == language && _resolver != null;
     _currentLanguage = language;
     
-    if (!forceRefresh && _resolver != null) {
+    if (!forceRefresh && isSameLanguage) {
       // Already loaded with same language
       emit(EnumLoaded(language: language, loadedAt: DateTime.now()));
       return;

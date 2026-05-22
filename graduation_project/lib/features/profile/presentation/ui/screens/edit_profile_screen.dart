@@ -14,6 +14,8 @@ import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/date_picker_field.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -136,26 +138,26 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                           CustomTextFormField(
                             controller: firstNameController,
-                            hintText: "First Name",
-                            labelText: "First Name",
+                            hintText: LocaleKeys.profilePlaceholdersFirstName.tr(),
+                            labelText: LocaleKeys.profilePlaceholdersFirstName.tr(),
                             type: CustomTextFormFieldType.name,
                           ),
 
                           CustomTextFormField(
                             controller: lastNameController,
-                            hintText: "Last Name",
-                            labelText: "Last Name",
+                            hintText: LocaleKeys.profilePlaceholdersLastName.tr(),
+                            labelText: LocaleKeys.profilePlaceholdersLastName.tr(),
                             type: CustomTextFormFieldType.name,
                           ),
 
                           CustomTextFormField(
                             controller: phoneController,
-                            hintText: "Phone",
-                            labelText: "Phone",
+                            hintText: LocaleKeys.profilePlaceholdersPhone.tr(),
+                            labelText: LocaleKeys.profilePlaceholdersPhone.tr(),
                             type: CustomTextFormFieldType.number,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Phone is required";
+                                return LocaleKeys.profileValidationPhoneRequired.tr();
                               }
                               return null;
                             },
@@ -165,7 +167,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             initialValue: dateOfBirth,
                             validator: (value) {
                               if (value == null) {
-                                return "Date of Birth is required";
+                                return LocaleKeys.profileValidationDobRequired.tr();
                               }
                               return null;
                             },
@@ -174,8 +176,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   DatePickerField(
-                                    hintText: "Date of Birth",
-                                    labelText: "Date of Birth",
+                                    hintText: LocaleKeys.profileInfoDob.tr(),
+                                    labelText: LocaleKeys.profileInfoDob.tr(),
                                     initialValue: dateOfBirth,
                                     onDateSelected: (date) {
                                       state.didChange(date);
@@ -200,8 +202,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                           CustomTextFormField(
                             controller: bioController,
-                            hintText: "Bio",
-                            labelText: "Bio",
+                            hintText: LocaleKeys.profilePlaceholdersBio.tr(),
+                            labelText: LocaleKeys.profilePlaceholdersBio.tr(),
                             type: CustomTextFormFieldType.text,
                             maxLines: 4,
                           ),
@@ -209,7 +211,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: "Language",
+                            labelText: LocaleKeys.profilePlaceholdersLanguage.tr(),
                             enumType: EnumType.languages,
                             initialValue: selectedLanguage,
                             onChanged: (value) {
@@ -220,7 +222,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: "Country",
+                            labelText: LocaleKeys.profilePlaceholdersCountry.tr(),
                             enumType: EnumType.countries,
                             initialValue: selectedCountry,
                             onChanged: (value) {

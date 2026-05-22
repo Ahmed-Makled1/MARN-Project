@@ -7,6 +7,8 @@ import 'package:MARN/core/widgets/build_toster.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/smart_range_picker.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +81,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Price: \$${widget.price} EGP',
+                          LocaleKeys.propertyBookingPriceEgp.tr(namedArgs: {'price': widget.price.toString()}),
                           style: AppTextStyles.titleMedium.copyWith(
                             color: AppColors.primary,
                           ),
@@ -106,8 +108,8 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                     const SizedBox(height: 16),
                     SmartRangePicker(
                       rentalUnit: widget.rentalUnit,
-                      startRequiredMessage: 'Please select a start date',
-                      endRequiredMessage: 'Please select an end date',
+                      startRequiredMessage: LocaleKeys.propertyBookingStartRequired.tr(),
+                      endRequiredMessage: LocaleKeys.propertyBookingEndRequired.tr(),
                       onChanged: ({required start, required end}) {
                         startDate = start;
                         endDate = end;
@@ -115,7 +117,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'select how you want to pay',
+                      LocaleKeys.propertyBookingSelectPaymentFrequency.tr(),
                       textAlign: TextAlign.start,
                       style: AppTextStyles.bodyMedium.copyWith(
                         color: AppColors.textSecondary,
@@ -138,8 +140,8 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                     const SizedBox(height: 32),
                     CustomGeneralButton(
                       text: state is CreateBookingLoading
-                          ? 'Booking...'
-                          : 'Confirm Booking',
+                          ? LocaleKeys.propertyBookingStatusBooking.tr()
+                          : LocaleKeys.propertyBookingConfirmBooking.tr(),
                       isLoading: state is CreateBookingLoading,
                       onPressed: state is CreateBookingLoading
                           ? null

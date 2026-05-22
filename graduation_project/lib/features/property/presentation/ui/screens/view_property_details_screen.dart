@@ -2,6 +2,7 @@ import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/enums/utils/enum_helper.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -18,6 +19,7 @@ import 'package:MARN/features/property/presentation/ui/widgets/booking_bottom_sh
 import 'package:MARN/features/property/presentation/ui/widgets/love_button.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/show_map.dart';
 import 'package:MARN/core/widgets/status_badge_widget.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:MARN/features/property/domain/entities/property_view_entity.dart';
@@ -86,7 +88,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         const SizedBox(height: 24),
                         CustomGeneralButton(
                           onPressed: _showBookingBottomSheet,
-                          text: 'Book Now',
+                          text: LocaleKeys.propertyButtonsBookNow.tr(),
                         ),
                         const SizedBox(height: 24),
                       ],
@@ -299,7 +301,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 border: Border.all(color: AppColors.primarySoft),
               ),
               child: Text(
-                widget.property.isActive ? "Active" : "Inactive",
+                widget.property.isActive ? LocaleKeys.propertyStatusActive.tr() : LocaleKeys.propertyStatusInactive.tr(),
                 style: AppTextStyles.labelSmall.copyWith(
                   color: widget.property.isActive
                       ? AppColors.success
@@ -316,7 +318,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 border: Border.all(color: AppColors.primarySoft),
               ),
               child: Text(
-                widget.property.availability ? "Available" : "Not Available",
+                widget.property.availability ? LocaleKeys.propertyStatusAvailable.tr() : LocaleKeys.propertyStatusNotAvailable.tr(),
                 style: AppTextStyles.labelSmall.copyWith(
                   color: widget.property.availability
                       ? AppColors.success
@@ -395,7 +397,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     ),
                   ),
                   Text(
-                    '${widget.property.ratingsCount} reviews',
+                    LocaleKeys.propertyDetailsReviewsCount.tr(namedArgs: {'count': widget.property.ratingsCount.toString()}),
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textTertiary,
                       fontWeight: FontWeight.w500,
@@ -416,7 +418,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     color: AppColors.primary,
                   ),
                   Text(
-                    '${widget.property.viewsCount.toString()} views',
+                    LocaleKeys.propertyCardViews.tr(namedArgs: {'count': widget.property.viewsCount.toString()}),
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textTertiary,
                       fontWeight: FontWeight.w500,
@@ -430,7 +432,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 spacing: 8,
                 children: [
                   Text(
-                    "Listed On",
+                    LocaleKeys.propertyDetailsListedOn.tr(),
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textTertiary,
                       fontWeight: FontWeight.w500,
@@ -449,22 +451,22 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 ],
               ),
               const SizedBox(height: 12),
-              _buildDetailRow('Bedrooms', widget.property.bedrooms.toString()),
+              _buildDetailRow(LocaleKeys.propertyDetailsBedrooms.tr(), widget.property.bedrooms.toString()),
               const Divider(height: 16),
-              _buildDetailRow('Baths', widget.property.bathrooms.toString()),
+              _buildDetailRow(LocaleKeys.propertyDetailsBaths.tr(), widget.property.bathrooms.toString()),
               const Divider(height: 16),
-              _buildDetailRow('Area', '${widget.property.squareMeters} sq ft'),
+              _buildDetailRow(LocaleKeys.propertyDetailsArea.tr(), LocaleKeys.propertyDetailsAreaValue.tr(namedArgs: {'area': widget.property.squareMeters.toString()})),
               const Divider(height: 16),
-              _buildDetailRow('Beds', widget.property.beds.toString()),
+              _buildDetailRow(LocaleKeys.propertyDetailsBeds.tr(), widget.property.beds.toString()),
               const Divider(height: 16),
               _buildDetailRow(
-                'Max Occupants',
+                LocaleKeys.propertyDetailsMaxOccupants.tr(),
                 widget.property.maxOccupants.toString(),
               ),
               const Divider(height: 16),
               _buildDetailRow(
-                'Shared Property',
-                widget.property.isShared ? 'Yes' : 'No',
+                LocaleKeys.propertyDetailsSharedProperty.tr(),
+                widget.property.isShared ? LocaleKeys.propertyDetailsYes.tr() : LocaleKeys.propertyDetailsNo.tr(),
               ),
             ],
           ),
@@ -477,7 +479,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('About This Property', style: AppTextStyles.titleLarge),
+        Text(LocaleKeys.propertyDetailsAboutProperty.tr(), style: AppTextStyles.titleLarge),
         CustomGeneralContainer(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
           child: Text(
@@ -493,7 +495,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Amenities', style: AppTextStyles.titleLarge),
+        Text(LocaleKeys.propertyDetailsAmenities.tr(), style: AppTextStyles.titleLarge),
         const SizedBox(height: 16),
         Wrap(
           spacing: 12,
@@ -516,7 +518,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Hosted By', style: AppTextStyles.titleLarge),
+        Text(LocaleKeys.propertyDetailsHostedBy.tr(), style: AppTextStyles.titleLarge),
         CustomGeneralContainer(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
           child: ListTile(
@@ -533,11 +535,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               runSpacing: 8,
               children: [
                 Text(
-                  'rating ⭐: ${widget.property.hostedBy.averageRating}',
+                  LocaleKeys.propertyDetailsRating.tr(namedArgs: {'rating': widget.property.hostedBy.averageRating.toString()}),
                   style: AppTextStyles.bodySmall,
                 ),
                 Text(
-                  'properties 🏠: ${widget.property.hostedBy.propertiesCount}',
+                  LocaleKeys.propertyDetailsPropertiesCount.tr(namedArgs: {'count': widget.property.hostedBy.propertiesCount.toString()}),
                   style: AppTextStyles.bodySmall,
                 ),
               ],
@@ -566,7 +568,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Active Renters', style: AppTextStyles.titleLarge),
+        Text(LocaleKeys.propertyDetailsActiveRenters.tr(), style: AppTextStyles.titleLarge),
         const SizedBox(height: 12),
         ...widget.property.activeRenters.map((renter) {
           return CustomGeneralContainer(
@@ -580,7 +582,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               title: Text(renter.name, style: AppTextStyles.titleMedium),
               subtitle: renter.matchingPercentage != null
                   ? Text(
-                      'Matching: ${renter.matchingPercentage!.toStringAsFixed(0)}%',
+                      LocaleKeys.propertyDetailsMatching.tr(namedArgs: {'percentage': renter.matchingPercentage!.toStringAsFixed(0)}),
                       style: AppTextStyles.bodySmall.copyWith(
                         color: AppColors.success,
                         fontWeight: FontWeight.bold,
@@ -623,7 +625,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Rules', style: AppTextStyles.titleLarge),
+        Text(LocaleKeys.propertyDetailsRules.tr(), style: AppTextStyles.titleLarge),
         CustomGeneralContainer(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
           child: Column(
@@ -720,11 +722,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               child: Column(
                 children: [
                   Text(
-                    'Payment Frequency: ${request.paymentFrequency.displayName}',
+                    LocaleKeys.propertyDetailsPaymentFrequency.tr(namedArgs: {'frequency': request.paymentFrequency.displayName}),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Dates: ${request.startDate.toIso8601String().split('T')[0]} to ${request.endDate.toIso8601String().split('T')[0]}',
+                    LocaleKeys.propertyDetailsDates.tr(namedArgs: {'start': request.startDate.toIso8601String().split('T')[0], 'end': request.endDate.toIso8601String().split('T')[0]}),
                     style: AppTextStyles.bodyMedium,
                   ),
                   const SizedBox(height: 16),
@@ -737,7 +739,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         currentUserBookingRequests.remove(request);
                       });
                     },
-                    text: 'Cancel',
+                    text: LocaleKeys.propertyButtonsCancel.tr(),
                     backgroundColor: AppColors.surface,
                     borderColor: AppColors.primary,
                     textColor: AppColors.primary,
@@ -756,7 +758,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Owner Workspace', style: AppTextStyles.titleLarge),
+        Text(LocaleKeys.propertyDetailsOwnerWorkspace.tr(), style: AppTextStyles.titleLarge),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(16),
@@ -768,7 +770,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Property Status', style: AppTextStyles.bodyMedium),
+              Text(LocaleKeys.propertyDetailsPropertyStatus.tr(), style: AppTextStyles.bodyMedium),
               if (extras.propertyStatus != null)
                 StatusBadgeWidget(status: extras.propertyStatus!),
             ],
@@ -777,7 +779,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         if (extras.pendingBookingRequests.isNotEmpty) ...[
           const SizedBox(height: 24),
           Text(
-            'Pending Requests (${extras.pendingBookingRequests.length})',
+            LocaleKeys.propertyDetailsPendingRequests.tr(namedArgs: {'count': extras.pendingBookingRequests.length.toString()}),
             style: AppTextStyles.titleMedium,
           ),
           const SizedBox(height: 16),
@@ -820,11 +822,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Payment Frequency: ${request.paymentFrequency.displayName}',
+                      LocaleKeys.propertyDetailsPaymentFrequency.tr(namedArgs: {'frequency': request.paymentFrequency.displayName}),
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Dates: ${request.startDate.toIso8601String().split('T')[0]} to ${request.endDate.toIso8601String().split('T')[0]}',
+                      LocaleKeys.propertyDetailsDates.tr(namedArgs: {'start': request.startDate.toIso8601String().split('T')[0], 'end': request.endDate.toIso8601String().split('T')[0]}),
                       style: AppTextStyles.bodyMedium,
                     ),
                     const SizedBox(height: 16),
@@ -842,7 +844,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                                 extras.pendingBookingRequests.remove(request);
                               });
                             },
-                            text: 'Accept',
+                            text: LocaleKeys.propertyDetailsAccept.tr(),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -858,7 +860,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                                 extras.pendingBookingRequests.remove(request);
                               });
                             },
-                            text: 'Decline',
+                            text: LocaleKeys.propertyDetailsDecline.tr(),
                             backgroundColor: AppColors.surface,
                             borderColor: AppColors.primary,
                             textColor: AppColors.primary,
@@ -875,7 +877,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         if (extras.contractsHistory.isNotEmpty) ...[
           const SizedBox(height: 24),
           Text(
-            'Contracts History (${extras.contractsHistory.length})',
+            LocaleKeys.propertyDetailsContractsHistory.tr(namedArgs: {'count': extras.contractsHistory.length.toString()}),
             style: AppTextStyles.titleMedium,
           ),
           const SizedBox(height: 16),
@@ -898,7 +900,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                           StatusBadgeWidget(status: contract.contractStatus),
                           const SizedBox(width: 8),
                           Text(
-                            'Expiry Date: ${DateFormatter.format(contract.expiryDate)}',
+                            LocaleKeys.propertyDetailsExpiryDate.tr(namedArgs: {'date': DateFormatter.format(contract.expiryDate)}),
                           ),
                         ],
                       ),
@@ -921,7 +923,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                             'pending') ...[
                           Expanded(
                             child: CustomGeneralButton(
-                              text: "Cancel",
+                              text: LocaleKeys.propertyButtonsCancel.tr(),
                               onPressed: () {
                                 context
                                     .read<BookingContractCubit>()
@@ -938,7 +940,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         ],
                         Expanded(
                           child: CustomGeneralButton(
-                            text: "Contract",
+                            text: LocaleKeys.propertyDetailsContract.tr(),
                             onPressed: () {
                               context.push(
                                 AppRoutes.contractScreen,

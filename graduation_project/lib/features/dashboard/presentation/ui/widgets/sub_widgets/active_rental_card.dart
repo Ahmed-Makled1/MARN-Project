@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
@@ -107,14 +109,14 @@ class ActiveRentalCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _RentalInfoItem(
-                    label: 'Start Date',
+                    label: LocaleKeys.propertyBookingStartDate.tr(),
                     value: DateFormatter.format(rental.startDate),
                   ),
                 ),
 
                 Expanded(
                   child: _RentalInfoItem(
-                    label: 'End Date',
+                    label: LocaleKeys.propertyBookingEndDate.tr(),
                     value: DateFormatter.format(rental.endDate),
                   ),
                 ),
@@ -128,7 +130,7 @@ class ActiveRentalCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _RentalInfoItem(
-                    label: 'Payment Frequency',
+                    label: LocaleKeys.dashboardManagementPaymentFrequencyLabel.tr(),
                     value: rental.paymentFrequency.displayName.isNotEmpty
                     ? rental.paymentFrequency.displayName
                     : rental.paymentFrequency.name,
@@ -137,10 +139,10 @@ class ActiveRentalCard extends StatelessWidget {
 
                 Expanded(
                   child: _RentalInfoItem(
-                    label: 'Next Payment',
+                    label: LocaleKeys.dashboardManagementNextPayment.tr(),
                     value: rental.nextPaymentScheduleDate != null
                         ? DateFormatter.format(rental.nextPaymentScheduleDate!)
-                        : 'No schedule',
+                        : LocaleKeys.dashboardManagementNoSchedule.tr(),
                   ),
                 ),
               ],
@@ -150,12 +152,12 @@ class ActiveRentalCard extends StatelessWidget {
 
             // PAYMENT STATUS
             _RentalInfoItem(
-              label: 'Payment Status',
+              label: LocaleKeys.dashboardManagementPaymentStatusLabel.tr(),
               value: rental.nextPaymentScheduleStatus != null
                   ? (rental.nextPaymentScheduleStatus!.displayName.isNotEmpty
                       ? rental.nextPaymentScheduleStatus!.displayName
                       : rental.nextPaymentScheduleStatus!.name)
-                  : 'Unknown',
+                  : LocaleKeys.dashboardManagementUnknown.tr(),
             ),
 
             const SizedBox(height: 20),
@@ -165,7 +167,7 @@ class ActiveRentalCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: CustomGeneralButton(
-                    text: "Contract",
+                    text: LocaleKeys.dashboardManagementContract.tr(),
                     icon: Icons.description,
                     onPressed: () {
                       context.push(
@@ -180,7 +182,7 @@ class ActiveRentalCard extends StatelessWidget {
                 const SizedBox(width: 16),
                 Expanded(
                   child: CustomGeneralButton(
-                    text: "Payment",
+                    text: LocaleKeys.dashboardManagementPayment.tr(),
                     icon: Icons.payment,
                     onPressed: canPay
                         ? () {
@@ -200,7 +202,9 @@ class ActiveRentalCard extends StatelessWidget {
               const SizedBox(height: 8),
               Center(
                 child: Text(
-                  'The payment is only available 7 days before the due date (starting from ${DateFormatter.format(dueDate.subtract(const Duration(days: 7)))})',
+                  LocaleKeys.dashboardManagementPaymentOnlyAvailableSevenDays.tr(
+                    namedArgs: {'date': DateFormatter.format(dueDate.subtract(const Duration(days: 7)))},
+                  ),
                   style: AppTextStyles.bodySmall.copyWith(
                     color: AppColors.error,
                     fontWeight: FontWeight.bold,
@@ -211,7 +215,7 @@ class ActiveRentalCard extends StatelessWidget {
             ],
             const SizedBox(height: 16),
             CustomGeneralButton(
-              text: "Chat with the owner",
+              text: LocaleKeys.dashboardManagementChatWithOwner.tr(),
               icon: Icons.chat,
               onPressed: () {
                 context.push(

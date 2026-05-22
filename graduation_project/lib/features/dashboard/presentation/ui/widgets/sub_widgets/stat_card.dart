@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -10,10 +12,10 @@ List<Widget> buildRenterStatCards(RenterDashboardEntity dashboardStats) {
   if (dashboardStats.nextPayment != null) {
     cards.add(
       StatCard(
-        title: 'Next Payment Rent',
-        value: '${dashboardStats.nextPayment!.amount.toStringAsFixed(0)} EGP',
+        title: LocaleKeys.dashboardStatisticsNextPaymentRent.tr(),
+        value: LocaleKeys.dashboardReportsAmountEgp.tr(namedArgs: {'amount': dashboardStats.nextPayment!.amount.toStringAsFixed(0)}),
         subtitle:
-            'Due: ${DateFormatter.format(dashboardStats.nextPayment!.date)}',
+            LocaleKeys.dashboardReportsDue.tr(namedArgs: {'date': DateFormatter.format(dashboardStats.nextPayment!.date)}),
         icon: Icons.credit_card,
         color: AppColors.primary,
         width: 200,
@@ -24,7 +26,7 @@ List<Widget> buildRenterStatCards(RenterDashboardEntity dashboardStats) {
   if (dashboardStats.activeRentalsCount != null) {
     cards.add(
       StatCard(
-        title: 'Active Rentals',
+        title: LocaleKeys.dashboardStatisticsActiveRentals.tr(),
         value: dashboardStats.activeRentalsCount.toString(),
         icon: Icons.home_outlined,
         color: AppColors.primary,
@@ -36,7 +38,7 @@ List<Widget> buildRenterStatCards(RenterDashboardEntity dashboardStats) {
   if (dashboardStats.savedPropertiesCount != null) {
     cards.add(
       StatCard(
-        title: 'Saved Properties',
+        title: LocaleKeys.dashboardStatisticsSavedProperties.tr(),
         value: dashboardStats.savedPropertiesCount.toString(),
         icon: Icons.favorite_border,
         color: AppColors.secondary,
@@ -53,11 +55,11 @@ List<Widget> buildOwnerStatCards(OwnerDashboardEntity dashboardStats) {
 
   cards.add(
     StatCard(
-      title: 'Total Revenue',
+      title: LocaleKeys.dashboardStatisticsTotalRevenue.tr(),
       value:
-          '${dashboardStats.withdrawableEarnings?.toStringAsFixed(0) ?? '0'} EGP',
+          LocaleKeys.dashboardReportsAmountEgp.tr(namedArgs: {'amount': dashboardStats.withdrawableEarnings?.toStringAsFixed(0) ?? '0'}),
       subtitle:
-          'On hold: ${dashboardStats.onHoldEarnings?.toStringAsFixed(0) ?? '0'} EGP',
+          LocaleKeys.dashboardStatisticsOnHoldAmount.tr(namedArgs: {'amount': dashboardStats.onHoldEarnings?.toStringAsFixed(0) ?? '0'}),
       icon: Icons.account_balance_wallet_outlined,
       color: AppColors.success,
       width: 200,
@@ -65,9 +67,9 @@ List<Widget> buildOwnerStatCards(OwnerDashboardEntity dashboardStats) {
   );
   cards.add(
     StatCard(
-      title: 'My Properties',
+      title: LocaleKeys.dashboardStatisticsMyProperties.tr(),
       value: dashboardStats.propertiesCount?.toString() ?? '0',
-      subtitle: '${dashboardStats.occupiedPlaces ?? 0} occupied',
+      subtitle: LocaleKeys.dashboardStatisticsOccupied.tr(namedArgs: {'count': (dashboardStats.occupiedPlaces ?? 0).toString()}),
       icon: Icons.home_work_outlined,
       color: AppColors.primary,
       width: 170,
@@ -75,7 +77,7 @@ List<Widget> buildOwnerStatCards(OwnerDashboardEntity dashboardStats) {
   );
   cards.add(
     StatCard(
-      title: 'Pending Requests',
+      title: LocaleKeys.dashboardStatisticsPendingRequests.tr(),
       value: dashboardStats.pendingBookingRequestsCount?.toString() ?? '0',
       icon: Icons.pending_actions_outlined,
       color: AppColors.warning,
@@ -84,7 +86,7 @@ List<Widget> buildOwnerStatCards(OwnerDashboardEntity dashboardStats) {
   );
   cards.add(
     StatCard(
-      title: 'Total Views',
+      title: LocaleKeys.dashboardStatisticsTotalViews.tr(),
       value: dashboardStats.totalViews?.toString() ?? '0',
       icon: Icons.visibility_outlined,
       color: AppColors.secondary,

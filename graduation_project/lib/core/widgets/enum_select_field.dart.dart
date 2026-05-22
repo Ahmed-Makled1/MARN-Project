@@ -3,6 +3,8 @@ import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class EnumSelectField extends StatefulWidget {
   final String? labelText;
@@ -99,7 +101,10 @@ class _EnumSelectFieldState extends State<EnumSelectField> {
               value: selectedValue,
               isExpanded: true,
               icon: const Icon(Icons.keyboard_arrow_down_rounded),
-              hint: Text("Select", style: AppTextStyles.bodyHint),
+              hint: Text(
+                LocaleKeys.commonSelect.tr(),
+                style: AppTextStyles.bodyHint,
+              ),
               items: items.map((item) {
                 final isSelected = item.id == selectedValue?.id;
 

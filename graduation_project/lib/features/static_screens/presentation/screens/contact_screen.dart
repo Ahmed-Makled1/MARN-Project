@@ -1,3 +1,4 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
@@ -9,6 +10,7 @@ import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/features/static_screens/data/support_service.dart';
 import 'package:MARN/features/static_screens/presentation/widgets/build_static_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ContactScreen extends StatefulWidget {
@@ -62,7 +64,7 @@ class _ContactScreenState extends State<ContactScreen> {
             context,
             message:
                 response.data["message"] ??
-                "Your message was sent successfully!",
+                LocaleKeys.staticScreensMessagesMessageSentSuccess.tr(),
             isError: false,
           );
           // Clear form fields
@@ -79,7 +81,7 @@ class _ContactScreenState extends State<ContactScreen> {
       if (mounted) {
         buildSnackBar(
           context,
-          message: "Failed to send message. Please try again later.",
+          message: LocaleKeys.staticScreensMessagesMessageSentError.tr(),
           isError: true,
         );
       }
@@ -101,32 +103,32 @@ class _ContactScreenState extends State<ContactScreen> {
           child: Column(
             children: [
               buildAppBar(context),
-              const BuildHeader(
-                title: "Contact Us",
-                subtitle: "Get in touch with us for any inquiries or support.",
+              BuildHeader(
+                title: LocaleKeys.staticScreensTitlesContactUs.tr(),
+                subtitle: LocaleKeys.staticScreensSubtitlesContactUs.tr(),
               ),
               const SizedBox(height: 16),
-              const Wrap(
+              Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
                   BuildStaticCard(
-                    title: "Phone",
+                    title: LocaleKeys.staticScreensLabelsPhone.tr(),
                     description: "01009961729",
                     icon: Icons.phone,
                   ),
                   BuildStaticCard(
-                    title: "Email",
+                    title: LocaleKeys.staticScreensLabelsEmail.tr(),
                     description: "marn@gmail.com",
                     icon: Icons.email,
                   ),
                   BuildStaticCard(
-                    title: "Location",
-                    description: "Egypt, Damietta",
+                    title: LocaleKeys.staticScreensLabelsLocation.tr(),
+                    description: LocaleKeys.staticScreensLabelsLocationValue.tr(),
                     icon: Icons.location_on,
                   ),
                   BuildStaticCard(
-                    title: "WhatsApp",
+                    title: LocaleKeys.staticScreensLabelsWhatsapp.tr(),
                     description: "01009961729",
                     icon: Icons.message,
                   ),
@@ -139,77 +141,77 @@ class _ContactScreenState extends State<ContactScreen> {
                     children: [
                       CustomTextFormField(
                         controller: _fullNameController,
-                        labelText: "Full Name",
-                        hintText: "Full Name",
+                        labelText: LocaleKeys.staticScreensPlaceholdersFullName.tr(),
+                        hintText: LocaleKeys.staticScreensPlaceholdersFullName.tr(),
                         type: CustomTextFormFieldType.name,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return "Please enter your full name";
+                            return LocaleKeys.staticScreensValidationFullNameRequired.tr();
                           }
                           return null;
                         },
                       ),
                       CustomTextFormField(
                         controller: _emailController,
-                        labelText: "Email Address",
-                        hintText: "Email Address",
+                        labelText: LocaleKeys.staticScreensPlaceholdersEmailAddress.tr(),
+                        hintText: LocaleKeys.staticScreensPlaceholdersEmailAddress.tr(),
                         type: CustomTextFormFieldType.email,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return "Please enter your email address";
+                            return LocaleKeys.staticScreensValidationEmailRequired.tr();
                           }
                           final emailRegExp = RegExp(
                             r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
                           );
                           if (!emailRegExp.hasMatch(value.trim())) {
-                            return "Please enter a valid email address";
+                            return LocaleKeys.staticScreensValidationEmailInvalid.tr();
                           }
                           return null;
                         },
                       ),
                       CustomTextFormField(
                         controller: _phoneNumberController,
-                        labelText: "Phone Number",
+                        labelText: LocaleKeys.staticScreensPlaceholdersPhoneNumber.tr(),
                         hintText: "+201012345678",
                         type: CustomTextFormFieldType.number,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return "Please enter your phone number";
+                            return LocaleKeys.staticScreensValidationPhoneNumberRequired.tr();
                           }
                           return null;
                         },
                       ),
                       CustomTextFormField(
                         controller: _subjectController,
-                        labelText: "Subject",
-                        hintText: "Subject",
+                        labelText: LocaleKeys.staticScreensPlaceholdersSubject.tr(),
+                        hintText: LocaleKeys.staticScreensPlaceholdersSubject.tr(),
                         type: CustomTextFormFieldType.name,
                         prefixIcon: Icons.subject,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return "Please enter a subject";
+                            return LocaleKeys.staticScreensValidationSubjectRequired.tr();
                           }
                           return null;
                         },
                       ),
                       CustomTextFormField(
                         controller: _messageController,
-                        labelText: "Message",
-                        hintText: "Message",
+                        labelText: LocaleKeys.staticScreensPlaceholdersMessage.tr(),
+                        hintText: LocaleKeys.staticScreensPlaceholdersMessage.tr(),
                         type: CustomTextFormFieldType.name,
                         prefixIcon: Icons.message,
                         maxLines: 10,
                         minLines: 6,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return "Please enter your message";
+                            return LocaleKeys.staticScreensValidationMessageRequired.tr();
                           }
                           return null;
                         },
                       ),
                       const SizedBox(height: 28),
                       CustomGeneralButton(
-                        text: "Send Message",
+                        text: LocaleKeys.staticScreensButtonsSendMessage.tr(),
                         isLoading: _isLoading,
                         onPressed: _isLoading ? null : _submitForm,
                       ),

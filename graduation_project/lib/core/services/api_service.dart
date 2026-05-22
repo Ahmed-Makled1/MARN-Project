@@ -8,29 +8,38 @@ class ApiService {
 
   final String _baseUrl = ApiKeys.apiBaseUrl;
 
+  /// Returns the current language from SharedPreferences (defaults to 'en')
+  String get _language =>
+      SharedPreferencesHelper.getString(LocalStorageVariables.language) ?? 'en';
+
+  /// Base headers shared across all requests (Auth + Accept-Language)
+  Map<String, String> get _baseHeaders {
+    final headers = <String, String>{
+      'Accept-Language': _language,
+    };
+    final token = SharedPreferencesHelper.getString(LocalStorageVariables.token);
+    if (token != null) {
+      headers['Authorization'] = 'Bearer $token';
+    }
+    return headers;
+  }
+
   Future<Response> get({
     required String endPoint,
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    Map<String, String> headers = {};
-    final String? token = SharedPreferencesHelper.getString(
-      LocalStorageVariables.token,
-    );
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
-    }
-    if (options != null && options.headers != null) {
+    final headers = Map<String, String>.from(_baseHeaders);
+    if (options?.headers != null) {
       headers.addAll(
-        options.headers!.map((key, value) => MapEntry(key, value.toString())),
+        options!.headers!.map((key, value) => MapEntry(key, value.toString())),
       );
     }
-    var response = await _dio.get(
+    return await _dio.get(
       '$_baseUrl$endPoint',
       options: (options ?? Options()).copyWith(headers: headers),
       queryParameters: queryParameters,
     );
-    return response;
   }
 
   Future<Response> post({
@@ -39,21 +48,14 @@ class ApiService {
     Map<String, String>? headers,
     Map<String, dynamic>? queryParameters,
   }) async {
-    headers ??= {};
-    final String? token = SharedPreferencesHelper.getString(
-      LocalStorageVariables.token,
-    );
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
-    }
-    var response = await _dio.post(
+    final allHeaders = Map<String, String>.from(_baseHeaders)
+      ..addAll(headers ?? {});
+    return await _dio.post(
       '$_baseUrl$endPoint',
       data: body,
-      options: Options(headers: headers),
+      options: Options(headers: allHeaders),
       queryParameters: queryParameters,
     );
-
-    return response;
   }
 
   Future<Response> put({
@@ -61,15 +63,8 @@ class ApiService {
     dynamic body,
     Map<String, String>? headers,
   }) async {
-    final token = SharedPreferencesHelper.getString(
-      LocalStorageVariables.token,
-    );
-
-    final allHeaders = {
-      if (token != null) 'Authorization': 'Bearer $token',
-      ...?headers,
-    };
-
+    final allHeaders = Map<String, String>.from(_baseHeaders)
+      ..addAll(headers ?? {});
     return await _dio.put(
       '$_baseUrl$endPoint',
       data: body,
@@ -81,39 +76,21 @@ class ApiService {
     required String endPoint,
     Map<String, dynamic>? body,
   }) async {
-    Map<String, String> headers = {};
-    final String? token = SharedPreferencesHelper.getString(
-      LocalStorageVariables.token,
-    );
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
-    }
-    var response = await _dio.patch(
+    return await _dio.patch(
       '$_baseUrl$endPoint',
       data: body,
-      options: Options(headers: headers),
+      options: Options(headers: _baseHeaders),
     );
-
-    return response;
   }
 
   Future<Response> delete({
     required String endPoint,
     Map<String, dynamic>? body,
   }) async {
-    Map<String, String> headers = {};
-    final String? token = SharedPreferencesHelper.getString(
-      LocalStorageVariables.token,
-    );
-    if (token != null) {
-      headers.addAll({'Authorization': 'Bearer $token'});
-    }
-    var response = await _dio.delete(
+    return await _dio.delete(
       '$_baseUrl$endPoint',
       data: body,
-      options: Options(headers: headers),
+      options: Options(headers: _baseHeaders),
     );
-
-    return response;
   }
 }

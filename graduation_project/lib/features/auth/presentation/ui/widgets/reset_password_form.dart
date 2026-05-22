@@ -1,8 +1,10 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -40,12 +42,12 @@ class _ResetPasswordFormState extends State<ResetPasswordForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text("Set New Password", style: AppTextStyles.headlineMedium),
+            Text(LocaleKeys.authResetPasswordTitle.tr(), style: AppTextStyles.headlineMedium),
 
             const SizedBox(height: 8),
 
             Text(
-              "Resetting password for ${widget.email}",
+              LocaleKeys.authResetPasswordSubtitle.tr(args: [widget.email]),
               style: AppTextStyles.bodySmall,
             ),
             const SizedBox(height: 30),
@@ -54,8 +56,8 @@ class _ResetPasswordFormState extends State<ResetPasswordForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.password,
               controller: passwordController,
-              labelText: "New Password",
-              hintText: "Create a password",
+              labelText: LocaleKeys.authPlaceholdersPassword.tr(),
+              hintText: LocaleKeys.authPlaceholdersCreatePasswordHint.tr(),
             ),
 
             const SizedBox(height: 6),
@@ -66,21 +68,21 @@ class _ResetPasswordFormState extends State<ResetPasswordForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.password,
               controller: confirmPasswordController,
-              labelText: "Confirm Password",
-              hintText: "Confirm your password",
+              labelText: LocaleKeys.authPlaceholdersConfirmPassword.tr(),
+              hintText: LocaleKeys.authPlaceholdersConfirmPasswordHint.tr(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return "Confirm Password is required";
+                  return LocaleKeys.authValidationConfirmPasswordRequired.tr();
                 }
                 if (value != passwordController.text) {
-                  return "Confirm Password do not match";
+                  return LocaleKeys.authValidationPasswordsDoNotMatch.tr();
                 }
                 return null;
               },
             ),
             const SizedBox(height: 25),
             CustomGeneralButton(
-              text: "Reset Password",
+              text: LocaleKeys.authButtonsResetPassword.tr(),
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
                   context.read<AuthCubit>().resetPassword(

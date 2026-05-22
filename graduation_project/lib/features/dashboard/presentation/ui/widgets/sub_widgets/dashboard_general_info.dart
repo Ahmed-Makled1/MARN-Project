@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -49,7 +51,13 @@ class DashboardGeneralInfo extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Status: ${accountStatus!.displayName.isNotEmpty ? accountStatus!.displayName : accountStatus!.name}',
+                        LocaleKeys.dashboardStatusAccountStatus.tr(
+                          namedArgs: {
+                            'status': accountStatus!.displayName.isNotEmpty
+                                ? accountStatus!.displayName
+                                : accountStatus!.name
+                          },
+                        ),
                         style: AppTextStyles.bodyMedium,
                         overflow: TextOverflow.ellipsis,
                       ),

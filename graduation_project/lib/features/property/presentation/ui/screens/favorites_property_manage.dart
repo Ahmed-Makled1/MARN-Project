@@ -2,6 +2,8 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/app_bar_widget.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
 import 'package:MARN/features/property/presentation/ui/widgets/property_card.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +54,7 @@ class _FavoritesPropertyManageState extends State<FavoritesPropertyManage> {
           } else if (state is PropertyGetSavedPropertiesLoading) {
             return buildLoading();
           } else {
-            return const Center(child: Text("No properties found"));
+            return Center(child: Text(LocaleKeys.propertyEmptyState.tr()));
           }
         },
       ),

@@ -1,3 +1,4 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/utilities/app_images.dart';
@@ -5,7 +6,9 @@ import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_header.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/features/static_screens/data/static_data/static_data_provider.dart';
 import 'package:MARN/features/static_screens/presentation/widgets/build_static_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class AboutMarnScreen extends StatelessWidget {
@@ -13,6 +16,8 @@ class AboutMarnScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final aboutData = StaticDataProvider.getAboutMarn(context);
+
     return Scaffold(
       backgroundColor: AppColors.transparent,
       body: SafeArea(
@@ -21,11 +26,10 @@ class AboutMarnScreen extends StatelessWidget {
             children: [
               buildAppBar(context),
               BuildHeader(
-                title: "About MARN",
-                subtitle:
-                    "Learn more about MARN and our mission to simplify the rental process.",
+                title: LocaleKeys.staticScreensTitlesAboutMarn.tr(),
+                subtitle: LocaleKeys.staticScreensSubtitlesAboutMarn.tr(),
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: Image.asset(
@@ -35,91 +39,67 @@ class AboutMarnScreen extends StatelessWidget {
                   fit: BoxFit.cover,
                 ),
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               CustomGeneralContainer(
                 child: Column(
                   children: [
-                    Text("Our Mission", style: AppTextStyles.headlineLarge),
-                    SizedBox(height: 16),
                     Text(
-                      "At MARN, we believe everyone deserves a place they can call home. Our mission is to make the rental process enjoyable, efficient, and transparent for both property owners and tenants. Founded in 2026 as a small startup, we've grown to serve thousands across +100 cities, becoming a trusted platform for rental needs.",
+                      LocaleKeys.staticScreensTitlesOurMission.tr(),
+                      style: AppTextStyles.headlineLarge,
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      aboutData.missionText,
                       textAlign: TextAlign.center,
                       style: AppTextStyles.bodyMedium,
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 16),
-              Text("Our Values", style: AppTextStyles.headlineLarge),
+              const SizedBox(height: 16),
               Text(
-                "The principles that guide everything we do",
+                LocaleKeys.staticScreensTitlesOurValues.tr(),
+                style: AppTextStyles.headlineLarge,
+              ),
+              Text(
+                LocaleKeys.staticScreensSubtitlesOurValues.tr(),
                 style: AppTextStyles.bodyMedium,
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: [
-                  BuildStaticCard(
-                    title: "Transparency",
-                    description: "Honest communication",
-                    icon: Icons.visibility,
-                  ),
-                  BuildStaticCard(
-                    title: "Trust",
-                    description: "Building lasting relationships",
-                    icon: Icons.favorite,
-                  ),
-                  BuildStaticCard(
-                    title: "Community",
-                    description: "Connecting people with places",
-                    icon: Icons.people,
-                  ),
-                  BuildStaticCard(
-                    title: "Innovation",
-                    description: "Using modern technology",
-                    icon: Icons.lightbulb,
-                  ),
-                ],
+                children: aboutData.values
+                    .map((v) => BuildStaticCard(
+                          title: v.title,
+                          description: v.description,
+                          icon: v.icon,
+                        ))
+                    .toList(),
               ),
-              SizedBox(height: 16),
-              Text("Meet Our Team", style: AppTextStyles.headlineLarge),
+              const SizedBox(height: 16),
               Text(
-                "Meet the talented individuals behind MARN",
+                LocaleKeys.staticScreensTitlesMeetOurTeam.tr(),
+                style: AppTextStyles.headlineLarge,
+              ),
+              Text(
+                LocaleKeys.staticScreensSubtitlesMeetOurTeam.tr(),
                 style: AppTextStyles.bodyMedium,
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: [
-                  BuildStaticCard(
-                    title: "Mobile Developer",
-                    description: "Ahmed Makled",
-                    icon: Icons.phone_android,
-                    height: 200,
-                  ),
-                  BuildStaticCard(
-                    title: "Back-End Developer",
-                    description: "- Fares Eldagen \n- Mazen Rabiaa",
-                    icon: Icons.storage,
-                    height: 200,
-                  ),
-                  BuildStaticCard(
-                    title: "AI Developers",
-                    description: "- Abdelrahman Eissa",
-                    icon: Icons.smart_toy,
-                    height: 200,
-                  ),
-                  BuildStaticCard(
-                    title: "Front-End Developers",
-                    description: "- Kaream Foda \n- Mahmoud Elshiha",
-                    icon: Icons.code,
-                    height: 200,
-                  ),
-                ],
+                children: aboutData.team
+                    .map((t) => BuildStaticCard(
+                          title: t.title,
+                          description: t.description,
+                          icon: t.icon,
+                          height: t.height,
+                        ))
+                    .toList(),
               ),
-              BuildFooter(),
+              const BuildFooter(),
             ],
           ),
         ),

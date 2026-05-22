@@ -10,6 +10,8 @@ import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class IdentityVerificationScreen extends StatefulWidget {
   const IdentityVerificationScreen({super.key});
@@ -144,13 +146,13 @@ class _IdentityVerificationScreenState
                             children: [
                               ImageCardWidget(
                                 imagePath: frontIdImagePath,
-                                labelText: "Front of ID Card",
+                                labelText: LocaleKeys.profileVerificationFrontIdCard.tr(),
                                 width: 300,
                                 height: 175,
                                 isEditable: true,
                                 isRequired: true,
                                 showError: showErrorIdFront,
-                                errorText: "Front of ID Card is required",
+                                errorText: LocaleKeys.profileVerificationFrontIdRequired.tr(),
                                 onImagePicked: (file) {
                                   frontIdImage = file;
                                   frontIdImagePath = file.path;
@@ -158,13 +160,13 @@ class _IdentityVerificationScreenState
                               ),
                               ImageCardWidget(
                                 imagePath: backIdImagePath,
-                                labelText: "Back of ID Card",
+                                labelText: LocaleKeys.profileVerificationBackIdCard.tr(),
                                 width: 300,
                                 height: 175,
                                 isEditable: true,
                                 isRequired: true,
                                 showError: showErrorIdBack,
-                                errorText: "Back of ID Card is required",
+                                errorText: LocaleKeys.profileVerificationBackIdRequired.tr(),
                                 onImagePicked: (file) {
                                   backIdImage = file;
                                   backIdImagePath = file.path;
@@ -177,29 +179,29 @@ class _IdentityVerificationScreenState
 
                           CustomTextFormField(
                             controller: arabicAddressController,
-                            hintText: "Arabic Address",
-                            labelText: "Arabic Address",
+                            hintText: LocaleKeys.profileVerificationArabicAddress.tr(),
+                            labelText: LocaleKeys.profileVerificationArabicAddress.tr(),
                             type: CustomTextFormFieldType.name,
                           ),
 
                           CustomTextFormField(
                             controller: arabicFullNameController,
-                            hintText: "Arabic Full Name",
-                            labelText: "Arabic Full Name",
+                            hintText: LocaleKeys.profileVerificationArabicFullName.tr(),
+                            labelText: LocaleKeys.profileVerificationArabicFullName.tr(),
                             type: CustomTextFormFieldType.name,
                           ),
 
                           CustomTextFormField(
                             controller: nationalIDNumberController,
-                            hintText: "National ID Number",
-                            labelText: "National ID Number",
+                            hintText: LocaleKeys.profileVerificationNationalId.tr(),
+                            labelText: LocaleKeys.profileVerificationNationalId.tr(),
                             prefixIcon: Icons.person_outline,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Please enter your national ID number';
+                                return LocaleKeys.profileVerificationNationalIdRequired.tr();
                               }
                               if (value.length != 14) {
-                                return 'National ID number must be 14 digits';
+                                return LocaleKeys.profileVerificationNationalIdLength.tr();
                               }
                               return null;
                             },

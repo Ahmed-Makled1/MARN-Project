@@ -3,6 +3,8 @@ import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/features/auth/domain/repositories/auth_repo.dart';
 part 'auth_state.dart';
 
@@ -55,8 +57,8 @@ class AuthCubit extends Cubit<AuthState> {
           buildSnackBar(
             context,
             message:
-                "Check your email to confirm your account. Didn’t receive it?",
-            actionText: "Resend",
+                LocaleKeys.authSnackbarCheckEmailToConfirm.tr(),
+            actionText: LocaleKeys.authSnackbarResendAction.tr(),
             duration: const Duration(seconds: 5),
             icon: Icons.info_outline,
             bgColor: AppColors.primary,

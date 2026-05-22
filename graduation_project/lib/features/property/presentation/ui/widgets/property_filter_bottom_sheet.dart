@@ -4,6 +4,8 @@ import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
 import 'package:MARN/features/property/domain/entities/property_search_parameters.dart';
 import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
@@ -140,7 +142,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Filters", style: AppTextStyles.bodyLarge),
+              Text(LocaleKeys.propertyFiltersTitle.tr(), style: AppTextStyles.bodyLarge),
               IconButton(
                 icon: const Icon(Icons.close),
                 onPressed: () => Navigator.pop(context),
@@ -153,13 +155,13 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
               controller: widget.scrollController,
               padding: const EdgeInsets.only(bottom: 24),
               children: [
-                _buildSectionTitle("Sorting"),
+                _buildSectionTitle(LocaleKeys.propertyFiltersSorting.tr()),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Expanded(
                       child: EnumSelectField(
-                        labelText: "Sort By",
+                        labelText: LocaleKeys.propertyFiltersSortBy.tr(),
                         enumType: EnumType.propertySortByOptions,
                         initialValue: sortBy,
                         onChanged: (v) => setState(() => sortBy = v),
@@ -168,16 +170,22 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                     const SizedBox(width: 16),
                     Expanded(
                       child: _buildDropdown(
-                        "Order",
+                        LocaleKeys.propertyFiltersOrder.tr(),
                         sortAscending == null
                             ? null
-                            : (sortAscending! ? "Ascending" : "Descending"),
-                        ["Ascending", "Descending"],
+                            : (sortAscending!
+                                ? LocaleKeys.propertyFiltersAscending.tr()
+                                : LocaleKeys.propertyFiltersDescending.tr()),
+                        [
+                          LocaleKeys.propertyFiltersAscending.tr(),
+                          LocaleKeys.propertyFiltersDescending.tr()
+                        ],
                         (v) {
                           if (v == null)
                             setState(() => sortAscending = null);
                           else
-                            setState(() => sortAscending = v == "Ascending");
+                            setState(() => sortAscending =
+                                v == LocaleKeys.propertyFiltersAscending.tr());
                         },
                       ),
                     ),
@@ -185,12 +193,12 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 ),
                 const SizedBox(height: 24),
 
-                _buildSectionTitle("Location"),
+                _buildSectionTitle(LocaleKeys.propertyFiltersLocation.tr()),
                 Row(
                   children: [
                     Expanded(
                       child: EnumSelectField(
-                        labelText: "Governorate",
+                        labelText: LocaleKeys.propertyFiltersGovernorate.tr(),
                         enumType: EnumType.governorates,
                         initialValue: governorate,
                         onChanged: (v) => setState(() => governorate = v),
@@ -199,7 +207,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                     const SizedBox(width: 16),
                     Expanded(
                       child: EnumSelectField(
-                        labelText: "City",
+                        labelText: LocaleKeys.propertyFiltersCity.tr(),
                         enumType: EnumType.cities,
                         initialValue: city,
                         onChanged: (v) => setState(() => city = v),
@@ -221,7 +229,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Map Search",
+                            LocaleKeys.propertyFiltersMapSearch.tr(),
                             style: AppTextStyles.bodyMedium.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -230,21 +238,28 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                             onPressed: _pickLocation,
                             icon: const Icon(Icons.map),
                             label: Text(
-                              latitude != null ? "Change" : "Select on Map",
+                              latitude != null
+                                  ? LocaleKeys.propertyFiltersChange.tr()
+                                  : LocaleKeys.propertyFiltersSelectOnMap.tr(),
                             ),
                           ),
                         ],
                       ),
                       if (latitude != null && longitude != null) ...[
                         Text(
-                          "Selected: ${latitude!.toStringAsFixed(4)}, ${longitude!.toStringAsFixed(4)}",
+                          LocaleKeys.propertyFiltersSelectedCoords.tr(
+                            namedArgs: {
+                              'lat': latitude!.toStringAsFixed(4),
+                              'lng': longitude!.toStringAsFixed(4),
+                            },
+                          ),
                           style: AppTextStyles.bodySmall,
                         ),
                         const SizedBox(height: 8),
                         Row(
                           children: [
                             Text(
-                              "Radius (Km): ",
+                              LocaleKeys.propertyFiltersRadius.tr(),
                               style: AppTextStyles.bodyMedium,
                             ),
                             Expanded(
@@ -253,7 +268,11 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                                 min: 1,
                                 max: 100,
                                 divisions: 99,
-                                label: "${radiusKm?.round() ?? 10} km",
+                                label: LocaleKeys.propertyFiltersRadiusValue.tr(
+                                  namedArgs: {
+                                    'km': (radiusKm?.round() ?? 10).toString(),
+                                  },
+                                ),
                                 onChanged: (val) {
                                   setState(() {
                                     radiusKm = val;
@@ -269,16 +288,16 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 ),
                 const SizedBox(height: 24),
 
-                _buildSectionTitle("Property Details"),
+                _buildSectionTitle(LocaleKeys.propertyFiltersDetails.tr()),
                 EnumSelectField(
-                  labelText: "Property Type",
+                  labelText: LocaleKeys.propertyFiltersType.tr(),
                   enumType: EnumType.propertyTypes,
                   initialValue: type,
                   onChanged: (v) => setState(() => type = v),
                 ),
                 const SizedBox(height: 16),
                 EnumSelectField(
-                  labelText: "Rental Unit",
+                  labelText: LocaleKeys.propertyFiltersRentalUnit.tr(),
                   enumType: EnumType.rentalUnits,
                   initialValue: rentalUnit,
                   onChanged: (v) => setState(() => rentalUnit = v),
@@ -286,7 +305,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 const SizedBox(height: 16),
                 SwitchListTile(
                   title: Text(
-                    "Is Shared Property?",
+                    LocaleKeys.propertyFiltersIsShared.tr(),
                     style: AppTextStyles.bodyMedium.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -302,12 +321,12 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 ),
                 const SizedBox(height: 24),
 
-                _buildSectionTitle("Pricing & Rating"),
+                _buildSectionTitle(LocaleKeys.propertyFiltersPricingRating.tr()),
                 Row(
                   children: [
                     Expanded(
                       child: _buildNumberField(
-                        "Min Price",
+                        LocaleKeys.propertyFiltersMinPrice.tr(),
                         minPrice,
                         (v) => setState(() => minPrice = v),
                       ),
@@ -315,7 +334,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                     const SizedBox(width: 16),
                     Expanded(
                       child: _buildNumberField(
-                        "Max Price",
+                        LocaleKeys.propertyFiltersMaxPrice.tr(),
                         maxPrice,
                         (v) => setState(() => maxPrice = v),
                       ),
@@ -326,7 +345,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 Row(
                   children: [
                     Text(
-                      "Min Rating: ",
+                      LocaleKeys.propertyFiltersMinRating.tr(),
                       style: AppTextStyles.bodyMedium.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -338,7 +357,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                         max: 5,
                         divisions: 5,
                         label: minRating == 0 || minRating == null
-                            ? "Any"
+                            ? LocaleKeys.propertyFiltersAny.tr()
                             : minRating.toString(),
                         onChanged: (val) {
                           setState(() {
@@ -351,12 +370,12 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 ),
                 const SizedBox(height: 24),
 
-                _buildSectionTitle("Capacity & Space"),
+                _buildSectionTitle(LocaleKeys.propertyFiltersCapacitySpace.tr()),
                 Row(
                   children: [
                     Expanded(
                       child: _buildIntField(
-                        "Min Bedrooms",
+                        LocaleKeys.propertyFiltersMinBedrooms.tr(),
                         minBedrooms,
                         (v) => setState(() => minBedrooms = v),
                       ),
@@ -364,7 +383,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                     const SizedBox(width: 16),
                     Expanded(
                       child: _buildIntField(
-                        "Min Beds",
+                        LocaleKeys.propertyFiltersMinBeds.tr(),
                         minBeds,
                         (v) => setState(() => minBeds = v),
                       ),
@@ -376,7 +395,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                   children: [
                     Expanded(
                       child: _buildIntField(
-                        "Min Bathrooms",
+                        LocaleKeys.propertyFiltersMinBathrooms.tr(),
                         minBathrooms,
                         (v) => setState(() => minBathrooms = v),
                       ),
@@ -384,7 +403,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                     const SizedBox(width: 16),
                     Expanded(
                       child: _buildIntField(
-                        "Max Occupants",
+                        LocaleKeys.propertyFiltersMaxOccupants.tr(),
                         minMaxOccupants,
                         (v) => setState(() => minMaxOccupants = v),
                       ),
@@ -396,7 +415,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                   children: [
                     Expanded(
                       child: _buildNumberField(
-                        "Min Sq Meters",
+                        LocaleKeys.propertyFiltersMinSqMeters.tr(),
                         minSquareMeters,
                         (v) => setState(() => minSquareMeters = v),
                       ),
@@ -404,7 +423,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                     const SizedBox(width: 16),
                     Expanded(
                       child: _buildNumberField(
-                        "Max Sq Meters",
+                        LocaleKeys.propertyFiltersMaxSqMeters.tr(),
                         maxSquareMeters,
                         (v) => setState(() => maxSquareMeters = v),
                       ),
@@ -413,7 +432,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 ),
                 const SizedBox(height: 24),
 
-                _buildSectionTitle("Amenities"),
+                _buildSectionTitle(LocaleKeys.propertyFiltersAmenities.tr()),
                 Wrap(
                   spacing: 12,
                   runSpacing: 12,
@@ -464,7 +483,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
               children: [
                 Expanded(
                   child: CustomGeneralButton(
-                    text: "Clear All",
+                    text: LocaleKeys.propertyFiltersClearAll.tr(),
                     backgroundColor: AppColors.onPrimary,
                     textColor: AppColors.primary,
                     borderColor: AppColors.primaryLight,
@@ -498,7 +517,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
                 const SizedBox(width: 16),
                 Expanded(
                   child: CustomGeneralButton(
-                    text: "Apply Filters",
+                    text: LocaleKeys.propertyFiltersApply.tr(),
                     onPressed: () {
                       final params = PropertySearchParameters(
                         keyword: keyword,
@@ -568,9 +587,12 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
               value: value,
               isExpanded: true,
               icon: const Icon(Icons.keyboard_arrow_down_rounded),
-              hint: Text("Select", style: AppTextStyles.bodyHint),
+              hint: Text(LocaleKeys.commonSelect.tr(), style: AppTextStyles.bodyHint),
               items: [
-                const DropdownMenuItem<String>(value: null, child: Text("Any")),
+                DropdownMenuItem<String>(
+                  value: null,
+                  child: Text(LocaleKeys.propertyFiltersAny.tr()),
+                ),
                 ...options.map(
                   (e) => DropdownMenuItem(
                     value: e,
@@ -608,7 +630,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
           initialValue: value?.toString() ?? "",
           keyboardType: TextInputType.number,
           decoration: InputDecoration(
-            hintText: "Any",
+            hintText: LocaleKeys.propertyFiltersAny.tr(),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,
@@ -638,7 +660,7 @@ class _PropertyFilterBottomSheetState extends State<PropertyFilterBottomSheet> {
           initialValue: value?.toString() ?? "",
           keyboardType: TextInputType.number,
           decoration: InputDecoration(
-            hintText: "Any",
+            hintText: LocaleKeys.propertyFiltersAny.tr(),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,

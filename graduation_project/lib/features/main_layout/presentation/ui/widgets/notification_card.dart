@@ -6,6 +6,8 @@ import 'package:MARN/features/main_layout/domain/entities/notification_entity.da
 import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class NotificationCard extends StatefulWidget {
   const NotificationCard({super.key, required this.notification, this.onTap});
@@ -112,14 +114,14 @@ class _NotificationCardState extends State<NotificationCard> {
                         isUnread = false;
                       });
                     },
-                    child: const Text("Mark as read"),
+                    child: Text(LocaleKeys.mainLayoutNotificationsMarkAsRead.tr()),
                   ),
 
                 const Spacer(),
 
                 TextButton(
                   onPressed: widget.onTap,
-                  child: const Text("Action"),
+                  child: Text(LocaleKeys.mainLayoutNotificationsAction.tr()),
                 ),
               ],
             ),

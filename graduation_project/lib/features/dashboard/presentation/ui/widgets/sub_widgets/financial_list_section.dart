@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
@@ -71,7 +73,7 @@ class PaymentsListSection<T> extends StatelessWidget {
                 ),
 
                 title: Text(
-                  '${amount.toStringAsFixed(0)} EGP',
+                  LocaleKeys.dashboardReportsAmountEgp.tr(namedArgs: {'amount': amount.toStringAsFixed(0)}),
                   style: AppTextStyles.titleMedium,
                 ),
 
@@ -79,16 +81,20 @@ class PaymentsListSection<T> extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${isReceived ? "Received" : "Paid"} on ${DateFormatter.format(paidAt)}',
+                      isReceived
+                          ? LocaleKeys.dashboardReportsReceivedOn.tr(namedArgs: {'date': DateFormatter.format(paidAt)})
+                          : LocaleKeys.dashboardReportsPaidOn.tr(namedArgs: {'date': DateFormatter.format(paidAt)}),
                     ),
 
                     if (availableAt != null)
-                      Text('Available on ${DateFormatter.format(availableAt)}'),
+                      Text(
+                        LocaleKeys.dashboardReportsAvailableOn.tr(namedArgs: {'date': DateFormatter.format(availableAt)}),
+                      ),
 
                     const SizedBox(height: 8),
 
                     CustomGeneralButton(
-                      text: "View Contract",
+                      text: LocaleKeys.dashboardButtonsViewContract.tr(),
                       isWidthLessThanDefault: true,
                       onPressed: () {
                         context.push(
@@ -104,7 +110,7 @@ class PaymentsListSection<T> extends StatelessWidget {
 
                 trailing: status != null
                     ? Text(
-                        status.name.toUpperCase(),
+                        _getTranslatedStatus(status.name),
                         style: AppTextStyles.labelSmall.copyWith(
                           color: _getPaymentStatusColor(status),
                         ),
@@ -116,6 +122,21 @@ class PaymentsListSection<T> extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _getTranslatedStatus(String statusName) {
+    switch (statusName.toLowerCase()) {
+      case 'succeeded':
+        return LocaleKeys.dashboardStatusSucceeded.tr();
+      case 'pending':
+        return LocaleKeys.dashboardStatusPending.tr();
+      case 'failed':
+        return LocaleKeys.dashboardStatusFailed.tr();
+      case 'refunded':
+        return LocaleKeys.dashboardStatusRefunded.tr();
+      default:
+        return statusName;
+    }
   }
 
   Color _getPaymentStatusColor(EnumItem status) {

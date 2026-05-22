@@ -1,6 +1,8 @@
 import 'package:MARN/core/enums/models/enum_type.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
 
@@ -28,7 +30,7 @@ class _PropertyPricingStepState extends State<PropertyPricingStep> {
             EnumSelectField(
               enumType: EnumType.rentalUnits,
               initialValue: widget.property.rentalUnit,
-              labelText: "Billing Cycle",
+              labelText: LocaleKeys.propertyFormPricingBillingCycle.tr(),
               onChanged: (value) {
                 if (value != null) {
                   widget.property.rentalUnit = value;
@@ -40,14 +42,14 @@ class _PropertyPricingStepState extends State<PropertyPricingStep> {
             const SizedBox(height: 12),
 
             CustomTextFormField(
-              labelText: "Price (EGP)",
-              hintText: "e.g. 3000",
+              labelText: LocaleKeys.propertyFormPricingPriceLabel.tr(),
+              hintText: LocaleKeys.propertyFormPricingPriceHint.tr(),
               type: CustomTextFormFieldType.number,
               initialValue: widget.property.price?.toString(),
               validator: (value) {
-                if (value == null || value.isEmpty) return "Required";
+                if (value == null || value.isEmpty) return LocaleKeys.propertyFormPricingPriceRequired.tr();
                 if (double.tryParse(value) == null) {
-                  return "Enter a valid number";
+                  return LocaleKeys.propertyFormPricingPriceInvalid.tr();
                 }
                 return null;
               },

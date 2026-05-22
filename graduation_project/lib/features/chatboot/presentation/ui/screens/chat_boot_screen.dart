@@ -5,6 +5,8 @@ import 'package:MARN/features/chat/presentation/ui/widgets/message_bubble.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/send_message_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ChatBootScreen extends StatefulWidget {
   const ChatBootScreen({super.key});
@@ -42,7 +44,7 @@ class _ChatBootScreenState extends State<ChatBootScreen> {
                   _buildWelcomeSection(),
                   const SizedBox(height: 48),
                   _buildBotMessage(
-                    "Hi! I'm MARN's virtual assistant. How can I help you today?",
+                    LocaleKeys.chatbotMessagesWelcomeGreeting.tr(),
                     "5:10 PM",
                   ),
                 ],
@@ -95,13 +97,13 @@ class _ChatBootScreenState extends State<ChatBootScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'MARN Assistant',
+                LocaleKeys.chatbotStatusBotName.tr(),
                 style: AppTextStyles.titleMedium.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
-                'Always here to help',
+                LocaleKeys.chatbotStatusAlwaysHere.tr(),
                 style: AppTextStyles.bodySmall.copyWith(
                   color: AppColors.textSecondary,
                 ),
@@ -153,12 +155,12 @@ class _ChatBootScreenState extends State<ChatBootScreen> {
         ),
         const SizedBox(height: 24),
         Text(
-          'How can I help you today?',
+          LocaleKeys.chatbotMessagesHelpHeader.tr(),
           style: AppTextStyles.titleLarge.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         Text(
-          'Ask me anything about finding properties, scheduling tours, or using MARN',
+          LocaleKeys.chatbotMessagesHelpDesc.tr(),
           textAlign: TextAlign.center,
           style: AppTextStyles.bodyMedium.copyWith(
             color: AppColors.textSecondary,
@@ -170,10 +172,10 @@ class _ChatBootScreenState extends State<ChatBootScreen> {
           runSpacing: 12,
           alignment: WrapAlignment.center,
           children: [
-            _buildSuggestionChip('Find properties'),
-            _buildSuggestionChip('Schedule a tour'),
-            _buildSuggestionChip('Roommate matching'),
-            _buildSuggestionChip('Pricing info'),
+            _buildSuggestionChip(LocaleKeys.chatbotPromptsFindProperties.tr()),
+            _buildSuggestionChip(LocaleKeys.chatbotPromptsScheduleTour.tr()),
+            _buildSuggestionChip(LocaleKeys.chatbotPromptsRoommateMatching.tr()),
+            _buildSuggestionChip(LocaleKeys.chatbotPromptsPricingInfo.tr()),
           ],
         ),
       ],
@@ -209,7 +211,7 @@ class _ChatBootScreenState extends State<ChatBootScreen> {
       message: ChatMessageEntity(
         id: '1',
         senderId: 'chatbot',
-        senderName: 'MARN Assistant',
+        senderName: LocaleKeys.chatbotStatusBotName.tr(),
         receiverId: 'me',
         receiverName: 'User',
         content: text,

@@ -1,6 +1,8 @@
 import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 // ─── Data Model ───────────────────────────────────────────────────────────────
@@ -200,7 +202,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDs) => AlertDialog(
-          title: const Text('Select End Month & Year'),
+          title: Text(LocaleKeys.propertyBookingSelectEndMonthYear.tr()),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -269,7 +271,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(LocaleKeys.propertyButtonsCancel.tr()),
             ),
             FilledButton(
               onPressed: () {
@@ -281,7 +283,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
                 state.didChange(_endDt != null);
                 Navigator.pop(ctx);
               },
-              child: const Text('Confirm'),
+              child: Text(LocaleKeys.propertyButtonsConfirm.tr()),
             ),
           ],
         ),
@@ -297,7 +299,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDs) => AlertDialog(
-          title: const Text('Select End Year'),
+          title: Text(LocaleKeys.propertyBookingSelectEndYear.tr()),
           content: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -317,7 +319,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: Text(LocaleKeys.propertyButtonsCancel.tr()),
             ),
             FilledButton(
               onPressed: () {
@@ -326,7 +328,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
                 state.didChange(_endDt != null);
                 Navigator.pop(ctx);
               },
-              child: const Text('Confirm'),
+              child: Text(LocaleKeys.propertyButtonsConfirm.tr()),
             ),
           ],
         ),
@@ -336,22 +338,36 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
 
   // ─── UI Helpers ───────────────────────────────────────────────────────────
 
-  static const _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-
-  String _monthShort(int m) => _months[m - 1];
+  String _monthShort(int m) {
+    switch (m) {
+      case 1:
+        return LocaleKeys.propertyMonthsJan.tr();
+      case 2:
+        return LocaleKeys.propertyMonthsFeb.tr();
+      case 3:
+        return LocaleKeys.propertyMonthsMar.tr();
+      case 4:
+        return LocaleKeys.propertyMonthsApr.tr();
+      case 5:
+        return LocaleKeys.propertyMonthsMay.tr();
+      case 6:
+        return LocaleKeys.propertyMonthsJun.tr();
+      case 7:
+        return LocaleKeys.propertyMonthsJul.tr();
+      case 8:
+        return LocaleKeys.propertyMonthsAug.tr();
+      case 9:
+        return LocaleKeys.propertyMonthsSep.tr();
+      case 10:
+        return LocaleKeys.propertyMonthsOct.tr();
+      case 11:
+        return LocaleKeys.propertyMonthsNov.tr();
+      case 12:
+        return LocaleKeys.propertyMonthsDec.tr();
+      default:
+        return '--';
+    }
+  }
 
   String _fmtDay(DateParts p) =>
       p.day != null ? p.day.toString().padLeft(2, '0') : '--';
@@ -469,10 +485,10 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
       initialValue: false,
       validator: (_) {
         if (_startDt == null) {
-          return widget.startRequiredMessage ?? 'Please select a start date';
+          return widget.startRequiredMessage ?? LocaleKeys.propertyBookingStartRequired.tr();
         }
         if (_endDt == null) {
-          return widget.endRequiredMessage ?? 'Please select an end date';
+          return widget.endRequiredMessage ?? LocaleKeys.propertyBookingEndRequired.tr();
         }
         return null;
       },
@@ -484,11 +500,11 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // ── Start: always Day / Month / Year ─────────────
-            _sectionLabel('Start Date', hasError: startError),
+            _sectionLabel(LocaleKeys.propertyBookingStartDate.tr(), hasError: startError),
             Row(
               children: [
                 _activeBox(
-                  label: 'Day',
+                  label: LocaleKeys.propertyBookingDay.tr(),
                   value: _fmtDay(_startParts),
                   onTap: _pickStartDate,
                   state: state,
@@ -496,7 +512,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
                   hasError: startError,
                 ),
                 _activeBox(
-                  label: 'Month',
+                  label: LocaleKeys.propertyBookingMonth.tr(),
                   value: _fmtMonth(_startParts),
                   onTap: _pickStartDate,
                   state: state,
@@ -504,7 +520,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
                   hasError: startError,
                 ),
                 _activeBox(
-                  label: 'Year',
+                  label: LocaleKeys.propertyBookingYear.tr(),
                   value: _fmtYear(_startParts),
                   onTap: _pickStartDate,
                   state: state,
@@ -518,13 +534,13 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
             const SizedBox(height: 16),
 
             // ── End: fields depend on RentalUnit ─────────────
-            _sectionLabel('End Date', hasError: endError),
+            _sectionLabel(LocaleKeys.propertyBookingEndDate.tr(), hasError: endError),
             Row(
               children: [
                 // Daily → all 3 active (user picks full date)
                 if (_unit == 'daily') ...[
                   _activeBox(
-                    label: 'Day',
+                    label: LocaleKeys.propertyBookingDay.tr(),
                     value: _fmtDay(_endParts),
                     onTap: _pickEndDate,
                     state: state,
@@ -532,7 +548,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
                     hasError: endError,
                   ),
                   _activeBox(
-                    label: 'Month',
+                    label: LocaleKeys.propertyBookingMonth.tr(),
                     value: _fmtMonth(_endParts),
                     onTap: _pickEndDate,
                     state: state,
@@ -540,7 +556,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
                     hasError: endError,
                   ),
                   _activeBox(
-                    label: 'Year',
+                    label: LocaleKeys.propertyBookingYear.tr(),
                     value: _fmtYear(_endParts),
                     onTap: _pickEndDate,
                     state: state,
@@ -551,9 +567,9 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
 
                 // Monthly → Day derived from start (clamped), Month+Year active
                 if (_unit == 'monthly') ...[
-                  _derivedBox(label: 'Day', value: _effectiveEndDay()),
+                  _derivedBox(label: LocaleKeys.propertyBookingDay.tr(), value: _effectiveEndDay()),
                   _activeBox(
-                    label: 'Month',
+                    label: LocaleKeys.propertyBookingMonth.tr(),
                     value: _fmtMonth(_endParts),
                     onTap: _pickEndMonth,
                     state: state,
@@ -561,7 +577,7 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
                     hasError: endError,
                   ),
                   _activeBox(
-                    label: 'Year',
+                    label: LocaleKeys.propertyBookingYear.tr(),
                     value: _fmtYear(_endParts),
                     onTap: _pickEndMonth,
                     state: state,
@@ -572,10 +588,10 @@ class _SmartRangePickerState extends State<SmartRangePicker> {
 
                 // Yearly → Day+Month derived from start (day clamped), Year active
                 if (_unit == 'yearly') ...[
-                  _derivedBox(label: 'Day', value: _effectiveEndDay()),
-                  _derivedBox(label: 'Month', value: _fmtMonth(_startParts)),
+                  _derivedBox(label: LocaleKeys.propertyBookingDay.tr(), value: _effectiveEndDay()),
+                  _derivedBox(label: LocaleKeys.propertyBookingMonth.tr(), value: _fmtMonth(_startParts)),
                   _activeBox(
-                    label: 'Year',
+                    label: LocaleKeys.propertyBookingYear.tr(),
                     value: _fmtYear(_endParts),
                     onTap: _pickEndYear,
                     state: state,

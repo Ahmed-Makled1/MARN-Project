@@ -7,6 +7,8 @@ import 'package:MARN/features/booking_contracts_payments/presentation/ui/widgets
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ContractScreen extends StatefulWidget {
   final int contractId;
@@ -45,7 +47,7 @@ class _ContractScreenState extends State<ContractScreen> {
           if (state is GetContractPdfSuccess) {
             buildSnackBar(
               context,
-              message: "Contract PDF downloaded and opened successfully!",
+              message: LocaleKeys.contractsStatusPdfDownloadSuccess.tr(),
               isError: false,
             );
           }
@@ -55,7 +57,7 @@ class _ContractScreenState extends State<ContractScreen> {
           if (state is GetContractProofSuccess) {
             buildSnackBar(
               context,
-              message: "Contract OTS proof downloaded and opened successfully!",
+              message: LocaleKeys.contractsStatusProofDownloadSuccess.tr(),
               isError: false,
             );
           }
@@ -63,10 +65,19 @@ class _ContractScreenState extends State<ContractScreen> {
             buildSnackBar(context, message: state.errorMessage, isError: true);
           }
           if (state is VerifyContractSuccess) {
-            final matchStr = state.contract.match ? "Matched" : "Did NOT Match";
+            final matchStr = state.contract.match
+                ? LocaleKeys.contractsStatusMatched.tr()
+                : LocaleKeys.contractsStatusNotMatched.tr();
+            final statusStr = state.contract.status.displayName.isNotEmpty
+                ? state.contract.status.displayName
+                : state.contract.status.name;
             buildSnackBar(
               context,
-              message: "Verification Result: $matchStr\nStatus: ${state.contract.status.displayName.isNotEmpty ? state.contract.status.displayName : state.contract.status.name}\nMessage: ${state.contract.message}",
+              message: LocaleKeys.contractsDialogsVerificationResult.tr(namedArgs: {
+                "match": matchStr,
+                "status": statusStr,
+                "message": state.contract.message,
+              }),
               isError: !state.contract.match,
             );
           }

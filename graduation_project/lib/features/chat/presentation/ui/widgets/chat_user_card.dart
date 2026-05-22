@@ -7,6 +7,8 @@ import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/chat/presentation/ui/widgets/online_state.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ChatUserCard extends StatelessWidget {
   final ChatUserEntity user;
@@ -52,7 +54,7 @@ class ChatUserCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 if (user.lastMessage!.isMine) ...[
-                  Text("You : ", style: AppTextStyles.chatUserSubtitle),
+                  Text(LocaleKeys.chatMessagesYouPrefix.tr(), style: AppTextStyles.chatUserSubtitle),
                 ],
                 Expanded(
                   child: Text(

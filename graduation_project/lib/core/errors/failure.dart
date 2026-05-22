@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class Failure {
   final String _errorMessage;
@@ -29,18 +31,18 @@ class ServerFailure extends Failure {
   factory ServerFailure.fromDioException(DioException dioException) {
     switch (dioException.type) {
       case DioExceptionType.connectionTimeout:
-        return ServerFailure(errorMessage: 'Connection timeout with server');
+        return ServerFailure(errorMessage: LocaleKeys.apiErrorsConnectionTimeout.tr());
 
       case DioExceptionType.sendTimeout:
-        return ServerFailure(errorMessage: 'Failed to send request to server');
+        return ServerFailure(errorMessage: LocaleKeys.apiErrorsSendTimeout.tr());
 
       case DioExceptionType.receiveTimeout:
         return ServerFailure(
-          errorMessage: 'Failed to receive response from server',
+          errorMessage: LocaleKeys.apiErrorsReceiveTimeout.tr(),
         );
 
       case DioExceptionType.badCertificate:
-        return ServerFailure(errorMessage: 'Bad certificate received');
+        return ServerFailure(errorMessage: LocaleKeys.apiErrorsBadCertificate.tr());
 
       case DioExceptionType.badResponse:
         final response = dioException.response;
@@ -50,22 +52,22 @@ class ServerFailure extends Failure {
             response.data,
           );
         } else {
-          return ServerFailure(errorMessage: 'No response from server');
+          return ServerFailure(errorMessage: LocaleKeys.apiErrorsNoResponse.tr());
         }
 
       case DioExceptionType.cancel:
         return ServerFailure(
-          errorMessage: 'Request was cancelled, please try again',
+          errorMessage: LocaleKeys.apiErrorsRequestCancelled.tr(),
         );
 
       case DioExceptionType.connectionError:
         return ServerFailure(
-          errorMessage: 'No internet connection, please try again',
+          errorMessage: LocaleKeys.apiErrorsNoInternet.tr(),
         );
 
       case DioExceptionType.unknown:
         return ServerFailure(
-          errorMessage: 'Unexpected error, please try again',
+          errorMessage: LocaleKeys.apiErrorsUnexpectedError.tr(),
         );
     }
   }
@@ -90,7 +92,7 @@ class ServerFailure extends Failure {
           ? errors.first.toString()
           : responseData['title'] is String
           ? responseData['title']
-          : 'Unexpected error, please try again';
+          : LocaleKeys.apiErrorsUnexpectedError.tr();
 
       if (statusCode == 400 ||
           statusCode == 401 ||
@@ -108,7 +110,7 @@ class ServerFailure extends Failure {
     final errors = [];
     if (statusCode == 404) {
       return ServerFailure(
-        errorMessage: 'Request not found, please try later',
+        errorMessage: LocaleKeys.apiErrorsRequestNotFound.tr(),
         errors: errors,
         action: action,
       );
@@ -120,19 +122,19 @@ class ServerFailure extends Failure {
       //   );
     } else if (statusCode == 500) {
       return ServerFailure(
-        errorMessage: 'Server error, please try again later',
+        errorMessage: LocaleKeys.apiErrorsServerError.tr(),
         errors: errors,
         action: action,
       );
     } else if (statusCode == 503) {
       return ServerFailure(
-        errorMessage: 'Server Update now, please try again later',
+        errorMessage: LocaleKeys.apiErrorsServerUpdate.tr(),
         errors: errors,
         action: action,
       );
     } else {
       return ServerFailure(
-        errorMessage: "Unexpected Failure",
+        errorMessage: LocaleKeys.apiErrorsUnexpectedFailure.tr(),
         errors: errors,
         action: action,
       );

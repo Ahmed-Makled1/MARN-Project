@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
@@ -86,17 +88,28 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
             style: AppTextStyles.bodyLarge,
           ),
           Text(
-            "Payment Frequency: ${_displayName(ownerRequest?.paymentFrequency) ?? _displayName(renterRequest?.paymentFrequency) ?? ''}",
+            LocaleKeys.dashboardManagementPaymentFrequency.tr(
+              namedArgs: {
+                'frequency': _displayName(ownerRequest?.paymentFrequency) ??
+                    _displayName(renterRequest?.paymentFrequency) ??
+                    ''
+              },
+            ),
           ),
           Text(
-            ' 🗓 ${ownerRequest?.startDate.toString().split(' ')[0] ?? renterRequest!.startDate.toString().split(' ')[0]} to ${ownerRequest?.endDate.toString().split(' ')[0] ?? renterRequest!.endDate.toString().split(' ')[0]}',
+            LocaleKeys.dashboardManagementDatesRange.tr(
+              namedArgs: {
+                'start': ownerRequest?.startDate.toString().split(' ')[0] ?? renterRequest!.startDate.toString().split(' ')[0],
+                'end': ownerRequest?.endDate.toString().split(' ')[0] ?? renterRequest!.endDate.toString().split(' ')[0],
+              },
+            ),
           ),
           const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
                 child: CustomGeneralButton(
-                  text: "Show Property",
+                  text: LocaleKeys.dashboardButtonsShowProperty.tr(),
                   onPressed: () {
                     context.push(
                       AppRoutes.viewPropertyDetailsScreen,
@@ -124,7 +137,7 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
                     isDeleted = true;
                   });
                 },
-                text: ownerRequest != null ? 'Decline' : 'Cancel',
+                text: ownerRequest != null ? LocaleKeys.dashboardButtonsDecline.tr() : LocaleKeys.dashboardButtonsCancel.tr(),
                 backgroundColor: AppColors.surface,
                 borderColor: AppColors.primary,
                 textColor: AppColors.primary,
@@ -144,7 +157,7 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
                   isDeleted = true;
                 });
               },
-              text: 'Accept',
+              text: LocaleKeys.dashboardButtonsAccept.tr(),
             ),
           ],
         ],

@@ -7,6 +7,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/widgets/build_loading.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ImageCardWidget extends StatefulWidget {
   final String? imagePath;
@@ -19,7 +21,7 @@ class ImageCardWidget extends StatefulWidget {
   final bool isDeleteButton;
   final Function()? onDelete;
   final bool showError;
-  final String errorText;
+  final String? errorText;
   final BoxFit? fit;
 
   final Function(File file)? onImagePicked;
@@ -36,7 +38,7 @@ class ImageCardWidget extends StatefulWidget {
     this.isAddButton = false,
     this.isDeleteButton = false,
     this.onDelete,
-    this.errorText = "ID card image is required",
+    this.errorText,
     this.onImagePicked,
     this.fit,
   });
@@ -238,7 +240,7 @@ class _ImageCardWidgetState extends State<ImageCardWidget> {
           Padding(
             padding: const EdgeInsets.only(top: 6, left: 8),
             child: Text(
-              widget.errorText,
+              widget.errorText ?? LocaleKeys.validationIdCardImageRequired.tr(),
               style: const TextStyle(color: Colors.red, fontSize: 12),
             ),
           ),

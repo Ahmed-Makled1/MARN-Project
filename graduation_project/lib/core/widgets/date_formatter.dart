@@ -1,4 +1,6 @@
 import 'package:intl/intl.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class DateFormatter {
   static String format(DateTime dateTime) {
@@ -23,7 +25,7 @@ class DateFormatter {
       return time;
     }
     if (difference == 1) {
-      return "Yesterday $time";
+      return LocaleKeys.commonYesterdayTime.tr(args: [time]);
     }
     if (difference < 7) {
       final dayName = DateFormat('EEEE').format(localDate);

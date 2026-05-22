@@ -1,3 +1,6 @@
+import 'dart:ui' as ui;
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
@@ -33,11 +36,11 @@ class _EarningSectionState extends State<EarningSection> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Earnings Overview', style: AppTextStyles.titleLarge),
+                  Text(LocaleKeys.dashboardReportsEarningsOverview.tr(), style: AppTextStyles.titleLarge),
                   Text(
                     isMonthly
-                        ? 'Showing monthly growth'
-                        : 'Showing yearly growth',
+                        ? LocaleKeys.dashboardReportsShowingMonthlyGrowth.tr()
+                        : LocaleKeys.dashboardReportsShowingYearlyGrowth.tr(),
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textTertiary,
                     ),
@@ -62,7 +65,7 @@ class _EarningSectionState extends State<EarningSection> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _ChartLegend(label: 'Earnings (EGP)', color: AppColors.primary),
+              _ChartLegend(label: LocaleKeys.dashboardReportsEarningsLegend.tr(), color: AppColors.primary),
             ],
           ),
         ],
@@ -89,12 +92,12 @@ class _ToggleButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           _ToggleItem(
-            text: 'M',
+            text: LocaleKeys.dashboardReportsMonthlyToggle.tr(),
             isSelected: isMonthly,
             onTap: () => onChanged(true),
           ),
           _ToggleItem(
-            text: 'Y',
+            text: LocaleKeys.dashboardReportsYearlyToggle.tr(),
             isSelected: !isMonthly,
             onTap: () => onChanged(false),
           ),
@@ -155,11 +158,34 @@ class EarningsChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final List<String> monthNames = [
+      LocaleKeys.dashboardReportsJan.tr(),
+      LocaleKeys.dashboardReportsFeb.tr(),
+      LocaleKeys.dashboardReportsMar.tr(),
+      LocaleKeys.dashboardReportsApr.tr(),
+      LocaleKeys.dashboardReportsMay.tr(),
+      LocaleKeys.dashboardReportsJun.tr(),
+      LocaleKeys.dashboardReportsJul.tr(),
+      LocaleKeys.dashboardReportsAug.tr(),
+      LocaleKeys.dashboardReportsSep.tr(),
+      LocaleKeys.dashboardReportsOct.tr(),
+      LocaleKeys.dashboardReportsNov.tr(),
+      LocaleKeys.dashboardReportsDec.tr(),
+    ];
+
+    final ui.TextDirection textDirection = Directionality.of(context);
+
     return LayoutBuilder(
       builder: (context, constraints) {
         return CustomPaint(
           size: Size(constraints.maxWidth, constraints.maxHeight),
-          painter: _ChartPainter(data: data, isMonthly: isMonthly),
+          painter: _ChartPainter(
+            data: data,
+            isMonthly: isMonthly,
+            noDataLabel: LocaleKeys.dashboardReportsNoData.tr(),
+            monthNames: monthNames,
+            textDirection: textDirection,
+          ),
         );
       },
     );
@@ -169,8 +195,17 @@ class EarningsChart extends StatelessWidget {
 class _ChartPainter extends CustomPainter {
   final List<dynamic> data;
   final bool isMonthly;
+  final String noDataLabel;
+  final List<String> monthNames;
+  final ui.TextDirection textDirection;
 
-  _ChartPainter({required this.data, required this.isMonthly});
+  _ChartPainter({
+    required this.data,
+    required this.isMonthly,
+    required this.noDataLabel,
+    required this.monthNames,
+    required this.textDirection,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -202,7 +237,7 @@ class _ChartPainter extends CustomPainter {
       _drawText(
         canvas,
         Offset(size.width / 2, size.height / 2),
-        'No Data',
+        noDataLabel,
         textAlign: TextAlign.center,
       );
       return;
@@ -361,7 +396,7 @@ class _ChartPainter extends CustomPainter {
         text: text,
         style: TextStyle(color: AppColors.textTertiary, fontSize: fontSize),
       ),
-      textDirection: TextDirection.ltr,
+      textDirection: textDirection,
       textAlign: textAlign,
     )..layout();
 
@@ -389,21 +424,7 @@ class _ChartPainter extends CustomPainter {
   }
 
   String _getMonthName(int month) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    if (month >= 1 && month <= 12) return months[month - 1];
+    if (month >= 1 && month <= 12) return monthNames[month - 1];
     return '';
   }
 

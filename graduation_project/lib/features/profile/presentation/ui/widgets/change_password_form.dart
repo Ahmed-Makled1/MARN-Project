@@ -3,6 +3,8 @@ import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_setting_cubit.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -47,17 +49,17 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text("Set New Password", style: AppTextStyles.headlineMedium),
+            Text(LocaleKeys.profileChangePasswordTitle.tr(), style: AppTextStyles.headlineMedium),
             const SizedBox(height: 8),
-            Text("Change Password", style: AppTextStyles.bodySmall),
+            Text(LocaleKeys.profileChangePasswordSubtitle.tr(), style: AppTextStyles.bodySmall),
             const SizedBox(height: 30),
 
             /// CURRENT PASSWORD
             CustomTextFormField(
               type: CustomTextFormFieldType.password,
               controller: currentPasswordController,
-              labelText: "Current Password",
-              hintText: "Enter your current password",
+              labelText: LocaleKeys.profileChangePasswordCurrentPassword.tr(),
+              hintText: LocaleKeys.profileChangePasswordCurrentPasswordHint.tr(),
             ),
 
             const SizedBox(height: 6),
@@ -66,30 +68,30 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.password,
               controller: passwordController,
-              labelText: "New Password",
-              hintText: "Create a New Password",
+              labelText: LocaleKeys.profileChangePasswordNewPassword.tr(),
+              hintText: LocaleKeys.profileChangePasswordNewPasswordHint.tr(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return "Password is required";
+                  return LocaleKeys.profileValidationPasswordRequired.tr();
                 }
                 if (!value.contains(RegExp(r"[A-Z]"))) {
-                  return "Password Must Contains at least one Upper Case";
+                  return LocaleKeys.profileValidationPasswordUppercase.tr();
                 }
 
                 if (!value.contains(RegExp(r"[a-z]"))) {
-                  return "Password Must Contains at least one Lower Case";
+                  return LocaleKeys.profileValidationPasswordLowercase.tr();
                 }
 
                 if (!value.contains(RegExp(r"[0-9]"))) {
-                  return "Password Must Contains at least one Number";
+                  return LocaleKeys.profileValidationPasswordNumber.tr();
                 }
 
                 if (value.length < 6) {
-                  return "Password must be at least 6 characters";
+                  return LocaleKeys.profileValidationPasswordMinLength.tr();
                 }
 
                 if (value == currentPasswordController.text) {
-                  return "New Password cannot be the same as Current Password";
+                  return LocaleKeys.profileValidationPasswordSameAsCurrent.tr();
                 }
 
                 return null;
@@ -102,14 +104,14 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.password,
               controller: confirmPasswordController,
-              labelText: "Confirm Password",
-              hintText: "Confirm your password",
+              labelText: LocaleKeys.profileChangePasswordConfirmPassword.tr(),
+              hintText: LocaleKeys.profileChangePasswordConfirmPasswordHint.tr(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return "Confirm Password is required";
+                  return LocaleKeys.profileValidationConfirmPasswordRequired.tr();
                 }
                 if (value != passwordController.text) {
-                  return "Confirm Password do not match";
+                  return LocaleKeys.profileValidationPasswordsDoNotMatch.tr();
                 }
                 return null;
               },
@@ -118,7 +120,7 @@ class _ChangePasswordFormState extends State<ChangePasswordForm> {
             const SizedBox(height: 25),
 
             CustomGeneralButton(
-              text: "Change Password",
+              text: LocaleKeys.profileButtonsChangePasswordButton.tr(),
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
                   BlocProvider.of<ProfileSettingCubit>(context).changePassword(

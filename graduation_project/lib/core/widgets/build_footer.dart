@@ -2,6 +2,8 @@ import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class BuildFooter extends StatelessWidget {
   const BuildFooter({super.key});
@@ -18,7 +20,7 @@ class BuildFooter extends StatelessWidget {
         children: [
           /// COPYRIGHT
           Text(
-            '© 2026 MARN. All rights reserved.',
+            LocaleKeys.commonCopyright.tr(),
             textAlign: TextAlign.center,
             style: AppTextStyles.metadata,
           ),
@@ -31,23 +33,29 @@ class BuildFooter extends StatelessWidget {
             spacing: width < 400 ? 12 : 24,
             children: [
               _FooterLink(
-                title: "About MARN",
+                title: LocaleKeys.staticAboutMarn.tr(),
                 route: AppRoutes.aboutMarnScreen,
               ),
               _FooterLink(
-                title: "How it Works",
+                title: LocaleKeys.staticHowItWorks.tr(),
                 route: AppRoutes.howItWorksScreen,
               ),
-              _FooterLink(title: "FAQ", route: AppRoutes.faqScreen),
               _FooterLink(
-                title: "Privacy Policy",
+                title: LocaleKeys.staticFaq.tr(),
+                route: AppRoutes.faqScreen,
+              ),
+              _FooterLink(
+                title: LocaleKeys.staticPrivacyPolicy.tr(),
                 route: AppRoutes.privacyPolicyScreen,
               ),
               _FooterLink(
-                title: "Terms of Use",
+                title: LocaleKeys.staticTermsOfUse.tr(),
                 route: AppRoutes.termsOfUseScreen,
               ),
-              _FooterLink(title: "Contact Us", route: AppRoutes.contactScreen),
+              _FooterLink(
+                title: LocaleKeys.staticContactUs.tr(),
+                route: AppRoutes.contactScreen,
+              ),
             ],
           ),
         ],

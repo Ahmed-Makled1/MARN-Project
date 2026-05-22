@@ -1,9 +1,9 @@
 import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
 import 'package:flutter/material.dart';
 
-const String termsOfUseLastUpdated = "April 15, 2026";
+const String termsOfUseLastUpdatedEn = "April 15, 2026";
 
-final List<ExpansionModel> termsOfUseData = const [
+final List<ExpansionModel> termsOfUseDataEn = const [
   ExpansionModel(
     icon: Icon(Icons.description),
     title: "1. Acceptance of Terms",

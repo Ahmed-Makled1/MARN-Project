@@ -1,6 +1,8 @@
 import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
 import 'package:MARN/features/property/presentation/ui/models/property_form_state.dart';
@@ -50,16 +52,16 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             CustomTextFormField(
               type: CustomTextFormFieldType.text,
               initialValue: widget.property.title,
-              labelText: "Title",
-              hintText: "Enter property title",
+              labelText: LocaleKeys.propertyFormTitle.tr(),
+              hintText: LocaleKeys.propertyFormTitleHint.tr(),
               maxLines: 5,
               onChanged: (value) => widget.property.title = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter a title';
+                  return LocaleKeys.propertyFormTitleRequired.tr();
                 }
                 if (value.length < 10 || value.length > 100) {
-                  return 'Title must be between 10 and 100 characters';
+                  return LocaleKeys.propertyFormTitleLength.tr();
                 }
                 return null;
               },
@@ -70,7 +72,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             EnumSelectField(
               enumType: EnumType.propertyTypes,
               initialValue: widget.property.type,
-              labelText: "Property Type",
+              labelText: LocaleKeys.propertyFiltersType.tr(),
               onChanged: (value) {
                 if (value != null) {
                   widget.property.type = value;
@@ -85,12 +87,12 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               type: CustomTextFormFieldType.text,
               initialValue: widget.property.address,
               maxLines: 5,
-              labelText: "Street Address",
-              hintText: "Enter street address",
+              labelText: LocaleKeys.propertyFormAddress.tr(),
+              hintText: LocaleKeys.propertyFormAddressHint.tr(),
               onChanged: (value) => widget.property.address = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter a street address';
+                  return LocaleKeys.propertyFormAddressRequired.tr();
                 }
                 return null;
               },
@@ -101,7 +103,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             EnumSelectField(
               enumType: EnumType.cities,
               initialValue: widget.property.city,
-              labelText: "City",
+              labelText: LocaleKeys.propertyFiltersCity.tr(),
               onChanged: (value) {
                 if (value != null) {
                   widget.property.city = value;
@@ -116,12 +118,12 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               type: CustomTextFormFieldType.text,
               initialValue: widget.property.state,
               maxLines: 5,
-              labelText: "State",
-              hintText: "Enter state",
+              labelText: LocaleKeys.propertyFormStateLabel.tr(),
+              hintText: LocaleKeys.propertyFormStateHint.tr(),
               onChanged: (value) => widget.property.state = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter state';
+                  return LocaleKeys.propertyFormStateRequired.tr();
                 }
                 return null;
               },
@@ -133,12 +135,12 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.location_on,
               initialValue: widget.property.zipCode,
-              labelText: "Zip Code",
-              hintText: "Enter zip code",
+              labelText: LocaleKeys.propertyFormZip.tr(),
+              hintText: LocaleKeys.propertyFormZipHint.tr(),
               onChanged: (value) => widget.property.zipCode = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter zip code';
+                  return LocaleKeys.propertyFormZipRequired.tr();
                 }
                 return null;
               },
@@ -173,7 +175,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                "No location selected",
+                                LocaleKeys.propertyFormNoLocationSelected.tr(),
                                 style: AppTextStyles.labelLarge,
                               ),
                               const SizedBox(height: 8),
@@ -211,7 +213,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                         }
                       },
                       icon: const Icon(Icons.edit_location_alt),
-                      label: const Text('Change Location'),
+                      label: Text(LocaleKeys.propertyFormChangeLocation.tr()),
                       backgroundColor: Theme.of(context).primaryColor,
                       foregroundColor: Colors.white,
                     ),
@@ -226,13 +228,13 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.numbers,
               initialValue: widget.property.bedrooms?.toString(),
-              labelText: "Number of bedrooms",
-              hintText: "Enter number of bedrooms",
+              labelText: LocaleKeys.propertyFormBedrooms.tr(),
+              hintText: LocaleKeys.propertyFormBedroomsHint.tr(),
               onChanged: (value) =>
                   widget.property.bedrooms = int.tryParse(value) ?? 0,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter number of bedrooms';
+                  return LocaleKeys.propertyFormBedroomsRequired.tr();
                 }
                 return null;
               },
@@ -243,16 +245,16 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.numbers,
               initialValue: widget.property.bathrooms?.toString(),
-              labelText: "Number of bathrooms",
-              hintText: "Enter number of bathrooms",
+              labelText: LocaleKeys.propertyFormBathrooms.tr(),
+              hintText: LocaleKeys.propertyFormBathroomsHint.tr(),
               onChanged: (value) =>
                   widget.property.bathrooms = int.tryParse(value) ?? 0,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter number of bathrooms';
+                  return LocaleKeys.propertyFormBathroomsRequired.tr();
                 }
                 if (int.parse(value) < 1 || int.parse(value) > 50) {
-                  return 'Number of bathrooms must be between 1 and 50';
+                  return LocaleKeys.propertyFormBathroomsLength.tr();
                 }
                 return null;
               },
@@ -263,13 +265,13 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.numbers,
               initialValue: widget.property.squareMeters?.toString(),
-              labelText: "Square meters",
-              hintText: "Enter square meters",
+              labelText: LocaleKeys.propertyFormSqMeters.tr(),
+              hintText: LocaleKeys.propertyFormSqMetersHint.tr(),
               onChanged: (value) =>
                   widget.property.squareMeters = double.tryParse(value) ?? 0.0,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter square meters';
+                  return LocaleKeys.propertyFormSqMetersRequired.tr();
                 }
                 return null;
               },
@@ -279,16 +281,16 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
             CustomTextFormField(
               type: CustomTextFormFieldType.text,
               initialValue: widget.property.description,
-              labelText: "Description",
-              hintText: "Enter description",
+              labelText: LocaleKeys.propertyFormDescription.tr(),
+              hintText: LocaleKeys.propertyFormDescriptionHint.tr(),
               maxLines: 5,
               onChanged: (value) => widget.property.description = value.trim(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter description';
+                  return LocaleKeys.propertyFormDescriptionRequired.tr();
                 }
                 if (value.length < 20 || value.length > 2000) {
-                  return 'Description must be between 20 and 2000 characters';
+                  return LocaleKeys.propertyFormDescriptionLength.tr();
                 }
                 return null;
               },
@@ -298,16 +300,16 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.group,
               initialValue: widget.property.maxOccupants?.toString(),
-              labelText: "Number of People",
-              hintText: "Enter number of people",
+              labelText: LocaleKeys.propertyFormMaxOccupants.tr(),
+              hintText: LocaleKeys.propertyFormMaxOccupantsHint.tr(),
               onChanged: (value) =>
                   widget.property.maxOccupants = int.tryParse(value) ?? 0,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter number of people allowed';
+                  return LocaleKeys.propertyFormMaxOccupantsRequired.tr();
                 }
                 if (int.parse(value) < 1 || int.parse(value) > 50) {
-                  return 'Number of people must be between 1 and 50';
+                  return LocaleKeys.propertyFormMaxOccupantsLength.tr();
                 }
                 return null;
               },
@@ -324,16 +326,16 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               },
               title: Text(
                 (widget.property.isShared ?? false)
-                    ? "Shared Property"
-                    : "Not Shared Property",
+                    ? LocaleKeys.propertyStatusShared.tr()
+                    : LocaleKeys.propertyStatusNotShared.tr(),
               ),
               secondary: (widget.property.isShared ?? false)
                   ? const Icon(Icons.groups)
                   : const Icon(Icons.person),
               subtitle: Text(
                 (widget.property.isShared ?? false)
-                    ? "Property can be used by multiple people"
-                    : "Property can be used by single person or family",
+                    ? LocaleKeys.propertyStatusSharedSubtitle.tr()
+                    : LocaleKeys.propertyStatusNotSharedSubtitle.tr(),
               ),
             ),
           ],

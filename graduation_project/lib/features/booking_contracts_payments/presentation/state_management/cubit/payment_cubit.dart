@@ -2,6 +2,8 @@ import 'package:MARN/features/booking_contracts_payments/domain/repositories/pay
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/payment_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class PaymentCubit extends Cubit<PaymentState> {
   final PaymentRepo paymentRepo;
@@ -24,7 +26,7 @@ class PaymentCubit extends Cubit<PaymentState> {
           await Stripe.instance.initPaymentSheet(
             paymentSheetParameters: SetupPaymentSheetParameters(
               paymentIntentClientSecret: startPaymentEntity.clientSecret,
-              merchantDisplayName: 'MARN Rent Payment',
+              merchantDisplayName: LocaleKeys.paymentsCheckoutMerchantDisplayName.tr(),
             ),
           );
 
@@ -35,7 +37,7 @@ class PaymentCubit extends Cubit<PaymentState> {
         } on StripeException catch (e) {
           emit(
             PaymentFailure(
-              errorMessage: e.error.localizedMessage ?? 'Payment cancelled',
+              errorMessage: e.error.localizedMessage ?? LocaleKeys.paymentsErrorsPaymentCancelled.tr(),
             ),
           );
         } catch (e) {

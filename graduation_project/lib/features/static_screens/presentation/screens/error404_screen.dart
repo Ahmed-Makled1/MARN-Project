@@ -1,3 +1,4 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -5,6 +6,7 @@ import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -26,16 +28,19 @@ class Error404Screen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("404", style: AppTextStyles.headlineLarge),
-                    Text("Page Not Found", style: AppTextStyles.headlineSmall),
-                    SizedBox(height: 16),
                     Text(
-                      "The page you are looking for does not exist or has been moved.",
+                      LocaleKeys.staticScreensTitlesPageNotFound.tr(),
+                      style: AppTextStyles.headlineSmall,
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      LocaleKeys.staticScreensSubtitlesPageNotFound.tr(),
                       textAlign: TextAlign.center,
                       style: AppTextStyles.bodyMedium,
                     ),
-                    SizedBox(height: 16),
+                    const SizedBox(height: 16),
                     CustomGeneralButton(
-                      text: "Back to Home",
+                      text: LocaleKeys.staticScreensButtonsBackToHome.tr(),
                       onPressed: () {
                         context.go(AppRoutes.splashScreen);
                       },
@@ -44,7 +49,7 @@ class Error404Screen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: MediaQuery.of(context).size.height * 0.20),
-              BuildFooter(),
+              const BuildFooter(),
             ],
           ),
         ),
