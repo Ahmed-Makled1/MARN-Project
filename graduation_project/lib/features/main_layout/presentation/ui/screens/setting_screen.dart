@@ -12,6 +12,8 @@ import 'package:MARN/features/main_layout/presentation/state_management/cubit/no
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -47,21 +49,21 @@ class _SettingScreenState extends State<SettingScreen> {
           padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 16.0),
           child: ListView(
             children: [
-              const CustomDivider(text: "Account"),
+              CustomDivider(text: LocaleKeys.mainLayoutSettingsAccount.tr()),
               BuildSettingDrawerItem(
                 icon: Icons.person,
-                title: "Edit Profile",
+                title: LocaleKeys.mainLayoutSettingsEditProfile.tr(),
                 route: AppRoutes.editProfileScreen,
               ),
               BuildSettingDrawerItem(
                 icon: Icons.lock,
-                title: "Change Password",
+                title: LocaleKeys.mainLayoutSettingsChangePassword.tr(),
                 route: AppRoutes.changePasswordScreen,
               ),
-              const CustomDivider(text: "Preferences"),
+              CustomDivider(text: LocaleKeys.mainLayoutSettingsPreferences.tr()),
               BuildSettingDrawerItem(
                 icon: Icons.person_2,
-                title: "Roommate Preferences & Lifestyle",
+                title: LocaleKeys.mainLayoutSettingsRoommatePreferences.tr(),
                 route: AppRoutes.editRoommatePreferencesScreen,
               ),
               // const CustomDivider(text: "Appearance"),
@@ -70,54 +72,54 @@ class _SettingScreenState extends State<SettingScreen> {
               //   title: "Theme",
               //   route: AppRoutes.blankScreen,
               // ),
-              const CustomDivider(text: "Security"),
+              CustomDivider(text: LocaleKeys.mainLayoutSettingsSecurity.tr()),
               BuildSettingDrawerItem(
                 icon: Icons.security,
-                title: "Two-Factor Authentication",
+                title: LocaleKeys.mainLayoutSettingsTwoFactorAuth.tr(),
                 route: AppRoutes.toggleTwoFactorAuthScreen,
               ),
               BuildSettingDrawerItem(
                 icon: Icons.description,
-                title: "Identity Verification",
+                title: LocaleKeys.mainLayoutSettingsIdentityVerification.tr(),
                 route: AppRoutes.identityVerificationScreen,
               ),
-              const CustomDivider(text: "Language"),
+              CustomDivider(text: LocaleKeys.mainLayoutSettingsLanguage.tr()),
               SwitchListTile(
                 value: _isArabic,
-                title: const Text("Arabic Language"),
+                title: Text(LocaleKeys.mainLayoutSettingsArabicLanguage.tr()),
                 subtitle: Text(_isArabic ? 'عربي' : 'English'),
                 secondary: const Icon(Icons.language),
                 onChanged: _onLanguageToggle,
               ),
-              const CustomDivider(text: "Help & Support"),
+              CustomDivider(text: LocaleKeys.mainLayoutSettingsHelpSupport.tr()),
               BuildSettingDrawerItem(
                 icon: Icons.info,
-                title: "About MARN",
+                title: LocaleKeys.mainLayoutSettingsAboutMarn.tr(),
                 route: AppRoutes.aboutMarnScreen,
               ),
               BuildSettingDrawerItem(
                 icon: Icons.help,
-                title: "How it Works",
+                title: LocaleKeys.mainLayoutSettingsHowItWorks.tr(),
                 route: AppRoutes.howItWorksScreen,
               ),
               BuildSettingDrawerItem(
                 icon: Icons.question_answer,
-                title: "FAQ",
+                title: LocaleKeys.mainLayoutSettingsFaq.tr(),
                 route: AppRoutes.faqScreen,
               ),
               BuildSettingDrawerItem(
                 icon: Icons.privacy_tip,
-                title: "Privacy Policy",
+                title: LocaleKeys.mainLayoutSettingsPrivacyPolicy.tr(),
                 route: AppRoutes.privacyPolicyScreen,
               ),
               BuildSettingDrawerItem(
                 icon: Icons.description,
-                title: "Terms of Use",
+                title: LocaleKeys.mainLayoutSettingsTermsOfUse.tr(),
                 route: AppRoutes.termsOfUseScreen,
               ),
               BuildSettingDrawerItem(
                 icon: Icons.contact_mail,
-                title: "Contact",
+                title: LocaleKeys.mainLayoutSettingsContact.tr(),
                 route: AppRoutes.contactScreen,
               ),
               const Divider(),
@@ -154,7 +156,7 @@ class _SettingScreenState extends State<SettingScreen> {
                           children: [
                             ListTile(
                               leading: const Icon(Icons.logout),
-                              title: const Text("Logout"),
+                              title: Text(LocaleKeys.mainLayoutSettingsLogout.tr()),
                               onTap: () {
                                 context.read<AuthCubit>().logout();
                                 context
@@ -167,17 +169,17 @@ class _SettingScreenState extends State<SettingScreen> {
                                 Icons.delete,
                                 color: AppColors.error,
                               ),
-                              title: const Text(
-                                "Delete Account",
-                                style: TextStyle(color: AppColors.error),
+                              title: Text(
+                                LocaleKeys.mainLayoutSettingsDeleteAccount.tr(),
+                                style: const TextStyle(color: AppColors.error),
                               ),
                               onTap: () {
                                 myShowDialog(
                                   context,
-                                  title: "Delete Account",
+                                  title: LocaleKeys.mainLayoutSettingsDeleteAccountConfirmTitle.tr(),
                                   content:
-                                      "Are you sure you want to delete your account? This action cannot be undone.",
-                                  confirmText: "Delete",
+                                      LocaleKeys.mainLayoutSettingsDeleteAccountConfirmContent.tr(),
+                                  confirmText: LocaleKeys.mainLayoutSettingsDelete.tr(),
                                   onConfirm: () {
                                     context.read<AuthCubit>().deleteAccount();
                                     context

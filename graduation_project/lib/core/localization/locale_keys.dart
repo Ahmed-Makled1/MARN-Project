@@ -604,4 +604,46 @@ class LocaleKeys {
   // Payments Feature
   static const paymentsCheckoutMerchantDisplayName = 'payments.checkout.merchant_display_name';
   static const paymentsErrorsPaymentCancelled = 'payments.errors.payment_cancelled';
+
+  // Main Layout Feature
+  static const mainLayoutHomeSearchProperties = 'mainLayout.home.searchProperties';
+  static const mainLayoutHomeSearchResult = 'mainLayout.home.searchResult';
+  static const mainLayoutHomeRecommendedForYou = 'mainLayout.home.recommendedForYou';
+
+  static const mainLayoutNavDashboard = 'mainLayout.nav.dashboard';
+  static const mainLayoutNavHome = 'mainLayout.nav.home';
+  static const mainLayoutNavChat = 'mainLayout.nav.chat';
+
+  static const mainLayoutDrawerShowProfile = 'mainLayout.drawer.showProfile';
+  static const mainLayoutDrawerMyProperties = 'mainLayout.drawer.myProperties';
+  static const mainLayoutDrawerOwnerDashboard = 'mainLayout.drawer.ownerDashboard';
+  static const mainLayoutDrawerFavorites = 'mainLayout.drawer.favorites';
+  static const mainLayoutDrawerAddProperty = 'mainLayout.drawer.addProperty';
+  static const mainLayoutDrawerSettings = 'mainLayout.drawer.settings';
+
+  static const mainLayoutSettingsAccount = 'mainLayout.settings.account';
+  static const mainLayoutSettingsEditProfile = 'mainLayout.settings.editProfile';
+  static const mainLayoutSettingsChangePassword = 'mainLayout.settings.changePassword';
+  static const mainLayoutSettingsPreferences = 'mainLayout.settings.preferences';
+  static const mainLayoutSettingsRoommatePreferences = 'mainLayout.settings.roommatePreferences';
+  static const mainLayoutSettingsSecurity = 'mainLayout.settings.security';
+  static const mainLayoutSettingsTwoFactorAuth = 'mainLayout.settings.twoFactorAuth';
+  static const mainLayoutSettingsIdentityVerification = 'mainLayout.settings.identityVerification';
+  static const mainLayoutSettingsLanguage = 'mainLayout.settings.language';
+  static const mainLayoutSettingsArabicLanguage = 'mainLayout.settings.arabicLanguage';
+  static const mainLayoutSettingsHelpSupport = 'mainLayout.settings.helpSupport';
+  static const mainLayoutSettingsAboutMarn = 'mainLayout.settings.aboutMarn';
+  static const mainLayoutSettingsHowItWorks = 'mainLayout.settings.howItWorks';
+  static const mainLayoutSettingsFaq = 'mainLayout.settings.faq';
+  static const mainLayoutSettingsPrivacyPolicy = 'mainLayout.settings.privacyPolicy';
+  static const mainLayoutSettingsTermsOfUse = 'mainLayout.settings.termsOfUse';
+  static const mainLayoutSettingsContact = 'mainLayout.settings.contact';
+  static const mainLayoutSettingsLogout = 'mainLayout.settings.logout';
+  static const mainLayoutSettingsDeleteAccount = 'mainLayout.settings.deleteAccount';
+  static const mainLayoutSettingsDeleteAccountConfirmTitle = 'mainLayout.settings.deleteAccountConfirmTitle';
+  static const mainLayoutSettingsDeleteAccountConfirmContent = 'mainLayout.settings.deleteAccountConfirmContent';
+  static const mainLayoutSettingsDelete = 'mainLayout.settings.delete';
+
+  static const mainLayoutNotificationsMarkAsRead = 'mainLayout.notifications.markAsRead';
+  static const mainLayoutNotificationsAction = 'mainLayout.notifications.action';
 }

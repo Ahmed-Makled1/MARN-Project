@@ -704,5 +704,53 @@
     "errors": {
       "payment_cancelled": "Payment cancelled"
     }
+  },
+  "mainLayout": {
+    "home": {
+      "searchProperties": "Search Properties",
+      "searchResult": "Search Result",
+      "recommendedForYou": "Recommended For You"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "home": "Home",
+      "chat": "Chat"
+    },
+    "drawer": {
+      "showProfile": "Show Profile",
+      "myProperties": "My Properties",
+      "ownerDashboard": "Owner Dashboard",
+      "favorites": "Favorites",
+      "addProperty": "Add Property",
+      "settings": "Settings"
+    },
+    "settings": {
+      "account": "Account",
+      "editProfile": "Edit Profile",
+      "changePassword": "Change Password",
+      "preferences": "Preferences",
+      "roommatePreferences": "Roommate Preferences & Lifestyle",
+      "security": "Security",
+      "twoFactorAuth": "Two-Factor Authentication",
+      "identityVerification": "Identity Verification",
+      "language": "Language",
+      "arabicLanguage": "Arabic Language",
+      "helpSupport": "Help & Support",
+      "aboutMarn": "About MARN",
+      "howItWorks": "How it Works",
+      "faq": "FAQ",
+      "privacyPolicy": "Privacy Policy",
+      "termsOfUse": "Terms of Use",
+      "contact": "Contact",
+      "logout": "Logout",
+      "deleteAccount": "Delete Account",
+      "deleteAccountConfirmTitle": "Delete Account",
+      "deleteAccountConfirmContent": "Are you sure you want to delete your account? This action cannot be undone.",
+      "delete": "Delete"
+    },
+    "notifications": {
+      "markAsRead": "Mark as Read",
+      "action": "Action"
+    }
   }
 }

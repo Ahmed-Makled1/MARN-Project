@@ -1,5 +1,7 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -24,10 +26,10 @@ class CustomBottomNavBar extends StatelessWidget {
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textHint,
         showUnselectedLabels: false,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: "Dashboard"),
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.chat), label: "Chat"),
+        items: [
+          BottomNavigationBarItem(icon: const Icon(Icons.dashboard), label: LocaleKeys.mainLayoutNavDashboard.tr()),
+          BottomNavigationBarItem(icon: const Icon(Icons.home), label: LocaleKeys.mainLayoutNavHome.tr()),
+          BottomNavigationBarItem(icon: const Icon(Icons.chat), label: LocaleKeys.mainLayoutNavChat.tr()),
         ],
       ),
     );
