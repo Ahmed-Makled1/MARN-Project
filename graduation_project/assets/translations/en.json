@@ -586,5 +586,60 @@
       "payment": "Payment",
       "datesRange": "🗓 {start} to {end}"
     }
+  },
+  "chat": {
+    "validation": {},
+    "errors": {},
+    "buttons": {
+      "show_profile": "Show Profile",
+      "report_user": "Report User"
+    },
+    "placeholders": {
+      "search_users": "Search Users",
+      "no_chats_yet": "No chats yet",
+      "recent_chats": "Recent Chats",
+      "no_recent_chats": "No recent chats",
+      "other_users": "Other Users",
+      "no_other_users": "No other users",
+      "type_message": "Type a message"
+    },
+    "dialogs": {},
+    "snackbar": {
+      "failed_to_send_message": "Failed to send message"
+    },
+    "messages": {
+      "you_prefix": "You: ",
+      "copy": "Copy",
+      "report": "Report"
+    },
+    "attachments": {},
+    "permissions": {},
+    "status": {
+      "online": "Online",
+      "offline": "Offline",
+      "user_deleted_notice": "This user has been deleted. You can only view the chat history."
+    },
+    "notifications": {}
+  },
+  "chatbot": {
+    "errors": {},
+    "buttons": {},
+    "placeholders": {},
+    "dialogs": {},
+    "messages": {
+      "welcome_greeting": "Hi! I'm MARN's virtual assistant. How can I help you today?",
+      "help_header": "How can I help you today?",
+      "help_desc": "Ask me anything about finding properties, scheduling tours, or using MARN"
+    },
+    "prompts": {
+      "find_properties": "Find properties",
+      "schedule_tour": "Schedule a tour",
+      "roommate_matching": "Roommate matching",
+      "pricing_info": "Pricing info"
+    },
+    "status": {
+      "bot_name": "MARN Assistant",
+      "always_here": "Always here to help"
+    }
   }
 }

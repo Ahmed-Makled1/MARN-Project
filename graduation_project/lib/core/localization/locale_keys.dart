@@ -524,4 +524,33 @@ class LocaleKeys {
   static const dashboardStatusPending = 'dashboard.status.pending';
   static const dashboardStatusFailed = 'dashboard.status.failed';
   static const dashboardStatusRefunded = 'dashboard.status.refunded';
+
+  // Chat Feature
+  static const chatButtonsShowProfile = 'chat.buttons.show_profile';
+  static const chatButtonsReportUser = 'chat.buttons.report_user';
+  static const chatPlaceholdersSearchUsers = 'chat.placeholders.search_users';
+  static const chatPlaceholdersNoChatsYet = 'chat.placeholders.no_chats_yet';
+  static const chatPlaceholdersRecentChats = 'chat.placeholders.recent_chats';
+  static const chatPlaceholdersNoRecentChats = 'chat.placeholders.no_recent_chats';
+  static const chatPlaceholdersOtherUsers = 'chat.placeholders.other_users';
+  static const chatPlaceholdersNoOtherUsers = 'chat.placeholders.no_other_users';
+  static const chatPlaceholdersTypeMessage = 'chat.placeholders.type_message';
+  static const chatSnackbarFailedToSendMessage = 'chat.snackbar.failed_to_send_message';
+  static const chatMessagesYouPrefix = 'chat.messages.you_prefix';
+  static const chatMessagesCopy = 'chat.messages.copy';
+  static const chatMessagesReport = 'chat.messages.report';
+  static const chatStatusOnline = 'chat.status.online';
+  static const chatStatusOffline = 'chat.status.offline';
+  static const chatStatusUserDeletedNotice = 'chat.status.user_deleted_notice';
+
+  // Chatbot Feature
+  static const chatbotMessagesWelcomeGreeting = 'chatbot.messages.welcome_greeting';
+  static const chatbotMessagesHelpHeader = 'chatbot.messages.help_header';
+  static const chatbotMessagesHelpDesc = 'chatbot.messages.help_desc';
+  static const chatbotPromptsFindProperties = 'chatbot.prompts.find_properties';
+  static const chatbotPromptsScheduleTour = 'chatbot.prompts.schedule_tour';
+  static const chatbotPromptsRoommateMatching = 'chatbot.prompts.roommate_matching';
+  static const chatbotPromptsPricingInfo = 'chatbot.prompts.pricing_info';
+  static const chatbotStatusBotName = 'chatbot.status.bot_name';
+  static const chatbotStatusAlwaysHere = 'chatbot.status.always_here';
 }

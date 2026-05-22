@@ -3,6 +3,9 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+
 
 class SendMessageWidget extends StatefulWidget {
   const SendMessageWidget({
@@ -42,7 +45,7 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
               border: Border.all(color: AppColors.error.withOpacity(0.3)),
             ),
             child: Text(
-              "This user has been deleted. You can only view the chat history.",
+              LocaleKeys.chatStatusUserDeletedNotice.tr(),
               textAlign: TextAlign.center,
               style: AppTextStyles.chatUserSubtitle.copyWith(
                 color: AppColors.error,
@@ -62,7 +65,7 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
                     textInputAction: TextInputAction.newline,
                     cursorColor: AppColors.primary,
                     decoration: InputDecoration(
-                      hintText: "Type a message",
+                      hintText: LocaleKeys.chatPlaceholdersTypeMessage.tr(),
                       hintStyle: AppTextStyles.bodyHint,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(24),

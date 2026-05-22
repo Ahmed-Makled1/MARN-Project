@@ -586,5 +586,60 @@
       "payment": "الدفع",
       "datesRange": "🗓 {start} إلى {end}"
     }
+  },
+  "chat": {
+    "validation": {},
+    "errors": {},
+    "buttons": {
+      "show_profile": "عرض الملف الشخصي",
+      "report_user": "الإبلاغ عن المستخدم"
+    },
+    "placeholders": {
+      "search_users": "البحث عن مستخدمين",
+      "no_chats_yet": "لا توجد محادثات بعد",
+      "recent_chats": "المحادثات الأخيرة",
+      "no_recent_chats": "لا توجد محادثات أخيرة",
+      "other_users": "مستخدمون آخرون",
+      "no_other_users": "لا يوجد مستخدمون آخرون",
+      "type_message": "اكتب رسالة..."
+    },
+    "dialogs": {},
+    "snackbar": {
+      "failed_to_send_message": "فشل إرسال الرسالة"
+    },
+    "messages": {
+      "you_prefix": "أنت: ",
+      "copy": "نسخ",
+      "report": "إبلاغ"
+    },
+    "attachments": {},
+    "permissions": {},
+    "status": {
+      "online": "نشط الآن",
+      "offline": "غير متصل",
+      "user_deleted_notice": "تم حذف هذا المستخدم. يمكنك فقط عرض سجل المحادثة."
+    },
+    "notifications": {}
+  },
+  "chatbot": {
+    "errors": {},
+    "buttons": {},
+    "placeholders": {},
+    "dialogs": {},
+    "messages": {
+      "welcome_greeting": "مرحباً! أنا المساعد الافتراضي لـ مَارن. كيف يمكنني مساعدتك اليوم؟",
+      "help_header": "كيف يمكنني مساعدتك اليوم؟",
+      "help_desc": "اسألني عن أي شيء يخص العثور على عقارات، جدولة الجولات، أو استخدام مَارن"
+    },
+    "prompts": {
+      "find_properties": "البحث عن عقارات",
+      "schedule_tour": "جدولة جولة",
+      "roommate_matching": "مطابقة شريك السكن",
+      "pricing_info": "معلومات الأسعار"
+    },
+    "status": {
+      "bot_name": "مساعد مَارن",
+      "always_here": "مستعد للمساعدة دائماً"
+    }
   }
 }

@@ -16,6 +16,8 @@ import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/widgets/show_report_dialog.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
 
 class ChatScreen extends StatefulWidget {
   final String userId;
@@ -75,7 +77,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 ProfileImageWidget(
                   imagePath: profileEntity!.profileImage,
                   radius: 20,
-                  isDeleted: profileEntity!.accountStatus == "Deleted",
+                  isDeleted: profileEntity!.accountStatus.name.toLowerCase() == "deleted",
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -90,7 +92,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         maxLines: 1,
                       ),
                       Text(
-                        isOnline ? "Online" : "Offline",
+                        isOnline ? LocaleKeys.chatStatusOnline.tr() : LocaleKeys.chatStatusOffline.tr(),
                         style: AppTextStyles.chatMessageTime.copyWith(
                           color: isOnline ? AppColors.success : AppColors.grey,
                           fontSize: 12,
@@ -129,9 +131,9 @@ class _ChatScreenState extends State<ChatScreen> {
                 );
               }
             },
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: "ShowProfile", child: Text("Show Profile")),
-              PopupMenuItem(value: "Report", child: Text("Report User")),
+            itemBuilder: (context) => [
+              PopupMenuItem(value: "ShowProfile", child: Text(LocaleKeys.chatButtonsShowProfile.tr())),
+              PopupMenuItem(value: "Report", child: Text(LocaleKeys.chatButtonsReportUser.tr())),
             ],
           ),
         ],
@@ -143,8 +145,8 @@ class _ChatScreenState extends State<ChatScreen> {
               listener: (context, state) {
                 if (state is MessageSentFailed) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Failed to send message"),
+                    SnackBar(
+                      content: Text(LocaleKeys.chatSnackbarFailedToSendMessage.tr()),
                       backgroundColor: Colors.red,
                     ),
                   );
@@ -209,9 +211,9 @@ class _ChatScreenState extends State<ChatScreen> {
               scrollController: _scrollController,
               receiverId: widget.userId,
               isDeleted: [
-                "Banned",
-                "Deleted",
-              ].contains(profileEntity?.accountStatus),
+                "banned",
+                "deleted",
+              ].contains(profileEntity?.accountStatus.name.toLowerCase()),
             ),
           ],
         ),
