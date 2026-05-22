@@ -1,3 +1,4 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -7,6 +8,7 @@ import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -34,18 +36,18 @@ class _SignInFormState extends State<SignInForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text("Sign In", style: AppTextStyles.headlineMedium),
+            Text(LocaleKeys.authLoginFormTitle.tr(), style: AppTextStyles.headlineMedium),
 
             const SizedBox(height: 8),
 
             Row(
               children: [
-                Text("Don't have an account? ", style: AppTextStyles.bodySmall),
+                Text(LocaleKeys.authLoginNoAccount.tr(), style: AppTextStyles.bodySmall),
                 InkWell(
                   onTap: () {
                     context.push(AppRoutes.signUpScreen);
                   },
-                  child: Text("Sign up", style: AppTextStyles.bodyBold),
+                  child: Text(LocaleKeys.authButtonsSignUp.tr(), style: AppTextStyles.bodyBold),
                 ),
               ],
             ),
@@ -56,8 +58,8 @@ class _SignInFormState extends State<SignInForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.email,
               controller: emailController,
-              labelText: "Email Address",
-              hintText: "you@example.com",
+              labelText: LocaleKeys.authPlaceholdersEmailAddress.tr(),
+              hintText: LocaleKeys.authPlaceholdersEmailHint.tr(),
             ),
 
             const SizedBox(height: 20),
@@ -66,13 +68,13 @@ class _SignInFormState extends State<SignInForm> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("Password", style: AppTextStyles.bodyLarge),
+                Text(LocaleKeys.authPlaceholdersPassword.tr(), style: AppTextStyles.bodyLarge),
                 InkWell(
                   onTap: () {
                     context.push(AppRoutes.forgotPasswordScreen);
                   },
                   child: Text(
-                    "Forgot password?",
+                    LocaleKeys.authLoginForgotPasswordLink.tr(),
                     style: AppTextStyles.bodyBold,
                   ),
                 ),
@@ -83,13 +85,13 @@ class _SignInFormState extends State<SignInForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.password,
               controller: passwordController,
-              hintText: "Enter your password",
+              hintText: LocaleKeys.authPlaceholdersPasswordHint.tr(),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return "Password is required";
+                  return LocaleKeys.validationPasswordRequired.tr();
                 }
                 if (value.length < 6) {
-                  return "Password must be at least 6 characters";
+                  return LocaleKeys.validationPasswordMinLength.tr();
                 }
                 return null;
               },
@@ -109,7 +111,7 @@ class _SignInFormState extends State<SignInForm> {
                     });
                   },
                 ),
-                Text("Remember me for 30 days", style: AppTextStyles.bodyBold),
+                Text(LocaleKeys.authLoginRememberMe.tr(), style: AppTextStyles.bodyBold),
               ],
             ),
 
@@ -117,7 +119,7 @@ class _SignInFormState extends State<SignInForm> {
 
             /// SIGN IN BUTTON
             CustomGeneralButton(
-              text: "Sign In",
+              text: LocaleKeys.authButtonsSignIn.tr(),
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
                   context.read<AuthCubit>().login(
@@ -133,7 +135,7 @@ class _SignInFormState extends State<SignInForm> {
             const SizedBox(height: 25),
 
             /// DIVIDER
-            const CustomDivider(text: "Or continue with"),
+            CustomDivider(text: LocaleKeys.authLoginOrContinueWith.tr()),
 
             const SizedBox(height: 20),
 

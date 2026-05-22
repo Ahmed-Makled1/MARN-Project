@@ -63,4 +63,92 @@ class LocaleKeys {
   static const staticPrivacyPolicy = 'static.privacy_policy';
   static const staticTermsOfUse = 'static.terms_of_use';
   static const staticContactUs = 'static.contact_us';
+
+  static const authLoginHeaderTitle = 'auth.login.headerTitle';
+  static const authLoginHeaderSubtitle = 'auth.login.headerSubtitle';
+  static const authLoginFormTitle = 'auth.login.formTitle';
+  static const authLoginNoAccount = 'auth.login.noAccount';
+  static const authLoginForgotPasswordLink = 'auth.login.forgotPasswordLink';
+  static const authLoginRememberMe = 'auth.login.rememberMe';
+  static const authLoginOrContinueWith = 'auth.login.orContinueWith';
+
+  static const authSignUpHeaderTitle = 'auth.signUp.headerTitle';
+  static const authSignUpHeaderSubtitle = 'auth.signUp.headerSubtitle';
+  static const authSignUpFormTitle = 'auth.signUp.formTitle';
+  static const authSignUpAlreadyHaveAccount = 'auth.signUp.alreadyHaveAccount';
+  static const authSignUpMale = 'auth.signUp.male';
+  static const authSignUpFemale = 'auth.signUp.female';
+  static const authSignUpAgreeTo = 'auth.signUp.agreeTo';
+  static const authSignUpTermsOfService = 'auth.signUp.termsOfService';
+  static const authSignUpAnd = 'auth.signUp.and';
+  static const authSignUpPrivacyPolicy = 'auth.signUp.privacyPolicy';
+
+  static const authForgotPasswordHeaderTitle = 'auth.forgotPassword.headerTitle';
+  static const authForgotPasswordHeaderSubtitle = 'auth.forgotPassword.headerSubtitle';
+  static const authForgotPasswordFormTitle = 'auth.forgotPassword.formTitle';
+  static const authForgotPasswordFormSubtitle = 'auth.forgotPassword.formSubtitle';
+  static const authForgotPasswordInfoValidity = 'auth.forgotPassword.infoValidity';
+  static const authForgotPasswordInfoSecure = 'auth.forgotPassword.infoSecure';
+  static const authForgotPasswordInfoAccess = 'auth.forgotPassword.infoAccess';
+  static const authForgotPasswordRememberPassword = 'auth.forgotPassword.rememberPassword';
+
+  static const authResetPasswordTitle = 'auth.resetPassword.title';
+  static const authResetPasswordSubtitle = 'auth.resetPassword.subtitle';
+
+  static const authOtpTitle = 'auth.otp.title';
+  static const authOtpSubtitle = 'auth.otp.subtitle';
+  static const authOtpEnterCode = 'auth.otp.enterCode';
+  static const authOtpDidNotReceiveCode = 'auth.otp.didNotReceiveCode';
+  static const authOtpContactSupport = 'auth.otp.contactSupport';
+  static const authOtpResendTimer = 'auth.otp.resendTimer';
+  static const authOtpResendButton = 'auth.otp.resendButton';
+
+  static const authButtonsSignIn = 'auth.buttons.signIn';
+  static const authButtonsSignUp = 'auth.buttons.signUp';
+  static const authButtonsSendResetLink = 'auth.buttons.sendResetLink';
+  static const authButtonsResetPassword = 'auth.buttons.resetPassword';
+  static const authButtonsVerifyAndContinue = 'auth.buttons.verifyAndContinue';
+
+  static const authPlaceholdersEmailAddress = 'auth.placeholders.emailAddress';
+  static const authPlaceholdersEmailHint = 'auth.placeholders.emailHint';
+  static const authPlaceholdersPassword = 'auth.placeholders.password';
+  static const authPlaceholdersPasswordHint = 'auth.placeholders.passwordHint';
+  static const authPlaceholdersFirstName = 'auth.placeholders.firstName';
+  static const authPlaceholdersFirstNameHint = 'auth.placeholders.firstNameHint';
+  static const authPlaceholdersLastName = 'auth.placeholders.lastName';
+  static const authPlaceholdersLastNameHint = 'auth.placeholders.lastNameHint';
+  static const authPlaceholdersCreatePasswordHint = 'auth.placeholders.createPasswordHint';
+  static const authPlaceholdersConfirmPassword = 'auth.placeholders.confirmPassword';
+  static const authPlaceholdersConfirmPasswordHint = 'auth.placeholders.confirmPasswordHint';
+  static const authPlaceholdersGender = 'auth.placeholders.gender';
+  static const authPlaceholdersBirthDate = 'auth.placeholders.birthDate';
+  static const authPlaceholdersBirthDateHint = 'auth.placeholders.birthDateHint';
+
+  static const authValidationPasswordHelper = 'auth.validation.passwordHelper';
+  static const authValidationConfirmPasswordRequired = 'auth.validation.confirmPasswordRequired';
+  static const authValidationPasswordsDoNotMatch = 'auth.validation.passwordsDoNotMatch';
+  static const authValidationGenderRequired = 'auth.validation.genderRequired';
+  static const authValidationBirthDateRequired = 'auth.validation.birthDateRequired';
+  static const authValidationAcceptTermsRequired = 'auth.validation.acceptTermsRequired';
+
+  static const authErrorsTwoFactorRequired = 'auth.errors.twoFactorRequired';
+  static const authErrorsGoogleSignInFailed = 'auth.errors.googleSignInFailed';
+  static const authErrorsGoogleSignInCancelled = 'auth.errors.googleSignInCancelled';
+
+  static const authSuccessRegistration = 'auth.success.registration';
+  static const authSuccessLogin = 'auth.success.login';
+  static const authSuccessResendConfirmation = 'auth.success.resendConfirmation';
+  static const authSuccessPasswordResetEmailSent = 'auth.success.passwordResetEmailSent';
+  static const authSuccessEmailConfirmed = 'auth.success.emailConfirmed';
+  static const authSuccessGoogleSignIn = 'auth.success.googleSignIn';
+  static const authSuccessLoggedOut = 'auth.success.loggedOut';
+  static const authSuccessAccountDeleted = 'auth.success.accountDeleted';
+  static const authSuccessPasswordReset = 'auth.success.passwordReset';
+
+  static const authSnackbarCheckEmailToConfirm = 'auth.snackbar.checkEmailToConfirm';
+  static const authSnackbarResendAction = 'auth.snackbar.resendAction';
+
+  static const authSocialGoogle = 'auth.social.google';
+
+  static const authConfirmEmailPleaseLoginAgain = 'auth.confirmEmail.pleaseLoginAgain';
 }

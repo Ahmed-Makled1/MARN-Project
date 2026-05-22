@@ -6,6 +6,8 @@ import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/features/auth/data/models/auth_user_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class ApiAuthService implements AuthService {
   final ApiService apiService;
@@ -21,7 +23,7 @@ class ApiAuthService implements AuthService {
       );
       if (response.statusCode == 201) {
         return response.data["message"] ??
-            "Registration successful. Please check your email.";
+            LocaleKeys.authSuccessRegistration.tr();
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -39,10 +41,10 @@ class ApiAuthService implements AuthService {
       if (response.statusCode == 200) {
         AuthUserModel user = AuthUserModel.fromJson(response.data);
         saveLocalData(user.token!, user.expiration!, user.requiresTwoFactor!);
-        return response.data["message"] ?? "Login successful.";
+        return response.data["message"] ?? LocaleKeys.authSuccessLogin.tr();
       } else if (response.statusCode == 202) {
         throw ServerFailure(
-          errorMessage: "Two-Factor Authentication is required",
+          errorMessage: LocaleKeys.authErrorsTwoFactorRequired.tr(),
           action: "login_with_two_factor_code",
         );
       } else {
@@ -65,7 +67,7 @@ class ApiAuthService implements AuthService {
       if (response.statusCode == 200) {
         AuthUserModel user = AuthUserModel.fromJson(response.data);
         saveLocalData(user.token!, user.expiration!, user.requiresTwoFactor!);
-        return response.data["message"] ?? "Login successful.";
+        return response.data["message"] ?? LocaleKeys.authSuccessLogin.tr();
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -82,7 +84,7 @@ class ApiAuthService implements AuthService {
 
       if (response.statusCode == 200) {
         return response.data["message"] ??
-            "Confirmation email resent successfully.";
+            LocaleKeys.authSuccessResendConfirmation.tr();
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -99,7 +101,7 @@ class ApiAuthService implements AuthService {
 
       if (response.statusCode == 200) {
         return response.data["message"] ??
-            "Password reset email sent successfully.";
+            LocaleKeys.authSuccessPasswordResetEmailSent.tr();
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -115,7 +117,7 @@ class ApiAuthService implements AuthService {
       );
 
       if (response.statusCode == 200) {
-        return response.data["message"] ?? "Email confirmed successfully.";
+        return response.data["message"] ?? LocaleKeys.authSuccessEmailConfirmed.tr();
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -134,7 +136,7 @@ class ApiAuthService implements AuthService {
         final idToken = auth.idToken;
 
         if (idToken == null) {
-          throw ServerFailure(errorMessage: "Failed to sign in with Google");
+          throw ServerFailure(errorMessage: LocaleKeys.authErrorsGoogleSignInFailed.tr());
         }
 
         final response = await apiService.post(
@@ -146,12 +148,12 @@ class ApiAuthService implements AuthService {
           AuthUserModel user = AuthUserModel.fromJson(response.data);
           saveLocalData(user.token!, user.expiration!, false);
           return response.data["message"] ??
-              "Signed in with Google successful.";
+              LocaleKeys.authSuccessGoogleSignIn.tr();
         } else {
           throw ServerFailure.fromResponse(response.statusCode!, response.data);
         }
       } catch (e) {
-        throw ServerFailure(errorMessage: "Sign in with Google Cancelled");
+        throw ServerFailure(errorMessage: LocaleKeys.authErrorsGoogleSignInCancelled.tr());
       }
     });
   }
@@ -160,7 +162,7 @@ class ApiAuthService implements AuthService {
   Future<String> logout() async {
     return await handleRequest(() async {
       deleteLocalData();
-      return "Logged out successfully.";
+      return LocaleKeys.authSuccessLoggedOut.tr();
     });
   }
 
@@ -172,7 +174,7 @@ class ApiAuthService implements AuthService {
       );
       if (response.statusCode == 200) {
         deleteLocalData();
-        return response.data["message"] ?? "Account deleted successfully.";
+        return response.data["message"] ?? LocaleKeys.authSuccessAccountDeleted.tr();
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -224,7 +226,7 @@ class ApiAuthService implements AuthService {
       );
 
       if (response.statusCode == 200) {
-        return response.data["message"] ?? "Password reset successful.";
+        return response.data["message"] ?? LocaleKeys.authSuccessPasswordReset.tr();
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

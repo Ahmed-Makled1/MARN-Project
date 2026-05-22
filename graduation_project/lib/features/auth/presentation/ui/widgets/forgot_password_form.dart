@@ -1,9 +1,11 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -29,12 +31,12 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text("Reset Password", style: AppTextStyles.headlineMedium),
+            Text(LocaleKeys.authForgotPasswordFormTitle.tr(), style: AppTextStyles.headlineMedium),
 
             const SizedBox(height: 8),
 
             Text(
-              "Enter your email to receive reset instructions",
+              LocaleKeys.authForgotPasswordFormSubtitle.tr(),
               style: AppTextStyles.bodySmall,
             ),
 
@@ -44,15 +46,15 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             CustomTextFormField(
               type: CustomTextFormFieldType.email,
               controller: emailController,
-              labelText: "Email Address",
-              hintText: "you@example.com",
+              labelText: LocaleKeys.authPlaceholdersEmailAddress.tr(),
+              hintText: LocaleKeys.authPlaceholdersEmailHint.tr(),
             ),
 
             const SizedBox(height: 20),
 
             /// SIGN IN BUTTON
             CustomGeneralButton(
-              text: "Send Rest Link",
+              text: LocaleKeys.authButtonsSendResetLink.tr(),
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
                   context.read<AuthCubit>().forgotPassword(
@@ -81,17 +83,17 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "● Reset link valid for 24 hours",
+                    LocaleKeys.authForgotPasswordInfoValidity.tr(),
                     style: AppTextStyles.bodyBold,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    "● Secure password recovery",
+                    LocaleKeys.authForgotPasswordInfoSecure.tr(),
                     style: AppTextStyles.bodyBold,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    "● Access restored in minutes",
+                    LocaleKeys.authForgotPasswordInfoAccess.tr(),
                     style: AppTextStyles.bodyBold,
                   ),
                 ],
@@ -103,14 +105,14 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             Row(
               children: [
                 Text(
-                  "Remember your password? ",
+                  LocaleKeys.authForgotPasswordRememberPassword.tr(),
                   style: AppTextStyles.bodySmall,
                 ),
                 InkWell(
                   onTap: () {
                     context.pop();
                   },
-                  child: Text(" Sign in", style: AppTextStyles.bodyBold),
+                  child: Text(LocaleKeys.authButtonsSignIn.tr(), style: AppTextStyles.bodyBold),
                 ),
               ],
             ),

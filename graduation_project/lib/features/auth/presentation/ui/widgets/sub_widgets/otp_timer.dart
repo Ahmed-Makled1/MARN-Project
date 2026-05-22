@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class OtpTimer extends StatefulWidget {
   const OtpTimer({super.key, required this.onTimerEnd});
@@ -42,9 +44,9 @@ class _OtpTimerState extends State<OtpTimer> {
   @override
   Widget build(BuildContext context) {
     return seconds > 0
-        ? Text("Resend OTP in ${seconds}s", style: AppTextStyles.bodyLarge)
+        ? Text(LocaleKeys.authOtpResendTimer.tr(args: [seconds.toString()]), style: AppTextStyles.bodyLarge)
         : TextButton(
-            child: const Text("Resend Code"),
+            child: Text(LocaleKeys.authOtpResendButton.tr()),
             onPressed: () {
               widget.onTimerEnd();
               seconds = 60;

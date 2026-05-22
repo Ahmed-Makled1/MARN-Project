@@ -73,5 +73,108 @@
     "privacy_policy": "سياسة الخصوصية",
     "terms_of_use": "شروط الاستخدام",
     "contact_us": "اتصل بنا"
+  },
+  "auth": {
+    "login": {
+      "headerTitle": "مرحباً بك مجدداً!",
+      "headerSubtitle": "الوصول إلى لوحة التحكم وإدارة العقارات الخاصة بك",
+      "formTitle": "تسجيل الدخول",
+      "noAccount": "ليس لديك حساب؟ ",
+      "forgotPasswordLink": "هل نسيت كلمة المرور؟",
+      "rememberMe": "تذكرني لمدة 30 يوماً",
+      "orContinueWith": "أو الاستمرار باستخدام"
+    },
+    "signUp": {
+      "headerTitle": "انضم إلى مَارن",
+      "headerSubtitle": "ابدأ إدارة عقاراتك اليوم",
+      "formTitle": "إنشاء حساب",
+      "alreadyHaveAccount": "لديك حساب بالفعل؟ ",
+      "male": "ذكر",
+      "female": "أنثى",
+      "agreeTo": "أنا أوافق على ",
+      "termsOfService": "شروط الخدمة",
+      "and": " و ",
+      "privacyPolicy": "سياسة الخصوصية"
+    },
+    "forgotPassword": {
+      "headerTitle": "هل نسيت كلمة المرور؟",
+      "headerSubtitle": "لا تقلق! سنرسل لك تعليمات إعادة التعيين",
+      "formTitle": "إعادة تعيين كلمة المرور",
+      "formSubtitle": "أدخل بريدك الإلكتروني لتلقي تعليمات إعادة التعيين",
+      "infoValidity": "● رابط إعادة التعيين صالح لمدة 24 ساعة",
+      "infoSecure": "● استرداد آمن لكلمة المرور",
+      "infoAccess": "● استعادة الوصول في دقائق",
+      "rememberPassword": "هل تتذكر كلمة المرور؟ "
+    },
+    "resetPassword": {
+      "title": "تعيين كلمة مرور جديدة",
+      "subtitle": "إعادة تعيين كلمة المرور لـ {}"
+    },
+    "otp": {
+      "title": "تأكيد بريدك الإلكتروني",
+      "subtitle": "تم إرسال رمز التحقق إلى بريدك الإلكتروني",
+      "enterCode": "أدخل الرمز المكون من 6 أرقام",
+      "didNotReceiveCode": "لم تستلم الرمز؟ ",
+      "contactSupport": "اتصل بالدعم",
+      "resendTimer": "إعادة إرسال الرمز خلال {} ثانية",
+      "resendButton": "إعادة إرسال الرمز"
+    },
+    "buttons": {
+      "signIn": "تسجيل الدخول",
+      "signUp": "إنشاء حساب",
+      "sendResetLink": "إرسال رابط إعادة التعيين",
+      "resetPassword": "إعادة تعيين كلمة المرور",
+      "verifyAndContinue": "التحقق والمتابعة"
+    },
+    "placeholders": {
+      "emailAddress": "البريد الإلكتروني",
+      "emailHint": "you@example.com",
+      "password": "كلمة المرور",
+      "passwordHint": "أدخل كلمة المرور",
+      "firstName": "الاسم الأول",
+      "firstNameHint": "الاسم الأول",
+      "lastName": "الاسم الأخير",
+      "lastNameHint": "الاسم الأخير",
+      "createPasswordHint": "أنشئ كلمة مرور",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "confirmPasswordHint": "تأكيد كلمة المرور الخاصة بك",
+      "gender": "الجنس",
+      "birthDate": "تاريخ الميلاد",
+      "birthDateHint": "اختر تاريخ ميلادك"
+    },
+    "validation": {
+      "passwordHelper": "يجب أن تتكون من 8 أحرف على الأقل مع مزيج من الحروف والأرقام",
+      "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
+      "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
+      "genderRequired": "يرجى اختيار الجنس.",
+      "birthDateRequired": "يرجى اختيار تاريخ الميلاد.",
+      "acceptTermsRequired": "يرجى قبول الشروط للمتابعة."
+    },
+    "errors": {
+      "twoFactorRequired": "مطلوب المصادقة الثنائية",
+      "googleSignInFailed": "فشل تسجيل الدخول باستخدام جوجل",
+      "googleSignInCancelled": "تم إلغاء تسجيل الدخول باستخدام جوجل"
+    },
+    "success": {
+      "registration": "تم التسجيل بنجاح. يرجى التحقق من بريدك الإلكتروني.",
+      "login": "تم تسجيل الدخول بنجاح.",
+      "resendConfirmation": "تم إعادة إرسال بريد التأكيد بنجاح.",
+      "passwordResetEmailSent": "تم إرسال بريد إعادة تعيين كلمة المرور بنجاح.",
+      "emailConfirmed": "تم تأكيد البريد الإلكتروني بنجاح.",
+      "googleSignIn": "تم تسجيل الدخول باستخدام جوجل بنجاح.",
+      "loggedOut": "تم تسجيل الخروج بنجاح.",
+      "accountDeleted": "تم حذف الحساب بنجاح.",
+      "passwordReset": "تم إعادة تعيين كلمة المرور بنجاح."
+    },
+    "snackbar": {
+      "checkEmailToConfirm": "يرجى التحقق من بريدك الإلكتروني لتأكيد حسابك. لم تستلمه؟",
+      "resendAction": "إعادة إرسال"
+    },
+    "social": {
+      "google": "جوجل"
+    },
+    "confirmEmail": {
+      "pleaseLoginAgain": "يرجى تسجيل الدخول مرة أخرى"
+    }
   }
 }

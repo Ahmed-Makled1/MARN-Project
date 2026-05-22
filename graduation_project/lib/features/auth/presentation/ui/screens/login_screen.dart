@@ -1,3 +1,4 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
@@ -9,6 +10,7 @@ import 'package:MARN/features/auth/presentation/ui/widgets/sign_in_form.dart';
 import 'package:MARN/core/widgets/build_header.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -28,9 +30,9 @@ class LoginScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               buildAppBar(context),
-              const BuildHeader(
-                title: 'Welcome Back!',
-                subtitle: 'Access your dashboard and manage properties',
+              BuildHeader(
+                title: LocaleKeys.authLoginHeaderTitle.tr(),
+                subtitle: LocaleKeys.authLoginHeaderSubtitle.tr(),
               ),
               BlocConsumer<AuthCubit, AuthState>(
                 listener: (context, state) async {

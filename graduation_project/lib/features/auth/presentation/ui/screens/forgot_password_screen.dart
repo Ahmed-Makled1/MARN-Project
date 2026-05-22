@@ -1,3 +1,4 @@
+import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:MARN/core/widgets/build_appbar.dart';
 import 'package:MARN/core/widgets/build_footer.dart';
 import 'package:MARN/core/widgets/build_header.dart';
@@ -6,6 +7,7 @@ import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/auth/presentation/ui/widgets/forgot_password_form.dart';
 import 'package:MARN/core/theme/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -24,9 +26,9 @@ class ForgotPasswordScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               buildAppBar(context),
-              const BuildHeader(
-                title: 'Forgot Your Password?',
-                subtitle: 'No worries! We\'ll send you reset instructions',
+              BuildHeader(
+                title: LocaleKeys.authForgotPasswordHeaderTitle.tr(),
+                subtitle: LocaleKeys.authForgotPasswordHeaderSubtitle.tr(),
               ),
               BlocConsumer<AuthCubit, AuthState>(
                 listener: (context, state) {

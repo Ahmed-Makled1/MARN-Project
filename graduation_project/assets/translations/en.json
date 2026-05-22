@@ -73,5 +73,108 @@
     "privacy_policy": "Privacy Policy",
     "terms_of_use": "Terms of Use",
     "contact_us": "Contact Us"
+  },
+  "auth": {
+    "login": {
+      "headerTitle": "Welcome Back!",
+      "headerSubtitle": "Access your dashboard and manage properties",
+      "formTitle": "Sign In",
+      "noAccount": "Don't have an account? ",
+      "forgotPasswordLink": "Forgot password?",
+      "rememberMe": "Remember me for 30 days",
+      "orContinueWith": "Or continue with"
+    },
+    "signUp": {
+      "headerTitle": "Join MARN",
+      "headerSubtitle": "Start managing your properties today",
+      "formTitle": "Create Account",
+      "alreadyHaveAccount": "Already have an account? ",
+      "male": "Male",
+      "female": "Female",
+      "agreeTo": "I agree to the ",
+      "termsOfService": "Terms of Service",
+      "and": " and ",
+      "privacyPolicy": "Privacy Policy"
+    },
+    "forgotPassword": {
+      "headerTitle": "Forgot Your Password?",
+      "headerSubtitle": "No worries! We'll send you reset instructions",
+      "formTitle": "Reset Password",
+      "formSubtitle": "Enter your email to receive reset instructions",
+      "infoValidity": "● Reset link valid for 24 hours",
+      "infoSecure": "● Secure password recovery",
+      "infoAccess": "● Access restored in minutes",
+      "rememberPassword": "Remember your password? "
+    },
+    "resetPassword": {
+      "title": "Set New Password",
+      "subtitle": "Resetting password for {}"
+    },
+    "otp": {
+      "title": "Verify Your Email",
+      "subtitle": "OTP sent to your email",
+      "enterCode": "Enter 6-digit code",
+      "didNotReceiveCode": "Didn't receive the code? ",
+      "contactSupport": "Contact support",
+      "resendTimer": "Resend OTP in {}s",
+      "resendButton": "Resend Code"
+    },
+    "buttons": {
+      "signIn": "Sign In",
+      "signUp": "Sign Up",
+      "sendResetLink": "Send Reset Link",
+      "resetPassword": "Reset Password",
+      "verifyAndContinue": "Verify & Continue"
+    },
+    "placeholders": {
+      "emailAddress": "Email Address",
+      "emailHint": "you@example.com",
+      "password": "Password",
+      "passwordHint": "Enter your password",
+      "firstName": "First Name",
+      "firstNameHint": "First name",
+      "lastName": "Last Name",
+      "lastNameHint": "Last name",
+      "createPasswordHint": "Create a password",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordHint": "Confirm your password",
+      "gender": "Gender",
+      "birthDate": "Birthdate",
+      "birthDateHint": "Select your birthdate"
+    },
+    "validation": {
+      "passwordHelper": "Must be at least 8 characters with a mix of letters and numbers",
+      "confirmPasswordRequired": "Confirm Password is required",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "genderRequired": "Please select the Gender.",
+      "birthDateRequired": "Please select the Birthdate.",
+      "acceptTermsRequired": "Please accept the terms to continue."
+    },
+    "errors": {
+      "twoFactorRequired": "Two-Factor Authentication is required",
+      "googleSignInFailed": "Failed to sign in with Google",
+      "googleSignInCancelled": "Sign in with Google Cancelled"
+    },
+    "success": {
+      "registration": "Registration successful. Please check your email.",
+      "login": "Login successful.",
+      "resendConfirmation": "Confirmation email resent successfully.",
+      "passwordResetEmailSent": "Password reset email sent successfully.",
+      "emailConfirmed": "Email confirmed successfully.",
+      "googleSignIn": "Signed in with Google successful.",
+      "loggedOut": "Logged out successfully.",
+      "accountDeleted": "Account deleted successfully.",
+      "passwordReset": "Password reset successful."
+    },
+    "snackbar": {
+      "checkEmailToConfirm": "Check your email to confirm your account. Didn’t receive it?",
+      "resendAction": "Resend"
+    },
+    "social": {
+      "google": "Google"
+    },
+    "confirmEmail": {
+      "pleaseLoginAgain": "Please login again"
+    }
   }
 }
