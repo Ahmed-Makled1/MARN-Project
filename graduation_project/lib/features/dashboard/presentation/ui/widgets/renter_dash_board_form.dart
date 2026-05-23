@@ -10,6 +10,7 @@ import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/dash
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/financial_list_section.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/sub_widgets/stat_card.dart';
 import 'package:flutter/material.dart';
+import 'package:MARN/core/widgets/top_bounce_only_scroll_physics.dart';
 
 class RenterDashBoardForm extends StatelessWidget {
   final RenterDashboardEntity dashboardStats;
@@ -18,6 +19,11 @@ class RenterDashBoardForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
+      physics: const TopBounceOnlyScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(
+          parent: BouncingScrollPhysics(),
+        ),
+      ),
       slivers: [
         SliverToBoxAdapter(
           child: Padding(

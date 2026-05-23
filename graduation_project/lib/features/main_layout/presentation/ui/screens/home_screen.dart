@@ -138,40 +138,65 @@ class _HomeScreenState extends State<HomeScreen> {
                         Expanded(child: Center(child: buildLoading())),
                       if (state is PropertySearchSuccess) ...[
                         Expanded(
-                          child: ListView.builder(
-                            itemCount: searchedProperties.length + 1,
-                            itemBuilder: (context, index) {
-                              if (index == 0) {
-                                return _title(LocaleKeys.mainLayoutHomeSearchResult.tr());
-                              }
-
-                              final property = searchedProperties[index - 1];
-
-                              return PropertyCard(
-                                property: property,
-                                index: index - 1,
-                              );
+                          child: RefreshIndicator(
+                            color: AppColors.primary,
+                            onRefresh: () async {
+                              context
+                                  .read<PropertyCubit>()
+                                  .searchProperties(searchParams);
                             },
+                            child: ListView.builder(
+                              itemCount: searchedProperties.length + 1,
+                              itemBuilder: (context, index) {
+                                if (index == 0) {
+                                  return _title(
+                                    LocaleKeys.mainLayoutHomeSearchResult.tr(),
+                                  );
+                                }
+
+                                final property = searchedProperties[index - 1];
+
+                                return PropertyCard(
+                                  property: property,
+                                  index: index - 1,
+                                );
+                              },
+                            ),
                           ),
                         ),
                       ],
 
                       if (state is PropertyRecommendedPropertiesSuccess) ...[
                         Expanded(
-                          child: ListView.builder(
-                            itemCount: recommendedProperties.length + 1,
-                            itemBuilder: (context, index) {
-                              if (index == 0) {
-                                return _title(LocaleKeys.mainLayoutHomeRecommendedForYou.tr());
-                              }
-
-                              final property = recommendedProperties[index - 1];
-
-                              return PropertyCard(
-                                property: property,
-                                index: index - 1,
-                              );
+                          child: RefreshIndicator(
+                            color: AppColors.primary,
+                            onRefresh: () async {
+                              context
+                                  .read<PropertyCubit>()
+                                  .recommendedProperties(
+                                    PropertySearchParameters(),
+                                  );
                             },
+                            child: ListView.builder(
+                              itemCount: recommendedProperties.length + 1,
+                              itemBuilder: (context, index) {
+                                if (index == 0) {
+                                  return _title(
+                                    LocaleKeys
+                                        .mainLayoutHomeRecommendedForYou
+                                        .tr(),
+                                  );
+                                }
+
+                                final property =
+                                    recommendedProperties[index - 1];
+
+                                return PropertyCard(
+                                  property: property,
+                                  index: index - 1,
+                                );
+                              },
+                            ),
                           ),
                         ),
                       ],

@@ -11,6 +11,7 @@ import 'package:MARN/features/chat/presentation/ui/widgets/chat_user_card.dart';
 import 'package:MARN/features/profile/data/model/profile_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:MARN/core/widgets/top_bounce_only_scroll_physics.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/core/localization/locale_keys.dart';
 
@@ -127,26 +128,73 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                   Expanded(child: Center(child: buildLoading())),
                 if (state is GetUsersLoaded)
                   Expanded(
-                    child: users.isEmpty
-                      ? Center(child: Text(LocaleKeys.chatPlaceholdersNoChatsYet.tr()))
-                      : ListView.builder(
-                          itemCount: users.length,
-                          itemBuilder: (context, index) {
-                            return ChatUserCard(user: users[index]);
-                          },
-                        ),
+                    child: RefreshIndicator(
+                      color: AppColors.primary,
+                      onRefresh: () async {
+                        context.read<MessageCubit>().getUsers();
+                      },
+                      child: users.isEmpty
+                          ? ListView(
+                              physics: const TopBounceOnlyScrollPhysics(
+                                parent: AlwaysScrollableScrollPhysics(
+                                  parent: BouncingScrollPhysics(),
+                                ),
+                              ),
+                              children: [
+                                SizedBox(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.5,
+                                  child: Center(
+                                    child: Text(
+                                      LocaleKeys.chatPlaceholdersNoChatsYet.tr(),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : ListView.builder(
+                              physics: const TopBounceOnlyScrollPhysics(
+                                parent: AlwaysScrollableScrollPhysics(
+                                  parent: BouncingScrollPhysics(),
+                                ),
+                              ),
+                              itemCount: users.length,
+                              itemBuilder: (context, index) {
+                                return ChatUserCard(user: users[index]);
+                              },
+                            ),
+                    ),
                   ),
                 if (state is SearchLoaded)
-                  Expanded(child: _buildSearchResults(state.users)),
+                  Expanded(
+                    child: RefreshIndicator(
+                      color: AppColors.primary,
+                      onRefresh: () async {
+                        context.read<MessageCubit>().getUsers();
+                      },
+                      child: _buildSearchResults(state.users),
+                    ),
+                  ),
                 if (state is ListenToMessages ||
                     state is MarMessageAsReadSuccess ||
                     state is ListenToUserOnline)
                   Expanded(
-                    child: ListView.builder(
-                      itemCount: users.length,
-                      itemBuilder: (context, index) {
-                        return ChatUserCard(user: users[index]);
+                    child: RefreshIndicator(
+                      color: AppColors.primary,
+                      onRefresh: () async {
+                        context.read<MessageCubit>().getUsers();
                       },
+                      child: ListView.builder(
+                        physics: const TopBounceOnlyScrollPhysics(
+                          parent: AlwaysScrollableScrollPhysics(
+                            parent: BouncingScrollPhysics(),
+                          ),
+                        ),
+                        itemCount: users.length,
+                        itemBuilder: (context, index) {
+                          return ChatUserCard(user: users[index]);
+                        },
+                      ),
                     ),
                   ),
               ],
@@ -162,6 +210,11 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
     final otherUsers = users.where((u) => u.lastMessage == null).toList();
 
     return ListView(
+      physics: const TopBounceOnlyScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(
+          parent: BouncingScrollPhysics(),
+        ),
+      ),
       children: [
         CustomDivider(text: LocaleKeys.chatPlaceholdersRecentChats.tr()),
         if (recentChats.isEmpty)

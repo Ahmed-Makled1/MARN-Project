@@ -31,6 +31,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:MARN/core/widgets/show_report_dialog.dart';
+import 'package:MARN/core/widgets/top_bounce_only_scroll_physics.dart';
 
 class ViewPropertyDetailsScreen extends StatefulWidget {
   final PropertyViewEntity property;
@@ -101,52 +102,65 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         child: Scaffold(
           backgroundColor: AppColors.transparent,
           body: SafeArea(
-            child: CustomScrollView(
-              slivers: [
-                _buildSliverAppBar(),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildHeaderInfo(),
-                        const SizedBox(height: 24),
-                        _buildAboutSection(),
-                        const SizedBox(height: 24),
-                        _buildAmenitiesSection(),
-                        const SizedBox(height: 24),
-                        if (widget.property.rules.isNotEmpty) ...[
-                          _buildRulesSection(),
-                          const SizedBox(height: 24),
-                        ],
-                        if (widget.property.activeRenters.isNotEmpty) ...[
-                          _buildActiveRentersSection(),
-                          const SizedBox(height: 24),
-                        ],
-                        if (!widget.property.isPersonal) ...[
-                          _buildHostSection(),
-                          const SizedBox(height: 24),
-                          CustomGeneralButton(
-                            onPressed: _showBookingBottomSheet,
-                            text: LocaleKeys.propertyButtonsBookNow.tr(),
-                          ),
-                          const SizedBox(height: 24),
-                        ],
-                        _buildCurrentUserBookingRequests(),
-                        const SizedBox(height: 24),
-                        if (widget.property.ownerExtras != null &&
-                            widget.property.isPersonal) ...[
-                          _buildOwnerExtrasSection(),
-                          const SizedBox(height: 24),
-                        ],
-                        _buildReviewsSection(),
-                        const SizedBox(height: 40),
-                      ],
-                    ),
+            child: RefreshIndicator(
+              color: AppColors.primary,
+              onRefresh: () async {
+                await context.read<PropertyCubit>().getPropertyDetails(
+                  propertyId: widget.property.id,
+                );
+              },
+              child: CustomScrollView(
+                physics: const TopBounceOnlyScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(
+                    parent: BouncingScrollPhysics(),
                   ),
                 ),
-              ],
+                slivers: [
+                  _buildSliverAppBar(),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _buildHeaderInfo(),
+                          const SizedBox(height: 24),
+                          _buildAboutSection(),
+                          const SizedBox(height: 24),
+                          _buildAmenitiesSection(),
+                          const SizedBox(height: 24),
+                          if (widget.property.rules.isNotEmpty) ...[
+                            _buildRulesSection(),
+                            const SizedBox(height: 24),
+                          ],
+                          if (widget.property.activeRenters.isNotEmpty) ...[
+                            _buildActiveRentersSection(),
+                            const SizedBox(height: 24),
+                          ],
+                          if (!widget.property.isPersonal) ...[
+                            _buildHostSection(),
+                            const SizedBox(height: 24),
+                            CustomGeneralButton(
+                              onPressed: _showBookingBottomSheet,
+                              text: LocaleKeys.propertyButtonsBookNow.tr(),
+                            ),
+                            const SizedBox(height: 24),
+                          ],
+                          _buildCurrentUserBookingRequests(),
+                          const SizedBox(height: 24),
+                          if (widget.property.ownerExtras != null &&
+                              widget.property.isPersonal) ...[
+                            _buildOwnerExtrasSection(),
+                            const SizedBox(height: 24),
+                          ],
+                          _buildReviewsSection(),
+                          const SizedBox(height: 40),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

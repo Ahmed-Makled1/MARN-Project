@@ -1,5 +1,6 @@
 import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
+import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/features/dashboard/presentation/state_management/cubit/dashboard_cubit.dart';
 import 'package:MARN/features/dashboard/presentation/ui/widgets/renter_dash_board_form.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/booking_contract_cubit.dart';
@@ -97,7 +98,13 @@ class _RenterDashBoardScreenState extends State<RenterDashBoardScreen> {
         },
         builder: (context, state) {
           if (state is RenterDashboardLoaded) {
-            return RenterDashBoardForm(dashboardStats: state.dashboardStats);
+            return RefreshIndicator(
+              color: AppColors.primary,
+              onRefresh: () async {
+                loadDashboard();
+              },
+              child: RenterDashBoardForm(dashboardStats: state.dashboardStats),
+            );
           }
 
           return buildLoading();

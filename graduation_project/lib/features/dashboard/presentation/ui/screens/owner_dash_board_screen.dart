@@ -129,7 +129,13 @@ class _OwnerDashBoardScreenState extends State<OwnerDashBoardScreen> {
           },
           builder: (context, state) {
             if (state is OwnerDashboardLoaded) {
-              return OwnerDashBoardForm(dashboardStats: state.dashboardStats);
+              return RefreshIndicator(
+                color: AppColors.primary,
+                onRefresh: () async {
+                  loadDashboard();
+                },
+                child: OwnerDashBoardForm(dashboardStats: state.dashboardStats),
+              );
             }
 
             return buildLoading();
