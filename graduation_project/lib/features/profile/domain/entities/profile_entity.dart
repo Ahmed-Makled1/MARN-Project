@@ -34,6 +34,12 @@ abstract class ProfileEntity {
   final num? budgetRangeMin;
   final num? budgetRangeMax;
 
+  // Roommate Matches
+  final double? matchingPercentage;
+  final List<String>? topMatchingTraits;
+  final List<String>? mismatchedTraits;
+  final List<String>? dealbreakersFound;
+
   ProfileEntity({
     required this.id,
     required this.fullName,
@@ -62,5 +68,9 @@ abstract class ProfileEntity {
     required this.sharingLevel,
     required this.budgetRangeMin,
     required this.budgetRangeMax,
+    this.matchingPercentage,
+    this.topMatchingTraits,
+    this.mismatchedTraits,
+    this.dealbreakersFound,
   });
 }

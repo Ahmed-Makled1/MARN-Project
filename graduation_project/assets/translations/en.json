@@ -735,7 +735,10 @@
     "mismatchedTraits": "Mismatched Traits",
     "dealbreakers": "Dealbreakers",
     "chatWith": "Chat",
-    "searchStatus": "Status: {status}"
+    "searchStatus": "Status: {status}",
+    "compatibilityHigh": "Excellent lifestyle and preference alignment.",
+    "compatibilityMedium": "Moderate compatibility, some differences exist.",
+    "compatibilityLow": "Low compatibility, review traits carefully."
   },
   "mainLayout": {
     "home": {

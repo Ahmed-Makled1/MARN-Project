@@ -735,7 +735,10 @@
     "mismatchedTraits": "الصفات غير المتوافقة",
     "dealbreakers": "الشروط المرفوضة تماماً",
     "chatWith": "دردشة",
-    "searchStatus": "الحالة: {status}"
+    "searchStatus": "الحالة: {status}",
+    "compatibilityHigh": "توافق عالي جداً في أسلوب الحياة والتفضيلات.",
+    "compatibilityMedium": "توافق متوسط، بعض الاختلافات البسيطة موجودة.",
+    "compatibilityLow": "توافق منخفض، يرجى مراجعة تفاصيل التوافق بدقة."
   },
   "mainLayout": {
     "home": {

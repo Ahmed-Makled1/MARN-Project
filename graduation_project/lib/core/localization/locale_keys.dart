@@ -738,4 +738,7 @@ class LocaleKeys {
   static const roommateDealbreakers = 'roommate.dealbreakers';
   static const roommateChatWith = 'roommate.chatWith';
   static const roommateSearchStatus = 'roommate.searchStatus';
+  static const roommateCompatibilityHigh = 'roommate.compatibilityHigh';
+  static const roommateCompatibilityMedium = 'roommate.compatibilityMedium';
+  static const roommateCompatibilityLow = 'roommate.compatibilityLow';
 }

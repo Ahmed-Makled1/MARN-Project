@@ -191,7 +191,6 @@ class ProfileForm extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
 
                 // Info
                 if (profileEntity.bio != null &&
@@ -231,6 +230,10 @@ class ProfileForm extends StatelessWidget {
                   _buildSectionTitle(
                     LocaleKeys.profileSectionsRoommatePreferences.tr(),
                   ),
+                  if (profileEntity.matchingPercentage != null) ...[
+                    const SizedBox(height: 8),
+                    _buildRoommateMatchingSection(context),
+                  ],
                   const SizedBox(height: 8),
                   _buildInfoRow(
                     Icons.smoking_rooms,
@@ -356,6 +359,64 @@ class ProfileForm extends StatelessWidget {
                   ),
                 ),
                 Text(value, style: AppTextStyles.bodyMedium),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRoommateMatchingSection(BuildContext context) {
+    final score = profileEntity.matchingPercentage ?? 0.0;
+    final scoreColor = score >= 80
+        ? AppColors.success
+        : (score >= 50 ? AppColors.warning : AppColors.error);
+
+    return CustomGeneralContainer(
+      margin: EdgeInsets.zero,
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: scoreColor.withOpacity(0.3), width: 3),
+            ),
+            child: CircleAvatar(
+              radius: 26,
+              backgroundColor: scoreColor.withOpacity(0.1),
+              child: Text(
+                "${score.toStringAsFixed(0)}%",
+                style: AppTextStyles.titleMedium.copyWith(
+                  color: scoreColor,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  LocaleKeys.roommateCompatibility.tr(),
+                  style: AppTextStyles.titleMedium.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  score >= 80
+                      ? LocaleKeys.roommateCompatibilityHigh.tr()
+                      : (score >= 50
+                            ? LocaleKeys.roommateCompatibilityMedium.tr()
+                            : LocaleKeys.roommateCompatibilityLow.tr()),
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
               ],
             ),
           ),

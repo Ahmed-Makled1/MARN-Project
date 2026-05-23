@@ -33,6 +33,10 @@ class ProfileModel extends ProfileEntity {
     required super.sharingLevel,
     required super.budgetRangeMin,
     required super.budgetRangeMax,
+    super.matchingPercentage,
+    super.topMatchingTraits,
+    super.mismatchedTraits,
+    super.dealbreakersFound,
   });
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -90,6 +94,18 @@ class ProfileModel extends ProfileEntity {
       ),
       budgetRangeMin: data['budgetRangeMin'],
       budgetRangeMax: data['budgetRangeMax'],
+      matchingPercentage:
+          (data['matchingPercentage'] ?? data['MatchingPercentage'] as num?)
+              ?.toDouble(),
+      topMatchingTraits: data['topMatchingTraits'] != null
+          ? List<String>.from(data['topMatchingTraits'])
+          : null,
+      mismatchedTraits: data['mismatchedTraits'] != null
+          ? List<String>.from(data['mismatchedTraits'])
+          : null,
+      dealbreakersFound: data['dealbreakersFound'] != null
+          ? List<String>.from(data['dealbreakersFound'])
+          : null,
     );
   }
 }
