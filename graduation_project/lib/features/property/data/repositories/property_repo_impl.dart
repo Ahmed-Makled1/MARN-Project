@@ -176,4 +176,102 @@ class PropertyRepoImpl implements PropertyRepo {
       return left(ServerFailure(errorMessage: e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, void>> addRating({
+    required int propertyId,
+    required int rating,
+  }) async {
+    try {
+      await propertyService.addRating(propertyId: propertyId, rating: rating);
+      return right(null);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateRating({
+    required int propertyId,
+    required int rating,
+  }) async {
+    try {
+      await propertyService.updateRating(
+        propertyId: propertyId,
+        rating: rating,
+      );
+      return right(null);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteRating({required int propertyId}) async {
+    try {
+      await propertyService.deleteRating(propertyId: propertyId);
+      return right(null);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> addComment({
+    required int propertyId,
+    required String content,
+  }) async {
+    try {
+      await propertyService.addComment(propertyId: propertyId, content: content);
+      return right(null);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateComment({
+    required int propertyId,
+    required int commentId,
+    required String content,
+  }) async {
+    try {
+      await propertyService.updateComment(
+        propertyId: propertyId,
+        commentId: commentId,
+        content: content,
+      );
+      return right(null);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteComment({
+    required int propertyId,
+    required int commentId,
+  }) async {
+    try {
+      await propertyService.deleteComment(
+        propertyId: propertyId,
+        commentId: commentId,
+      );
+      return right(null);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
 }

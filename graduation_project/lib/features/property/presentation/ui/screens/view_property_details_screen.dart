@@ -1,5 +1,6 @@
 import 'package:MARN/core/routes/app_routes.dart';
 import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/enums/utils/enum_helper.dart';
 import 'package:MARN/core/localization/locale_keys.dart';
@@ -42,70 +43,112 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
   int _currentImageIndex = 0;
   final PageController _pageController = PageController();
 
+  final TextEditingController _commentController = TextEditingController();
+  final TextEditingController _editCommentController = TextEditingController();
+  int _selectedRating = 0;
+  bool _isSubmitting = false;
+  PropertyCommentDetailsEntity? _editingComment;
+
   @override
   void dispose() {
     _pageController.dispose();
+    _commentController.dispose();
+    _editCommentController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (didPop) return;
-
-        context.pop(widget.property.isSaved);
+    return BlocListener<PropertyCubit, PropertyState>(
+      listener: (context, state) {
+        if (state is PropertyFeedbackSuccess) {
+          setState(() {
+            _commentController.clear();
+            _selectedRating = 0;
+            _editingComment = null;
+            _editCommentController.clear();
+            _isSubmitting = false;
+          });
+          context.read<PropertyCubit>().getPropertyDetails(propertyId: widget.property.id);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: const Text("Feedback submitted successfully!"),
+              backgroundColor: AppColors.success,
+            ),
+          );
+        } else if (state is PropertyFeedbackFailure) {
+          setState(() {
+            _isSubmitting = false;
+          });
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.errorMessage),
+              backgroundColor: AppColors.error,
+            ),
+          );
+        } else if (state is PropertyFeedbackLoading) {
+          setState(() {
+            _isSubmitting = true;
+          });
+        }
       },
-      child: Scaffold(
-        backgroundColor: AppColors.transparent,
-        body: SafeArea(
-          child: CustomScrollView(
-            slivers: [
-              _buildSliverAppBar(),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildHeaderInfo(),
-                      const SizedBox(height: 24),
-                      _buildAboutSection(),
-                      const SizedBox(height: 24),
-                      _buildAmenitiesSection(),
-                      const SizedBox(height: 24),
-                      if (widget.property.rules.isNotEmpty) ...[
-                        _buildRulesSection(),
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+
+          context.pop(widget.property.isSaved);
+        },
+        child: Scaffold(
+          backgroundColor: AppColors.transparent,
+          body: SafeArea(
+            child: CustomScrollView(
+              slivers: [
+                _buildSliverAppBar(),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildHeaderInfo(),
                         const SizedBox(height: 24),
+                        _buildAboutSection(),
+                        const SizedBox(height: 24),
+                        _buildAmenitiesSection(),
+                        const SizedBox(height: 24),
+                        if (widget.property.rules.isNotEmpty) ...[
+                          _buildRulesSection(),
+                          const SizedBox(height: 24),
+                        ],
+                        if (widget.property.activeRenters.isNotEmpty) ...[
+                          _buildActiveRentersSection(),
+                          const SizedBox(height: 24),
+                        ],
+                        if (!widget.property.isPersonal) ...[
+                          _buildHostSection(),
+                          const SizedBox(height: 24),
+                          CustomGeneralButton(
+                            onPressed: _showBookingBottomSheet,
+                            text: LocaleKeys.propertyButtonsBookNow.tr(),
+                          ),
+                          const SizedBox(height: 24),
+                        ],
+                        _buildCurrentUserBookingRequests(),
+                        const SizedBox(height: 24),
+                        if (widget.property.ownerExtras != null &&
+                            widget.property.isPersonal) ...[
+                          _buildOwnerExtrasSection(),
+                          const SizedBox(height: 24),
+                        ],
+                        _buildReviewsSection(),
+                        const SizedBox(height: 40),
                       ],
-                      if (widget.property.activeRenters.isNotEmpty) ...[
-                        _buildActiveRentersSection(),
-                        const SizedBox(height: 24),
-                      ],
-                      if (!widget.property.isPersonal) ...[
-                        _buildHostSection(),
-                        const SizedBox(height: 24),
-                        CustomGeneralButton(
-                          onPressed: _showBookingBottomSheet,
-                          text: LocaleKeys.propertyButtonsBookNow.tr(),
-                        ),
-                        const SizedBox(height: 24),
-                      ],
-                      _buildCurrentUserBookingRequests(),
-                      const SizedBox(height: 24),
-                      if (widget.property.ownerExtras != null &&
-                          widget.property.isPersonal) ...[
-                        _buildOwnerExtrasSection(),
-                        const SizedBox(height: 24),
-                      ],
-                      // _buildReviewsSection(),
-                      // const SizedBox(height: 40),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -301,7 +344,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 border: Border.all(color: AppColors.primarySoft),
               ),
               child: Text(
-                widget.property.isActive ? LocaleKeys.propertyStatusActive.tr() : LocaleKeys.propertyStatusInactive.tr(),
+                widget.property.isActive
+                    ? LocaleKeys.propertyStatusActive.tr()
+                    : LocaleKeys.propertyStatusInactive.tr(),
                 style: AppTextStyles.labelSmall.copyWith(
                   color: widget.property.isActive
                       ? AppColors.success
@@ -318,7 +363,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 border: Border.all(color: AppColors.primarySoft),
               ),
               child: Text(
-                widget.property.availability ? LocaleKeys.propertyStatusAvailable.tr() : LocaleKeys.propertyStatusNotAvailable.tr(),
+                widget.property.availability
+                    ? LocaleKeys.propertyStatusAvailable.tr()
+                    : LocaleKeys.propertyStatusNotAvailable.tr(),
                 style: AppTextStyles.labelSmall.copyWith(
                   color: widget.property.availability
                       ? AppColors.success
@@ -397,7 +444,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     ),
                   ),
                   Text(
-                    LocaleKeys.propertyDetailsReviewsCount.tr(namedArgs: {'count': widget.property.ratingsCount.toString()}),
+                    LocaleKeys.propertyDetailsReviewsCount.tr(
+                      namedArgs: {
+                        'count': widget.property.ratingsCount.toString(),
+                      },
+                    ),
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textTertiary,
                       fontWeight: FontWeight.w500,
@@ -418,7 +469,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     color: AppColors.primary,
                   ),
                   Text(
-                    LocaleKeys.propertyCardViews.tr(namedArgs: {'count': widget.property.viewsCount.toString()}),
+                    LocaleKeys.propertyCardViews.tr(
+                      namedArgs: {
+                        'count': widget.property.viewsCount.toString(),
+                      },
+                    ),
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textTertiary,
                       fontWeight: FontWeight.w500,
@@ -451,13 +506,27 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 ],
               ),
               const SizedBox(height: 12),
-              _buildDetailRow(LocaleKeys.propertyDetailsBedrooms.tr(), widget.property.bedrooms.toString()),
+              _buildDetailRow(
+                LocaleKeys.propertyDetailsBedrooms.tr(),
+                widget.property.bedrooms.toString(),
+              ),
               const Divider(height: 16),
-              _buildDetailRow(LocaleKeys.propertyDetailsBaths.tr(), widget.property.bathrooms.toString()),
+              _buildDetailRow(
+                LocaleKeys.propertyDetailsBaths.tr(),
+                widget.property.bathrooms.toString(),
+              ),
               const Divider(height: 16),
-              _buildDetailRow(LocaleKeys.propertyDetailsArea.tr(), LocaleKeys.propertyDetailsAreaValue.tr(namedArgs: {'area': widget.property.squareMeters.toString()})),
+              _buildDetailRow(
+                LocaleKeys.propertyDetailsArea.tr(),
+                LocaleKeys.propertyDetailsAreaValue.tr(
+                  namedArgs: {'area': widget.property.squareMeters.toString()},
+                ),
+              ),
               const Divider(height: 16),
-              _buildDetailRow(LocaleKeys.propertyDetailsBeds.tr(), widget.property.beds.toString()),
+              _buildDetailRow(
+                LocaleKeys.propertyDetailsBeds.tr(),
+                widget.property.beds.toString(),
+              ),
               const Divider(height: 16),
               _buildDetailRow(
                 LocaleKeys.propertyDetailsMaxOccupants.tr(),
@@ -466,7 +535,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               const Divider(height: 16),
               _buildDetailRow(
                 LocaleKeys.propertyDetailsSharedProperty.tr(),
-                widget.property.isShared ? LocaleKeys.propertyDetailsYes.tr() : LocaleKeys.propertyDetailsNo.tr(),
+                widget.property.isShared
+                    ? LocaleKeys.propertyDetailsYes.tr()
+                    : LocaleKeys.propertyDetailsNo.tr(),
               ),
             ],
           ),
@@ -479,7 +550,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(LocaleKeys.propertyDetailsAboutProperty.tr(), style: AppTextStyles.titleLarge),
+        Text(
+          LocaleKeys.propertyDetailsAboutProperty.tr(),
+          style: AppTextStyles.titleLarge,
+        ),
         CustomGeneralContainer(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
           child: Text(
@@ -495,7 +569,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(LocaleKeys.propertyDetailsAmenities.tr(), style: AppTextStyles.titleLarge),
+        Text(
+          LocaleKeys.propertyDetailsAmenities.tr(),
+          style: AppTextStyles.titleLarge,
+        ),
         const SizedBox(height: 16),
         Wrap(
           spacing: 12,
@@ -518,7 +595,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(LocaleKeys.propertyDetailsHostedBy.tr(), style: AppTextStyles.titleLarge),
+        Text(
+          LocaleKeys.propertyDetailsHostedBy.tr(),
+          style: AppTextStyles.titleLarge,
+        ),
         CustomGeneralContainer(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
           child: ListTile(
@@ -535,11 +615,21 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               runSpacing: 8,
               children: [
                 Text(
-                  LocaleKeys.propertyDetailsRating.tr(namedArgs: {'rating': widget.property.hostedBy.averageRating.toString()}),
+                  LocaleKeys.propertyDetailsRating.tr(
+                    namedArgs: {
+                      'rating': widget.property.hostedBy.averageRating
+                          .toString(),
+                    },
+                  ),
                   style: AppTextStyles.bodySmall,
                 ),
                 Text(
-                  LocaleKeys.propertyDetailsPropertiesCount.tr(namedArgs: {'count': widget.property.hostedBy.propertiesCount.toString()}),
+                  LocaleKeys.propertyDetailsPropertiesCount.tr(
+                    namedArgs: {
+                      'count': widget.property.hostedBy.propertiesCount
+                          .toString(),
+                    },
+                  ),
                   style: AppTextStyles.bodySmall,
                 ),
               ],
@@ -568,7 +658,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(LocaleKeys.propertyDetailsActiveRenters.tr(), style: AppTextStyles.titleLarge),
+        Text(
+          LocaleKeys.propertyDetailsActiveRenters.tr(),
+          style: AppTextStyles.titleLarge,
+        ),
         const SizedBox(height: 12),
         ...widget.property.activeRenters.map((renter) {
           return CustomGeneralContainer(
@@ -582,7 +675,12 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               title: Text(renter.name, style: AppTextStyles.titleMedium),
               subtitle: renter.matchingPercentage != null
                   ? Text(
-                      LocaleKeys.propertyDetailsMatching.tr(namedArgs: {'percentage': renter.matchingPercentage!.toStringAsFixed(0)}),
+                      LocaleKeys.propertyDetailsMatching.tr(
+                        namedArgs: {
+                          'percentage': renter.matchingPercentage!
+                              .toStringAsFixed(0),
+                        },
+                      ),
                       style: AppTextStyles.bodySmall.copyWith(
                         color: AppColors.success,
                         fontWeight: FontWeight.bold,
@@ -625,7 +723,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(LocaleKeys.propertyDetailsRules.tr(), style: AppTextStyles.titleLarge),
+        Text(
+          LocaleKeys.propertyDetailsRules.tr(),
+          style: AppTextStyles.titleLarge,
+        ),
         CustomGeneralContainer(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 12),
           child: Column(
@@ -722,11 +823,22 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               child: Column(
                 children: [
                   Text(
-                    LocaleKeys.propertyDetailsPaymentFrequency.tr(namedArgs: {'frequency': request.paymentFrequency.displayName}),
+                    LocaleKeys.propertyDetailsPaymentFrequency.tr(
+                      namedArgs: {
+                        'frequency': request.paymentFrequency.displayName,
+                      },
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    LocaleKeys.propertyDetailsDates.tr(namedArgs: {'start': request.startDate.toIso8601String().split('T')[0], 'end': request.endDate.toIso8601String().split('T')[0]}),
+                    LocaleKeys.propertyDetailsDates.tr(
+                      namedArgs: {
+                        'start': request.startDate.toIso8601String().split(
+                          'T',
+                        )[0],
+                        'end': request.endDate.toIso8601String().split('T')[0],
+                      },
+                    ),
                     style: AppTextStyles.bodyMedium,
                   ),
                   const SizedBox(height: 16),
@@ -758,7 +870,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(LocaleKeys.propertyDetailsOwnerWorkspace.tr(), style: AppTextStyles.titleLarge),
+        Text(
+          LocaleKeys.propertyDetailsOwnerWorkspace.tr(),
+          style: AppTextStyles.titleLarge,
+        ),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(16),
@@ -770,7 +885,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(LocaleKeys.propertyDetailsPropertyStatus.tr(), style: AppTextStyles.bodyMedium),
+              Text(
+                LocaleKeys.propertyDetailsPropertyStatus.tr(),
+                style: AppTextStyles.bodyMedium,
+              ),
               if (extras.propertyStatus != null)
                 StatusBadgeWidget(status: extras.propertyStatus!),
             ],
@@ -779,7 +897,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         if (extras.pendingBookingRequests.isNotEmpty) ...[
           const SizedBox(height: 24),
           Text(
-            LocaleKeys.propertyDetailsPendingRequests.tr(namedArgs: {'count': extras.pendingBookingRequests.length.toString()}),
+            LocaleKeys.propertyDetailsPendingRequests.tr(
+              namedArgs: {
+                'count': extras.pendingBookingRequests.length.toString(),
+              },
+            ),
             style: AppTextStyles.titleMedium,
           ),
           const SizedBox(height: 16),
@@ -822,11 +944,24 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      LocaleKeys.propertyDetailsPaymentFrequency.tr(namedArgs: {'frequency': request.paymentFrequency.displayName}),
+                      LocaleKeys.propertyDetailsPaymentFrequency.tr(
+                        namedArgs: {
+                          'frequency': request.paymentFrequency.displayName,
+                        },
+                      ),
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      LocaleKeys.propertyDetailsDates.tr(namedArgs: {'start': request.startDate.toIso8601String().split('T')[0], 'end': request.endDate.toIso8601String().split('T')[0]}),
+                      LocaleKeys.propertyDetailsDates.tr(
+                        namedArgs: {
+                          'start': request.startDate.toIso8601String().split(
+                            'T',
+                          )[0],
+                          'end': request.endDate.toIso8601String().split(
+                            'T',
+                          )[0],
+                        },
+                      ),
                       style: AppTextStyles.bodyMedium,
                     ),
                     const SizedBox(height: 16),
@@ -877,7 +1012,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         if (extras.contractsHistory.isNotEmpty) ...[
           const SizedBox(height: 24),
           Text(
-            LocaleKeys.propertyDetailsContractsHistory.tr(namedArgs: {'count': extras.contractsHistory.length.toString()}),
+            LocaleKeys.propertyDetailsContractsHistory.tr(
+              namedArgs: {'count': extras.contractsHistory.length.toString()},
+            ),
             style: AppTextStyles.titleMedium,
           ),
           const SizedBox(height: 16),
@@ -900,7 +1037,13 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                           StatusBadgeWidget(status: contract.contractStatus),
                           const SizedBox(width: 8),
                           Text(
-                            LocaleKeys.propertyDetailsExpiryDate.tr(namedArgs: {'date': DateFormatter.format(contract.expiryDate)}),
+                            LocaleKeys.propertyDetailsExpiryDate.tr(
+                              namedArgs: {
+                                'date': DateFormatter.format(
+                                  contract.expiryDate,
+                                ),
+                              },
+                            ),
                           ),
                         ],
                       ),
@@ -963,8 +1106,12 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     );
   }
 
-  /*
   Widget _buildReviewsSection() {
+    final currentUserId = SharedPreferencesHelper.getString(LocalStorageVariables.userId);
+    final ratingCount = widget.property.ratingsCount;
+    final avgRating = widget.property.averageRating;
+    final isAllowed = widget.property.isUserAllowedToFeedback;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -972,74 +1119,166 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Reviews (${widget.property.commentsCount})',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              '${LocaleKeys.profileStatisticsReviewsCount.tr()} (${widget.property.commentsCount})',
+              style: AppTextStyles.titleLarge,
             ),
             Row(
               children: [
-                const Icon(Icons.star, color: Colors.orange, size: 20),
+                const Icon(Icons.star_rounded, color: AppColors.available, size: 24),
                 const SizedBox(width: 4),
                 Text(
-                  '${widget.property.averageRating}',
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  avgRating.toStringAsFixed(1),
+                  style: AppTextStyles.titleLarge.copyWith(fontWeight: FontWeight.bold),
                 ),
               ],
             ),
           ],
         ),
         const SizedBox(height: 16),
+
+        // Overall rating card summary
+        CustomGeneralContainer(
+          margin: EdgeInsets.zero,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 4,
+                child: Column(
+                  children: [
+                    Text(
+                      avgRating.toStringAsFixed(1),
+                      style: AppTextStyles.headlineLarge.copyWith(
+                        fontSize: 48,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(5, (index) {
+                        return Icon(
+                          index < avgRating.floor()
+                              ? Icons.star_rounded
+                              : (avgRating - index >= 0.5
+                                  ? Icons.star_half_rounded
+                                  : Icons.star_outline_rounded),
+                          color: AppColors.available,
+                          size: 18,
+                        );
+                      }),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      LocaleKeys.propertyDetailsReviewsCount.tr(
+                        namedArgs: {'count': ratingCount.toString()},
+                      ),
+                      style: AppTextStyles.bodySmall.copyWith(color: AppColors.textTertiary),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                height: 70,
+                width: 1,
+                color: AppColors.border,
+              ),
+              Expanded(
+                flex: 6,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (widget.property.currentUserRating != null) ...[
+                        Text(
+                          "Your Rating",
+                          style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            ...List.generate(5, (index) {
+                              final userRating = widget.property.currentUserRating ?? 0;
+                              return Icon(
+                                index < userRating
+                                    ? Icons.star_rounded
+                                    : Icons.star_outline_rounded,
+                                color: AppColors.available,
+                                size: 20,
+                              );
+                            }),
+                            const Spacer(),
+                            IconButton(
+                              icon: const Icon(Icons.delete_outline, color: AppColors.error, size: 20),
+                              onPressed: _isSubmitting
+                                  ? null
+                                  : () {
+                                      context.read<PropertyCubit>().deleteRating(
+                                            propertyId: widget.property.id,
+                                          );
+                                    },
+                            ),
+                          ],
+                        ),
+                      ] else ...[
+                        Text(
+                          isAllowed ? "Tap stars below to rate!" : "No rating submitted.",
+                          style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+
+        // List of reviews
         if (widget.property.comments.isNotEmpty)
-          ...widget.property.comments.take(3).map((comment) {
-            return _buildReviewItem(comment);
-          })
+          ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: widget.property.comments.length,
+            itemBuilder: (context, index) {
+              final comment = widget.property.comments[index];
+              final isMyComment = comment.commenterId == currentUserId;
+              return _buildReviewItem(comment, isMyComment);
+            },
+          )
         else
-          const Text('No reviews yet.', style: TextStyle(color: Colors.grey)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16.0),
+            child: Center(
+              child: Text(
+                'No reviews yet.',
+                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textTertiary),
+              ),
+            ),
+          ),
+
+        const SizedBox(height: 16),
+
+        // Add feedback section
+        if (isAllowed) _buildAddFeedbackSection(),
       ],
     );
   }
 
-  Widget _buildReviewItem(dynamic comment) {
-    String name = 'User';
-    String time = 'Recent';
-    num rating = 5;
-    String text = 'Great place!';
-    String? avatar;
+  Widget _buildReviewItem(PropertyCommentDetailsEntity comment, bool isMyComment) {
+    final isEditing = _editingComment?.commentId == comment.commentId;
 
-    if (comment is Map) {
-      name = comment['user']?['fullName'] ?? name;
-      avatar = comment['user']?['profileImage'];
-      text = comment['text'] ?? text;
-      time = comment['createdAt'] ?? time;
-    } else {
-      try {
-        name = comment.user.fullName;
-        avatar = comment.user.profileImage;
-        text = comment.text;
-        time = comment.createdAt;
-      } catch (_) {}
-    }
-
-    return Container(
+    return CustomGeneralContainer(
       margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              CircleAvatar(
+              ProfileImageWidget(
+                imagePath: comment.commenterProfileImage,
                 radius: 20,
-                backgroundImage: avatar != null ? NetworkImage(avatar) : null,
-                child: avatar == null
-                    ? const Icon(Icons.person, size: 20)
-                    : null,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -1047,38 +1286,283 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      name,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      comment.commenterFullName,
+                      style: AppTextStyles.titleMedium.copyWith(fontSize: 14),
                     ),
-                    Row(
-                      children: List.generate(
-                        5,
-                        (index) => Icon(
-                          index < rating ? Icons.star : Icons.star_border,
-                          size: 14,
-                          color: Colors.orange,
+                    if (comment.rating != null)
+                      Row(
+                        children: List.generate(
+                          5,
+                          (index) => Icon(
+                            index < comment.rating! ? Icons.star_rounded : Icons.star_outline_rounded,
+                            size: 14,
+                            color: AppColors.available,
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),
-              Text(
-                time,
-                style: const TextStyle(fontSize: 12, color: Colors.grey),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    comment.createdAt.toIso8601String().split('T')[0],
+                    style: AppTextStyles.bodySmall.copyWith(color: AppColors.textTertiary),
+                  ),
+                  if (isMyComment)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.primary),
+                          onPressed: () {
+                            setState(() {
+                              _editingComment = comment;
+                              _editCommentController.text = comment.content;
+                            });
+                          },
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton(
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          icon: const Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.error),
+                          onPressed: () {
+                            _showDeleteCommentConfirmation(comment);
+                          },
+                        ),
+                      ],
+                    ),
+                ],
               ),
             ],
           ),
+          
+          // Stay Info
+          if (comment.stayInfo.checkIn != null || comment.stayInfo.checkOut != null || comment.stayInfo.isContractActive) ...[
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.primaryContainer.withOpacity(0.4),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.calendar_month_outlined, size: 12, color: AppColors.primary),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      [
+                        if (comment.stayInfo.checkIn != null)
+                          "From: ${comment.stayInfo.checkIn!.toIso8601String().split('T')[0]}",
+                        if (comment.stayInfo.checkOut != null)
+                          "To: ${comment.stayInfo.checkOut!.toIso8601String().split('T')[0]}",
+                        if (comment.stayInfo.isContractActive) "Active Tenant"
+                      ].join(" • "),
+                      style: AppTextStyles.labelSmall.copyWith(fontSize: 10, color: AppColors.primary),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          
           const SizedBox(height: 12),
+          if (isEditing) ...[
+            TextField(
+              controller: _editCommentController,
+              maxLines: 3,
+              style: AppTextStyles.bodyMedium,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: AppColors.surface,
+                hintText: "Update your comment...",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: AppColors.primary),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: () {
+                    setState(() {
+                      _editingComment = null;
+                      _editCommentController.clear();
+                    });
+                  },
+                  child: Text("Cancel", style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textTertiary)),
+                ),
+                const SizedBox(width: 8),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  ),
+                  onPressed: _isSubmitting
+                      ? null
+                      : () {
+                          if (_editCommentController.text.trim().isNotEmpty) {
+                            context.read<PropertyCubit>().updateComment(
+                                  propertyId: widget.property.id,
+                                  commentId: comment.commentId,
+                                  content: _editCommentController.text.trim(),
+                                );
+                          }
+                        },
+                  child: _isSubmitting
+                      ? const SizedBox(
+                          height: 16,
+                          width: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
+                        )
+                      : Text("Save", style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white)),
+                ),
+              ],
+            ),
+          ] else ...[
+            Text(
+              comment.content,
+              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary, height: 1.4),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAddFeedbackSection() {
+    final hasUserRated = widget.property.currentUserRating != null;
+    return CustomGeneralContainer(
+      margin: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           Text(
-            text,
-            style: const TextStyle(
-              fontSize: 13,
-              color: Colors.black87,
-              height: 1.4,
+            hasUserRated ? "Rate & Share Your Thoughts" : "Share Your Experience",
+            style: AppTextStyles.titleMedium.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          
+          // Star selector
+          Row(
+            children: [
+              Text(
+                "Your Rating:",
+                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+              ),
+              const SizedBox(width: 12),
+              Row(
+                children: List.generate(5, (index) {
+                  final ratingValue = index + 1;
+                  final isLit = _selectedRating >= ratingValue ||
+                      (_selectedRating == 0 && (widget.property.currentUserRating ?? 0) >= ratingValue);
+                  return GestureDetector(
+                    onTap: _isSubmitting
+                        ? null
+                        : () {
+                            setState(() {
+                              _selectedRating = ratingValue;
+                            });
+                            if (hasUserRated) {
+                              context.read<PropertyCubit>().updateRating(
+                                    propertyId: widget.property.id,
+                                    rating: ratingValue,
+                                  );
+                            } else {
+                              context.read<PropertyCubit>().addRating(
+                                    propertyId: widget.property.id,
+                                    rating: ratingValue,
+                                  );
+                            }
+                          },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween<double>(begin: 1.0, end: isLit ? 1.2 : 1.0),
+                        duration: const Duration(milliseconds: 150),
+                        builder: (context, scale, child) {
+                          return Transform.scale(
+                            scale: scale,
+                            child: Icon(
+                              isLit ? Icons.star_rounded : Icons.star_outline_rounded,
+                              color: AppColors.available,
+                              size: 28,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ],
+          ),
+          
+          const SizedBox(height: 16),
+          
+          // Comment box
+          TextField(
+            controller: _commentController,
+            maxLines: 4,
+            style: AppTextStyles.bodyMedium,
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: AppColors.onSecondary,
+              hintText: "Write your review here...",
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: AppColors.border),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: AppColors.primarySoft),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: AppColors.primary, width: 1.5),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          
+          Align(
+            alignment: Alignment.centerRight,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              onPressed: _isSubmitting
+                  ? null
+                  : () {
+                      final content = _commentController.text.trim();
+                      if (content.isNotEmpty) {
+                        context.read<PropertyCubit>().addComment(
+                              propertyId: widget.property.id,
+                              content: content,
+                            );
+                      }
+                    },
+              child: _isSubmitting
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
+                    )
+                  : Text(
+                      "Submit Review",
+                      style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white, fontWeight: FontWeight.bold),
+                    ),
             ),
           ),
         ],
@@ -1086,5 +1570,32 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     );
   }
 
-*/
+  void _showDeleteCommentConfirmation(PropertyCommentDetailsEntity comment) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text("Delete Comment"),
+          content: const Text("Are you sure you want to delete this comment?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(foregroundColor: AppColors.error),
+              onPressed: () {
+                Navigator.of(context).pop();
+                context.read<PropertyCubit>().deleteComment(
+                      propertyId: widget.property.id,
+                      commentId: comment.commentId,
+                    );
+              },
+              child: const Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
+  }
 }

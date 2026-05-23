@@ -154,3 +154,11 @@ final class PropertyRecommendedPropertiesFailure extends PropertyState {
   final String errorMessage;
   PropertyRecommendedPropertiesFailure({required this.errorMessage});
 }
+
+/// Feedback states
+final class PropertyFeedbackLoading extends PropertyState {}
+final class PropertyFeedbackSuccess extends PropertyState {}
+final class PropertyFeedbackFailure extends PropertyState {
+  final String errorMessage;
+  PropertyFeedbackFailure({required this.errorMessage});
+}
