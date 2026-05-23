@@ -11,7 +11,9 @@ import 'package:MARN/core/utilities/app_images.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
+import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/core/widgets/date_formatter.dart';
+import 'package:MARN/core/widgets/my_show_dialog.dart';
 import 'package:MARN/core/widgets/profile_image_widget.dart';
 import 'package:MARN/features/property/domain/entities/property_sub_entities.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
@@ -47,8 +49,12 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
   final TextEditingController _commentController = TextEditingController();
   final TextEditingController _editCommentController = TextEditingController();
   int _selectedRating = 0;
+  int _editingRating = 0;
   bool _isSubmitting = false;
   PropertyCommentDetailsEntity? _editingComment;
+
+  final _addFeedbackFormKey = GlobalKey<FormState>();
+  final _editFeedbackFormKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
@@ -66,17 +72,13 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           setState(() {
             _commentController.clear();
             _selectedRating = 0;
+            _editingRating = 0;
             _editingComment = null;
             _editCommentController.clear();
             _isSubmitting = false;
           });
           context.read<PropertyCubit>().getPropertyDetails(
             propertyId: widget.property.id,
-          );
-          buildSnackBar(
-            context,
-            message: LocaleKeys.propertyDetailsFeedbackSuccess.tr(),
-            isError: false,
           );
         } else if (state is PropertyFeedbackFailure) {
           setState(() {
@@ -1107,9 +1109,13 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     final currentUserId = SharedPreferencesHelper.getString(
       LocalStorageVariables.userId,
     );
-    final ratingCount = widget.property.ratingsCount;
     final avgRating = widget.property.averageRating;
     final isAllowed = widget.property.isUserAllowedToFeedback;
+    final hasUserFeedback =
+        widget.property.currentUserRating != null ||
+        widget.property.comments.any(
+          (comment) => comment.commenterId == currentUserId,
+        );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1142,128 +1148,30 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           ],
         ),
         const SizedBox(height: 16),
-
-        // Overall rating card summary
-        CustomGeneralContainer(
-          margin: EdgeInsets.zero,
-          child: Row(
-            children: [
-              Expanded(
-                flex: 4,
-                child: Column(
-                  children: [
-                    Text(
-                      avgRating.toStringAsFixed(1),
-                      style: AppTextStyles.headlineLarge.copyWith(
-                        fontSize: 48,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(5, (index) {
-                        return Icon(
-                          index < avgRating.floor()
-                              ? Icons.star_rounded
-                              : (avgRating - index >= 0.5
-                                    ? Icons.star_half_rounded
-                                    : Icons.star_outline_rounded),
-                          color: AppColors.available,
-                          size: 18,
-                        );
-                      }),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      LocaleKeys.propertyDetailsReviewsCount.tr(
-                        namedArgs: {'count': ratingCount.toString()},
-                      ),
-                      style: AppTextStyles.bodySmall.copyWith(
-                        color: AppColors.textTertiary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(height: 70, width: 1, color: AppColors.border),
-              Expanded(
-                flex: 6,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (widget.property.currentUserRating != null) ...[
-                        Text(
-                          LocaleKeys.propertyDetailsYourRating.tr(),
-                          style: AppTextStyles.bodyMedium.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            ...List.generate(5, (index) {
-                              final userRating =
-                                  widget.property.currentUserRating ?? 0;
-                              return Icon(
-                                index < userRating
-                                    ? Icons.star_rounded
-                                    : Icons.star_outline_rounded,
-                                color: AppColors.available,
-                                size: 20,
-                              );
-                            }),
-                            const Spacer(),
-                            IconButton(
-                              icon: const Icon(
-                                Icons.delete_outline,
-                                color: AppColors.error,
-                                size: 20,
-                              ),
-                              onPressed: _isSubmitting
-                                  ? null
-                                  : () {
-                                      context
-                                          .read<PropertyCubit>()
-                                          .deleteRating(
-                                            propertyId: widget.property.id,
-                                          );
-                                    },
-                            ),
-                          ],
-                        ),
-                      ] else ...[
-                        Text(
-                          isAllowed
-                              ? LocaleKeys.propertyDetailsTapStarsToRate.tr()
-                              : LocaleKeys.propertyDetailsNoRatingSubmitted
-                                    .tr(),
-                          style: AppTextStyles.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
-
         // List of reviews
         if (widget.property.comments.isNotEmpty)
-          ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: widget.property.comments.length,
-            itemBuilder: (context, index) {
-              final comment = widget.property.comments[index];
-              final isMyComment = comment.commenterId == currentUserId;
-              return _buildReviewItem(comment, isMyComment);
+          Builder(
+            builder: (context) {
+              final comments = List<PropertyCommentDetailsEntity>.from(
+                widget.property.comments,
+              );
+              comments.sort((a, b) {
+                final aIsMine = a.commenterId == currentUserId;
+                final bIsMine = b.commenterId == currentUserId;
+                if (aIsMine && !bIsMine) return -1;
+                if (!aIsMine && bIsMine) return 1;
+                return 0;
+              });
+              return ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: comments.length,
+                itemBuilder: (context, index) {
+                  final comment = comments[index];
+                  final isMyComment = comment.commenterId == currentUserId;
+                  return _buildReviewItem(comment, isMyComment);
+                },
+              );
             },
           )
         else
@@ -1282,7 +1190,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         const SizedBox(height: 16),
 
         // Add feedback section
-        if (isAllowed) _buildAddFeedbackSection(),
+        if (isAllowed && !hasUserFeedback) _buildAddFeedbackSection(),
       ],
     );
   }
@@ -1354,6 +1262,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                             setState(() {
                               _editingComment = comment;
                               _editCommentController.text = comment.content;
+                              _editingRating =
+                                  comment.rating ??
+                                  widget.property.currentUserRating ??
+                                  0;
                             });
                           },
                         ),
@@ -1432,74 +1344,150 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
 
           const SizedBox(height: 12),
           if (isEditing) ...[
-            TextField(
-              controller: _editCommentController,
-              maxLines: 3,
-              style: AppTextStyles.bodyMedium,
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: AppColors.surface,
-                hintText: LocaleKeys.propertyDetailsUpdateCommentHint.tr(),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: AppColors.primary),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  onPressed: () {
-                    setState(() {
-                      _editingComment = null;
-                      _editCommentController.clear();
-                    });
-                  },
-                  child: Text(
-                    LocaleKeys.propertyDetailsCancel.tr(),
-                    style: AppTextStyles.bodyMedium.copyWith(
-                      color: AppColors.textTertiary,
-                    ),
+            Form(
+              key: _editFeedbackFormKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomTextFormField(
+                    controller: _editCommentController,
+                    hintText: LocaleKeys.propertyDetailsUpdateCommentHint.tr(),
+                    type: CustomTextFormFieldType.text,
+                    maxLines: 3,
+                    minLines: 3,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return LocaleKeys.propertyDetailsCommentRequired.tr();
+                      }
+                      return null;
+                    },
                   ),
-                ),
-                const SizedBox(width: 8),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  onPressed: _isSubmitting
-                      ? null
-                      : () {
-                          if (_editCommentController.text.trim().isNotEmpty) {
-                            context.read<PropertyCubit>().updateComment(
-                              propertyId: widget.property.id,
-                              commentId: comment.commentId,
-                              content: _editCommentController.text.trim(),
-                            );
-                          }
-                        },
-                  child: _isSubmitting
-                      ? const SizedBox(
-                          height: 16,
-                          width: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.white,
+                  const SizedBox(height: 8),
+                  FormField<int>(
+                    initialValue: _editingRating == 0 ? null : _editingRating,
+                    validator: (value) {
+                      if (value == null || value == 0) {
+                        return LocaleKeys.propertyDetailsRatingRequired.tr();
+                      }
+                      return null;
+                    },
+                    builder: (FormFieldState<int> state) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                LocaleKeys.propertyDetailsYourRatingLabel.tr(),
+                                style: AppTextStyles.bodyMedium.copyWith(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Row(
+                                children: List.generate(5, (index) {
+                                  final ratingValue = index + 1;
+                                  final isLit = _editingRating >= ratingValue;
+                                  return GestureDetector(
+                                    onTap: _isSubmitting
+                                        ? null
+                                        : () {
+                                            setState(() {
+                                              _editingRating = ratingValue;
+                                            });
+                                            state.didChange(ratingValue);
+                                          },
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 2.0,
+                                      ),
+                                      child: Icon(
+                                        isLit
+                                            ? Icons.star_rounded
+                                            : Icons.star_outline_rounded,
+                                        color: AppColors.available,
+                                        size: 24,
+                                      ),
+                                    ),
+                                  );
+                                }),
+                              ),
+                            ],
                           ),
-                        )
-                      : Text(
-                          LocaleKeys.propertyDetailsSave.tr(),
+                          if (state.hasError) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              state.errorText!,
+                              style: AppTextStyles.labelSmall.copyWith(
+                                color: AppColors.error,
+                                fontSize: 11,
+                              ),
+                            ),
+                          ],
+                        ],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButton(
+                        onPressed: () {
+                          setState(() {
+                            _editingComment = null;
+                            _editCommentController.clear();
+                            _editingRating = 0;
+                          });
+                        },
+                        child: Text(
+                          LocaleKeys.propertyDetailsCancel.tr(),
                           style: AppTextStyles.bodyMedium.copyWith(
-                            color: AppColors.white,
+                            color: AppColors.textTertiary,
                           ),
                         ),
-                ),
-              ],
+                      ),
+                      const SizedBox(width: 8),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        onPressed: _isSubmitting
+                            ? null
+                            : () {
+                                if (_editFeedbackFormKey.currentState!
+                                    .validate()) {
+                                  context.read<PropertyCubit>().updateFeedback(
+                                    propertyId: widget.property.id,
+                                    commentId: comment.commentId,
+                                    rating: _editingRating,
+                                    content: _editCommentController.text.trim(),
+                                  );
+                                }
+                              },
+                        child: _isSubmitting
+                            ? const SizedBox(
+                                height: 16,
+                                width: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppColors.white,
+                                ),
+                              )
+                            : Text(
+                                LocaleKeys.propertyDetailsSave.tr(),
+                                style: AppTextStyles.bodyMedium.copyWith(
+                                  color: AppColors.white,
+                                ),
+                              ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ] else ...[
             Text(
@@ -1516,187 +1504,178 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
   }
 
   Widget _buildAddFeedbackSection() {
-    final hasUserRated = widget.property.currentUserRating != null;
     return CustomGeneralContainer(
       margin: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            hasUserRated
-                ? LocaleKeys.propertyDetailsRateShareThoughts.tr()
-                : LocaleKeys.propertyDetailsShareExperience.tr(),
-            style: AppTextStyles.titleMedium.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 12),
-
-          // Star selector
-          Row(
-            children: [
-              Text(
-                LocaleKeys.propertyDetailsYourRatingLabel.tr(),
-                style: AppTextStyles.bodyMedium.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+      child: Form(
+        key: _addFeedbackFormKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              LocaleKeys.propertyDetailsShareExperience.tr(),
+              style: AppTextStyles.titleMedium.copyWith(
+                fontWeight: FontWeight.bold,
               ),
-              const SizedBox(width: 12),
-              Row(
-                children: List.generate(5, (index) {
-                  final ratingValue = index + 1;
-                  final isLit =
-                      _selectedRating >= ratingValue ||
-                      (_selectedRating == 0 &&
-                          (widget.property.currentUserRating ?? 0) >=
-                              ratingValue);
-                  return GestureDetector(
-                    onTap: _isSubmitting
-                        ? null
-                        : () {
-                            setState(() {
-                              _selectedRating = ratingValue;
-                            });
-                            if (hasUserRated) {
-                              context.read<PropertyCubit>().updateRating(
-                                propertyId: widget.property.id,
-                                rating: ratingValue,
-                              );
-                            } else {
-                              context.read<PropertyCubit>().addRating(
-                                propertyId: widget.property.id,
-                                rating: ratingValue,
-                              );
-                            }
-                          },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                      child: TweenAnimationBuilder<double>(
-                        tween: Tween<double>(
-                          begin: 1.0,
-                          end: isLit ? 1.2 : 1.0,
+            ),
+            const SizedBox(height: 12),
+
+            // Star selector
+            FormField<int>(
+              initialValue: _selectedRating == 0 ? null : _selectedRating,
+              validator: (value) {
+                if (value == null || value == 0) {
+                  return LocaleKeys.propertyDetailsRatingRequired.tr();
+                }
+                return null;
+              },
+              builder: (FormFieldState<int> state) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          LocaleKeys.propertyDetailsYourRatingLabel.tr(),
+                          style: AppTextStyles.bodyMedium.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
                         ),
-                        duration: const Duration(milliseconds: 150),
-                        builder: (context, scale, child) {
-                          return Transform.scale(
-                            scale: scale,
-                            child: Icon(
-                              isLit
-                                  ? Icons.star_rounded
-                                  : Icons.star_outline_rounded,
-                              color: AppColors.available,
-                              size: 28,
-                            ),
-                          );
-                        },
-                      ),
+                        const SizedBox(width: 12),
+                        Row(
+                          children: List.generate(5, (index) {
+                            final ratingValue = index + 1;
+                            final isLit = _selectedRating >= ratingValue;
+                            return GestureDetector(
+                              onTap: _isSubmitting
+                                  ? null
+                                  : () {
+                                      setState(() {
+                                        _selectedRating = ratingValue;
+                                      });
+                                      state.didChange(ratingValue);
+                                    },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 2.0,
+                                ),
+                                child: TweenAnimationBuilder<double>(
+                                  tween: Tween<double>(
+                                    begin: 1.0,
+                                    end: isLit ? 1.2 : 1.0,
+                                  ),
+                                  duration: const Duration(milliseconds: 150),
+                                  builder: (context, scale, child) {
+                                    return Transform.scale(
+                                      scale: scale,
+                                      child: Icon(
+                                        isLit
+                                            ? Icons.star_rounded
+                                            : Icons.star_outline_rounded,
+                                        color: AppColors.available,
+                                        size: 28,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+                      ],
                     ),
-                  );
-                }),
-              ),
-            ],
-          ),
+                    if (state.hasError) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        state.errorText!,
+                        style: AppTextStyles.labelSmall.copyWith(
+                          color: AppColors.error,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
 
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
 
-          // Comment box
-          TextField(
-            controller: _commentController,
-            maxLines: 4,
-            style: AppTextStyles.bodyMedium,
-            decoration: InputDecoration(
-              filled: true,
-              fillColor: AppColors.onSecondary,
+            // Comment box
+            CustomTextFormField(
+              controller: _commentController,
               hintText: LocaleKeys.propertyDetailsWriteReviewHere.tr(),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppColors.border),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.primarySoft),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppColors.primary, width: 1.5),
-              ),
+              type: CustomTextFormFieldType.text,
+              maxLines: 4,
+              minLines: 4,
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return LocaleKeys.propertyDetailsCommentRequired.tr();
+                }
+                return null;
+              },
             ),
-          ),
-          const SizedBox(height: 12),
+            const SizedBox(height: 12),
 
-          Align(
-            alignment: Alignment.centerRight,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 12,
+            Align(
+              alignment: Alignment.centerRight,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                onPressed: _isSubmitting
+                    ? null
+                    : () {
+                        if (_addFeedbackFormKey.currentState!.validate()) {
+                          context.read<PropertyCubit>().submitFeedback(
+                            propertyId: widget.property.id,
+                            rating: _selectedRating,
+                            content: _commentController.text.trim(),
+                          );
+                        }
+                      },
+                child: _isSubmitting
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.white,
+                        ),
+                      )
+                    : Text(
+                        LocaleKeys.propertyDetailsSubmitReview.tr(),
+                        style: AppTextStyles.bodyMedium.copyWith(
+                          color: AppColors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
               ),
-              onPressed: _isSubmitting
-                  ? null
-                  : () {
-                      final content = _commentController.text.trim();
-                      if (content.isNotEmpty) {
-                        context.read<PropertyCubit>().addComment(
-                          propertyId: widget.property.id,
-                          content: content,
-                        );
-                      }
-                    },
-              child: _isSubmitting
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: AppColors.white,
-                      ),
-                    )
-                  : Text(
-                      LocaleKeys.propertyDetailsSubmitReview.tr(),
-                      style: AppTextStyles.bodyMedium.copyWith(
-                        color: AppColors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
   void _showDeleteCommentConfirmation(PropertyCommentDetailsEntity comment) {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text(LocaleKeys.propertyDetailsDeleteCommentTitle.tr()),
-          content: Text(LocaleKeys.propertyDetailsDeleteCommentConfirm.tr()),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(LocaleKeys.propertyDetailsCancel.tr()),
-            ),
-            TextButton(
-              style: TextButton.styleFrom(foregroundColor: AppColors.error),
-              onPressed: () {
-                Navigator.of(context).pop();
-                context.read<PropertyCubit>().deleteComment(
-                  propertyId: widget.property.id,
-                  commentId: comment.commentId,
-                );
-              },
-              child: Text(LocaleKeys.propertyDetailsDelete.tr()),
-            ),
-          ],
+    myShowDialog(
+      context,
+      title: LocaleKeys.propertyDetailsDeleteCommentTitle.tr(),
+      content: LocaleKeys.propertyDetailsDeleteCommentConfirm.tr(),
+      onConfirm: () {
+        context.read<PropertyCubit>().deleteFeedback(
+          propertyId: widget.property.id,
+          commentId: comment.commentId,
         );
       },
+      confirmText: LocaleKeys.propertyDetailsDelete.tr(),
     );
   }
 }

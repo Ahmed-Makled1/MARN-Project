@@ -405,7 +405,9 @@
       "stayFrom": "From: {date}",
       "stayTo": "To: {date}",
       "activeTenant": "Active Tenant",
-      "feedbackSuccess": "Feedback submitted successfully!"
+      "feedbackSuccess": "Feedback submitted successfully!",
+      "ratingRequired": "Please select a star rating.",
+      "commentRequired": "Please write a comment."
     },
     "card": {
       "views": "{count} views",

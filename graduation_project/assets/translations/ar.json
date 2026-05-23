@@ -405,7 +405,9 @@
       "stayFrom": "من: {date}",
       "stayTo": "إلى: {date}",
       "activeTenant": "مستأجر نشط",
-      "feedbackSuccess": "تم تقديم مراجعتك بنجاح!"
+      "feedbackSuccess": "تم تقديم مراجعتك بنجاح!",
+      "ratingRequired": "من فضلك اختر تقييماً بالنجوم.",
+      "commentRequired": "من فضلك اكتب تعليقاً."
     },
     "card": {
       "views": "{count} مشاهدة",

@@ -725,4 +725,6 @@ class LocaleKeys {
   static const propertyDetailsStayTo = 'property.details.stayTo';
   static const propertyDetailsActiveTenant = 'property.details.activeTenant';
   static const propertyDetailsFeedbackSuccess = 'property.details.feedbackSuccess';
+  static const propertyDetailsRatingRequired = 'property.details.ratingRequired';
+  static const propertyDetailsCommentRequired = 'property.details.commentRequired';
 }

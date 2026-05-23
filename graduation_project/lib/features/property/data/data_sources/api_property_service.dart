@@ -358,15 +358,11 @@ class ApiPropertyService implements PropertyService {
   @override
   Future<void> addRating({required int propertyId, required int rating}) async {
     await handleRequest(() async {
-      final endPoint = ApiEndPoints.addRate.replaceAll(
-        '{propertyId}',
-        propertyId.toString(),
-      );
       var response = await apiService.post(
-        endPoint: endPoint,
+        endPoint: "${ApiEndPoints.addRate}/$propertyId/ratings",
         body: {'rating': rating},
       );
-      if (response.statusCode != 200) {
+      if (response.statusCode != 201) {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
     });
@@ -378,12 +374,8 @@ class ApiPropertyService implements PropertyService {
     required int rating,
   }) async {
     await handleRequest(() async {
-      final endPoint = ApiEndPoints.updateRate.replaceAll(
-        '{propertyId}',
-        propertyId.toString(),
-      );
       var response = await apiService.put(
-        endPoint: endPoint,
+        endPoint: "${ApiEndPoints.updateRate}/$propertyId/ratings/me",
         body: {'rating': rating},
       );
       if (response.statusCode != 200) {
@@ -395,11 +387,9 @@ class ApiPropertyService implements PropertyService {
   @override
   Future<void> deleteRating({required int propertyId}) async {
     await handleRequest(() async {
-      final endPoint = ApiEndPoints.deleteRate.replaceAll(
-        '{propertyId}',
-        propertyId.toString(),
+      var response = await apiService.delete(
+        endPoint: "${ApiEndPoints.deleteRate}/$propertyId/ratings/me",
       );
-      var response = await apiService.delete(endPoint: endPoint);
       if (response.statusCode != 200) {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
@@ -412,15 +402,11 @@ class ApiPropertyService implements PropertyService {
     required String content,
   }) async {
     await handleRequest(() async {
-      final endPoint = ApiEndPoints.addComment.replaceAll(
-        '{propertyId}',
-        propertyId.toString(),
-      );
       var response = await apiService.post(
-        endPoint: endPoint,
+        endPoint: "${ApiEndPoints.addComment}/$propertyId/comments",
         body: {'content': content},
       );
-      if (response.statusCode != 200) {
+      if (response.statusCode != 201) {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
     });
@@ -433,9 +419,8 @@ class ApiPropertyService implements PropertyService {
     required String content,
   }) async {
     await handleRequest(() async {
-      final endPoint = ApiEndPoints.updateComment
-          .replaceAll('{propertyId}', propertyId.toString())
-          .replaceAll('{commentId}', commentId.toString());
+      final endPoint =
+          "${ApiEndPoints.updateComment}/$propertyId/comments/$commentId";
       var response = await apiService.put(
         endPoint: endPoint,
         body: {'content': content},
@@ -452,10 +437,10 @@ class ApiPropertyService implements PropertyService {
     required int commentId,
   }) async {
     await handleRequest(() async {
-      final endPoint = ApiEndPoints.deleteComment
-          .replaceAll('{propertyId}', propertyId.toString())
-          .replaceAll('{commentId}', commentId.toString());
-      var response = await apiService.delete(endPoint: endPoint);
+      var response = await apiService.delete(
+        endPoint:
+            "${ApiEndPoints.deleteComment}/$propertyId/comments/$commentId",
+      );
       if (response.statusCode != 200) {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }
