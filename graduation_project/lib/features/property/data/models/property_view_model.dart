@@ -33,6 +33,7 @@ class PropertyViewModel extends PropertyViewEntity {
     required super.ratingsCount,
     required super.commentsCount,
     super.currentUserRating,
+    required super.isUserAllowedToFeedback,
     required super.amenities,
     required super.rules,
     required super.media,
@@ -75,6 +76,7 @@ class PropertyViewModel extends PropertyViewEntity {
       ratingsCount: json['ratingsCount'] ?? 0,
       commentsCount: json['commentsCount'] ?? 0,
       currentUserRating: json['currentUserRating'],
+      isUserAllowedToFeedback: json['isUserAllowedToFeedback'] ?? false,
       amenities:
           (json['amenities'] as List<dynamic>?)
               ?.map((e) => PropertyAmenityItemModel.fromJson(e))

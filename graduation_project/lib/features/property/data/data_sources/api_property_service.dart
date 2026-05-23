@@ -354,4 +354,111 @@ class ApiPropertyService implements PropertyService {
       }
     });
   }
+
+  @override
+  Future<void> addRating({required int propertyId, required int rating}) async {
+    await handleRequest(() async {
+      final endPoint = ApiEndPoints.addRate.replaceAll(
+        '{propertyId}',
+        propertyId.toString(),
+      );
+      var response = await apiService.post(
+        endPoint: endPoint,
+        body: {'rating': rating},
+      );
+      if (response.statusCode != 200) {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<void> updateRating({
+    required int propertyId,
+    required int rating,
+  }) async {
+    await handleRequest(() async {
+      final endPoint = ApiEndPoints.updateRate.replaceAll(
+        '{propertyId}',
+        propertyId.toString(),
+      );
+      var response = await apiService.put(
+        endPoint: endPoint,
+        body: {'rating': rating},
+      );
+      if (response.statusCode != 200) {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<void> deleteRating({required int propertyId}) async {
+    await handleRequest(() async {
+      final endPoint = ApiEndPoints.deleteRate.replaceAll(
+        '{propertyId}',
+        propertyId.toString(),
+      );
+      var response = await apiService.delete(endPoint: endPoint);
+      if (response.statusCode != 200) {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<void> addComment({
+    required int propertyId,
+    required String content,
+  }) async {
+    await handleRequest(() async {
+      final endPoint = ApiEndPoints.addComment.replaceAll(
+        '{propertyId}',
+        propertyId.toString(),
+      );
+      var response = await apiService.post(
+        endPoint: endPoint,
+        body: {'content': content},
+      );
+      if (response.statusCode != 200) {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<void> updateComment({
+    required int propertyId,
+    required int commentId,
+    required String content,
+  }) async {
+    await handleRequest(() async {
+      final endPoint = ApiEndPoints.updateComment
+          .replaceAll('{propertyId}', propertyId.toString())
+          .replaceAll('{commentId}', commentId.toString());
+      var response = await apiService.put(
+        endPoint: endPoint,
+        body: {'content': content},
+      );
+      if (response.statusCode != 200) {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
+
+  @override
+  Future<void> deleteComment({
+    required int propertyId,
+    required int commentId,
+  }) async {
+    await handleRequest(() async {
+      final endPoint = ApiEndPoints.deleteComment
+          .replaceAll('{propertyId}', propertyId.toString())
+          .replaceAll('{commentId}', commentId.toString());
+      var response = await apiService.delete(endPoint: endPoint);
+      if (response.statusCode != 200) {
+        throw ServerFailure.fromResponse(response.statusCode!, response.data);
+      }
+    });
+  }
 }

@@ -30,6 +30,7 @@ abstract class PropertyViewEntity {
   int ratingsCount;// TODO: check this again when Rating is done
   int commentsCount;// TODO: check this again when Rating is done
   int? currentUserRating;// TODO: check this again when Rating is done
+  bool isUserAllowedToFeedback;
 
   List<PropertyAmenityItemEntity> amenities;
   List<PropertyRuleItemEntity> rules;
@@ -70,6 +71,7 @@ abstract class PropertyViewEntity {
     required this.ratingsCount,
     required this.commentsCount,
     this.currentUserRating,
+    required this.isUserAllowedToFeedback,
     required this.amenities,
     required this.rules,
     required this.media,
