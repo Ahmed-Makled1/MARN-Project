@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:MARN/core/enums/cubit/enum_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,8 +12,15 @@ class LanguageManager {
 
   /// Get current saved language
   static String getSavedLanguage() {
-    return SharedPreferencesHelper.getString(LocalStorageVariables.language) ??
-        _defaultLanguage;
+    final saved = SharedPreferencesHelper.getString(LocalStorageVariables.language);
+    if (saved != null) return saved;
+
+    // Fallback to device locale if it is supported (en or ar)
+    final deviceLocale = PlatformDispatcher.instance.locale.languageCode;
+    if (deviceLocale == 'ar' || deviceLocale == 'en') {
+      return deviceLocale;
+    }
+    return _defaultLanguage;
   }
 
   /// Save language preference

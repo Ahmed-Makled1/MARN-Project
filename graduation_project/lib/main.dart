@@ -31,10 +31,12 @@ void main() async {
   await SharedPreferencesHelper.init();
   setupServiceLocator();
   Stripe.publishableKey = ApiKeys.stripePublicKey;
-  final enumCubit = getIt<EnumCubit>();
-  await enumCubit.loadEnums(forceRefresh: true);
-
   final initialLocale = await LanguageManager.getInitialLocale();
+  final enumCubit = getIt<EnumCubit>();
+  await enumCubit.loadEnums(
+    language: initialLocale.languageCode,
+    forceRefresh: true,
+  );
 
   runApp(
     EasyLocalization(
