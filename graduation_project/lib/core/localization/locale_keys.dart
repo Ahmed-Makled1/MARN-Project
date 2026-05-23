@@ -727,4 +727,15 @@ class LocaleKeys {
   static const propertyDetailsFeedbackSuccess = 'property.details.feedbackSuccess';
   static const propertyDetailsRatingRequired = 'property.details.ratingRequired';
   static const propertyDetailsCommentRequired = 'property.details.commentRequired';
+
+  static const mainLayoutNavRoommate = 'mainLayout.nav.roommate';
+  static const roommateTitle = 'roommate.title';
+  static const roommateCompatibility = 'roommate.compatibility';
+  static const roommateNoMatchesFound = 'roommate.noMatchesFound';
+  static const roommateUpdatePreferences = 'roommate.updatePreferences';
+  static const roommateMatchingTraits = 'roommate.matchingTraits';
+  static const roommateMismatchedTraits = 'roommate.mismatchedTraits';
+  static const roommateDealbreakers = 'roommate.dealbreakers';
+  static const roommateChatWith = 'roommate.chatWith';
+  static const roommateSearchStatus = 'roommate.searchStatus';
 }

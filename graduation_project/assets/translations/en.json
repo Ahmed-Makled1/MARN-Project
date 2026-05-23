@@ -726,6 +726,17 @@
       "payment_cancelled": "Payment cancelled"
     }
   },
+  "roommate": {
+    "title": "Roommate Matches",
+    "compatibility": "Compatibility",
+    "noMatchesFound": "No roommate matches found based on your preferences.",
+    "updatePreferences": "Update Preferences",
+    "matchingTraits": "Matching Traits",
+    "mismatchedTraits": "Mismatched Traits",
+    "dealbreakers": "Dealbreakers",
+    "chatWith": "Chat",
+    "searchStatus": "Status: {status}"
+  },
   "mainLayout": {
     "home": {
       "searchProperties": "Search Properties",
@@ -735,7 +746,8 @@
     "nav": {
       "dashboard": "Dashboard",
       "home": "Home",
-      "chat": "Chat"
+      "chat": "Chat",
+      "roommate": "Roommates"
     },
     "drawer": {
       "showProfile": "Show Profile",

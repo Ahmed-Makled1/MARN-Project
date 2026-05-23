@@ -48,6 +48,11 @@ import 'package:MARN/features/booking_contracts_payments/data/repositories/payme
 import 'package:MARN/features/booking_contracts_payments/domain/repositories/payment_repo.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/payment_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
+import 'package:MARN/features/main_layout/data/data_sources/roommate_service.dart';
+import 'package:MARN/features/main_layout/data/data_sources/api_roommate_service.dart';
+import 'package:MARN/features/main_layout/domain/repositories/roommate_repo.dart';
+import 'package:MARN/features/main_layout/data/repositories/roommate_repo_impl.dart';
+import 'package:MARN/features/main_layout/presentation/state_management/cubit/roommate_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -179,5 +184,16 @@ void setupServiceLocator() {
   );
   getIt.registerFactory<DashboardCubit>(
     () => DashboardCubit(dashboardRepo: getIt<DashboardRepo>()),
+  );
+
+  // Roommate Feature
+  getIt.registerLazySingleton<RoommateService>(
+    () => ApiRoommateService(apiService: getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<RoommateRepo>(
+    () => RoommateRepoImpl(roommateService: getIt<RoommateService>()),
+  );
+  getIt.registerFactory<RoommateCubit>(
+    () => RoommateCubit(roommateRepo: getIt<RoommateRepo>()),
   );
 }

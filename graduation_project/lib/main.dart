@@ -13,6 +13,7 @@ import 'package:MARN/features/booking_contracts_payments/presentation/state_mana
 import 'package:MARN/features/booking_contracts_payments/presentation/state_management/cubit/payment_cubit.dart';
 import 'package:MARN/core/enums/cubit/enum_cubit.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
+import 'package:MARN/features/main_layout/presentation/state_management/cubit/roommate_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -53,6 +54,7 @@ void main() async {
           BlocProvider(create: (_) => getIt<BookingContractCubit>()),
           BlocProvider(create: (_) => getIt<DashboardCubit>()),
           BlocProvider(create: (_) => getIt<PaymentCubit>()),
+          BlocProvider(create: (_) => getIt<RoommateCubit>()),
         ],
         child: const MyApp(),
       ),

@@ -6,6 +6,7 @@ import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dar
 import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
 import 'package:MARN/features/dashboard/presentation/ui/screens/renter_dash_board_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/screens/home_screen.dart';
+import 'package:MARN/features/main_layout/presentation/ui/screens/roommate_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/screens/notification_screen.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/app_drawer.dart';
 import 'package:MARN/features/main_layout/presentation/ui/widgets/bottom_nav_bar.dart';
@@ -47,7 +48,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         MaterialPageRoute(builder: (context) => NotificationScreen()),
       );
     });
-    pages = [RenterDashBoardScreen(), HomeScreen(), ListChatsScreen()];
+    pages = [
+      RenterDashBoardScreen(),
+      HomeScreen(),
+      RoommateScreen(),
+      ListChatsScreen(),
+    ];
   }
 
   @override

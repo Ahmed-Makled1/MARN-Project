@@ -51,4 +51,7 @@ abstract class AppRoutes {
 
   // chatBoot screen
   static const chatBootScreen = "/chatBootScreen";
+
+  // roommate screen
+  static const roommateScreen = "/roommateScreen";
 }

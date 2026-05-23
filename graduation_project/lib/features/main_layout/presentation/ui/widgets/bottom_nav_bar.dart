@@ -27,9 +27,22 @@ class CustomBottomNavBar extends StatelessWidget {
         unselectedItemColor: AppColors.textHint,
         showUnselectedLabels: false,
         items: [
-          BottomNavigationBarItem(icon: const Icon(Icons.dashboard), label: LocaleKeys.mainLayoutNavDashboard.tr()),
-          BottomNavigationBarItem(icon: const Icon(Icons.home), label: LocaleKeys.mainLayoutNavHome.tr()),
-          BottomNavigationBarItem(icon: const Icon(Icons.chat), label: LocaleKeys.mainLayoutNavChat.tr()),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.dashboard),
+            label: LocaleKeys.mainLayoutNavDashboard.tr(),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.home),
+            label: LocaleKeys.mainLayoutNavHome.tr(),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.people_outline_rounded),
+            label: LocaleKeys.mainLayoutNavRoommate.tr(),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.chat),
+            label: LocaleKeys.mainLayoutNavChat.tr(),
+          ),
         ],
       ),
     );

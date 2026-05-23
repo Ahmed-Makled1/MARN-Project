@@ -726,6 +726,17 @@
       "payment_cancelled": "تم إلغاء عملية الدفع"
     }
   },
+  "roommate": {
+    "title": "شركاء السكن المتوافقين",
+    "compatibility": "نسبة التوافق",
+    "noMatchesFound": "لم يتم العثور على شركاء سكن متوافقين بناءً على تفضيلاتك الحالية.",
+    "updatePreferences": "تحديث تفضيلات السكن",
+    "matchingTraits": "الصفات المتوافقة",
+    "mismatchedTraits": "الصفات غير المتوافقة",
+    "dealbreakers": "الشروط المرفوضة تماماً",
+    "chatWith": "دردشة",
+    "searchStatus": "الحالة: {status}"
+  },
   "mainLayout": {
     "home": {
       "searchProperties": "البحث عن عقارات",
@@ -735,7 +746,8 @@
     "nav": {
       "dashboard": "لوحة التحكم",
       "home": "الرئيسية",
-      "chat": "المحادثات"
+      "chat": "المحادثات",
+      "roommate": "شريك السكن"
     },
     "drawer": {
       "showProfile": "عرض الملف الشخصي",

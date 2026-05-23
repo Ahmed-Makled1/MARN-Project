@@ -8,6 +8,7 @@ import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dar
 import 'package:MARN/features/chatboot/presentation/ui/screens/chat_boot_screen.dart';
 import 'package:MARN/features/dashboard/presentation/ui/screens/owner_dash_board_screen.dart';
 import 'package:MARN/features/dashboard/presentation/ui/screens/renter_dash_board_screen.dart';
+import 'package:MARN/features/main_layout/presentation/ui/screens/roommate_screen.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/profile_screen.dart';
@@ -251,6 +252,12 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.chatBootScreen,
     builder: (context, state) => ChatBootScreen(),
+  ),
+
+  // roommate screen
+  GoRoute(
+    path: AppRoutes.roommateScreen,
+    builder: (context, state) => RoommateScreen(),
   ),
 ];
 
