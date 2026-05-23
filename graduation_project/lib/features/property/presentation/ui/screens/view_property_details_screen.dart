@@ -8,6 +8,7 @@ import 'package:MARN/core/routes/routes.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/utilities/app_images.dart';
+import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/custom_general_container.dart';
 import 'package:MARN/core/widgets/date_formatter.dart';
@@ -69,23 +70,19 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
             _editCommentController.clear();
             _isSubmitting = false;
           });
-          context.read<PropertyCubit>().getPropertyDetails(propertyId: widget.property.id);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text("Feedback submitted successfully!"),
-              backgroundColor: AppColors.success,
-            ),
+          context.read<PropertyCubit>().getPropertyDetails(
+            propertyId: widget.property.id,
+          );
+          buildSnackBar(
+            context,
+            message: LocaleKeys.propertyDetailsFeedbackSuccess.tr(),
+            isError: false,
           );
         } else if (state is PropertyFeedbackFailure) {
           setState(() {
             _isSubmitting = false;
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.errorMessage),
-              backgroundColor: AppColors.error,
-            ),
-          );
+          buildSnackBar(context, message: state.errorMessage, isError: true);
         } else if (state is PropertyFeedbackLoading) {
           setState(() {
             _isSubmitting = true;
@@ -1107,7 +1104,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
   }
 
   Widget _buildReviewsSection() {
-    final currentUserId = SharedPreferencesHelper.getString(LocalStorageVariables.userId);
+    final currentUserId = SharedPreferencesHelper.getString(
+      LocalStorageVariables.userId,
+    );
     final ratingCount = widget.property.ratingsCount;
     final avgRating = widget.property.averageRating;
     final isAllowed = widget.property.isUserAllowedToFeedback;
@@ -1119,16 +1118,24 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              '${LocaleKeys.profileStatisticsReviewsCount.tr()} (${widget.property.commentsCount})',
+              LocaleKeys.propertyDetailsReviewsCount.tr(
+                namedArgs: {'count': widget.property.commentsCount.toString()},
+              ),
               style: AppTextStyles.titleLarge,
             ),
             Row(
               children: [
-                const Icon(Icons.star_rounded, color: AppColors.available, size: 24),
+                const Icon(
+                  Icons.star_rounded,
+                  color: AppColors.available,
+                  size: 24,
+                ),
                 const SizedBox(width: 4),
                 Text(
                   avgRating.toStringAsFixed(1),
-                  style: AppTextStyles.titleLarge.copyWith(fontWeight: FontWeight.bold),
+                  style: AppTextStyles.titleLarge.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -1160,8 +1167,8 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                           index < avgRating.floor()
                               ? Icons.star_rounded
                               : (avgRating - index >= 0.5
-                                  ? Icons.star_half_rounded
-                                  : Icons.star_outline_rounded),
+                                    ? Icons.star_half_rounded
+                                    : Icons.star_outline_rounded),
                           color: AppColors.available,
                           size: 18,
                         );
@@ -1172,16 +1179,14 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       LocaleKeys.propertyDetailsReviewsCount.tr(
                         namedArgs: {'count': ratingCount.toString()},
                       ),
-                      style: AppTextStyles.bodySmall.copyWith(color: AppColors.textTertiary),
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.textTertiary,
+                      ),
                     ),
                   ],
                 ),
               ),
-              Container(
-                height: 70,
-                width: 1,
-                color: AppColors.border,
-              ),
+              Container(height: 70, width: 1, color: AppColors.border),
               Expanded(
                 flex: 6,
                 child: Padding(
@@ -1191,14 +1196,17 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     children: [
                       if (widget.property.currentUserRating != null) ...[
                         Text(
-                          "Your Rating",
-                          style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold),
+                          LocaleKeys.propertyDetailsYourRating.tr(),
+                          style: AppTextStyles.bodyMedium.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         const SizedBox(height: 4),
                         Row(
                           children: [
                             ...List.generate(5, (index) {
-                              final userRating = widget.property.currentUserRating ?? 0;
+                              final userRating =
+                                  widget.property.currentUserRating ?? 0;
                               return Icon(
                                 index < userRating
                                     ? Icons.star_rounded
@@ -1209,11 +1217,17 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                             }),
                             const Spacer(),
                             IconButton(
-                              icon: const Icon(Icons.delete_outline, color: AppColors.error, size: 20),
+                              icon: const Icon(
+                                Icons.delete_outline,
+                                color: AppColors.error,
+                                size: 20,
+                              ),
                               onPressed: _isSubmitting
                                   ? null
                                   : () {
-                                      context.read<PropertyCubit>().deleteRating(
+                                      context
+                                          .read<PropertyCubit>()
+                                          .deleteRating(
                                             propertyId: widget.property.id,
                                           );
                                     },
@@ -1222,8 +1236,13 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         ),
                       ] else ...[
                         Text(
-                          isAllowed ? "Tap stars below to rate!" : "No rating submitted.",
-                          style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+                          isAllowed
+                              ? LocaleKeys.propertyDetailsTapStarsToRate.tr()
+                              : LocaleKeys.propertyDetailsNoRatingSubmitted
+                                    .tr(),
+                          style: AppTextStyles.bodySmall.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                       ],
                     ],
@@ -1252,8 +1271,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
             padding: const EdgeInsets.symmetric(vertical: 16.0),
             child: Center(
               child: Text(
-                'No reviews yet.',
-                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textTertiary),
+                LocaleKeys.propertyDetailsNoReviewsYet.tr(),
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.textTertiary,
+                ),
               ),
             ),
           ),
@@ -1266,7 +1287,10 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     );
   }
 
-  Widget _buildReviewItem(PropertyCommentDetailsEntity comment, bool isMyComment) {
+  Widget _buildReviewItem(
+    PropertyCommentDetailsEntity comment,
+    bool isMyComment,
+  ) {
     final isEditing = _editingComment?.commentId == comment.commentId;
 
     return CustomGeneralContainer(
@@ -1294,7 +1318,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         children: List.generate(
                           5,
                           (index) => Icon(
-                            index < comment.rating! ? Icons.star_rounded : Icons.star_outline_rounded,
+                            index < comment.rating!
+                                ? Icons.star_rounded
+                                : Icons.star_outline_rounded,
                             size: 14,
                             color: AppColors.available,
                           ),
@@ -1308,7 +1334,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 children: [
                   Text(
                     comment.createdAt.toIso8601String().split('T')[0],
-                    style: AppTextStyles.bodySmall.copyWith(color: AppColors.textTertiary),
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: AppColors.textTertiary,
+                    ),
                   ),
                   if (isMyComment)
                     Row(
@@ -1317,7 +1345,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         IconButton(
                           padding: EdgeInsets.zero,
                           constraints: const BoxConstraints(),
-                          icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.primary),
+                          icon: const Icon(
+                            Icons.edit_outlined,
+                            size: 18,
+                            color: AppColors.primary,
+                          ),
                           onPressed: () {
                             setState(() {
                               _editingComment = comment;
@@ -1329,7 +1361,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                         IconButton(
                           padding: EdgeInsets.zero,
                           constraints: const BoxConstraints(),
-                          icon: const Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.error),
+                          icon: const Icon(
+                            Icons.delete_outline_rounded,
+                            size: 18,
+                            color: AppColors.error,
+                          ),
                           onPressed: () {
                             _showDeleteCommentConfirmation(comment);
                           },
@@ -1340,9 +1376,11 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               ),
             ],
           ),
-          
+
           // Stay Info
-          if (comment.stayInfo.checkIn != null || comment.stayInfo.checkOut != null || comment.stayInfo.isContractActive) ...[
+          if (comment.stayInfo.checkIn != null ||
+              comment.stayInfo.checkOut != null ||
+              comment.stayInfo.isContractActive) ...[
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -1353,25 +1391,45 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.calendar_month_outlined, size: 12, color: AppColors.primary),
+                  Icon(
+                    Icons.calendar_month_outlined,
+                    size: 12,
+                    color: AppColors.primary,
+                  ),
                   const SizedBox(width: 4),
                   Flexible(
                     child: Text(
                       [
                         if (comment.stayInfo.checkIn != null)
-                          "From: ${comment.stayInfo.checkIn!.toIso8601String().split('T')[0]}",
+                          LocaleKeys.propertyDetailsStayFrom.tr(
+                            namedArgs: {
+                              'date': DateFormatter.format(
+                                comment.stayInfo.checkIn!,
+                              ),
+                            },
+                          ),
                         if (comment.stayInfo.checkOut != null)
-                          "To: ${comment.stayInfo.checkOut!.toIso8601String().split('T')[0]}",
-                        if (comment.stayInfo.isContractActive) "Active Tenant"
+                          LocaleKeys.propertyDetailsStayTo.tr(
+                            namedArgs: {
+                              'date': DateFormatter.format(
+                                comment.stayInfo.checkOut!,
+                              ),
+                            },
+                          ),
+                        if (comment.stayInfo.isContractActive)
+                          LocaleKeys.propertyDetailsActiveTenant.tr(),
                       ].join(" • "),
-                      style: AppTextStyles.labelSmall.copyWith(fontSize: 10, color: AppColors.primary),
+                      style: AppTextStyles.labelSmall.copyWith(
+                        fontSize: 10,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
           ],
-          
+
           const SizedBox(height: 12),
           if (isEditing) ...[
             TextField(
@@ -1381,7 +1439,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               decoration: InputDecoration(
                 filled: true,
                 fillColor: AppColors.surface,
-                hintText: "Update your comment...",
+                hintText: LocaleKeys.propertyDetailsUpdateCommentHint.tr(),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(color: AppColors.primary),
@@ -1399,39 +1457,57 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       _editCommentController.clear();
                     });
                   },
-                  child: Text("Cancel", style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textTertiary)),
+                  child: Text(
+                    LocaleKeys.propertyDetailsCancel.tr(),
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: AppColors.textTertiary,
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                   onPressed: _isSubmitting
                       ? null
                       : () {
                           if (_editCommentController.text.trim().isNotEmpty) {
                             context.read<PropertyCubit>().updateComment(
-                                  propertyId: widget.property.id,
-                                  commentId: comment.commentId,
-                                  content: _editCommentController.text.trim(),
-                                );
+                              propertyId: widget.property.id,
+                              commentId: comment.commentId,
+                              content: _editCommentController.text.trim(),
+                            );
                           }
                         },
                   child: _isSubmitting
                       ? const SizedBox(
                           height: 16,
                           width: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.white,
+                          ),
                         )
-                      : Text("Save", style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white)),
+                      : Text(
+                          LocaleKeys.propertyDetailsSave.tr(),
+                          style: AppTextStyles.bodyMedium.copyWith(
+                            color: AppColors.white,
+                          ),
+                        ),
                 ),
               ],
             ),
           ] else ...[
             Text(
               comment.content,
-              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary, height: 1.4),
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: AppColors.textSecondary,
+                height: 1.4,
+              ),
             ),
           ],
         ],
@@ -1447,24 +1523,33 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            hasUserRated ? "Rate & Share Your Thoughts" : "Share Your Experience",
-            style: AppTextStyles.titleMedium.copyWith(fontWeight: FontWeight.bold),
+            hasUserRated
+                ? LocaleKeys.propertyDetailsRateShareThoughts.tr()
+                : LocaleKeys.propertyDetailsShareExperience.tr(),
+            style: AppTextStyles.titleMedium.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 12),
-          
+
           // Star selector
           Row(
             children: [
               Text(
-                "Your Rating:",
-                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+                LocaleKeys.propertyDetailsYourRatingLabel.tr(),
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(width: 12),
               Row(
                 children: List.generate(5, (index) {
                   final ratingValue = index + 1;
-                  final isLit = _selectedRating >= ratingValue ||
-                      (_selectedRating == 0 && (widget.property.currentUserRating ?? 0) >= ratingValue);
+                  final isLit =
+                      _selectedRating >= ratingValue ||
+                      (_selectedRating == 0 &&
+                          (widget.property.currentUserRating ?? 0) >=
+                              ratingValue);
                   return GestureDetector(
                     onTap: _isSubmitting
                         ? null
@@ -1474,26 +1559,31 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                             });
                             if (hasUserRated) {
                               context.read<PropertyCubit>().updateRating(
-                                    propertyId: widget.property.id,
-                                    rating: ratingValue,
-                                  );
+                                propertyId: widget.property.id,
+                                rating: ratingValue,
+                              );
                             } else {
                               context.read<PropertyCubit>().addRating(
-                                    propertyId: widget.property.id,
-                                    rating: ratingValue,
-                                  );
+                                propertyId: widget.property.id,
+                                rating: ratingValue,
+                              );
                             }
                           },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
                       child: TweenAnimationBuilder<double>(
-                        tween: Tween<double>(begin: 1.0, end: isLit ? 1.2 : 1.0),
+                        tween: Tween<double>(
+                          begin: 1.0,
+                          end: isLit ? 1.2 : 1.0,
+                        ),
                         duration: const Duration(milliseconds: 150),
                         builder: (context, scale, child) {
                           return Transform.scale(
                             scale: scale,
                             child: Icon(
-                              isLit ? Icons.star_rounded : Icons.star_outline_rounded,
+                              isLit
+                                  ? Icons.star_rounded
+                                  : Icons.star_outline_rounded,
                               color: AppColors.available,
                               size: 28,
                             ),
@@ -1506,9 +1596,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           // Comment box
           TextField(
             controller: _commentController,
@@ -1517,7 +1607,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
             decoration: InputDecoration(
               filled: true,
               fillColor: AppColors.onSecondary,
-              hintText: "Write your review here...",
+              hintText: LocaleKeys.propertyDetailsWriteReviewHere.tr(),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(color: AppColors.border),
@@ -1533,14 +1623,19 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          
+
           Align(
             alignment: Alignment.centerRight,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               onPressed: _isSubmitting
                   ? null
@@ -1548,20 +1643,26 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       final content = _commentController.text.trim();
                       if (content.isNotEmpty) {
                         context.read<PropertyCubit>().addComment(
-                              propertyId: widget.property.id,
-                              content: content,
-                            );
+                          propertyId: widget.property.id,
+                          content: content,
+                        );
                       }
                     },
               child: _isSubmitting
                   ? const SizedBox(
                       height: 20,
                       width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.white,
+                      ),
                     )
                   : Text(
-                      "Submit Review",
-                      style: AppTextStyles.bodyMedium.copyWith(color: AppColors.white, fontWeight: FontWeight.bold),
+                      LocaleKeys.propertyDetailsSubmitReview.tr(),
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: AppColors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
             ),
           ),
@@ -1575,23 +1676,23 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text("Delete Comment"),
-          content: const Text("Are you sure you want to delete this comment?"),
+          title: Text(LocaleKeys.propertyDetailsDeleteCommentTitle.tr()),
+          content: Text(LocaleKeys.propertyDetailsDeleteCommentConfirm.tr()),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text("Cancel"),
+              child: Text(LocaleKeys.propertyDetailsCancel.tr()),
             ),
             TextButton(
               style: TextButton.styleFrom(foregroundColor: AppColors.error),
               onPressed: () {
                 Navigator.of(context).pop();
                 context.read<PropertyCubit>().deleteComment(
-                      propertyId: widget.property.id,
-                      commentId: comment.commentId,
-                    );
+                  propertyId: widget.property.id,
+                  commentId: comment.commentId,
+                );
               },
-              child: const Text("Delete"),
+              child: Text(LocaleKeys.propertyDetailsDelete.tr()),
             ),
           ],
         );

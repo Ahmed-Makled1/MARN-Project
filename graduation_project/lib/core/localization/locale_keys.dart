@@ -705,4 +705,24 @@ class LocaleKeys {
   static const staticScreensLabelsWhatsapp = 'staticScreens.labels.whatsapp';
   static const staticScreensLabelsLocationValue = 'staticScreens.labels.locationValue';
   static const staticScreensLastUpdated = 'staticScreens.lastUpdated';
+
+  static const propertyDetailsYourRating = 'property.details.yourRating';
+  static const propertyDetailsTapStarsToRate = 'property.details.tapStarsToRate';
+  static const propertyDetailsNoRatingSubmitted = 'property.details.noRatingSubmitted';
+  static const propertyDetailsNoReviewsYet = 'property.details.noReviewsYet';
+  static const propertyDetailsRateShareThoughts = 'property.details.rateShareThoughts';
+  static const propertyDetailsShareExperience = 'property.details.shareExperience';
+  static const propertyDetailsYourRatingLabel = 'property.details.yourRatingLabel';
+  static const propertyDetailsWriteReviewHere = 'property.details.writeReviewHere';
+  static const propertyDetailsSubmitReview = 'property.details.submitReview';
+  static const propertyDetailsDeleteCommentTitle = 'property.details.deleteCommentTitle';
+  static const propertyDetailsDeleteCommentConfirm = 'property.details.deleteCommentConfirm';
+  static const propertyDetailsDelete = 'property.details.delete';
+  static const propertyDetailsCancel = 'property.details.cancel';
+  static const propertyDetailsUpdateCommentHint = 'property.details.updateCommentHint';
+  static const propertyDetailsSave = 'property.details.save';
+  static const propertyDetailsStayFrom = 'property.details.stayFrom';
+  static const propertyDetailsStayTo = 'property.details.stayTo';
+  static const propertyDetailsActiveTenant = 'property.details.activeTenant';
+  static const propertyDetailsFeedbackSuccess = 'property.details.feedbackSuccess';
 }
