@@ -51,8 +51,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 ListView.builder(
                   itemCount: state.notifications.length,
                   itemBuilder: (context, index) {
+                    final notification = state.notifications[index];
                     return NotificationCard(
-                      notification: state.notifications[index],
+                      notification: notification,
                     );
                   },
                 ),

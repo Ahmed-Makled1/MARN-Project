@@ -787,7 +787,14 @@
     },
     "notifications": {
       "markAsRead": "تحديد كمقروء",
-      "action": "الإجراء"
+      "action": "الإجراء",
+      "viewProperty": "عرض العقار",
+      "chatNow": "تواصل الآن",
+      "editProfile": "تعديل الحساب",
+      "renterDashboard": "لوحة تحكم المستأجر",
+      "ownerDashboard": "لوحة تحكم المالك",
+      "viewContract": "عرض العقد",
+      "payNow": "ادفع الآن"
     }
   },
   "staticScreens": {

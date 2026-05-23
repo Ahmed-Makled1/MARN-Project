@@ -8,6 +8,7 @@ import 'package:MARN/features/main_layout/presentation/ui/widgets/roommate_match
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:MARN/core/widgets/top_bounce_only_scroll_physics.dart';
 import 'package:go_router/go_router.dart';
 
 class RoommateScreen extends StatefulWidget {
@@ -85,55 +86,71 @@ class _RoommateScreenState extends State<RoommateScreen> {
             } else if (state is RoommateSuccess) {
               final matches = state.matches;
               if (matches.isEmpty) {
-                return Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.people_outline_rounded,
-                          color: AppColors.textTertiary.withOpacity(0.5),
-                          size: 80,
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          LocaleKeys.roommateNoMatchesFound.tr(),
-                          style: AppTextStyles.bodyLarge.copyWith(
-                            color: AppColors.textTertiary,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 24),
-                        ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 12,
+                return RefreshIndicator(
+                  color: AppColors.primary,
+                  onRefresh: () async {
+                    await context.read<RoommateCubit>().getRoommateMatches(
+                      limit: 30,
+                    );
+                  },
+                  child: SingleChildScrollView(
+                    physics: const TopBounceOnlyScrollPhysics(
+                      parent: AlwaysScrollableScrollPhysics(
+                        parent: BouncingScrollPhysics(),
+                      ),
+                    ),
+                    padding: const EdgeInsets.all(16.0),
+                    child: SizedBox(
+                      height: MediaQuery.of(context).size.height * 0.7,
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.people_outline_rounded,
+                              color: AppColors.textTertiary.withOpacity(0.5),
+                              size: 80,
                             ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                            const SizedBox(height: 16),
+                            Text(
+                              LocaleKeys.roommateNoMatchesFound.tr(),
+                              style: AppTextStyles.bodyLarge.copyWith(
+                                color: AppColors.textTertiary,
+                              ),
+                              textAlign: TextAlign.center,
                             ),
-                          ),
-                          onPressed: () {
-                            context.push(
-                              AppRoutes.editRoommatePreferencesScreen,
-                            );
-                          },
-                          icon: const Icon(
-                            Icons.settings_suggest,
-                            color: AppColors.white,
-                          ),
-                          label: Text(
-                            LocaleKeys.roommateUpdatePreferences.tr(),
-                            style: AppTextStyles.bodyMedium.copyWith(
-                              color: AppColors.white,
-                              fontWeight: FontWeight.bold,
+                            const SizedBox(height: 24),
+                            ElevatedButton.icon(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 24,
+                                  vertical: 12,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              onPressed: () {
+                                context.push(
+                                  AppRoutes.editRoommatePreferencesScreen,
+                                );
+                              },
+                              icon: const Icon(
+                                Icons.settings_suggest,
+                                color: AppColors.white,
+                              ),
+                              label: Text(
+                                LocaleKeys.roommateUpdatePreferences.tr(),
+                                style: AppTextStyles.bodyMedium.copyWith(
+                                  color: AppColors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 );
@@ -141,10 +158,16 @@ class _RoommateScreenState extends State<RoommateScreen> {
               return RefreshIndicator(
                 color: AppColors.primary,
                 onRefresh: () async {
-                  context.read<RoommateCubit>().getRoommateMatches(limit: 30);
+                  await context.read<RoommateCubit>().getRoommateMatches(
+                    limit: 30,
+                  );
                 },
                 child: ListView.builder(
-                  physics: const BouncingScrollPhysics(),
+                  physics: const TopBounceOnlyScrollPhysics(
+                    parent: AlwaysScrollableScrollPhysics(
+                      parent: BouncingScrollPhysics(),
+                    ),
+                  ),
                   padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 100.0),
                   itemCount: matches.length + 1,
                   itemBuilder: (context, index) {

@@ -76,11 +76,13 @@ List<GoRoute> routes = [
     builder: (context, state) => TermsOfUseScreen(),
   ),
 
-  // auth screens
+  // splash screen
   GoRoute(
     path: AppRoutes.splashScreen,
     builder: (context, state) => SplashScreen(),
   ),
+
+  // auth screens
   GoRoute(
     path: AppRoutes.loginScreen,
     builder: (context, state) => LoginScreen(),
@@ -93,7 +95,6 @@ List<GoRoute> routes = [
     path: AppRoutes.twoFactorAuthScreen,
     builder: (context, state) {
       if (state.extra is! TwoFactorAuthArguments) {
-        // Fallback or Error handling
         return const BlankScreen();
       }
       final args = state.extra as TwoFactorAuthArguments;
@@ -116,7 +117,6 @@ List<GoRoute> routes = [
       return ConfirmEmailScreen(userId: userId!, token: token!);
     },
   ),
-
   GoRoute(
     path: AppRoutes.resetPasswordScreen,
     builder: (context, state) {
@@ -235,11 +235,11 @@ List<GoRoute> routes = [
     path: AppRoutes.renterDashboardScreen,
     builder: (context, state) => RenterDashBoardScreen(),
   ),
-
   GoRoute(
     path: AppRoutes.ownerDashboardScreen,
     builder: (context, state) => OwnerDashBoardScreen(),
   ),
+
   // contract screen
   GoRoute(
     path: AppRoutes.contractScreen,
@@ -248,6 +248,7 @@ List<GoRoute> routes = [
       return ContractScreen(contractId: args.contractId);
     },
   ),
+
   // chatBoot screen
   GoRoute(
     path: AppRoutes.chatBootScreen,

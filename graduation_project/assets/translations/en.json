@@ -787,7 +787,14 @@
     },
     "notifications": {
       "markAsRead": "Mark as Read",
-      "action": "Action"
+      "action": "Action",
+      "viewProperty": "View Property",
+      "chatNow": "Chat Now",
+      "editProfile": "Edit Profile",
+      "renterDashboard": "Renter Dashboard",
+      "ownerDashboard": "Owner Dashboard",
+      "viewContract": "View Contract",
+      "payNow": "Pay Now"
     }
   },
   "staticScreens": {

@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'package:MARN/core/widgets/build_toster.dart';
 import 'package:MARN/features/main_layout/domain/entities/notification_entity.dart';
 import 'package:MARN/features/main_layout/domain/entities/signalr_notification_entity.dart';
 import 'package:MARN/features/main_layout/domain/repositories/notification_repo.dart';
+import 'package:MARN/features/main_layout/presentation/ui/widgets/notification_toster.dart';
 import 'package:bloc/bloc.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -94,10 +94,9 @@ class NotificationCubit extends Cubit<NotificationState> {
         .listen((notification) {
           if (isClosed) return;
           unreadNotificationsCount++;
-          buildToster(
+          notificationToster(
             context,
-            message: notification.title,
-            detail: notification.body,
+            notification: notification,
           );
           emit(ListenToNotification(notification: notification));
         });

@@ -51,7 +51,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
   @override
   void initState() {
     super.initState();
-    paymentFrequency = EnumItem.empty; // Initial value or logic to fetch
+    paymentFrequency = null;
   }
 
   @override
@@ -81,7 +81,9 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          LocaleKeys.propertyBookingPriceEgp.tr(namedArgs: {'price': widget.price.toString()}),
+                          LocaleKeys.propertyBookingPriceEgp.tr(
+                            namedArgs: {'price': widget.price.toString()},
+                          ),
                           style: AppTextStyles.titleMedium.copyWith(
                             color: AppColors.primary,
                           ),
@@ -108,8 +110,11 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                     const SizedBox(height: 16),
                     SmartRangePicker(
                       rentalUnit: widget.rentalUnit,
-                      startRequiredMessage: LocaleKeys.propertyBookingStartRequired.tr(),
-                      endRequiredMessage: LocaleKeys.propertyBookingEndRequired.tr(),
+                      startRequiredMessage: LocaleKeys
+                          .propertyBookingStartRequired
+                          .tr(),
+                      endRequiredMessage: LocaleKeys.propertyBookingEndRequired
+                          .tr(),
                       onChanged: ({required start, required end}) {
                         startDate = start;
                         endDate = end;
@@ -124,17 +129,56 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 16),
-                    EnumSelectField(
-                      enumType: EnumType.paymentFrequencies,
+                    const SizedBox(height: 12),
+                    FormField<EnumItem>(
                       initialValue: paymentFrequency,
-                      filter: (item) {
-                        final allowed = _allowedPaymentFrequencies;
-                        if (allowed == null) return true;
-                        return allowed.contains(item.name.toLowerCase());
+                      validator: (val) {
+                        if (val == null ||
+                            val == EnumItem.empty ||
+                            val.id == 0) {
+                          return LocaleKeys
+                              .propertyBookingSelectPaymentFrequency
+                              .tr();
+                        }
+                        return null;
                       },
-                      onChanged: (val) {
-                        if (val != null) setState(() => paymentFrequency = val);
+                      builder: (FormFieldState<EnumItem> state) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            EnumSelectField(
+                              enumType: EnumType.paymentFrequencies,
+                              initialValue: paymentFrequency,
+                              filter: (item) {
+                                final allowed = _allowedPaymentFrequencies;
+                                if (allowed == null) return true;
+                                return allowed.contains(
+                                  item.name.toLowerCase(),
+                                );
+                              },
+                              onChanged: (val) {
+                                setState(() => paymentFrequency = val);
+                                state.didChange(val);
+                              },
+                            ),
+                            if (state.hasError) ...[
+                              const SizedBox(height: 6),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  left: 12.0,
+                                  right: 12.0,
+                                ),
+                                child: Text(
+                                  state.errorText!,
+                                  style: AppTextStyles.bodyMedium.copyWith(
+                                    color: AppColors.error,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        );
                       },
                     ),
                     const SizedBox(height: 32),

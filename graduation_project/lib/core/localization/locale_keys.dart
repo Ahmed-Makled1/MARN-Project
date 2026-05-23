@@ -646,6 +646,13 @@ class LocaleKeys {
 
   static const mainLayoutNotificationsMarkAsRead = 'mainLayout.notifications.markAsRead';
   static const mainLayoutNotificationsAction = 'mainLayout.notifications.action';
+  static const mainLayoutNotificationsViewProperty = 'mainLayout.notifications.viewProperty';
+  static const mainLayoutNotificationsChatNow = 'mainLayout.notifications.chatNow';
+  static const mainLayoutNotificationsEditProfile = 'mainLayout.notifications.editProfile';
+  static const mainLayoutNotificationsRenterDashboard = 'mainLayout.notifications.renterDashboard';
+  static const mainLayoutNotificationsOwnerDashboard = 'mainLayout.notifications.ownerDashboard';
+  static const mainLayoutNotificationsViewContract = 'mainLayout.notifications.viewContract';
+  static const mainLayoutNotificationsPayNow = 'mainLayout.notifications.payNow';
 
   static const staticScreensTitlesAboutMarn = 'staticScreens.titles.aboutMarn';
   static const staticScreensTitlesHowItWorks = 'staticScreens.titles.howItWorks';

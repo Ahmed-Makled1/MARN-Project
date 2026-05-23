@@ -1,41 +1,33 @@
+import 'package:MARN/core/enums/models/enum_item.dart';
+import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/features/main_layout/domain/entities/signalr_notification_entity.dart';
 
 class SignalrNotificationModel extends SignalrNotificationEntity {
-  final String? userId;
-  final int? userType;
-  final int? type;
-  final dynamic data;
-  final int? actionType;
-  final dynamic actionId;
-  final bool? saveInDB;
-
   SignalrNotificationModel({
+    super.type,
     required super.title,
     required super.body,
-    this.userId,
-    this.userType,
-    this.type,
-    this.data,
-    this.actionType,
-    this.actionId,
-    this.saveInDB,
+    super.actionType,
+    super.actionId,
   });
 
   factory SignalrNotificationModel.fromSignalR(Map<String, dynamic> json) {
     return SignalrNotificationModel(
-      title: json['title'],
-      body: json['body'],
-      // userId: json['userId'],
-      // userType: json['userType'],
-      // type: json['type'],
-      // data: json['data'],
-      // actionType: json['actionType'],
-      // actionId: json['actionId'],
-      // saveInDB: json['saveInDB'],
+      type: (json['type'] ?? json['Type']) != null
+          ? EnumItem.resolve(
+              EnumType.notificationTypes,
+              json['type'] ?? json['Type'],
+            )
+          : null,
+      title: json['title'] ?? json['Title'] ?? '',
+      body: json['body'] ?? json['Body'] ?? '',
+      actionType: (json['actionType'] ?? json['ActionType']) != null
+          ? EnumItem.resolve(
+              EnumType.notificationActionTypes,
+              json['actionType'] ?? json['ActionType'],
+            )
+          : null,
+      actionId: (json['actionId'] ?? json['ActionId'])?.toString(),
     );
-  }
-
-  SignalrNotificationEntity toEntity() {
-    return SignalrNotificationEntity(title: title, body: body);
   }
 }

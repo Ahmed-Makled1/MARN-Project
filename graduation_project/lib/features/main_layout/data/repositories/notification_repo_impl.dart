@@ -85,9 +85,7 @@ class NotificationRepoImpl implements NotificationRepo {
 
   @override
   Stream<SignalrNotificationEntity> get signalrNotificationStream =>
-      notificationService.signalrNotificationStream.map((notification) {
-        return notification.toEntity();
-      });
+      notificationService.signalrNotificationStream;
 
   @override
   Future<Either<Failure, void>> markAllNotificationsAsRead() async {
