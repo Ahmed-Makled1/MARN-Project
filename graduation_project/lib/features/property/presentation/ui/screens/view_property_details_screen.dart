@@ -1215,7 +1215,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
   ) {
     final isEditing = _editingComment?.commentId == comment.commentId;
 
-    return CustomGeneralContainer(
+    final reviewWidget = CustomGeneralContainer(
       margin: const EdgeInsets.only(bottom: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1515,6 +1515,79 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
         ],
       ),
     );
+
+    Offset tapPosition = Offset.zero;
+
+    if (isMyComment) {
+      return reviewWidget;
+    } else {
+      return GestureDetector(
+        onTapDown: (details) {
+          tapPosition = details.globalPosition;
+        },
+        onTap: () async {
+          final overlay =
+              Overlay.of(context).context.findRenderObject() as RenderBox;
+          final result = await showMenu<String>(
+            context: context,
+            position: RelativeRect.fromRect(
+              Rect.fromLTWH(tapPosition.dx, tapPosition.dy, 30, 30),
+              Offset.zero & overlay.size,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            color: AppColors.surface,
+            elevation: 8,
+            items: [
+              PopupMenuItem(
+                value: 'report',
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.report_gmailerrorred_rounded,
+                      color: AppColors.error,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      LocaleKeys.propertyDetailsReportComment.tr(),
+                      style: AppTextStyles.bodyMedium.copyWith(
+                        color: AppColors.error,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+          if (result == 'report') {
+            showReportDialog(
+              context,
+              reportableType:
+                  EnumHelper.getEnum(
+                    context,
+                    EnumType.reportableTypes,
+                  )?.firstWhere(
+                    (e) => e.name.toLowerCase() == 'propertycomment',
+                    orElse: () => EnumItem(
+                      id: 0,
+                      name: 'propertycomment',
+                      displayName: 'Property Comment',
+                    ),
+                  ) ??
+                  EnumItem(
+                    id: 0,
+                    name: 'propertycomment',
+                    displayName: 'Property Comment',
+                  ),
+              reportableTargetId: comment.commentId.toString(),
+            );
+          }
+        },
+        child: reviewWidget,
+      );
+    }
   }
 
   Widget _buildAddFeedbackSection() {

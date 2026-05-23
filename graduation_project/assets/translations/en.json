@@ -407,7 +407,8 @@
       "activeTenant": "Active Tenant",
       "feedbackSuccess": "Feedback submitted successfully!",
       "ratingRequired": "Please select a star rating.",
-      "commentRequired": "Please write a comment."
+      "commentRequired": "Please write a comment.",
+      "reportComment": "Report Comment"
     },
     "card": {
       "views": "{count} views",

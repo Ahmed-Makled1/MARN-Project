@@ -407,7 +407,8 @@
       "activeTenant": "مستأجر نشط",
       "feedbackSuccess": "تم تقديم مراجعتك بنجاح!",
       "ratingRequired": "من فضلك اختر تقييماً بالنجوم.",
-      "commentRequired": "من فضلك اكتب تعليقاً."
+      "commentRequired": "من فضلك اكتب تعليقاً.",
+      "reportComment": "إبلاغ عن تعليق"
     },
     "card": {
       "views": "{count} مشاهدة",

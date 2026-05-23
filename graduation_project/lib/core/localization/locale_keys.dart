@@ -727,6 +727,7 @@ class LocaleKeys {
   static const propertyDetailsFeedbackSuccess = 'property.details.feedbackSuccess';
   static const propertyDetailsRatingRequired = 'property.details.ratingRequired';
   static const propertyDetailsCommentRequired = 'property.details.commentRequired';
+  static const propertyDetailsReportComment = 'property.details.reportComment';
 
   static const mainLayoutNavRoommate = 'mainLayout.nav.roommate';
   static const roommateTitle = 'roommate.title';
