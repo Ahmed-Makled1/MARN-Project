@@ -1,5 +1,4 @@
 import 'package:MARN/core/routes/app_routes.dart';
-import 'package:MARN/core/routes/blank_screen.dart';
 import 'package:MARN/features/booking_contracts_payments/presentation/ui/screens/contract.dart';
 import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
@@ -41,12 +40,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 List<GoRoute> routes = [
-  // blank screens
-  GoRoute(
-    path: AppRoutes.blankScreen,
-    builder: (context, state) => BlankScreen(),
-  ),
-
   // error screen
   GoRoute(
     path: AppRoutes.error404Screen,
@@ -95,7 +88,7 @@ List<GoRoute> routes = [
     path: AppRoutes.twoFactorAuthScreen,
     builder: (context, state) {
       if (state.extra is! TwoFactorAuthArguments) {
-        return const BlankScreen();
+        return const Error404Screen();
       }
       final args = state.extra as TwoFactorAuthArguments;
       return TwoFactorAuthScreen(
@@ -146,15 +139,20 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.chatScreen,
     builder: (context, state) {
-      if (state.extra is! ChatScreenArguments) {
-        return const BlankScreen();
+      String? userId;
+      if (state.extra is ChatScreenArguments) {
+        userId = (state.extra as ChatScreenArguments).userId;
+      } else if (state.pathParameters['id'] != null) {
+        userId = state.pathParameters['id'];
       }
-      final args = state.extra as ChatScreenArguments;
+      if (userId == null || userId == ':id') {
+        return const Error404Screen();
+      }
       return BlocProvider(
         create: (_) =>
             ProfileCubit(profileRepo: getIt<ProfileRepo>())
-              ..getUserProfile(userId: args.userId),
-        child: ChatScreen(userId: args.userId),
+              ..getUserProfile(userId: userId!),
+        child: ChatScreen(userId: userId),
       );
     },
   ),
@@ -163,13 +161,21 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.profileScreen,
     builder: (context, state) {
-      if (state.extra != null && state.extra is ProfileScreenArguments) {
-        final args = state.extra as ProfileScreenArguments;
+      String? userId;
+      if (state.extra is ProfileScreenArguments) {
+        userId = (state.extra as ProfileScreenArguments).userId;
+      } else if (state.pathParameters['id'] != null) {
+        userId = state.pathParameters['id'];
+      }
+      final resolvedUserId = (userId == ':id' || userId == null)
+          ? null
+          : userId;
+      if (resolvedUserId != null) {
         return BlocProvider(
           create: (_) =>
               ProfileCubit(profileRepo: getIt<ProfileRepo>())
-                ..getUserProfile(userId: args.userId!),
-          child: ProfileScreen(userId: args.userId),
+                ..getUserProfile(userId: resolvedUserId),
+          child: ProfileScreen(userId: resolvedUserId),
         );
       }
       return const ProfileScreen();
@@ -208,11 +214,16 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.viewPropertyDetailsScreen,
     builder: (context, state) {
-      if (state.extra is! ViewPropertyDetailsScreenArguments) {
+      int? id;
+      if (state.extra is ViewPropertyDetailsScreenArguments) {
+        id = (state.extra as ViewPropertyDetailsScreenArguments).id;
+      } else if (state.pathParameters['id'] != null) {
+        id = int.tryParse(state.pathParameters['id']!);
+      }
+      if (id == null) {
         return const Error404Screen();
       }
-      final args = state.extra as ViewPropertyDetailsScreenArguments;
-      return ViewPropertyDetailsManagerScreen(id: args.id);
+      return ViewPropertyDetailsManagerScreen(id: id);
     },
   ),
   GoRoute(
@@ -222,11 +233,19 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.editPropertyManageScreen,
     builder: (context, state) {
-      if (state.extra is! EditPropertyScreenArguments) {
+      int? id;
+      int index = 0;
+      if (state.extra is EditPropertyScreenArguments) {
+        final args = state.extra as EditPropertyScreenArguments;
+        id = args.id;
+        index = args.index;
+      } else if (state.pathParameters['id'] != null) {
+        id = int.tryParse(state.pathParameters['id']!);
+      }
+      if (id == null) {
         return const Error404Screen();
       }
-      final args = state.extra as EditPropertyScreenArguments;
-      return EditPropertyScreen(id: args.id, index: args.index);
+      return EditPropertyScreen(id: id, index: index);
     },
   ),
 
@@ -244,8 +263,16 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.contractScreen,
     builder: (context, state) {
-      final args = state.extra as ContractScreenArguments;
-      return ContractScreen(contractId: args.contractId);
+      int? contractId;
+      if (state.extra is ContractScreenArguments) {
+        contractId = (state.extra as ContractScreenArguments).contractId;
+      } else if (state.pathParameters['id'] != null) {
+        contractId = int.tryParse(state.pathParameters['id']!);
+      }
+      if (contractId == null) {
+        return const Error404Screen();
+      }
+      return ContractScreen(contractId: contractId);
     },
   ),
 
