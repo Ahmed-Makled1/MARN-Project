@@ -17,14 +17,15 @@ import 'package:MARN/features/chat/presentation/state_management/cubit/message_c
 import 'package:go_router/go_router.dart';
 
 class MainLayoutScreen extends StatefulWidget {
-  const MainLayoutScreen({super.key});
+  const MainLayoutScreen({super.key, this.initialIndex = 1});
+  final int initialIndex;
 
   @override
   State<MainLayoutScreen> createState() => _MainLayoutScreenState();
 }
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
-  int currentIndex = 1;
+  late int currentIndex;
   late List<Widget> pages;
   late MessageCubit messageCubit;
   late NotificationCubit notificationCubit;
@@ -33,6 +34,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   @override
   void initState() {
     super.initState();
+    currentIndex = widget.initialIndex;
     messageCubit = context.read<MessageCubit>();
     notificationCubit = context.read<NotificationCubit>();
     profileCubit = context.read<ProfileCubit>();

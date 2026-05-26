@@ -10,36 +10,42 @@ abstract class AppRouter {
     routes: routes,
     debugLogDiagnostics: true,
     redirect: (context, state) {
-      bool isLogedin =
+      final isLoggedIn =
           SharedPreferencesHelper.getString(LocalStorageVariables.token) !=
           null;
-      if (!isLogedin) {
-        final protectedRoutes = [
-          AppRoutes.mainLayoutScreen,
-          AppRoutes.settingScreen,
-          AppRoutes.listChatsScreen,
-          AppRoutes.chatScreen,
-          AppRoutes.editProfileScreen,
-          AppRoutes.changePasswordScreen,
-          AppRoutes.toggleTwoFactorAuthScreen,
-          AppRoutes.identityVerificationScreen,
-          AppRoutes.editRoommatePreferencesScreen,
-          AppRoutes.addPropertyManageScreen,
-          AppRoutes.myPropertiesScreen,
-          AppRoutes.viewPropertyDetailsScreen,
-          AppRoutes.favoritesPropertyManageScreen,
-          AppRoutes.editPropertyManageScreen,
-          AppRoutes.renterDashboardScreen,
-          AppRoutes.ownerDashboardScreen,
-          AppRoutes.contractScreen,
-          AppRoutes.roommateScreen,
-        ];
 
-        final matchedLocation = state.matchedLocation;
-        if (protectedRoutes.contains(matchedLocation)) {
-          return AppRoutes.loginScreen;
-        }
+      final location = state.uri.path;
+
+      final protectedPrefixes = [
+        AppRoutes.mainLayoutScreen,
+        AppRoutes.settingScreen,
+        AppRoutes.listChatsScreen,
+        AppRoutes.chatScreen,
+        AppRoutes.editProfileScreen,
+        AppRoutes.changePasswordScreen,
+        AppRoutes.toggleTwoFactorAuthScreen,
+        AppRoutes.identityVerificationScreen,
+        AppRoutes.editRoommatePreferencesScreen,
+        AppRoutes.addPropertyManageScreen,
+        AppRoutes.myPropertiesScreen,
+        AppRoutes.viewPropertyDetailsScreen,
+        AppRoutes.favoritesPropertyManageScreen,
+        AppRoutes.editPropertyManageScreen,
+        AppRoutes.renterDashboardScreen,
+        AppRoutes.ownerDashboardScreen,
+        AppRoutes.contractScreen,
+        AppRoutes.roommateScreen,
+      ];
+
+      final isProtected = protectedPrefixes.any((path) {
+        final basePath = path.split('/:').first;
+        return location.startsWith(basePath);
+      });
+
+      if (!isLoggedIn && isProtected) {
+        return AppRoutes.loginScreen;
       }
+
       return null;
     },
     errorBuilder: (context, state) {

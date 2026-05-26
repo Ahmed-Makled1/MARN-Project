@@ -3,11 +3,8 @@ import 'package:MARN/features/booking_contracts_payments/presentation/ui/screens
 import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
-import 'package:MARN/features/chat/presentation/ui/screens/list_chats_screen.dart';
 import 'package:MARN/features/chatboot/presentation/ui/screens/chat_boot_screen.dart';
 import 'package:MARN/features/dashboard/presentation/ui/screens/owner_dash_board_screen.dart';
-import 'package:MARN/features/dashboard/presentation/ui/screens/renter_dash_board_screen.dart';
-import 'package:MARN/features/main_layout/presentation/ui/screens/roommate_screen.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:MARN/features/profile/presentation/ui/screens/profile_screen.dart';
@@ -44,29 +41,6 @@ List<GoRoute> routes = [
   GoRoute(
     path: AppRoutes.error404Screen,
     builder: (context, state) => const Error404Screen(),
-  ),
-
-  // static screens
-  GoRoute(
-    path: AppRoutes.aboutMarnScreen,
-    builder: (context, state) => AboutMarnScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.contactScreen,
-    builder: (context, state) => ContactScreen(),
-  ),
-  GoRoute(path: AppRoutes.faqScreen, builder: (context, state) => FAQScreen()),
-  GoRoute(
-    path: AppRoutes.howItWorksScreen,
-    builder: (context, state) => HowItWorksScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.privacyPolicyScreen,
-    builder: (context, state) => PrivacyPolicyScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.termsOfUseScreen,
-    builder: (context, state) => TermsOfUseScreen(),
   ),
 
   // splash screen
@@ -119,173 +93,212 @@ List<GoRoute> routes = [
     },
   ),
 
-  // main screens
+  // static screens
+  GoRoute(
+    path: AppRoutes.aboutMarnScreen,
+    builder: (context, state) => AboutMarnScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.contactScreen,
+    builder: (context, state) => ContactScreen(),
+  ),
+  GoRoute(path: AppRoutes.faqScreen, builder: (context, state) => FAQScreen()),
+  GoRoute(
+    path: AppRoutes.howItWorksScreen,
+    builder: (context, state) => HowItWorksScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.privacyPolicyScreen,
+    builder: (context, state) => PrivacyPolicyScreen(),
+  ),
+  GoRoute(
+    path: AppRoutes.termsOfUseScreen,
+    builder: (context, state) => TermsOfUseScreen(),
+  ),
+
+  // mainLayoutScreen
   GoRoute(
     path: AppRoutes.mainLayoutScreen,
     builder: (context, state) => MainLayoutScreen(),
-  ),
+    routes: [
+      // settingScreen
+      GoRoute(
+        path: AppPaths.settingScreen,
+        builder: (context, state) => SettingScreen(),
+        routes: [
+          GoRoute(
+            path: AppPaths.changePasswordScreen,
+            builder: (context, state) => ChangePasswordScreen(),
+          ),
+          GoRoute(
+            path: AppPaths.toggleTwoFactorAuthScreen,
+            builder: (context, state) => const ToggleTwoFactorAuthScreen(),
+          ),
+          GoRoute(
+            path: AppPaths.editRoommatePreferencesScreen,
+            builder: (context, state) => EditRoommatePreferencesScreen(),
+          ),
+          GoRoute(
+            path: AppPaths.identityVerificationScreen,
+            builder: (context, state) => IdentityVerificationScreen(),
+          ),
+          GoRoute(
+            path: AppPaths.editProfileScreen,
+            builder: (context, state) => EditProfileScreen(),
+          ),
+        ],
+      ),
 
-  // setting screens
-  GoRoute(
-    path: AppRoutes.settingScreen,
-    builder: (context, state) => SettingScreen(),
-  ),
+      // listChatsScreen
+      GoRoute(
+        path: AppPaths.listChatsScreen,
+        builder: (context, state) => MainLayoutScreen(initialIndex: 3),
+        routes: [
+          // chatScreen
+          GoRoute(
+            path: AppPaths.chatScreen,
+            builder: (context, state) {
+              String? userId;
+              if (state.extra is ChatScreenArguments) {
+                userId = (state.extra as ChatScreenArguments).userId;
+              } else if (state.pathParameters['id'] != null) {
+                userId = state.pathParameters['id'];
+              }
+              if (userId == null || userId == ':id') {
+                return const Error404Screen();
+              }
+              return BlocProvider(
+                create: (_) =>
+                    ProfileCubit(profileRepo: getIt<ProfileRepo>())
+                      ..getUserProfile(userId: userId!),
+                child: ChatScreen(userId: userId),
+              );
+            },
+          ),
+        ],
+      ),
 
-  // chat screens
-  GoRoute(
-    path: AppRoutes.listChatsScreen,
-    builder: (context, state) => ListChatsScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.chatScreen,
-    builder: (context, state) {
-      String? userId;
-      if (state.extra is ChatScreenArguments) {
-        userId = (state.extra as ChatScreenArguments).userId;
-      } else if (state.pathParameters['id'] != null) {
-        userId = state.pathParameters['id'];
-      }
-      if (userId == null || userId == ':id') {
-        return const Error404Screen();
-      }
-      return BlocProvider(
-        create: (_) =>
-            ProfileCubit(profileRepo: getIt<ProfileRepo>())
-              ..getUserProfile(userId: userId!),
-        child: ChatScreen(userId: userId),
-      );
-    },
-  ),
+      // profileScreen
+      GoRoute(
+        path: AppPaths.profileScreen,
+        builder: (context, state) {
+          String? userId;
+          if (state.extra is ProfileScreenArguments) {
+            userId = (state.extra as ProfileScreenArguments).userId;
+          } else if (state.pathParameters['id'] != null) {
+            userId = state.pathParameters['id'];
+          }
+          final resolvedUserId = (userId == ':id' || userId == null)
+              ? null
+              : userId;
+          if (resolvedUserId != null) {
+            return BlocProvider(
+              create: (_) =>
+                  ProfileCubit(profileRepo: getIt<ProfileRepo>())
+                    ..getUserProfile(userId: resolvedUserId),
+              child: ProfileScreen(userId: resolvedUserId),
+            );
+          }
+          return const ProfileScreen();
+        },
+      ),
 
-  // profile screens
-  GoRoute(
-    path: AppRoutes.profileScreen,
-    builder: (context, state) {
-      String? userId;
-      if (state.extra is ProfileScreenArguments) {
-        userId = (state.extra as ProfileScreenArguments).userId;
-      } else if (state.pathParameters['id'] != null) {
-        userId = state.pathParameters['id'];
-      }
-      final resolvedUserId = (userId == ':id' || userId == null)
-          ? null
-          : userId;
-      if (resolvedUserId != null) {
-        return BlocProvider(
-          create: (_) =>
-              ProfileCubit(profileRepo: getIt<ProfileRepo>())
-                ..getUserProfile(userId: resolvedUserId),
-          child: ProfileScreen(userId: resolvedUserId),
-        );
-      }
-      return const ProfileScreen();
-    },
-  ),
-  GoRoute(
-    path: AppRoutes.changePasswordScreen,
-    builder: (context, state) => ChangePasswordScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.toggleTwoFactorAuthScreen,
-    builder: (context, state) => const ToggleTwoFactorAuthScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.editProfileScreen,
-    builder: (context, state) => EditProfileScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.identityVerificationScreen,
-    builder: (context, state) => IdentityVerificationScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.editRoommatePreferencesScreen,
-    builder: (context, state) => EditRoommatePreferencesScreen(),
-  ),
+      // viewPropertyDetailsScreen
+      GoRoute(
+        path: AppPaths.viewPropertyDetailsScreen,
+        builder: (context, state) {
+          int? id;
+          if (state.extra is ViewPropertyDetailsScreenArguments) {
+            id = (state.extra as ViewPropertyDetailsScreenArguments).id;
+          } else if (state.pathParameters['id'] != null) {
+            id = int.tryParse(state.pathParameters['id']!);
+          }
+          if (id == null) {
+            return const Error404Screen();
+          }
+          return ViewPropertyDetailsManagerScreen(id: id);
+        },
+      ),
 
-  // property screens
-  GoRoute(
-    path: AppRoutes.addPropertyManageScreen,
-    builder: (context, state) => AddPropertyScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.myPropertiesScreen,
-    builder: (context, state) => MyPropertiesScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.viewPropertyDetailsScreen,
-    builder: (context, state) {
-      int? id;
-      if (state.extra is ViewPropertyDetailsScreenArguments) {
-        id = (state.extra as ViewPropertyDetailsScreenArguments).id;
-      } else if (state.pathParameters['id'] != null) {
-        id = int.tryParse(state.pathParameters['id']!);
-      }
-      if (id == null) {
-        return const Error404Screen();
-      }
-      return ViewPropertyDetailsManagerScreen(id: id);
-    },
-  ),
-  GoRoute(
-    path: AppRoutes.favoritesPropertyManageScreen,
-    builder: (context, state) => FavoritesPropertyManage(),
-  ),
-  GoRoute(
-    path: AppRoutes.editPropertyManageScreen,
-    builder: (context, state) {
-      int? id;
-      int index = 0;
-      if (state.extra is EditPropertyScreenArguments) {
-        final args = state.extra as EditPropertyScreenArguments;
-        id = args.id;
-        index = args.index;
-      } else if (state.pathParameters['id'] != null) {
-        id = int.tryParse(state.pathParameters['id']!);
-      }
-      if (id == null) {
-        return const Error404Screen();
-      }
-      return EditPropertyScreen(id: id, index: index);
-    },
-  ),
+      // addPropertyManageScreen
+      GoRoute(
+        path: AppPaths.addPropertyManageScreen,
+        builder: (context, state) => AddPropertyScreen(),
+      ),
 
-  // dashboard screens
-  GoRoute(
-    path: AppRoutes.renterDashboardScreen,
-    builder: (context, state) => RenterDashBoardScreen(),
-  ),
-  GoRoute(
-    path: AppRoutes.ownerDashboardScreen,
-    builder: (context, state) => OwnerDashBoardScreen(),
-  ),
+      // myPropertiesScreen
+      GoRoute(
+        path: AppPaths.myPropertiesScreen,
+        builder: (context, state) => MyPropertiesScreen(),
+      ),
 
-  // contract screen
-  GoRoute(
-    path: AppRoutes.contractScreen,
-    builder: (context, state) {
-      int? contractId;
-      if (state.extra is ContractScreenArguments) {
-        contractId = (state.extra as ContractScreenArguments).contractId;
-      } else if (state.pathParameters['id'] != null) {
-        contractId = int.tryParse(state.pathParameters['id']!);
-      }
-      if (contractId == null) {
-        return const Error404Screen();
-      }
-      return ContractScreen(contractId: contractId);
-    },
-  ),
+      // favoritesPropertyManageScreen
+      GoRoute(
+        path: AppPaths.favoritesPropertyManageScreen,
+        builder: (context, state) => FavoritesPropertyManage(),
+      ),
 
-  // chatBoot screen
-  GoRoute(
-    path: AppRoutes.chatBootScreen,
-    builder: (context, state) => ChatBootScreen(),
-  ),
+      // editPropertyManageScreen
+      GoRoute(
+        path: AppPaths.editPropertyManageScreen,
+        builder: (context, state) {
+          int? id;
+          int index = 0;
+          if (state.extra is EditPropertyScreenArguments) {
+            final args = state.extra as EditPropertyScreenArguments;
+            id = args.id;
+            index = args.index;
+          } else if (state.pathParameters['id'] != null) {
+            id = int.tryParse(state.pathParameters['id']!);
+          }
+          if (id == null) {
+            return const Error404Screen();
+          }
+          return EditPropertyScreen(id: id, index: index);
+        },
+      ),
 
-  // roommate screen
-  GoRoute(
-    path: AppRoutes.roommateScreen,
-    builder: (context, state) => RoommateScreen(),
+      // renterDashboardScreen
+      GoRoute(
+        path: AppPaths.renterDashboardScreen,
+        builder: (context, state) => MainLayoutScreen(initialIndex: 0),
+      ),
+
+      // ownerDashboardScreen
+      GoRoute(
+        path: AppPaths.ownerDashboardScreen,
+        builder: (context, state) => OwnerDashBoardScreen(),
+      ),
+
+      // contractScreen
+      GoRoute(
+        path: AppPaths.contractScreen,
+        builder: (context, state) {
+          int? contractId;
+          if (state.extra is ContractScreenArguments) {
+            contractId = (state.extra as ContractScreenArguments).contractId;
+          } else if (state.pathParameters['id'] != null) {
+            contractId = int.tryParse(state.pathParameters['id']!);
+          }
+          if (contractId == null) {
+            return const Error404Screen();
+          }
+          return ContractScreen(contractId: contractId);
+        },
+      ),
+
+      // chatbot Screen
+      GoRoute(
+        path: AppPaths.chatBootScreen,
+        builder: (context, state) => ChatBootScreen(),
+      ),
+
+      // roommateScreen
+      GoRoute(
+        path: AppPaths.roommateScreen,
+        builder: (context, state) => MainLayoutScreen(initialIndex: 2),
+      ),
+    ],
   ),
 ];
 

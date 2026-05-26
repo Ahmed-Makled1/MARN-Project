@@ -126,24 +126,24 @@ void handleNotificationAction(
 
   if (actionTypeStr == 'property') {
     final id = int.tryParse(actionId ?? '') ?? 0;
-    context.push(
+    context.pushReplacement(
       AppRoutes.viewPropertyDetailsScreen,
       extra: ViewPropertyDetailsScreenArguments(id: id),
     );
   } else if (actionTypeStr == 'chatuser') {
-    context.push(
+    context.pushReplacement(
       AppRoutes.chatScreen,
       extra: ChatScreenArguments(userId: actionId ?? ''),
     );
   } else if (actionTypeStr == 'editprofile') {
-    context.push(AppRoutes.editProfileScreen);
+    context.pushReplacement(AppRoutes.editProfileScreen);
   } else if (actionTypeStr == 'renterdashboard') {
-    context.push(AppRoutes.renterDashboardScreen);
+    context.pushReplacement(AppRoutes.renterDashboardScreen);
   } else if (actionTypeStr == 'ownerdashboard') {
-    context.push(AppRoutes.ownerDashboardScreen);
+    context.pushReplacement(AppRoutes.ownerDashboardScreen);
   } else if (actionTypeStr == 'contract') {
     final id = int.tryParse(actionId ?? '') ?? 0;
-    context.push(
+    context.pushReplacement(
       AppRoutes.contractScreen,
       extra: ContractScreenArguments(contractId: id),
     );
