@@ -16,33 +16,31 @@ abstract class AppRouter {
 
       final location = state.uri.path;
 
-      final protectedPrefixes = [
-        AppRoutes.mainLayoutScreen,
-        AppRoutes.settingScreen,
-        AppRoutes.listChatsScreen,
-        AppRoutes.chatScreen,
-        AppRoutes.editProfileScreen,
-        AppRoutes.changePasswordScreen,
-        AppRoutes.toggleTwoFactorAuthScreen,
-        AppRoutes.identityVerificationScreen,
-        AppRoutes.editRoommatePreferencesScreen,
-        AppRoutes.addPropertyManageScreen,
-        AppRoutes.myPropertiesScreen,
+      final publicPrefixes = [
+        AppRoutes.aboutMarnScreen,
+        AppRoutes.contactScreen,
+        AppRoutes.error404Screen,
+        AppRoutes.faqScreen,
+        AppRoutes.howItWorksScreen,
+        AppRoutes.privacyPolicyScreen,
+        AppRoutes.termsOfUseScreen,
+        AppRoutes.splashScreen,
+        AppRoutes.resetPasswordScreen,
+        AppRoutes.confirmEmailScreen,
+        AppRoutes.signUpScreen,
+        AppRoutes.loginScreen,
+        AppRoutes.forgotPasswordScreen,
+        AppRoutes.twoFactorAuthScreen,
+        AppRoutes.profileScreen,
         AppRoutes.viewPropertyDetailsScreen,
-        AppRoutes.favoritesPropertyManageScreen,
-        AppRoutes.editPropertyManageScreen,
-        AppRoutes.renterDashboardScreen,
-        AppRoutes.ownerDashboardScreen,
-        AppRoutes.contractScreen,
-        AppRoutes.roommateScreen,
       ];
 
-      final isProtected = protectedPrefixes.any((path) {
+      final isPublic = publicPrefixes.any((path) {
         final basePath = path.split('/:').first;
-        return location.startsWith(basePath);
+        return location == basePath || location.startsWith('$basePath/');
       });
 
-      if (!isLoggedIn && isProtected) {
+      if (!isLoggedIn && !isPublic) {
         return AppRoutes.loginScreen;
       }
 
