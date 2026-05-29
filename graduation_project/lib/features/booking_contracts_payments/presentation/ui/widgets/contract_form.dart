@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/services.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_general_button.dart';
@@ -40,6 +41,8 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
         const SizedBox(height: 16),
         _buildContractDetails(context),
         const SizedBox(height: 16),
+        _buildBlockchainInfo(),
+        const SizedBox(height: 16),
         _buildDownloadPdfContract(context),
         const SizedBox(height: 16),
         _buildDownloadProofContract(context),
@@ -69,8 +72,14 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(LocaleKeys.contractsStatusTitle.tr(), style: AppTextStyles.titleMedium),
-              Text(LocaleKeys.contractsStatusAwaitingSignatures.tr(), style: AppTextStyles.bodySmall),
+              Text(
+                LocaleKeys.contractsStatusTitle.tr(),
+                style: AppTextStyles.titleMedium,
+              ),
+              Text(
+                LocaleKeys.contractsStatusAwaitingSignatures.tr(),
+                style: AppTextStyles.bodySmall,
+              ),
             ],
           ),
           const Spacer(),
@@ -86,7 +95,10 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(LocaleKeys.contractsPlaceholdersDetailsTitle.tr(), style: AppTextStyles.titleLarge),
+          Text(
+            LocaleKeys.contractsPlaceholdersDetailsTitle.tr(),
+            style: AppTextStyles.titleLarge,
+          ),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -95,7 +107,10 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(LocaleKeys.contractsPlaceholdersIdLabel.tr(), style: AppTextStyles.labelSmall),
+                    Text(
+                      LocaleKeys.contractsPlaceholdersIdLabel.tr(),
+                      style: AppTextStyles.labelSmall,
+                    ),
                     Text(
                       widget.contract.contractId.toString(),
                       style: AppTextStyles.titleSmall,
@@ -107,7 +122,10 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(LocaleKeys.contractsPlaceholdersDurationLabel.tr(), style: AppTextStyles.labelSmall),
+                    Text(
+                      LocaleKeys.contractsPlaceholdersDurationLabel.tr(),
+                      style: AppTextStyles.labelSmall,
+                    ),
                     Text(
                       widget.contract.duration,
                       style: AppTextStyles.titleSmall,
@@ -134,10 +152,12 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  LocaleKeys.contractsPlaceholdersPricePerDuration.tr(namedArgs: {
-                    "price": widget.contract.propertyInfo.price.toString(),
-                    "duration": widget.contract.propertyInfo.rentalDuration,
-                  }),
+                  LocaleKeys.contractsPlaceholdersPricePerDuration.tr(
+                    namedArgs: {
+                      "price": widget.contract.propertyInfo.price.toString(),
+                      "duration": widget.contract.propertyInfo.rentalDuration,
+                    },
+                  ),
                   style: AppTextStyles.labelLarge.copyWith(
                     color: AppColors.primary,
                   ),
@@ -196,9 +216,12 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(LocaleKeys.contractsPlaceholdersStartDateLabel.tr(), style: AppTextStyles.labelSmall),
                       Text(
-                        DateFormatter.format(widget.contract.startDate),
+                        LocaleKeys.contractsPlaceholdersStartDateLabel.tr(),
+                        style: AppTextStyles.labelSmall,
+                      ),
+                      Text(
+                        DateFormatter.format(widget.contract.startDate!),
                         style: AppTextStyles.titleSmall,
                       ),
                     ],
@@ -208,9 +231,12 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(LocaleKeys.contractsPlaceholdersEndDateLabel.tr(), style: AppTextStyles.labelSmall),
                       Text(
-                        DateFormatter.format(widget.contract.endDate),
+                        LocaleKeys.contractsPlaceholdersEndDateLabel.tr(),
+                        style: AppTextStyles.labelSmall,
+                      ),
+                      Text(
+                        DateFormatter.format(widget.contract.endDate!),
                         style: AppTextStyles.titleSmall,
                       ),
                     ],
@@ -239,7 +265,12 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                       ),
                     ),
                     Text(
-                      LocaleKeys.contractsPlaceholdersTotalValueAmount.tr(namedArgs: {"amount": widget.contract.totalContractValue.toString()}),
+                      LocaleKeys.contractsPlaceholdersTotalValueAmount.tr(
+                        namedArgs: {
+                          "amount": widget.contract.totalContractValue
+                              .toString(),
+                        },
+                      ),
                       style: AppTextStyles.headlineSmall.copyWith(
                         color: AppColors.onPrimary,
                         fontWeight: FontWeight.bold,
@@ -293,7 +324,10 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(LocaleKeys.contractsButtonsDownloadContractTitle.tr(), style: AppTextStyles.titleMedium),
+          Text(
+            LocaleKeys.contractsButtonsDownloadContractTitle.tr(),
+            style: AppTextStyles.titleMedium,
+          ),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
@@ -368,7 +402,10 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(LocaleKeys.contractsButtonsDownloadProofTitle.tr(), style: AppTextStyles.titleMedium),
+          Text(
+            LocaleKeys.contractsButtonsDownloadProofTitle.tr(),
+            style: AppTextStyles.titleMedium,
+          ),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
@@ -443,7 +480,10 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(LocaleKeys.contractsButtonsVerifyContractTitle.tr(), style: AppTextStyles.titleMedium),
+          Text(
+            LocaleKeys.contractsButtonsVerifyContractTitle.tr(),
+            style: AppTextStyles.titleMedium,
+          ),
           const SizedBox(height: 16),
           Text(
             isPending
@@ -499,15 +539,26 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                     isPending
                         ? LocaleKeys.contractsStatusUploadDisabledLabel.tr()
                         : (_selectedFile != null
-                              ? LocaleKeys.contractsPlaceholdersSelectedFile.tr(namedArgs: {"fileName": _selectedFile!.path.split('/').last.split('\\').last})
-                              : LocaleKeys.contractsPlaceholdersClickToUpload.tr()),
+                              ? LocaleKeys.contractsPlaceholdersSelectedFile.tr(
+                                  namedArgs: {
+                                    "fileName": _selectedFile!.path
+                                        .split('/')
+                                        .last
+                                        .split('\\')
+                                        .last,
+                                  },
+                                )
+                              : LocaleKeys.contractsPlaceholdersClickToUpload
+                                    .tr()),
                     style: AppTextStyles.titleSmall.copyWith(
                       color: isPending ? AppColors.grey : null,
                     ),
                     textAlign: TextAlign.center,
                   ),
                   Text(
-                    _selectedFile != null ? LocaleKeys.contractsPlaceholdersPdfFormat.tr() : LocaleKeys.contractsPlaceholdersPdfFormatOnly.tr(),
+                    _selectedFile != null
+                        ? LocaleKeys.contractsPlaceholdersPdfFormat.tr()
+                        : LocaleKeys.contractsPlaceholdersPdfFormatOnly.tr(),
                     style: AppTextStyles.bodySmall.copyWith(
                       color: isPending
                           ? AppColors.grey.withValues(alpha: .5)
@@ -559,9 +610,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
           _buildBulletPoint(
             LocaleKeys.contractsPlaceholdersNoteBothParties.tr(),
           ),
-          _buildBulletPoint(
-            LocaleKeys.contractsPlaceholdersNoteKeepCopy.tr(),
-          ),
+          _buildBulletPoint(LocaleKeys.contractsPlaceholdersNoteKeepCopy.tr()),
           _buildBulletPoint(
             LocaleKeys.contractsPlaceholdersNoteContactSupport.tr(),
           ),
@@ -591,6 +640,178 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
               style: AppTextStyles.bodyMedium.copyWith(
                 color: const Color(0xFF8D6E63),
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBlockchainInfo() {
+    final hasTxId =
+        widget.contract.transactionId != null &&
+        widget.contract.transactionId!.isNotEmpty;
+    final hasMerkle =
+        widget.contract.merkleRoot != null &&
+        widget.contract.merkleRoot!.isNotEmpty;
+
+    final bool isAnchored = widget.contract.isAnchoredToBlockChain;
+    final Color statusColor = isAnchored
+        ? AppColors.success
+        : AppColors.warning;
+    final String statusText = isAnchored
+        ? LocaleKeys.contractsBlockchainAnchored.tr()
+        : LocaleKeys.contractsBlockchainNotAnchored.tr();
+
+    return CustomGeneralContainer(
+      margin: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.security, color: AppColors.primary, size: 24),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  LocaleKeys.contractsBlockchainTitle.tr(),
+                  style: AppTextStyles.titleMedium,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: statusColor.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: statusColor.withOpacity(0.3)),
+                ),
+                child: Text(
+                  statusText,
+                  style: AppTextStyles.labelSmall.copyWith(
+                    color: statusColor,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          _buildDetailRow(
+            label: LocaleKeys.contractsBlockchainStatus.tr(),
+            value: widget.contract.anchoringStatus.displayName.isNotEmpty
+                ? widget.contract.anchoringStatus.displayName
+                : widget.contract.anchoringStatus.name,
+            icon: Icons.info_outline,
+          ),
+
+          if (hasTxId) ...[
+            const SizedBox(height: 12),
+            _buildHashRow(
+              label: LocaleKeys.contractsBlockchainTxId.tr(),
+              value: widget.contract.transactionId!,
+              icon: Icons.receipt_long_outlined,
+            ),
+          ],
+
+          if (hasMerkle) ...[
+            const SizedBox(height: 12),
+            _buildHashRow(
+              label: LocaleKeys.contractsBlockchainMerkleRoot.tr(),
+              value: widget.contract.merkleRoot!,
+              icon: Icons.hub_outlined,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDetailRow({
+    required String label,
+    required String value,
+    required IconData icon,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.grey.withOpacity(0.15)),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: AppColors.primary.withOpacity(0.7)),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const Spacer(),
+          Text(
+            value,
+            style: AppTextStyles.titleSmall.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHashRow({
+    required String label,
+    required String value,
+    required IconData icon,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.grey.withOpacity(0.15)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 16, color: AppColors.primary.withOpacity(0.7)),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+              const Spacer(),
+              IconButton(
+                icon: const Icon(
+                  Icons.copy,
+                  size: 16,
+                  color: AppColors.primary,
+                ),
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: value));
+                },
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          SelectableText(
+            value,
+            style: AppTextStyles.bodySmall.copyWith(
+              fontFamily: 'monospace',
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],

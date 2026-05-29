@@ -52,9 +52,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   itemCount: state.notifications.length,
                   itemBuilder: (context, index) {
                     final notification = state.notifications[index];
-                    return NotificationCard(
-                      notification: notification,
-                    );
+                    return NotificationCard(notification: notification);
                   },
                 ),
               ],

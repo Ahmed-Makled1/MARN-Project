@@ -9,10 +9,14 @@ abstract class CreateAndSignContractEntity {
 
 abstract class ContractDetailsEntity {
   final EnumItem contractStatus;
+  final String? transactionId;
+  final String? merkleRoot;
+  final EnumItem anchoringStatus;
+  final bool isAnchoredToBlockChain;
   final int contractId;
   final String duration;
-  final DateTime startDate;
-  final DateTime endDate;
+  final DateTime? startDate;
+  final DateTime? endDate;
   final num totalContractValue;
   final ContractPropertyInfoEntity propertyInfo;
   final ContractUserInfoEntity ownerInfo;
@@ -20,10 +24,14 @@ abstract class ContractDetailsEntity {
 
   ContractDetailsEntity({
     required this.contractStatus,
+    this.transactionId,
+    this.merkleRoot,
+    required this.anchoringStatus,
+    required this.isAnchoredToBlockChain,
     required this.contractId,
     required this.duration,
-    required this.startDate,
-    required this.endDate,
+    this.startDate,
+    this.endDate,
     required this.totalContractValue,
     required this.propertyInfo,
     required this.ownerInfo,
@@ -69,14 +77,14 @@ abstract class ContractProofVerificationEntity {
   final bool match;
   final String message;
   final EnumItem status;
-  final String anchoringStatus;
-  final DateTime anchoredAt;
+  final EnumItem anchoringStatus;
+  final DateTime? anchoredAt;
 
   ContractProofVerificationEntity({
     required this.match,
     required this.message,
     required this.status,
     required this.anchoringStatus,
-    required this.anchoredAt,
+    this.anchoredAt,
   });
 }

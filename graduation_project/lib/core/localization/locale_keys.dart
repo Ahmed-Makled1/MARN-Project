@@ -561,6 +561,13 @@ class LocaleKeys {
   static const contractsPlaceholdersInstructions = 'contracts.placeholders.instructions';
   static const contractsStatusTitle = 'contracts.status.title';
   static const contractsStatusAwaitingSignatures = 'contracts.status.awaiting_signatures';
+  static const contractsBlockchainTitle = 'contracts.blockchain.title';
+  static const contractsBlockchainStatus = 'contracts.blockchain.status';
+  static const contractsBlockchainTxId = 'contracts.blockchain.txId';
+  static const contractsBlockchainMerkleRoot = 'contracts.blockchain.merkleRoot';
+  static const contractsBlockchainAnchored = 'contracts.blockchain.anchored';
+  static const contractsBlockchainNotAnchored = 'contracts.blockchain.notAnchored';
+  static const contractsBlockchainCopied = 'contracts.blockchain.copied';
   static const contractsPlaceholdersDetailsTitle = 'contracts.placeholders.details_title';
   static const contractsPlaceholdersIdLabel = 'contracts.placeholders.id_label';
   static const contractsPlaceholdersDurationLabel = 'contracts.placeholders.duration_label';

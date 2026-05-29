@@ -670,6 +670,15 @@
     }
   },
   "contracts": {
+    "blockchain": {
+      "title": "Blockchain Verification",
+      "status": "Anchoring Status",
+      "txId": "Transaction ID",
+      "merkleRoot": "Merkle Root",
+      "anchored": "Secured on Blockchain",
+      "notAnchored": "Not Secured / Pending",
+      "copied": "Copied to clipboard!"
+    },
     "placeholders": {
       "instructions": "Download, sign, and upload your rental agreement",
       "details_title": "Contract Details",
@@ -791,7 +800,7 @@
       "delete": "Delete"
     },
     "notifications": {
-      "markAsRead": "Mark as Read",
+      "markAsRead": "Read",
       "action": "Action",
       "viewProperty": "View Property",
       "chatNow": "Chat Now",

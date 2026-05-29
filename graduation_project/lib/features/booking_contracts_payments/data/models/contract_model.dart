@@ -17,10 +17,14 @@ class CreateAndSignContractModel extends CreateAndSignContractEntity {
 class ContractDetailsModel extends ContractDetailsEntity {
   ContractDetailsModel({
     required super.contractStatus,
+    super.transactionId,
+    super.merkleRoot,
+    required super.anchoringStatus,
+    required super.isAnchoredToBlockChain,
     required super.contractId,
     required super.duration,
-    required super.startDate,
-    required super.endDate,
+    super.startDate,
+    super.endDate,
     required super.totalContractValue,
     required super.propertyInfo,
     required super.ownerInfo,
@@ -33,10 +37,17 @@ class ContractDetailsModel extends ContractDetailsEntity {
         EnumType.contractStatuses,
         json['contractStatus'],
       ),
+      transactionId: json['transactionId'],
+      merkleRoot: json['merkleRoot'],
+      anchoringStatus: EnumItem.resolve(
+        EnumType.contractAnchoringStatuses,
+        json['anchoringStatus'],
+      ),
+      isAnchoredToBlockChain: json['isAnchoredToBlockChain'] ?? false,
       contractId: json['contractId'],
       duration: json['duration'],
-      startDate: DateTime.parse(json['startDate']),
-      endDate: DateTime.parse(json['endDate']),
+      startDate: json['startDate'] != null ? DateTime.parse(json['startDate']) : null,
+      endDate: json['endDate'] != null ? DateTime.parse(json['endDate']) : null,
       totalContractValue: json['totalContractValue'],
       propertyInfo: ContractPropertyInfoModel.fromJson(json['propertyInfo']),
       ownerInfo: ContractUserInfoModel.fromJson(json['ownerInfo']),
@@ -96,7 +107,7 @@ class ContractProofVerificationModel extends ContractProofVerificationEntity {
     required super.message,
     required super.status,
     required super.anchoringStatus,
-    required super.anchoredAt,
+    super.anchoredAt,
   });
 
   factory ContractProofVerificationModel.fromJson(Map<String, dynamic> json) {
@@ -104,8 +115,11 @@ class ContractProofVerificationModel extends ContractProofVerificationEntity {
       match: json['match'],
       message: json['message'],
       status: EnumItem.resolve(EnumType.contractStatuses, json['status']),
-      anchoringStatus: json['anchoringStatus'],
-      anchoredAt: DateTime.parse(json['anchoredAt']),
+      anchoringStatus: EnumItem.resolve(
+        EnumType.contractAnchoringStatuses,
+        json['anchoringStatus'],
+      ),
+      anchoredAt: json['anchoredAt'] != null ? DateTime.parse(json['anchoredAt']) : null,
     );
   }
 }

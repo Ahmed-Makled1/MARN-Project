@@ -670,6 +670,15 @@
     }
   },
   "contracts": {
+    "blockchain": {
+      "title": "التحقق عبر البلوكشين (Blockchain)",
+      "status": "حالة التوثيق",
+      "txId": "معرف المعاملة (TxID)",
+      "merkleRoot": "جذر ميركل (Merkle Root)",
+      "anchored": "موثق ومؤمن على البلوكشين ⛓️",
+      "notAnchored": "غير موثق / قيد المعالجة ⏳",
+      "copied": "تم نسخ النص إلى الحافظة!"
+    },
     "placeholders": {
       "instructions": "قم بتحميل، توقيع، ورفع عقد الإيجار الخاص بك",
       "details_title": "تفاصيل العقد",
@@ -791,7 +800,7 @@
       "delete": "حذف"
     },
     "notifications": {
-      "markAsRead": "تحديد كمقروء",
+      "markAsRead": "مقروء",
       "action": "الإجراء",
       "viewProperty": "عرض العقار",
       "chatNow": "تواصل الآن",
