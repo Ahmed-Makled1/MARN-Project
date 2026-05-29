@@ -30,28 +30,34 @@ class _TypingIndicatorState extends State<TypingIndicator>
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: List.generate(3, (index) {
-        return AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            final delay = index * 0.2;
-            final animValue = math.sin((_controller.value * 2 * math.pi) - delay);
-            final bounce = (animValue + 1) * 3; // bounce height
-            return Container(
-              margin: const EdgeInsets.symmetric(horizontal: 2),
-              transform: Matrix4.translationValues(0, -bounce, 0),
-              width: 8,
-              height: 8,
-              decoration: const BoxDecoration(
-                color: AppColors.primary,
-                shape: BoxShape.circle,
-              ),
-            );
-          },
-        );
-      }),
+    return SizedBox(
+      height: 14,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: List.generate(3, (index) {
+          return AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) {
+              final delay = index * 0.4;
+              final animValue = math.sin(
+                (_controller.value * 2 * math.pi) - delay,
+              );
+              final bounce = (animValue + 1) * 3; // bounce height
+              return Container(
+                margin: const EdgeInsets.symmetric(horizontal: 2),
+                transform: Matrix4.translationValues(0, -bounce, 0),
+                width: 8,
+                height: 8,
+                decoration: const BoxDecoration(
+                  color: AppColors.primary,
+                  shape: BoxShape.circle,
+                ),
+              );
+            },
+          );
+        }),
+      ),
     );
   }
 }

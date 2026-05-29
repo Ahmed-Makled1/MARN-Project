@@ -4,6 +4,7 @@ import 'package:MARN/core/utilities/api_endpoints.dart';
 import 'package:MARN/features/chatboot/data/data_sources/assistant_service.dart';
 import 'package:MARN/features/chatboot/data/models/assistant_message_model.dart';
 import 'package:MARN/features/chatboot/data/models/assistant_session_model.dart';
+import 'package:dio/dio.dart';
 
 class ApiAssistantService implements AssistantService {
   final ApiService apiService;
@@ -22,13 +23,19 @@ class ApiAssistantService implements AssistantService {
           if (sessionId != null) 'sessionId': sessionId,
           'content': content,
         },
+        options: Options(
+          connectTimeout: const Duration(minutes: 2),
+          receiveTimeout: const Duration(minutes: 2),
+        ),
       );
 
       if (response.statusCode == 200) {
         final data = response.data['data'];
         final returnedSessionId = data['sessionId']?.toString() ?? '';
         final assistantMessageJson = data['assistantMessage'];
-        final assistantMessage = AssistantMessageModel.fromJson(assistantMessageJson);
+        final assistantMessage = AssistantMessageModel.fromJson(
+          assistantMessageJson,
+        );
 
         return SendMessageResponse(
           sessionId: returnedSessionId,
@@ -82,9 +89,7 @@ class ApiAssistantService implements AssistantService {
     return await handleRequest(() async {
       final response = await apiService.patch(
         endPoint: "${ApiEndPoints.assistantSessionBase}/$sessionId/name",
-        body: {
-          'sessionName': sessionName,
-        },
+        body: {'sessionName': sessionName},
       );
 
       if (response.statusCode == 200) {

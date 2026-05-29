@@ -37,9 +37,7 @@ class _RenameSessionDialogState extends State<RenameSessionDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       backgroundColor: AppColors.surface,
       title: Text(
         'إعادة تسمية المحادثة',
@@ -105,12 +103,6 @@ class _RenameSessionDialogState extends State<RenameSessionDialog> {
                 sessionName: newName,
               );
               Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('تمت إعادة تسمية المحادثة بنجاح'),
-                  backgroundColor: AppColors.success,
-                ),
-              );
             }
           },
           child: Text(

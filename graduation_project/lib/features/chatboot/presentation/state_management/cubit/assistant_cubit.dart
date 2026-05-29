@@ -111,13 +111,20 @@ class AssistantCubit extends Cubit<AssistantState> {
     result.fold(
       (failure) => emit(AssistantError(errorMessage: failure.errorMessage)),
       (updatedSession) {
-        // Update session in list
+        // Update session in list, preserving lastMessagePreview and lastMessageAt
         final index = _sessions.indexWhere((s) => s.sessionId == sessionId);
         if (index != -1) {
-          _sessions[index] = updatedSession;
+          final newSessions = List<AssistantSessionEntity>.from(_sessions);
+          newSessions[index] = newSessions[index].copyWith(
+            sessionName: updatedSession.sessionName,
+            updatedAt: updatedSession.updatedAt,
+            lastMessagePreview: updatedSession.lastMessagePreview ?? _sessions[index].lastMessagePreview,
+            lastMessageAt: updatedSession.lastMessageAt ?? _sessions[index].lastMessageAt,
+          );
+          _sessions = newSessions; // Change the list reference to force rebuilds
         }
-        emit(AssistantSessionRenamed(session: updatedSession));
-        emit(AssistantSessionsLoaded(sessions: _sessions));
+        emit(AssistantSessionRenamed(session: _sessions[index]));
+        emit(AssistantSessionsLoaded(sessions: List.from(_sessions)));
       },
     );
   }

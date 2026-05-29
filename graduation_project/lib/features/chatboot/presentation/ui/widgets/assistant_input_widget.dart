@@ -31,7 +31,7 @@ class _AssistantInputWidgetState extends State<AssistantInputWidget> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.transparent,
         boxShadow: [
           BoxShadow(
             color: AppColors.shadow.withOpacity(0.04),
@@ -54,21 +54,30 @@ class _AssistantInputWidgetState extends State<AssistantInputWidget> {
               maxLines: 5,
               textInputAction: TextInputAction.newline,
               cursorColor: AppColors.primary,
-              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textPrimary),
+              style: AppTextStyles.bodyMedium.copyWith(
+                color: AppColors.textPrimary,
+              ),
               decoration: InputDecoration(
                 hintText: LocaleKeys.chatPlaceholdersTypeMessage.tr(),
                 hintStyle: AppTextStyles.bodyHint,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(24),
-                  borderSide: BorderSide(color: AppColors.border.withOpacity(0.3)),
+                  borderSide: BorderSide(
+                    color: AppColors.border.withOpacity(0.3),
+                  ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(24),
-                  borderSide: BorderSide(color: AppColors.border.withOpacity(0.3)),
+                  borderSide: BorderSide(
+                    color: AppColors.border.withOpacity(0.3),
+                  ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(24),
-                  borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                  borderSide: const BorderSide(
+                    color: AppColors.primary,
+                    width: 1.5,
+                  ),
                 ),
                 filled: true,
                 fillColor: AppColors.surfaceVariant,
@@ -80,44 +89,25 @@ class _AssistantInputWidgetState extends State<AssistantInputWidget> {
             ),
           ),
           const SizedBox(width: 8),
-          Container(
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.primary, AppColors.primarySecond],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withOpacity(0.3),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: IconButton(
-              icon: const Icon(Icons.send_rounded),
-              color: AppColors.white,
-              onPressed: () {
-                final text = _controller.text.trim();
-                if (text.isEmpty) return;
-                widget.onSend(text);
-                setState(() {
-                  _controller.clear();
-                });
-
-                Future.delayed(const Duration(milliseconds: 100), () {
-                  if (!widget.scrollController.hasClients) return;
-
-                  widget.scrollController.animateTo(
-                    0,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOut,
-                  );
-                });
-              },
-            ),
+          IconButton(
+            icon: const Icon(Icons.send_rounded),
+            color: AppColors.white,
+            onPressed: () {
+              final text = _controller.text.trim();
+              if (text.isEmpty) return;
+              widget.onSend(text);
+              setState(() {
+                _controller.clear();
+              });
+              Future.delayed(const Duration(milliseconds: 100), () {
+                if (!widget.scrollController.hasClients) return;
+                widget.scrollController.animateTo(
+                  0,
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeOut,
+                );
+              });
+            },
           ),
         ],
       ),

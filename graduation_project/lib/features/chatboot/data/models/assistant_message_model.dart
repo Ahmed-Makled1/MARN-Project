@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/buildImage_url.dart';
 import 'package:MARN/features/chatboot/domain/entities/assistant_message_entity.dart';
 
 class AssistantMessageModel extends AssistantMessageEntity {
@@ -6,6 +7,7 @@ class AssistantMessageModel extends AssistantMessageEntity {
     super.sessionId,
     required super.role,
     required super.content,
+    super.imagePaths,
     required super.createdAt,
   });
 
@@ -15,7 +17,14 @@ class AssistantMessageModel extends AssistantMessageEntity {
       sessionId: json['sessionId'],
       role: json['role'] ?? 'assistant',
       content: json['content'] ?? '',
-      createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? '') ?? DateTime.now(),
+      imagePaths:
+          (json['imagePaths'] as List<dynamic>?)
+              ?.map((e) => buildImageUrl(e.toString()) ?? '')
+              .toList() ??
+          const [],
+      createdAt:
+          DateTime.tryParse(json['createdAt']?.toString() ?? '') ??
+          DateTime.now(),
     );
   }
 }

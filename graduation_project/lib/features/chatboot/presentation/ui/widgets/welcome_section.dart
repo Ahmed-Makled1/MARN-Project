@@ -5,10 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/core/localization/locale_keys.dart';
 
 class WelcomeSection extends StatelessWidget {
-  const WelcomeSection({
-    super.key,
-    required this.onSuggestionSelected,
-  });
+  const WelcomeSection({super.key, required this.onSuggestionSelected});
 
   final ValueChanged<String> onSuggestionSelected;
 

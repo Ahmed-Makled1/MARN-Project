@@ -47,13 +47,15 @@ class ApiService {
     dynamic body,
     Map<String, String>? headers,
     Map<String, dynamic>? queryParameters,
+    Options? options,
   }) async {
     final allHeaders = Map<String, String>.from(_baseHeaders)
       ..addAll(headers ?? {});
+    final postOptions = (options ?? Options()).copyWith(headers: allHeaders);
     return await _dio.post(
       '$_baseUrl$endPoint',
       data: body,
-      options: Options(headers: allHeaders),
+      options: postOptions,
       queryParameters: queryParameters,
     );
   }
