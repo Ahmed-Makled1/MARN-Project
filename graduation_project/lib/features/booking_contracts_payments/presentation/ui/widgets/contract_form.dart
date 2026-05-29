@@ -129,7 +129,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                   style: AppTextStyles.titleSmall,
                 ),
                 Text(
-                  '${widget.contract.propertyInfo.streetAddress}, ${widget.contract.propertyInfo.city}, ${widget.contract.propertyInfo.state}',
+                  '${widget.contract.propertyInfo.streetAddress}, ${widget.contract.propertyInfo.city}, ${widget.contract.propertyInfo.governorate.displayName}',
                   style: AppTextStyles.bodySmall,
                 ),
                 const SizedBox(height: 4),

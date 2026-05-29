@@ -114,18 +114,15 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
 
             const SizedBox(height: 12),
 
-            CustomTextFormField(
-              type: CustomTextFormFieldType.text,
-              initialValue: widget.property.state,
-              maxLines: 5,
-              labelText: LocaleKeys.propertyFormStateLabel.tr(),
-              hintText: LocaleKeys.propertyFormStateHint.tr(),
-              onChanged: (value) => widget.property.state = value.trim(),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return LocaleKeys.propertyFormStateRequired.tr();
+            EnumSelectField(
+              enumType: EnumType.governorates,
+              initialValue: widget.property.governorate,
+              labelText: LocaleKeys.propertyFiltersGovernorate.tr(),
+              onChanged: (value) {
+                if (value != null) {
+                  widget.property.governorate = value;
+                  setState(() {});
                 }
-                return null;
               },
             ),
 

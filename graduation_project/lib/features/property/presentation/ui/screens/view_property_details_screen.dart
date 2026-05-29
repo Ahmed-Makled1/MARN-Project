@@ -32,6 +32,7 @@ import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:MARN/core/widgets/show_report_dialog.dart';
 import 'package:MARN/core/widgets/top_bounce_only_scroll_physics.dart';
+import 'package:MARN/features/property/presentation/ui/widgets/share_property.dart';
 
 class ViewPropertyDetailsScreen extends StatefulWidget {
   final PropertyViewEntity property;
@@ -203,7 +204,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           ),
         IconButton(
           icon: const Icon(Icons.share_outlined, color: AppColors.textPrimary),
-          onPressed: () {},
+          onPressed: () => shareProperty(context, widget.property),
         ),
         LoveButton(
           isLiked: widget.property.isSaved,
@@ -322,18 +323,12 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(widget.property.title, style: AppTextStyles.titleLarge),
         Wrap(
           spacing: 4,
           runSpacing: 4,
           alignment: WrapAlignment.spaceBetween,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text(
-                widget.property.title,
-                style: AppTextStyles.titleLarge,
-              ),
-            ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
@@ -430,7 +425,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      '${widget.property.address}, ${widget.property.city.displayName}, ${widget.property.state} ${widget.property.zipCode}',
+                      '${widget.property.address}, ${widget.property.city.displayName}, ${widget.property.governorate.displayName} ${widget.property.zipCode}',
                       style: AppTextStyles.bodyMedium.copyWith(
                         color: AppColors.textSecondary,
                         height: 1.3,

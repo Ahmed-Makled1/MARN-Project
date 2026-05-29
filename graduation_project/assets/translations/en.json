@@ -515,6 +515,11 @@
         "rules": "Rules",
         "legal": "Legal"
       }
+    },
+    "share": {
+      "preparing": "Preparing share...",
+      "subject": "Stunning property on MARN 🏘️",
+      "textTemplate": "Check out this stunning property on MARN 🏘️✨\n\n🏠 Title: {}\n📍 Location: {}, {}\n💰 Price: {} {}\n🛌 Bedrooms: {} | 🛏️ Beds: {} | 🚿 Bathrooms: {}\n\n🔗 More details and photos here:\nhttps://marn-six.vercel.app/property/{}"
     }
   },
   "dashboard": {

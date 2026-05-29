@@ -20,8 +20,7 @@ class ApiPropertyService implements PropertyService {
       FormData formData = FormData.fromMap({
         if (property.title != null) "Title": property.title,
         if (property.description != null) "Description": property.description,
-        if (property.type != null)
-          "Type": property.type!.toBackendValue().toString(),
+        if (property.type != null) "Type": property.type!.toBackendValue(),
         if (property.isShared != null) "IsShared": property.isShared,
         if (property.maxOccupants != null)
           "MaxOccupants": property.maxOccupants,
@@ -30,11 +29,11 @@ class ApiPropertyService implements PropertyService {
         if (property.bathrooms != null) "Bathrooms": property.bathrooms,
         if (property.price != null) "Price": property.price,
         if (property.rentalUnit != null)
-          "RentalUnit": property.rentalUnit!.toBackendValue().toString(),
+          "RentalUnit": property.rentalUnit!.toBackendValue(),
         if (property.address != null) "Address": property.address,
-        if (property.city != null)
-          "City": property.city!.toBackendValue().toString(),
-        if (property.state != null) "State": property.state,
+        if (property.city != null) "City": property.city!.toBackendValue(),
+        if (property.governorate != null)
+          "Governorate": property.governorate!.toBackendValue(),
         if (property.zipCode != null) "ZipCode": property.zipCode,
         if (property.squareMeters != null)
           "SquareMeters": property.squareMeters,
@@ -247,17 +246,17 @@ class ApiPropertyService implements PropertyService {
       FormData formData = FormData.fromMap({
         "Title": property.title,
         "Description": property.description,
-        "Type": property.type.toBackendValue().toString(),
+        "Type": property.type.toBackendValue(),
         "IsShared": property.isShared,
         "MaxOccupants": property.maxOccupants,
         "Bedrooms": property.bedrooms,
         "Beds": property.beds,
         "Bathrooms": property.bathrooms,
         "Price": property.price,
-        "RentalUnit": property.rentalUnit.toBackendValue().toString(),
+        "RentalUnit": property.rentalUnit.toBackendValue(),
         "Address": property.address,
-        "City": property.city.toBackendValue().toString(),
-        "State": property.state,
+        "City": property.city.toBackendValue(),
+        "Governorate": property.governorate.toBackendValue(),
         "ZipCode": property.zipCode,
         "SquareMeters": property.squareMeters,
         "Latitude": property.latitude,

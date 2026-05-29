@@ -50,15 +50,13 @@ class _EnumSelectFieldState extends State<EnumSelectField> {
       _loadItemsAndMatchSelected();
     }
 
-    if (widget.initialValue != oldWidget.initialValue) {
-      if (widget.initialValue != null && widget.initialValue!.id != 0) {
-        selectedValue = items.firstWhere(
-          (e) => e.id == widget.initialValue!.id,
-          orElse: () => widget.initialValue!,
-        );
-      } else {
-        selectedValue = null;
-      }
+    if (widget.initialValue != null && widget.initialValue!.id != 0) {
+      selectedValue = items.firstWhere(
+        (e) => e.id == widget.initialValue!.id,
+        orElse: () => widget.initialValue!,
+      );
+    } else {
+      selectedValue = null;
     }
   }
 

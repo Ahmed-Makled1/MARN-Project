@@ -51,7 +51,7 @@ class ContractPropertyInfoModel extends ContractPropertyInfoEntity {
     required super.name,
     required super.streetAddress,
     required super.city,
-    required super.state,
+    required super.governorate,
     required super.rentalDuration,
     required super.price,
   });
@@ -62,7 +62,10 @@ class ContractPropertyInfoModel extends ContractPropertyInfoEntity {
       name: json['name'],
       streetAddress: json['streetAddress'],
       city: json['city'],
-      state: json['state'],
+      governorate: EnumItem.resolve(
+        EnumType.governorates,
+        json['governorate'],
+      ),
       rentalDuration: json['rentalDuration'],
       price: json['price'],
     );

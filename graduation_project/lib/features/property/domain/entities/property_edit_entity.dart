@@ -17,7 +17,7 @@ abstract class PropertyEditEntity {
   EnumItem rentalUnit;
   String address;
   EnumItem city;
-  String state;
+  EnumItem governorate;
   String zipCode;
   num squareMeters;
   num latitude;
@@ -56,7 +56,7 @@ abstract class PropertyEditEntity {
     required this.rentalUnit,
     required this.address,
     required this.city,
-    required this.state,
+    required this.governorate,
     required this.zipCode,
     required this.squareMeters,
     required this.primaryImageUrl,

@@ -36,7 +36,10 @@ class PropertyRuleItemModel extends PropertyRuleItemEntity {
   PropertyRuleItemModel({required super.id, required super.text});
 
   factory PropertyRuleItemModel.fromJson(Map<String, dynamic> json) {
-    return PropertyRuleItemModel(id: json['id'] ?? 0, text: json['text'] ?? '');
+    return PropertyRuleItemModel(
+      id: json['id'] ?? 0,
+      text: json['text'] ?? json['rule'] ?? '',
+    );
   }
 }
 

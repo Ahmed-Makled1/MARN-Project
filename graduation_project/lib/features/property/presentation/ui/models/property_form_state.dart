@@ -24,7 +24,7 @@ class PropertyFormState {
   EnumItem? rentalUnit;
   String? address;
   EnumItem? city;
-  String? state;
+  EnumItem? governorate;
   String? zipCode;
   num? squareMeters;
   num? latitude;
@@ -68,7 +68,7 @@ class PropertyFormState {
       rentalUnit = entity.rentalUnit,
       address = entity.address,
       city = entity.city,
-      state = entity.state,
+      governorate = entity.governorate,
       zipCode = entity.zipCode,
       squareMeters = entity.squareMeters,
       latitude = entity.latitude,
@@ -95,7 +95,7 @@ class PropertyFormState {
       rentalUnit: rentalUnit,
       address: address,
       city: city,
-      state: state,
+      governorate: governorate,
       zipCode: zipCode,
       squareMeters: squareMeters,
       latitude: latitude,
@@ -123,7 +123,7 @@ class PropertyFormState {
       rentalUnit: rentalUnit ?? EnumItem.empty,
       address: address ?? '',
       city: city ?? EnumItem.empty,
-      state: state ?? '',
+      governorate: governorate ?? EnumItem.empty,
       zipCode: zipCode ?? '',
       squareMeters: squareMeters?.toInt() ?? 0,
       latitude: latitude ?? 0.0,

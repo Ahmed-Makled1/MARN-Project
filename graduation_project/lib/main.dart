@@ -32,11 +32,6 @@ void main() async {
   setupServiceLocator();
   Stripe.publishableKey = ApiKeys.stripePublicKey;
   final initialLocale = await LanguageManager.getInitialLocale();
-  final enumCubit = getIt<EnumCubit>();
-  await enumCubit.loadEnums(
-    language: initialLocale.languageCode,
-    forceRefresh: true,
-  );
 
   runApp(
     EasyLocalization(
@@ -46,7 +41,7 @@ void main() async {
       startLocale: initialLocale,
       child: MultiBlocProvider(
         providers: [
-          BlocProvider.value(value: enumCubit),
+          BlocProvider.value(value: getIt<EnumCubit>()),
           BlocProvider(create: (_) => getIt<AuthCubit>()),
           BlocProvider(create: (_) => getIt<ProfileCubit>()),
           BlocProvider(create: (_) => getIt<MessageCubit>()),

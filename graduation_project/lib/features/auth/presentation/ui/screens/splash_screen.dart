@@ -8,7 +8,10 @@ import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:MARN/core/enums/cubit/enum_cubit.dart';
+import 'package:MARN/core/enums/data/enum_repository.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -21,17 +24,44 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 1), () async {
-      if (await getIt<AuthService>().checkSessionValidity()) {
-        if (mounted) {
-          context.go(AppRoutes.mainLayoutScreen);
-        }
+    Future.microtask(() => _initializeApp());
+  }
+
+  Future<void> _initializeApp() async {
+    // 1. Check if enums are cached locally
+    final locale = EasyLocalization.of(context)?.locale ?? const Locale('en');
+    final hasCache = await getIt<EnumRepository>().hasCachedData(locale.languageCode);
+
+    // If enums are already cached, use a short 3s timeout.
+    // If not (first run after clean), give the sleeping server 20 seconds to wake up (cold start) and download/cache them!
+    final timeoutDuration = hasCache ? const Duration(seconds: 3) : const Duration(seconds: 20);
+
+    try {
+      await context
+          .read<EnumCubit>()
+          .loadEnums(language: locale.languageCode, forceRefresh: false)
+          .timeout(timeoutDuration);
+    } catch (e) {
+      debugPrint('Error loading enums in Splash Screen: $e');
+    }
+
+    // 2. Check session validity while ensuring splash is visible for at least 1 second
+    final startTime = DateTime.now();
+    final isSessionValid = await getIt<AuthService>().checkSessionValidity();
+    final elapsed = DateTime.now().difference(startTime);
+
+    final remainingDelay = const Duration(seconds: 1) - elapsed;
+    if (remainingDelay > Duration.zero) {
+      await Future.delayed(remainingDelay);
+    }
+
+    if (mounted) {
+      if (isSessionValid) {
+        context.go(AppRoutes.mainLayoutScreen);
       } else {
-        if (mounted) {
-          context.go(AppRoutes.loginScreen);
-        }
+        context.go(AppRoutes.loginScreen);
       }
-    });
+    }
   }
 
   @override

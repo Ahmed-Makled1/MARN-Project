@@ -17,7 +17,7 @@ abstract class PropertyViewEntity {
   EnumItem rentalUnit;
   String address;
   EnumItem city;
-  String state;
+  EnumItem governorate;
   String zipCode;
   num latitude;
   num longitude;
@@ -59,7 +59,7 @@ abstract class PropertyViewEntity {
     required this.rentalUnit,
     required this.address,
     required this.city,
-    required this.state,
+    required this.governorate,
     required this.zipCode,
     required this.latitude,
     required this.longitude,

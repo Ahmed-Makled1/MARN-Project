@@ -60,7 +60,14 @@ final getIt = GetIt.instance;
 
 void setupServiceLocator() {
   // Networking
-  getIt.registerSingleton<Dio>(Dio());
+  getIt.registerSingleton<Dio>(
+    Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+      ),
+    ),
+  );
   getIt.registerSingleton<ApiService>(ApiService(getIt<Dio>()));
 
   // Report Service

@@ -436,6 +436,9 @@ class LocaleKeys {
   static const propertyFormStepsPricing = 'property.form.steps.pricing';
   static const propertyFormStepsRules = 'property.form.steps.rules';
   static const propertyFormStepsLegal = 'property.form.steps.legal';
+  static const propertySharePreparing = 'property.share.preparing';
+  static const propertyShareSubject = 'property.share.subject';
+  static const propertyShareTextTemplate = 'property.share.textTemplate';
 
   static const dashboardOwnerDashboard = 'dashboard.ownerDashboard';
   static const dashboardMyDashboard = 'dashboard.myDashboard';

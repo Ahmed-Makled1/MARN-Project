@@ -36,7 +36,7 @@ abstract class ContractPropertyInfoEntity {
   final String name;
   final String streetAddress;
   final String city;
-  final String state;
+  final EnumItem governorate;
   final String rentalDuration;
   final num price;
 
@@ -45,7 +45,7 @@ abstract class ContractPropertyInfoEntity {
     required this.name,
     required this.streetAddress,
     required this.city,
-    required this.state,
+    required this.governorate,
     required this.rentalDuration,
     required this.price,
   });

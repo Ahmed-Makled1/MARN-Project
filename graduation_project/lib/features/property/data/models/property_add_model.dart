@@ -1,4 +1,3 @@
-import 'package:MARN/core/enums/models/enum_item.dart';
 import 'package:MARN/features/property/domain/entities/property_add_entity.dart';
 
 class PropertyAddModel extends PropertyAddEntity {
@@ -15,7 +14,7 @@ class PropertyAddModel extends PropertyAddEntity {
     required super.rentalUnit,
     required super.address,
     required super.city,
-    required super.state,
+    required super.governorate,
     required super.zipCode,
     required super.squareMeters,
     required super.proofOfOwnership,
@@ -40,38 +39,12 @@ class PropertyAddModel extends PropertyAddEntity {
     rentalUnit: null,
     address: null,
     city: null,
-    state: null,
+    governorate: null,
     zipCode: null,
     squareMeters: null,
     proofOfOwnership: null,
     latitude: null,
     longitude: null,
-    primaryImage: null,
-    mediaFiles: null,
-    amenities: null,
-    rules: null,
-  );
-
-  factory PropertyAddModel.dummy() => PropertyAddModel(
-    title: "5 Bedrooms Compound in New Cairo",
-    description:
-        "Spacious 5-bedroom house in a gated community with 24/7 security and shared amenities.",
-    type: const EnumItem(id: 1, name: "House", displayName: "House"),
-    isShared: false,
-    maxOccupants: 10,
-    bedrooms: 5,
-    beds: 6,
-    bathrooms: 10,
-    price: 4000,
-    rentalUnit: const EnumItem(id: 1, name: "Monthly", displayName: "Monthly"),
-    address: "1 Address",
-    city: const EnumItem(id: 1, name: "Suez", displayName: "Suez"),
-    state: "Suez Suez Suez Suez",
-    zipCode: "123456",
-    squareMeters: 100,
-    proofOfOwnership: null,
-    latitude: 30.0444,
-    longitude: 31.2357,
     primaryImage: null,
     mediaFiles: null,
     amenities: null,
@@ -92,7 +65,7 @@ class PropertyAddModel extends PropertyAddEntity {
       rentalUnit: entity.rentalUnit,
       address: entity.address,
       city: entity.city,
-      state: entity.state,
+      governorate: entity.governorate,
       zipCode: entity.zipCode,
       squareMeters: entity.squareMeters,
       proofOfOwnership: entity.proofOfOwnership,
