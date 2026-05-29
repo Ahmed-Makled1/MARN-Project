@@ -100,10 +100,6 @@ class ApiProfileService implements ProfileService {
         body: {'password': password},
       );
       if (response.statusCode == 200) {
-        SharedPreferencesHelper.setBool(
-          LocalStorageVariables.requiresTwoFactor,
-          response.data['data'],
-        );
         return response.data['message'];
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);

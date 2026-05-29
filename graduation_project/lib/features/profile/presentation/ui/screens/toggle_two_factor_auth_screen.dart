@@ -7,12 +7,27 @@ import 'package:MARN/features/profile/presentation/ui/widgets/toggle_two_factor_
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ToggleTwoFactorAuthScreen extends StatelessWidget {
+class ToggleTwoFactorAuthScreen extends StatefulWidget {
   const ToggleTwoFactorAuthScreen({super.key});
 
   @override
+  State<ToggleTwoFactorAuthScreen> createState() =>
+      _ToggleTwoFactorAuthScreenState();
+}
+
+class _ToggleTwoFactorAuthScreenState extends State<ToggleTwoFactorAuthScreen> {
+  bool? _isTwoFactorEnabled;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<ProfileSettingCubit>().getProfileSettingsInfo();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    bool isLoading = false;
     return Scaffold(
       extendBody: true,
       backgroundColor: AppColors.transparent,
@@ -25,12 +40,20 @@ class ToggleTwoFactorAuthScreen extends StatelessWidget {
             children: [
               BlocConsumer<ProfileSettingCubit, ProfileSettingState>(
                 listener: (context, state) {
-                  if (state is ToggleTwoFactorAuthSuccess) {
+                  if (state is GetProfileSettingsInfoLoaded) {
+                    setState(() {
+                      _isTwoFactorEnabled =
+                          state.profileSettingsEntity.twoFactorEnabled;
+                    });
+                  } else if (state is ToggleTwoFactorAuthSuccess) {
                     buildSnackBar(
                       context,
                       message: state.message,
                       bgColor: AppColors.primary,
                     );
+                    context
+                        .read<ProfileSettingCubit>()
+                        .getProfileSettingsInfo();
                   } else if (state is SettingsError) {
                     buildSnackBar(
                       context,
@@ -38,20 +61,25 @@ class ToggleTwoFactorAuthScreen extends StatelessWidget {
                       isError: true,
                     );
                   }
-                  isLoading = state is SettingsLoading;
                 },
                 builder: (context, state) {
-                  if (state is ToggleTwoFactorAuthSuccess) {
-                    return const ToggleTwoFactorAuthForm();
-                  } else {
-                    return Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        const ToggleTwoFactorAuthForm(),
-                        if (isLoading) Center(child: buildLoading()),
-                      ],
+                  if (_isTwoFactorEnabled == null) {
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 100.0),
+                      child: Center(child: buildLoading()),
                     );
                   }
+
+                  return Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      ToggleTwoFactorAuthForm(
+                        isTwoFactorEnabled: _isTwoFactorEnabled!,
+                      ),
+                      if (state is SettingsLoading)
+                        Center(child: buildLoading()),
+                    ],
+                  );
                 },
               ),
             ],

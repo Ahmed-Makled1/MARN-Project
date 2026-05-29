@@ -1,4 +1,3 @@
-import 'package:MARN/core/services/shared_preferences_helper.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_text_form_field.dart';
@@ -11,7 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ToggleTwoFactorAuthForm extends StatefulWidget {
-  const ToggleTwoFactorAuthForm({super.key});
+  final bool isTwoFactorEnabled;
+  const ToggleTwoFactorAuthForm({super.key, required this.isTwoFactorEnabled});
 
   @override
   State<ToggleTwoFactorAuthForm> createState() =>
@@ -23,14 +23,21 @@ class _ToggleTwoFactorAuthFormState extends State<ToggleTwoFactorAuthForm> {
   late final TextEditingController passwordController;
   bool obscurePassword = true;
 
-  bool isTwoFactorAuthenticationEnabled = SharedPreferencesHelper.getBool(
-    LocalStorageVariables.requiresTwoFactor,
-  )!;
+  late bool isTwoFactorAuthenticationEnabled;
 
   @override
   void initState() {
     super.initState();
     passwordController = TextEditingController();
+    isTwoFactorAuthenticationEnabled = widget.isTwoFactorEnabled;
+  }
+
+  @override
+  void didUpdateWidget(covariant ToggleTwoFactorAuthForm oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isTwoFactorEnabled != widget.isTwoFactorEnabled) {
+      isTwoFactorAuthenticationEnabled = widget.isTwoFactorEnabled;
+    }
   }
 
   @override

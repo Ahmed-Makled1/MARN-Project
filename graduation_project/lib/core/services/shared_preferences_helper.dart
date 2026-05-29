@@ -81,7 +81,6 @@ class LocalStorageVariables {
   static const String token = "token";
   static const String expiration = "expiration";
   static const String fcmToken = "fcmToken";
-  static const String requiresTwoFactor = "requiresTwoFactor";
   static const String user = "user";
   static const String profileSettings = "profileSettings";
   static const String userId = "userId";
@@ -91,16 +90,11 @@ class LocalStorageVariables {
 void saveLocalData(
   String token,
   String expiration,
-  bool requiresTwoFactor,
 ) async {
   await SharedPreferencesHelper.setString(LocalStorageVariables.token, token);
   await SharedPreferencesHelper.setString(
     LocalStorageVariables.expiration,
     expiration,
-  );
-  await SharedPreferencesHelper.setBool(
-    LocalStorageVariables.requiresTwoFactor,
-    requiresTwoFactor,
   );
 }
 
@@ -109,6 +103,5 @@ void deleteLocalData() async {
   await SharedPreferencesHelper.remove(LocalStorageVariables.expiration);
   await SharedPreferencesHelper.remove(LocalStorageVariables.user);
   await SharedPreferencesHelper.remove(LocalStorageVariables.userId);
-  await SharedPreferencesHelper.remove(LocalStorageVariables.requiresTwoFactor);
   await SharedPreferencesHelper.remove(LocalStorageVariables.profileSettings);
 }

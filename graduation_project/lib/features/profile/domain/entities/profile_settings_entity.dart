@@ -13,6 +13,7 @@ abstract class ProfileSettingsEntity {
   final EnumItem gender;
   final EnumItem country;
   final String? bio;
+  final bool twoFactorEnabled;
 
   // Verification Info
   final String? frontIdPhoto;
@@ -47,6 +48,7 @@ abstract class ProfileSettingsEntity {
     required this.gender,
     required this.country,
     required this.bio,
+    required this.twoFactorEnabled,
     required this.frontIdPhoto,
     required this.backIdPhoto,
     required this.arabicAddress,
