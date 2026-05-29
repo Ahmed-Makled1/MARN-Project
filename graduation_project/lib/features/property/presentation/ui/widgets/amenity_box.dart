@@ -31,7 +31,7 @@ class AmenityBox extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(_getIconForAmenity(label)),
+          Icon(getIconForAmenity(label)),
           const SizedBox(height: 10),
           Text(
             label,
@@ -45,7 +45,7 @@ class AmenityBox extends StatelessWidget {
     );
   }
 
-  IconData _getIconForAmenity(String name) {
+  static IconData getIconForAmenity(String name) {
     final lowerName = name.toLowerCase();
     if (lowerName.contains('wifi')) return Icons.wifi;
     if (lowerName.contains('parking')) return Icons.car_rental;
