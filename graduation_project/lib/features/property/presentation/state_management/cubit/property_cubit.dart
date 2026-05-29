@@ -148,9 +148,9 @@ class PropertyCubit extends Cubit<PropertyState> {
     );
   }
 
-  Future<void> recommendedProperties(PropertySearchParameters params) async {
+  Future<void> recommendedProperties() async {
     emit(PropertyRecommendedPropertiesLoading());
-    final result = await propertyRepo.searchProperties(params);
+    final result = await propertyRepo.recommendedProperties();
     result.fold(
       (failure) => emit(
         PropertyRecommendedPropertiesFailure(

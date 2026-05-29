@@ -113,6 +113,19 @@ class PropertyRepoImpl implements PropertyRepo {
   }
 
   @override
+  Future<Either<Failure, List<ViewerPropertyCardEntity>>>
+  recommendedProperties() async {
+    try {
+      var result = await propertyService.recommendedProperties();
+      return right(result);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
   Future<Either<Failure, PropertyEditEntity>> getPropertyForEdit({
     required int propertyId,
   }) async {

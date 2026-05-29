@@ -19,7 +19,10 @@ abstract class PropertyRepo {
   Future<Either<Failure, bool>> saveProperty({required int propertyId});
   Future<Either<Failure, List<ViewerPropertyCardEntity>>> getSavedProperties();
   Future<Either<Failure, List<ViewerPropertyCardEntity>>> searchProperties(
-      PropertySearchParameters params);
+    PropertySearchParameters params,
+  );
+  Future<Either<Failure, List<ViewerPropertyCardEntity>>>
+  recommendedProperties();
   Future<Either<Failure, PropertyEditEntity>> getPropertyForEdit({
     required int propertyId,
   });
@@ -29,9 +32,7 @@ abstract class PropertyRepo {
   Future<Either<Failure, Map<String, dynamic>>> togglePropertyActiveStatus({
     required int propertyId,
   });
-  Future<Either<Failure, String>> deleteProperty({
-    required int propertyId,
-  });
+  Future<Either<Failure, String>> deleteProperty({required int propertyId});
 
   Future<Either<Failure, void>> addRating({
     required int propertyId,

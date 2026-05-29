@@ -16,6 +16,8 @@ abstract class PropertyService {
     required PropertySearchParameters params,
   });
 
+  Future<List<ViewerPropertyCardModel>> recommendedProperties();
+
   Future<PropertyEditModel> getPropertyForEdit({required int propertyId});
   Future<String> editProperty({required PropertyEditModel property});
 

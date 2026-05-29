@@ -31,9 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     // Fetch recommendedProperties list on init
-    context.read<PropertyCubit>().recommendedProperties(
-      PropertySearchParameters(),
-    );
+    context.read<PropertyCubit>().recommendedProperties();
   }
 
   void _openFilterBottomSheet() {
@@ -95,9 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 context.read<PropertyCubit>().searchProperties(searchParams);
               },
               onPressedClose: () {
-                context.read<PropertyCubit>().recommendedProperties(
-                  PropertySearchParameters(),
-                );
+                context.read<PropertyCubit>().recommendedProperties();
               },
             ),
             BlocConsumer<PropertyCubit, PropertyState>(
@@ -141,9 +137,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: RefreshIndicator(
                             color: AppColors.primary,
                             onRefresh: () async {
-                              context
-                                  .read<PropertyCubit>()
-                                  .searchProperties(searchParams);
+                              context.read<PropertyCubit>().searchProperties(
+                                searchParams,
+                              );
                             },
                             child: ListView.builder(
                               itemCount: searchedProperties.length + 1,
@@ -173,17 +169,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             onRefresh: () async {
                               context
                                   .read<PropertyCubit>()
-                                  .recommendedProperties(
-                                    PropertySearchParameters(),
-                                  );
+                                  .recommendedProperties();
                             },
                             child: ListView.builder(
                               itemCount: recommendedProperties.length + 1,
                               itemBuilder: (context, index) {
                                 if (index == 0) {
                                   return _title(
-                                    LocaleKeys
-                                        .mainLayoutHomeRecommendedForYou
+                                    LocaleKeys.mainLayoutHomeRecommendedForYou
                                         .tr(),
                                   );
                                 }
