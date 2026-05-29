@@ -1,8 +1,8 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
-import 'package:MARN/core/widgets/build_loading.dart';
 import 'package:MARN/core/widgets/build_snakbar.dart';
 import 'package:MARN/core/widgets/search_widget.dart';
+import 'package:MARN/features/main_layout/presentation/ui/widgets/build_skeleton.dart';
 import 'package:MARN/features/property/domain/entities/card/viewer_property_card_entity.dart';
 import 'package:MARN/features/property/domain/entities/property_search_parameters.dart';
 import 'package:MARN/features/property/presentation/state_management/cubit/property_cubit.dart';
@@ -126,12 +126,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     current is PropertyRecommendedPropertiesSuccess;
               },
               builder: (context, state) {
+                if (state is PropertySearchLoading ||
+                    state is PropertyRecommendedPropertiesLoading) {
+                  return Expanded(child: buildSkeleton());
+                }
+
                 return Expanded(
                   child: Column(
                     children: [
-                      if (state is PropertySearchLoading ||
-                          state is PropertyRecommendedPropertiesLoading)
-                        Expanded(child: Center(child: buildLoading())),
                       if (state is PropertySearchSuccess) ...[
                         Expanded(
                           child: RefreshIndicator(
