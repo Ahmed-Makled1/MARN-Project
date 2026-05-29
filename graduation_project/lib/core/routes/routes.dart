@@ -4,6 +4,7 @@ import 'package:MARN/core/services/service_locator.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/confirm_email_screen.dart';
 import 'package:MARN/features/auth/presentation/ui/screens/reset_password_screen.dart';
 import 'package:MARN/features/chatboot/presentation/ui/screens/chat_boot_screen.dart';
+import 'package:MARN/features/chatboot/presentation/state_management/cubit/assistant_cubit.dart';
 import 'package:MARN/features/dashboard/presentation/ui/screens/owner_dash_board_screen.dart';
 import 'package:MARN/features/profile/domain/repositories/profile_repo.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
@@ -290,7 +291,10 @@ List<GoRoute> routes = [
       // chatbot Screen
       GoRoute(
         path: AppPaths.chatBootScreen,
-        builder: (context, state) => ChatBootScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (_) => getIt<AssistantCubit>()..getSessions(),
+          child: const ChatBootScreen(),
+        ),
       ),
 
       // roommateScreen

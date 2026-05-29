@@ -3,3 +3,4 @@ graduation_project/lib/core/utilities/api_endpoints.dart
 graduation_project/lib/core/utilities/app_links_config.dart
 .well-known/
 graduation_project/backend/
+graduation_project/lib/features/chatboot/ASSISTANT_CHATBOT_FRONTEND_GUIDE.md

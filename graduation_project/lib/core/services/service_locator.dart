@@ -2,6 +2,11 @@ import 'package:MARN/core/enums/data/enum_repository.dart';
 import 'package:MARN/core/enums/cubit/enum_cubit.dart';
 import 'package:MARN/core/services/api_service.dart';
 import 'package:MARN/core/services/report_service.dart';
+import 'package:MARN/features/chatboot/data/data_sources/assistant_service.dart';
+import 'package:MARN/features/chatboot/data/data_sources/api_assistant_service.dart';
+import 'package:MARN/features/chatboot/domain/repositories/assistant_repository.dart';
+import 'package:MARN/features/chatboot/data/repositories/assistant_repository_impl.dart';
+import 'package:MARN/features/chatboot/presentation/state_management/cubit/assistant_cubit.dart';
 import 'package:MARN/features/static_screens/data/support_service.dart';
 import 'package:MARN/features/auth/data/data_sources/api_auth_service.dart';
 import 'package:MARN/features/auth/data/data_sources/auth_service.dart';
@@ -202,5 +207,16 @@ void setupServiceLocator() {
   );
   getIt.registerFactory<RoommateCubit>(
     () => RoommateCubit(roommateRepo: getIt<RoommateRepo>()),
+  );
+
+  // Chatbot Feature
+  getIt.registerLazySingleton<AssistantService>(
+    () => ApiAssistantService(apiService: getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<AssistantRepository>(
+    () => AssistantRepositoryImpl(assistantService: getIt<AssistantService>()),
+  );
+  getIt.registerFactory<AssistantCubit>(
+    () => AssistantCubit(assistantRepository: getIt<AssistantRepository>()),
   );
 }
