@@ -153,6 +153,16 @@ class ProfileSettingCubit extends Cubit<ProfileSettingState> {
     required EnumItem? sharingLevel,
     required num? budgetRangeMin,
     required num? budgetRangeMax,
+    required int? smokingImportance,
+    required int? petsImportance,
+    required int? sleepImportance,
+    required int? educationImportance,
+    required int? fieldOfStudyImportance,
+    required int? noiseToleranceImportance,
+    required int? guestsFrequencyImportance,
+    required int? workScheduleImportance,
+    required int? sharingLevelImportance,
+    required int? budgetImportance,
   }) async {
     emit(SettingsLoading());
     var result = await profileRepo.editProfileRoommatePreferences(
@@ -168,6 +178,16 @@ class ProfileSettingCubit extends Cubit<ProfileSettingState> {
       sharingLevel: sharingLevel,
       budgetRangeMin: budgetRangeMin,
       budgetRangeMax: budgetRangeMax,
+      smokingImportance: smokingImportance,
+      petsImportance: petsImportance,
+      sleepImportance: sleepImportance,
+      educationImportance: educationImportance,
+      fieldOfStudyImportance: fieldOfStudyImportance,
+      noiseToleranceImportance: noiseToleranceImportance,
+      guestsFrequencyImportance: guestsFrequencyImportance,
+      workScheduleImportance: workScheduleImportance,
+      sharingLevelImportance: sharingLevelImportance,
+      budgetImportance: budgetImportance,
     );
     result.fold(
       (failure) {

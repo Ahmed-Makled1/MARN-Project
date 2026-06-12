@@ -189,6 +189,8 @@ class LocaleKeys {
   static const profileValidationPasswordSameAsCurrent = 'profile.validation.passwordSameAsCurrent';
   static const profileValidationConfirmPasswordRequired = 'profile.validation.confirmPasswordRequired';
   static const profileValidationPasswordsDoNotMatch = 'profile.validation.passwordsDoNotMatch';
+  static const profileValidationMinBudgetRequired = 'profile.validation.minBudgetRequired';
+  static const profileValidationMaxBudgetRequired = 'profile.validation.maxBudgetRequired';
 
   static const profileErrorsNoUserData = 'profile.errors.noUserData';
   static const profileErrorsNoSettingsData = 'profile.errors.noSettingsData';
@@ -229,6 +231,9 @@ class LocaleKeys {
   static const profileRoommateVisibilityTitle = 'profile.roommate.visibilityTitle';
   static const profileRoommateVisibilitySubtitle = 'profile.roommate.visibilitySubtitle';
   static const profileRoommateBudgetRange = 'profile.roommate.budgetRange';
+  static const profileRoommateMinBudget = 'profile.roommate.minBudget';
+  static const profileRoommateMaxBudget = 'profile.roommate.maxBudget';
+  static const profileRoommateImportance = 'profile.roommate.importance';
   static const profileRoommateBudgetValue = 'profile.roommate.budgetValue';
   static const profileRoommatePreferencesLifestyle = 'profile.roommate.preferencesLifestyle';
   static const profileRoommateSmokingLabel = 'profile.roommate.smokingLabel';
@@ -402,6 +407,11 @@ class LocaleKeys {
   static const propertyFormBedrooms = 'property.form.bedrooms';
   static const propertyFormBedroomsHint = 'property.form.bedroomsHint';
   static const propertyFormBedroomsRequired = 'property.form.bedroomsRequired';
+  static const propertyFormBedroomsLength = 'property.form.bedroomsLength';
+  static const propertyFormBeds = 'property.form.beds';
+  static const propertyFormBedsHint = 'property.form.bedsHint';
+  static const propertyFormBedsRequired = 'property.form.bedsRequired';
+  static const propertyFormBedsLength = 'property.form.bedsLength';
   static const propertyFormBathrooms = 'property.form.bathrooms';
   static const propertyFormBathroomsHint = 'property.form.bathroomsHint';
   static const propertyFormBathroomsRequired = 'property.form.bathroomsRequired';

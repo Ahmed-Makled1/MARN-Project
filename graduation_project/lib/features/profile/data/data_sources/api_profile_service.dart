@@ -234,6 +234,16 @@ class ApiProfileService implements ProfileService {
     required EnumItem? sharingLevel,
     required num? budgetRangeMin,
     required num? budgetRangeMax,
+    required int? smokingImportance,
+    required int? petsImportance,
+    required int? sleepImportance,
+    required int? educationImportance,
+    required int? fieldOfStudyImportance,
+    required int? noiseToleranceImportance,
+    required int? guestsFrequencyImportance,
+    required int? workScheduleImportance,
+    required int? sharingLevelImportance,
+    required int? budgetImportance,
   }) async {
     return await handleRequest(() async {
       var response = await apiService.put(
@@ -252,6 +262,16 @@ class ApiProfileService implements ProfileService {
           "sharingLevel": sharingLevel?.toBackendValue(),
           "budgetRangeMin": budgetRangeMin,
           "budgetRangeMax": budgetRangeMax,
+          "smokingImportance": smokingImportance,
+          "petsImportance": petsImportance,
+          "sleepImportance": sleepImportance,
+          "educationImportance": educationImportance,
+          "fieldOfStudyImportance": fieldOfStudyImportance,
+          "noiseToleranceImportance": noiseToleranceImportance,
+          "guestsFrequencyImportance": guestsFrequencyImportance,
+          "workScheduleImportance": workScheduleImportance,
+          "sharingLevelImportance": sharingLevelImportance,
+          "budgetImportance": budgetImportance,
         },
       );
       if (response.statusCode == 200) {

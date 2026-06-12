@@ -122,40 +122,39 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16.0),
                       child: Column(
+                        spacing: 24,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _buildHeaderInfo(),
-                          const SizedBox(height: 24),
                           _buildAboutSection(),
-                          const SizedBox(height: 24),
-                          _buildAmenitiesSection(),
-                          const SizedBox(height: 24),
+                          if (widget.property.amenities.isNotEmpty) ...[
+                            _buildAmenitiesSection(),
+                          ],
                           if (widget.property.rules.isNotEmpty) ...[
                             _buildRulesSection(),
-                            const SizedBox(height: 24),
                           ],
                           if (widget.property.activeRenters.isNotEmpty) ...[
                             _buildActiveRentersSection(),
-                            const SizedBox(height: 24),
                           ],
                           if (!widget.property.isPersonal) ...[
                             _buildHostSection(),
-                            const SizedBox(height: 24),
                             CustomGeneralButton(
                               onPressed: _showBookingBottomSheet,
                               text: LocaleKeys.propertyButtonsBookNow.tr(),
                             ),
-                            const SizedBox(height: 24),
                           ],
-                          _buildCurrentUserBookingRequests(),
-                          const SizedBox(height: 24),
+                          if (widget
+                              .property
+                              .currentUserBookingRequests
+                              .isNotEmpty) ...[
+                            _buildCurrentUserBookingRequests(),
+                          ],
                           if (widget.property.ownerExtras != null &&
                               widget.property.isPersonal) ...[
                             _buildOwnerExtrasSection(),
-                            const SizedBox(height: 24),
                           ],
                           _buildReviewsSection(),
-                          const SizedBox(height: 40),
+                          const SizedBox(height: 20),
                         ],
                       ),
                     ),
@@ -409,6 +408,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   IconButton(
+                    style: IconButton.styleFrom(
+                      backgroundColor: AppColors.primarySoft,
+                    ),
                     icon: const Icon(
                       Icons.location_on_rounded,
                       size: 20,

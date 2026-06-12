@@ -55,5 +55,15 @@ abstract class ProfileService {
     required EnumItem? sharingLevel,
     required num? budgetRangeMin,
     required num? budgetRangeMax,
+    required int? smokingImportance,
+    required int? petsImportance,
+    required int? sleepImportance,
+    required int? educationImportance,
+    required int? fieldOfStudyImportance,
+    required int? noiseToleranceImportance,
+    required int? guestsFrequencyImportance,
+    required int? workScheduleImportance,
+    required int? sharingLevelImportance,
+    required int? budgetImportance,
   });
 }

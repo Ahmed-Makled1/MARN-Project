@@ -34,6 +34,16 @@ class ProfileSettingsModel extends ProfileSettingsEntity {
     required super.sharingLevel,
     required super.budgetRangeMin,
     required super.budgetRangeMax,
+    required super.smokingImportance,
+    required super.petsImportance,
+    required super.sleepImportance,
+    required super.educationImportance,
+    required super.fieldOfStudyImportance,
+    required super.noiseToleranceImportance,
+    required super.guestsFrequencyImportance,
+    required super.workScheduleImportance,
+    required super.sharingLevelImportance,
+    required super.budgetImportance,
   });
 
   factory ProfileSettingsModel.fromJson(Map<String, dynamic> json) {
@@ -86,6 +96,16 @@ class ProfileSettingsModel extends ProfileSettingsEntity {
       ),
       budgetRangeMin: data['budgetRangeMin'],
       budgetRangeMax: data['budgetRangeMax'],
+      smokingImportance: data['smokingImportance'],
+      petsImportance: data['petsImportance'],
+      sleepImportance: data['sleepImportance'],
+      educationImportance: data['educationImportance'],
+      fieldOfStudyImportance: data['fieldOfStudyImportance'],
+      noiseToleranceImportance: data['noiseToleranceImportance'],
+      guestsFrequencyImportance: data['guestsFrequencyImportance'],
+      workScheduleImportance: data['workScheduleImportance'],
+      sharingLevelImportance: data['sharingLevelImportance'],
+      budgetImportance: data['budgetImportance'],
     );
   }
 }

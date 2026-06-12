@@ -36,6 +36,18 @@ abstract class ProfileSettingsEntity {
   final num? budgetRangeMin;
   final num? budgetRangeMax;
 
+  // Importance levels
+  final int? smokingImportance;
+  final int? petsImportance;
+  final int? sleepImportance;
+  final int? educationImportance;
+  final int? fieldOfStudyImportance;
+  final int? noiseToleranceImportance;
+  final int? guestsFrequencyImportance;
+  final int? workScheduleImportance;
+  final int? sharingLevelImportance;
+  final int? budgetImportance;
+
   ProfileSettingsEntity({
     required this.id,
     required this.email,
@@ -66,5 +78,15 @@ abstract class ProfileSettingsEntity {
     required this.sharingLevel,
     required this.budgetRangeMin,
     required this.budgetRangeMax,
+    required this.smokingImportance,
+    required this.petsImportance,
+    required this.sleepImportance,
+    required this.educationImportance,
+    required this.fieldOfStudyImportance,
+    required this.noiseToleranceImportance,
+    required this.guestsFrequencyImportance,
+    required this.workScheduleImportance,
+    required this.sharingLevelImportance,
+    required this.budgetImportance,
   });
 }

@@ -1,5 +1,6 @@
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
+import 'package:MARN/core/widgets/custom_general_button.dart';
 import 'package:MARN/core/widgets/date_formatter.dart';
 import 'package:MARN/features/main_layout/domain/entities/notification_entity.dart';
 import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
@@ -39,6 +40,18 @@ class _NotificationCardState extends State<NotificationCard> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(14),
         child: ExpansionTile(
+          onExpansionChanged: (expanded) {
+            if (expanded) {
+              if (isUnread) {
+                context.read<NotificationCubit>().markNotificationAsRead(
+                  widget.notification.id,
+                );
+                setState(() {
+                  isUnread = false;
+                });
+              }
+            }
+          },
           tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           childrenPadding: const EdgeInsets.symmetric(
             horizontal: 14,
@@ -155,36 +168,16 @@ class _NotificationCardState extends State<NotificationCard> {
                 ),
               ],
             ),
-            Row(
-              children: [
-                if (isUnread)
-                  TextButton(
-                    onPressed: () {
-                      context.read<NotificationCubit>().markNotificationAsRead(
-                        widget.notification.id,
-                      );
-                      setState(() {
-                        isUnread = false;
-                      });
-                    },
-                    child: Text(
-                      LocaleKeys.mainLayoutNotificationsMarkAsRead.tr(),
-                    ),
-                  ),
-                const Spacer(),
-                if (widget.notification.actionType != null)
-                  TextButton(
-                    onPressed: () => handleNotificationAction(
-                      context,
-                      actionType: widget.notification.actionType,
-                      actionId: widget.notification.actionId,
-                    ),
-                    child: Text(
-                      getNotificationActionText(widget.notification.actionType),
-                    ),
-                  ),
-              ],
-            ),
+            const SizedBox(height: 8),
+            if (widget.notification.actionType != null)
+              CustomGeneralButton(
+                onPressed: () => handleNotificationAction(
+                  context,
+                  actionType: widget.notification.actionType,
+                  actionId: widget.notification.actionId,
+                ),
+                text: getNotificationActionText(widget.notification.actionType),
+              ),
           ],
         ),
       ),

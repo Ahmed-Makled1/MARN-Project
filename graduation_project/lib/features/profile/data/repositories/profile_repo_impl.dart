@@ -169,6 +169,16 @@ class ProfileRepoImpl implements ProfileRepo {
     required EnumItem? sharingLevel,
     required num? budgetRangeMin,
     required num? budgetRangeMax,
+    required int? smokingImportance,
+    required int? petsImportance,
+    required int? sleepImportance,
+    required int? educationImportance,
+    required int? fieldOfStudyImportance,
+    required int? noiseToleranceImportance,
+    required int? guestsFrequencyImportance,
+    required int? workScheduleImportance,
+    required int? sharingLevelImportance,
+    required int? budgetImportance,
   }) async {
     try {
       String message = await profileService.editProfileRoommatePreferences(
@@ -184,6 +194,16 @@ class ProfileRepoImpl implements ProfileRepo {
         sharingLevel: sharingLevel,
         budgetRangeMin: budgetRangeMin,
         budgetRangeMax: budgetRangeMax,
+        smokingImportance: smokingImportance,
+        petsImportance: petsImportance,
+        sleepImportance: sleepImportance,
+        educationImportance: educationImportance,
+        fieldOfStudyImportance: fieldOfStudyImportance,
+        noiseToleranceImportance: noiseToleranceImportance,
+        guestsFrequencyImportance: guestsFrequencyImportance,
+        workScheduleImportance: workScheduleImportance,
+        sharingLevelImportance: sharingLevelImportance,
+        budgetImportance: budgetImportance,
       );
       return right(message);
     } catch (e) {

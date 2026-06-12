@@ -48,6 +48,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
       key: widget.formKey,
       child: SingleChildScrollView(
         child: Column(
+          spacing: 12,
           children: [
             CustomTextFormField(
               type: CustomTextFormFieldType.text,
@@ -67,7 +68,23 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               },
             ),
 
-            const SizedBox(height: 12),
+            CustomTextFormField(
+              type: CustomTextFormFieldType.text,
+              initialValue: widget.property.description,
+              labelText: LocaleKeys.propertyFormDescription.tr(),
+              hintText: LocaleKeys.propertyFormDescriptionHint.tr(),
+              maxLines: 5,
+              onChanged: (value) => widget.property.description = value.trim(),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return LocaleKeys.propertyFormDescriptionRequired.tr();
+                }
+                if (value.length < 20 || value.length > 2000) {
+                  return LocaleKeys.propertyFormDescriptionLength.tr();
+                }
+                return null;
+              },
+            ),
 
             EnumSelectField(
               enumType: EnumType.propertyTypes,
@@ -81,7 +98,29 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               },
             ),
 
-            const SizedBox(height: 12),
+            EnumSelectField(
+              enumType: EnumType.governorates,
+              initialValue: widget.property.governorate,
+              labelText: LocaleKeys.propertyFiltersGovernorate.tr(),
+              onChanged: (value) {
+                if (value != null) {
+                  widget.property.governorate = value;
+                  setState(() {});
+                }
+              },
+            ),
+
+            EnumSelectField(
+              enumType: EnumType.cities,
+              initialValue: widget.property.city,
+              labelText: LocaleKeys.propertyFiltersCity.tr(),
+              onChanged: (value) {
+                if (value != null) {
+                  widget.property.city = value;
+                  setState(() {});
+                }
+              },
+            ),
 
             CustomTextFormField(
               type: CustomTextFormFieldType.text,
@@ -98,36 +137,6 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               },
             ),
 
-            const SizedBox(height: 12),
-
-            EnumSelectField(
-              enumType: EnumType.cities,
-              initialValue: widget.property.city,
-              labelText: LocaleKeys.propertyFiltersCity.tr(),
-              onChanged: (value) {
-                if (value != null) {
-                  widget.property.city = value;
-                  setState(() {});
-                }
-              },
-            ),
-
-            const SizedBox(height: 12),
-
-            EnumSelectField(
-              enumType: EnumType.governorates,
-              initialValue: widget.property.governorate,
-              labelText: LocaleKeys.propertyFiltersGovernorate.tr(),
-              onChanged: (value) {
-                if (value != null) {
-                  widget.property.governorate = value;
-                  setState(() {});
-                }
-              },
-            ),
-
-            const SizedBox(height: 12),
-
             CustomTextFormField(
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.location_on,
@@ -142,7 +151,6 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 return null;
               },
             ),
-            const SizedBox(height: 12),
 
             Container(
               height: 200,
@@ -175,7 +183,6 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                                 LocaleKeys.propertyFormNoLocationSelected.tr(),
                                 style: AppTextStyles.labelLarge,
                               ),
-                              const SizedBox(height: 8),
                               Icon(
                                 Icons.location_on,
                                 size: 40,
@@ -219,45 +226,6 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
               ),
             ),
 
-            const SizedBox(height: 12),
-
-            CustomTextFormField(
-              type: CustomTextFormFieldType.number,
-              prefixIcon: Icons.numbers,
-              initialValue: widget.property.bedrooms?.toString(),
-              labelText: LocaleKeys.propertyFormBedrooms.tr(),
-              hintText: LocaleKeys.propertyFormBedroomsHint.tr(),
-              onChanged: (value) =>
-                  widget.property.bedrooms = int.tryParse(value) ?? 0,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return LocaleKeys.propertyFormBedroomsRequired.tr();
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 12),
-
-            CustomTextFormField(
-              type: CustomTextFormFieldType.number,
-              prefixIcon: Icons.numbers,
-              initialValue: widget.property.bathrooms?.toString(),
-              labelText: LocaleKeys.propertyFormBathrooms.tr(),
-              hintText: LocaleKeys.propertyFormBathroomsHint.tr(),
-              onChanged: (value) =>
-                  widget.property.bathrooms = int.tryParse(value) ?? 0,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return LocaleKeys.propertyFormBathroomsRequired.tr();
-                }
-                if (int.parse(value) < 1 || int.parse(value) > 50) {
-                  return LocaleKeys.propertyFormBathroomsLength.tr();
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 12),
-
             CustomTextFormField(
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.numbers,
@@ -273,26 +241,64 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 return null;
               },
             ),
-            const SizedBox(height: 12),
 
             CustomTextFormField(
-              type: CustomTextFormFieldType.text,
-              initialValue: widget.property.description,
-              labelText: LocaleKeys.propertyFormDescription.tr(),
-              hintText: LocaleKeys.propertyFormDescriptionHint.tr(),
-              maxLines: 5,
-              onChanged: (value) => widget.property.description = value.trim(),
+              type: CustomTextFormFieldType.number,
+              prefixIcon: Icons.numbers,
+              initialValue: widget.property.bedrooms?.toString(),
+              labelText: LocaleKeys.propertyFormBedrooms.tr(),
+              hintText: LocaleKeys.propertyFormBedroomsHint.tr(),
+              onChanged: (value) =>
+                  widget.property.bedrooms = int.tryParse(value) ?? 0,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return LocaleKeys.propertyFormDescriptionRequired.tr();
+                  return LocaleKeys.propertyFormBedroomsRequired.tr();
                 }
-                if (value.length < 20 || value.length > 2000) {
-                  return LocaleKeys.propertyFormDescriptionLength.tr();
+                if (int.parse(value) >= 0 && int.parse(value) <= 50) {
+                  return LocaleKeys.propertyFormBedroomsLength.tr();
                 }
                 return null;
               },
             ),
-            const SizedBox(height: 12),
+
+            CustomTextFormField(
+              type: CustomTextFormFieldType.number,
+              prefixIcon: Icons.numbers,
+              initialValue: widget.property.bathrooms?.toString(),
+              labelText: LocaleKeys.propertyFormBathrooms.tr(),
+              hintText: LocaleKeys.propertyFormBathroomsHint.tr(),
+              onChanged: (value) =>
+                  widget.property.bathrooms = int.tryParse(value) ?? 0,
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return LocaleKeys.propertyFormBathroomsRequired.tr();
+                }
+                if (int.parse(value) >= 0 && int.parse(value) <= 50) {
+                  return LocaleKeys.propertyFormBathroomsLength.tr();
+                }
+                return null;
+              },
+            ),
+
+            CustomTextFormField(
+              type: CustomTextFormFieldType.number,
+              prefixIcon: Icons.numbers,
+              initialValue: widget.property.beds?.toString(),
+              labelText: LocaleKeys.propertyFormBeds.tr(),
+              hintText: LocaleKeys.propertyFormBedsHint.tr(),
+              onChanged: (value) =>
+                  widget.property.beds = int.tryParse(value) ?? 0,
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return LocaleKeys.propertyFormBedsRequired.tr();
+                }
+                if (int.parse(value) >= 0 && int.parse(value) <= 50) {
+                  return LocaleKeys.propertyFormBedsLength.tr();
+                }
+                return null;
+              },
+            ),
+
             CustomTextFormField(
               type: CustomTextFormFieldType.number,
               prefixIcon: Icons.group,
@@ -305,14 +311,12 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 if (value == null || value.isEmpty) {
                   return LocaleKeys.propertyFormMaxOccupantsRequired.tr();
                 }
-                if (int.parse(value) < 1 || int.parse(value) > 50) {
+                if (int.parse(value) >= 1 && int.parse(value) <= 50) {
                   return LocaleKeys.propertyFormMaxOccupantsLength.tr();
                 }
                 return null;
               },
             ),
-
-            const SizedBox(height: 12),
 
             SwitchListTile(
               value: widget.property.isShared ?? false,

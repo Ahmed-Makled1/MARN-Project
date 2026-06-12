@@ -217,7 +217,9 @@
       "passwordMinLength": "Password must be at least 6 characters",
       "passwordSameAsCurrent": "New Password cannot be the same as Current Password",
       "confirmPasswordRequired": "Confirm Password is required",
-      "passwordsDoNotMatch": "Confirm Password do not match"
+      "passwordsDoNotMatch": "Passwords do not match",
+      "minBudgetRequired": "Please enter min budget",
+      "maxBudgetRequired": "Please enter max budget"
     },
     "errors": {
       "noUserData": "No user data found",
@@ -265,6 +267,9 @@
       "visibilityTitle": "Roommate Preferences Visibility",
       "visibilitySubtitle": "Enable visibility to help potential roommates find you.",
       "budgetRange": "Budget Range",
+      "minBudget": "Min Budget",
+      "maxBudget": "Max Budget",
+      "importance": "Importance",
       "budgetValue": "{} - {} EGP",
       "preferencesLifestyle": "Preferences & Lifestyle",
       "smokingLabel": "Smoking",
@@ -471,6 +476,11 @@
       "bedrooms": "Number of bedrooms",
       "bedroomsHint": "Enter number of bedrooms",
       "bedroomsRequired": "Please enter number of bedrooms",
+      "bedroomsLength": "Number of bedrooms must be between 0 and 50",
+      "beds": "Beds Number",
+      "bedsHint": "Enter number of beds",
+      "bedsRequired": "Beds number is required",
+      "bedsLength": "Beds number must be between 0 and 50",
       "bathrooms": "Number of bathrooms",
       "bathroomsHint": "Enter number of bathrooms",
       "bathroomsRequired": "Please enter number of bathrooms",

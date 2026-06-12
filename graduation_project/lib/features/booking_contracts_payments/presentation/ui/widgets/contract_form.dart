@@ -673,28 +673,32 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
               const Icon(Icons.security, color: AppColors.primary, size: 24),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  LocaleKeys.contractsBlockchainTitle.tr(),
-                  style: AppTextStyles.titleMedium,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: statusColor.withOpacity(0.3)),
-                ),
-                child: Text(
-                  statusText,
-                  style: AppTextStyles.labelSmall.copyWith(
-                    color: statusColor,
-                    fontWeight: FontWeight.bold,
-                  ),
+                child: Wrap(
+                  children: [
+                    Text(
+                      LocaleKeys.contractsBlockchainTitle.tr(),
+                      style: AppTextStyles.titleMedium,
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: statusColor.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: statusColor.withOpacity(0.3)),
+                      ),
+                      child: Text(
+                        statusText,
+                        style: AppTextStyles.labelSmall.copyWith(
+                          color: statusColor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -745,19 +749,24 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
       ),
       child: Row(
         children: [
-          Icon(icon, size: 16, color: AppColors.primary.withOpacity(0.7)),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: AppTextStyles.bodyMedium.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-          const Spacer(),
-          Text(
-            value,
-            style: AppTextStyles.titleSmall.copyWith(
-              fontWeight: FontWeight.w600,
+          Expanded(
+            child: Wrap(
+              children: [
+                Icon(icon, size: 16, color: AppColors.primary.withOpacity(0.7)),
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                Text(
+                  value,
+                  style: AppTextStyles.titleSmall.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

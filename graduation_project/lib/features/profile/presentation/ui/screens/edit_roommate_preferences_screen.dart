@@ -3,7 +3,7 @@ import 'package:MARN/core/enums/models/enum_type.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
 import 'package:MARN/core/widgets/custom_divider.dart';
 import 'package:MARN/core/widgets/enum_select_field.dart.dart';
-import 'package:MARN/core/widgets/format_price.dart';
+import 'package:MARN/core/widgets/custom_text_form_field.dart';
 import 'package:MARN/features/profile/presentation/state_management/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,7 +33,7 @@ class _EditRoommatePreferencesScreenState
   int noiseTolerance = 0;
   bool roommatePreferencesEnabled = false;
   int budgetRangeMin = 1000;
-  int budgetRangeMax = 1000_000_000;
+  int budgetRangeMax = 1000000000;
 
   EnumItem selectedEducationLevel = EnumItem.empty;
   EnumItem selectedFieldOfStudy = EnumItem.empty;
@@ -41,6 +41,17 @@ class _EditRoommatePreferencesScreenState
   EnumItem selectedSleepSchedule = EnumItem.empty;
   EnumItem selectedSharingLevel = EnumItem.empty;
   EnumItem selectedWorkSchedule = EnumItem.empty;
+
+  int smokingImportance = 3;
+  int petsImportance = 3;
+  int sleepImportance = 3;
+  int educationImportance = 3;
+  int fieldOfStudyImportance = 3;
+  int noiseToleranceImportance = 3;
+  int guestsFrequencyImportance = 3;
+  int workScheduleImportance = 3;
+  int sharingLevelImportance = 3;
+  int budgetImportance = 3;
 
   @override
   void initState() {
@@ -58,28 +69,44 @@ class _EditRoommatePreferencesScreenState
       appBar: appBarWidget(
         context,
         actions: [
-          IconButton(
-            onPressed: () {
-              if (_formKey.currentState!.validate()) {
-                context
-                    .read<ProfileSettingCubit>()
-                    .editProfileRoommatePreferences(
-                      roommatePreferencesEnabled: roommatePreferencesEnabled,
-                      smoking: smoking,
-                      pets: pets,
-                      sleepSchedule: selectedSleepSchedule,
-                      educationLevel: selectedEducationLevel,
-                      fieldOfStudy: selectedFieldOfStudy,
-                      noiseTolerance: noiseTolerance,
-                      guestsFrequency: selectedGuestsFrequency,
-                      workSchedule: selectedWorkSchedule,
-                      sharingLevel: selectedSharingLevel,
-                      budgetRangeMin: budgetRangeMin,
-                      budgetRangeMax: budgetRangeMax,
-                    );
-              }
-            },
-            icon: const Icon(Icons.save_outlined),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: IconButton(
+              style: IconButton.styleFrom(
+                backgroundColor: AppColors.successSoft,
+              ),
+              onPressed: () {
+                if (_formKey.currentState!.validate()) {
+                  context
+                      .read<ProfileSettingCubit>()
+                      .editProfileRoommatePreferences(
+                        roommatePreferencesEnabled: roommatePreferencesEnabled,
+                        smoking: smoking,
+                        pets: pets,
+                        sleepSchedule: selectedSleepSchedule,
+                        educationLevel: selectedEducationLevel,
+                        fieldOfStudy: selectedFieldOfStudy,
+                        noiseTolerance: noiseTolerance,
+                        guestsFrequency: selectedGuestsFrequency,
+                        workSchedule: selectedWorkSchedule,
+                        sharingLevel: selectedSharingLevel,
+                        budgetRangeMin: budgetRangeMin,
+                        budgetRangeMax: budgetRangeMax,
+                        smokingImportance: smokingImportance,
+                        petsImportance: petsImportance,
+                        sleepImportance: sleepImportance,
+                        educationImportance: educationImportance,
+                        fieldOfStudyImportance: fieldOfStudyImportance,
+                        noiseToleranceImportance: noiseToleranceImportance,
+                        guestsFrequencyImportance: guestsFrequencyImportance,
+                        workScheduleImportance: workScheduleImportance,
+                        sharingLevelImportance: sharingLevelImportance,
+                        budgetImportance: budgetImportance,
+                      );
+                }
+              },
+              icon: const Icon(Icons.check, color: AppColors.white90),
+            ),
           ),
         ],
       ),
@@ -89,7 +116,7 @@ class _EditRoommatePreferencesScreenState
             if (state is GetProfileSettingsInfoLoaded) {
               final data = state.profileSettingsEntity;
               roommatePreferencesEnabled = data.roommatePreferencesEnabled;
-              budgetRangeMax = data.budgetRangeMax?.toInt() ?? 1000_000_000;
+              budgetRangeMax = data.budgetRangeMax?.toInt() ?? 1000000000;
               budgetRangeMin = data.budgetRangeMin?.toInt() ?? 1000;
               smoking = data.smoking ?? false;
               pets = data.pets ?? false;
@@ -100,6 +127,17 @@ class _EditRoommatePreferencesScreenState
               selectedSleepSchedule = data.sleepSchedule ?? EnumItem.empty;
               selectedSharingLevel = data.sharingLevel ?? EnumItem.empty;
               selectedWorkSchedule = data.workSchedule ?? EnumItem.empty;
+
+              smokingImportance = data.smokingImportance ?? 3;
+              petsImportance = data.petsImportance ?? 3;
+              sleepImportance = data.sleepImportance ?? 3;
+              educationImportance = data.educationImportance ?? 3;
+              fieldOfStudyImportance = data.fieldOfStudyImportance ?? 3;
+              noiseToleranceImportance = data.noiseToleranceImportance ?? 3;
+              guestsFrequencyImportance = data.guestsFrequencyImportance ?? 3;
+              workScheduleImportance = data.workScheduleImportance ?? 3;
+              sharingLevelImportance = data.sharingLevelImportance ?? 3;
+              budgetImportance = data.budgetImportance ?? 3;
             }
             if (state is SettingsError) {
               buildSnackBar(
@@ -142,60 +180,68 @@ class _EditRoommatePreferencesScreenState
                           ),
 
                           const SizedBox(height: 10),
-                          CustomDivider(text: LocaleKeys.profileRoommateBudgetRange.tr()),
+                          CustomDivider(
+                            text: LocaleKeys.profileRoommateBudgetRange.tr(),
+                          ),
                           const SizedBox(height: 10),
 
-                          Wrap(
-                            spacing: 10,
+                          Row(
                             children: [
-                              Text(
-                                LocaleKeys.profileRoommateBudgetRange.tr(),
-                                style: AppTextStyles.bodyLarge,
+                              Expanded(
+                                child: CustomTextFormField(
+                                  type: CustomTextFormFieldType.number,
+                                  prefixIcon: Icons.money,
+                                  hintText: LocaleKeys.profileRoommateMinBudget.tr(),
+                                  labelText: LocaleKeys.profileRoommateMinBudget.tr(),
+                                  validator: (val) {
+                                    if (val == null || val.isEmpty) {
+                                      return LocaleKeys.profileValidationMinBudgetRequired.tr();
+                                    }
+                                    return null;
+                                  },
+                                  initialValue: budgetRangeMin.toString(),
+                                  onChanged: (val) {
+                                    setState(() {
+                                      budgetRangeMin = int.tryParse(val) ?? 0;
+                                    });
+                                  },
+                                ),
                               ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.grayLight,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Text(
-                                  LocaleKeys.profileRoommateBudgetValue.tr(args: [
-                                    formatPrice(budgetRangeMin),
-                                    formatPrice(budgetRangeMax),
-                                  ]),
-                                  style: AppTextStyles.numberSmall,
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: CustomTextFormField(
+                                  type: CustomTextFormFieldType.number,
+                                  prefixIcon: Icons.money,
+                                  labelText: LocaleKeys.profileRoommateMaxBudget.tr(),
+                                  hintText: LocaleKeys.profileRoommateMaxBudget.tr(),
+                                  validator: (val) {
+                                    if (val == null || val.isEmpty) {
+                                      return LocaleKeys.profileValidationMaxBudgetRequired.tr();
+                                    }
+                                    return null;
+                                  },
+                                  initialValue: budgetRangeMax.toString(),
+                                  onChanged: (val) {
+                                    setState(() {
+                                      budgetRangeMax = int.tryParse(val) ?? 0;
+                                    });
+                                  },
                                 ),
                               ),
                             ],
                           ),
-
                           const SizedBox(height: 10),
-
-                          RangeSlider(
-                            min: 0,
-                            max: 1000_000_000,
-                            divisions: 10_000_000,
-                            values: RangeValues(
-                              budgetRangeMin.toDouble().clamp(0, 1000_000_000),
-                              budgetRangeMax.toDouble().clamp(0, 1000_000_000),
-                            ),
-                            labels: RangeLabels(
-                              formatPrice(budgetRangeMin),
-                              formatPrice(budgetRangeMax),
-                            ),
-                            onChanged: (value) {
-                              setState(() {
-                                budgetRangeMin = value.start.round();
-                                budgetRangeMax = value.end.round();
-                              });
-                            },
+                          _ImportanceRating(
+                            value: budgetImportance,
+                            onChanged: (val) =>
+                                setState(() => budgetImportance = val),
                           ),
 
                           const SizedBox(height: 10),
-                          CustomDivider(text: LocaleKeys.profileRoommatePreferencesLifestyle.tr()),
+                          CustomDivider(
+                            text: LocaleKeys.profileRoommatePreferencesLifestyle
+                                .tr(),
+                          ),
                           const SizedBox(height: 10),
 
                           SwitchListTile(
@@ -227,6 +273,12 @@ class _EditRoommatePreferencesScreenState
                               });
                             },
                           ),
+                          const SizedBox(height: 5),
+                          _ImportanceRating(
+                            value: smokingImportance,
+                            onChanged: (val) =>
+                                setState(() => smokingImportance = val),
+                          ),
 
                           const SizedBox(height: 10),
 
@@ -245,7 +297,8 @@ class _EditRoommatePreferencesScreenState
                             subtitle: Text(
                               pets
                                   ? LocaleKeys.profileRoommatePetFriendly.tr()
-                                  : LocaleKeys.profileRoommateNotPetFriendly.tr(),
+                                  : LocaleKeys.profileRoommateNotPetFriendly
+                                        .tr(),
                               style: AppTextStyles.bodySmall,
                             ),
                             value: pets,
@@ -254,6 +307,12 @@ class _EditRoommatePreferencesScreenState
                                 pets = value;
                               });
                             },
+                          ),
+                          const SizedBox(height: 5),
+                          _ImportanceRating(
+                            value: petsImportance,
+                            onChanged: (val) =>
+                                setState(() => petsImportance = val),
                           ),
 
                           const SizedBox(height: 10),
@@ -266,33 +325,57 @@ class _EditRoommatePreferencesScreenState
                               if (value != null) selectedSleepSchedule = value;
                             },
                           ),
+                          const SizedBox(height: 5),
+                          _ImportanceRating(
+                            value: sleepImportance,
+                            onChanged: (val) =>
+                                setState(() => sleepImportance = val),
+                          ),
 
                           const SizedBox(height: 10),
-                          CustomDivider(text: LocaleKeys.profileRoommateEducation.tr()),
+                          CustomDivider(
+                            text: LocaleKeys.profileRoommateEducation.tr(),
+                          ),
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: LocaleKeys.profileRoommateEducationLevel.tr(),
+                            labelText: LocaleKeys.profileRoommateEducationLevel
+                                .tr(),
                             enumType: EnumType.educationLevels,
                             initialValue: selectedEducationLevel,
                             onChanged: (value) {
                               if (value != null) selectedEducationLevel = value;
                             },
                           ),
+                          const SizedBox(height: 5),
+                          _ImportanceRating(
+                            value: educationImportance,
+                            onChanged: (val) =>
+                                setState(() => educationImportance = val),
+                          ),
 
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: LocaleKeys.profileRoommateFieldOfStudy.tr(),
+                            labelText: LocaleKeys.profileRoommateFieldOfStudy
+                                .tr(),
                             enumType: EnumType.fieldsOfStudy,
                             initialValue: selectedFieldOfStudy,
                             onChanged: (value) {
                               if (value != null) selectedFieldOfStudy = value;
                             },
                           ),
+                          const SizedBox(height: 5),
+                          _ImportanceRating(
+                            value: fieldOfStudyImportance,
+                            onChanged: (val) =>
+                                setState(() => fieldOfStudyImportance = val),
+                          ),
 
                           const SizedBox(height: 10),
-                          CustomDivider(text: LocaleKeys.profileRoommateSocialWork.tr()),
+                          CustomDivider(
+                            text: LocaleKeys.profileRoommateSocialWork.tr(),
+                          ),
                           const SizedBox(height: 10),
 
                           Row(
@@ -306,36 +389,32 @@ class _EditRoommatePreferencesScreenState
 
                           const SizedBox(height: 8),
 
-                          Wrap(
-                            spacing: 8,
-                            children: List.generate(5, (index) {
-                              final value = index + 1;
-
-                              return ChoiceChip(
-                                label: Text(
-                                  value.toString(),
-                                  style: AppTextStyles.bodyMedium.copyWith(
-                                    color: noiseTolerance == value
-                                        ? Colors.white
-                                        : Theme.of(
-                                            context,
-                                          ).colorScheme.onSurface,
-                                  ),
-                                ),
-                                selected: noiseTolerance == value,
-                                onSelected: (_) {
-                                  setState(() {
-                                    noiseTolerance = value;
-                                  });
-                                },
-                              );
-                            }),
+                          Slider(
+                            value: noiseTolerance.toDouble().clamp(1.0, 5.0),
+                            min: 1,
+                            max: 5,
+                            divisions: 4,
+                            label: noiseTolerance.clamp(1, 5).toString(),
+                            activeColor: AppColors.primary,
+                            inactiveColor: AppColors.border,
+                            onChanged: (value) {
+                              setState(() {
+                                noiseTolerance = value.toInt();
+                              });
+                            },
+                          ),
+                          const SizedBox(height: 5),
+                          _ImportanceRating(
+                            value: noiseToleranceImportance,
+                            onChanged: (val) =>
+                                setState(() => noiseToleranceImportance = val),
                           ),
 
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: LocaleKeys.profileRoommateGuestsFrequency.tr(),
+                            labelText: LocaleKeys.profileRoommateGuestsFrequency
+                                .tr(),
                             enumType: EnumType.guestsFrequencies,
                             initialValue: selectedGuestsFrequency,
                             onChanged: (value) {
@@ -344,27 +423,47 @@ class _EditRoommatePreferencesScreenState
                               }
                             },
                           ),
+                          const SizedBox(height: 5),
+                          _ImportanceRating(
+                            value: guestsFrequencyImportance,
+                            onChanged: (val) =>
+                                setState(() => guestsFrequencyImportance = val),
+                          ),
 
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: LocaleKeys.profileRoommateSharingLevel.tr(),
+                            labelText: LocaleKeys.profileRoommateSharingLevel
+                                .tr(),
                             enumType: EnumType.sharingLevels,
                             initialValue: selectedSharingLevel,
                             onChanged: (value) {
                               if (value != null) selectedSharingLevel = value;
                             },
                           ),
+                          const SizedBox(height: 5),
+                          _ImportanceRating(
+                            value: sharingLevelImportance,
+                            onChanged: (val) =>
+                                setState(() => sharingLevelImportance = val),
+                          ),
 
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: LocaleKeys.profileRoommateWorkSchedule.tr(),
+                            labelText: LocaleKeys.profileRoommateWorkSchedule
+                                .tr(),
                             enumType: EnumType.workSchedules,
                             initialValue: selectedWorkSchedule,
                             onChanged: (value) {
                               if (value != null) selectedWorkSchedule = value;
                             },
+                          ),
+                          const SizedBox(height: 5),
+                          _ImportanceRating(
+                            value: workScheduleImportance,
+                            onChanged: (val) =>
+                                setState(() => workScheduleImportance = val),
                           ),
                         ],
                       ),
@@ -378,6 +477,56 @@ class _EditRoommatePreferencesScreenState
           },
         ),
       ),
+    );
+  }
+}
+
+class _ImportanceRating extends StatelessWidget {
+  final int value;
+  final ValueChanged<int> onChanged;
+
+  const _ImportanceRating({required this.value, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(LocaleKeys.profileRoommateImportance.tr(), style: AppTextStyles.bodyMedium),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: List.generate(5, (index) {
+            final starValue = index + 1;
+            final isSelected = starValue <= value;
+            return GestureDetector(
+              onTap: () => onChanged(starValue),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? AppColors.primary
+                      : AppColors.surfaceVariant,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: isSelected ? AppColors.primary : AppColors.border,
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    starValue.toString(),
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: isSelected ? AppColors.white : AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+      ],
     );
   }
 }

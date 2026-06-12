@@ -217,7 +217,9 @@
       "passwordMinLength": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
       "passwordSameAsCurrent": "لا يمكن أن تكون كلمة المرور الجديدة مطابقة لكلمة المرور الحالية",
       "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
-      "passwordsDoNotMatch": "كلمات المرور غير متطابقة"
+      "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
+      "minBudgetRequired": "يرجى إدخال الحد الأدنى للميزانية",
+      "maxBudgetRequired": "يرجى إدخال الحد الأقصى للميزانية"
     },
     "errors": {
       "noUserData": "لم يتم العثور على بيانات المستخدم",
@@ -265,6 +267,9 @@
       "visibilityTitle": "رؤية تفضيلات شريك السكن",
       "visibilitySubtitle": "تفعيل الرؤية لمساعدة شركاء السكن المحتملين في العثور عليك.",
       "budgetRange": "نطاق الميزانية",
+      "minBudget": "الحد الأدنى للميزانية",
+      "maxBudget": "الحد الأقصى للميزانية",
+      "importance": "الأهمية",
       "budgetValue": "{} - {} ج.م",
       "preferencesLifestyle": "التفضيلات وأسلوب الحياة",
       "smokingLabel": "التدخين",
@@ -471,6 +476,11 @@
       "bedrooms": "عدد الغرف",
       "bedroomsHint": "أدخل عدد الغرف",
       "bedroomsRequired": "يرجى إدخال عدد الغرف",
+      "bedroomsLength": "يجب أن يكون عدد الغرف بين 0 و 50",
+      "beds": "عدد الأسرة",
+      "bedsHint": "أدخل عدد الأسرة",
+      "bedsRequired": "يرجى إدخال عدد الأسرة",
+      "bedsLength": "يجب أن يكون عدد الأسرة بين 0 و 50",
       "bathrooms": "عدد الحمامات",
       "bathroomsHint": "أدخل عدد الحمامات",
       "bathroomsRequired": "يرجى إدخال عدد الحمامات",
