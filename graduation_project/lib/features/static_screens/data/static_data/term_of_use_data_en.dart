@@ -1,7 +1,7 @@
 import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
 import 'package:flutter/material.dart';
 
-const String termsOfUseLastUpdatedEn = "April 15, 2026";
+const String termsOfUseLastUpdatedEn = "June 13, 2026";
 
 final List<ExpansionModel> termsOfUseDataEn = const [
   ExpansionModel(
@@ -48,9 +48,11 @@ final List<ExpansionModel> termsOfUseDataEn = const [
     icon: Icon(Icons.payment),
     title: "6. Payments and Fees",
     result:
-        "Owners may be charged listing fees, subscription fees, or success fees. "
-        "All fees are clearly displayed before payment. Fees are non-refundable "
-        "unless otherwise stated. Tenants never pay to use MARN's core features.",
+        "All rental transactions and payouts are processed securely via our third-party "
+        "payment processor, Stripe. Tenants must pay rent schedules online through the "
+        "platform. Property owners must onboard via Stripe Connect to receive and withdraw "
+        "their earnings. MARN does not store raw credit card or banking details. Platform "
+        "service fees or success fees may apply and are clearly displayed before any transaction.",
   ),
   ExpansionModel(
     icon: Icon(Icons.message),
@@ -118,8 +120,19 @@ final List<ExpansionModel> termsOfUseDataEn = const [
         "International users agree to comply with all local laws.",
   ),
   ExpansionModel(
+    icon: Icon(Icons.fingerprint),
+    title: "15. Digital Contracts and Blockchain Verification",
+    result:
+        "Lease contracts generated on MARN are legally binding electronic agreements. "
+        "Upon signing by both parties, MARN compiles the final bilingual contract PDF, "
+        "generates a SHA-256 cryptographic hash of the document, and anchors this hash "
+        "to the Bitcoin blockchain using the OpenTimestamps protocol. This provides an "
+        "immutable, publicly auditable proof of the contract's existence and content at the "
+        "moment of signing, enabling both parties to independently verify the file's integrity.",
+  ),
+  ExpansionModel(
     icon: Icon(Icons.change_circle),
-    title: "15. Changes to These Terms",
+    title: "16. Changes to These Terms",
     result:
         "We may update these Terms of Use periodically. We will notify you via email "
         "or in-app notification of significant changes. Continuing to use MARN after "

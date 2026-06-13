@@ -176,6 +176,7 @@ class LocaleKeys {
   static const profilePlaceholdersPhoneHint = 'profile.placeholders.phoneHint';
   static const profilePlaceholdersBio = 'profile.placeholders.bio';
   static const profilePlaceholdersBioHint = 'profile.placeholders.bioHint';
+  static const profilePlaceholdersGender = 'profile.placeholders.gender';
   static const profilePlaceholdersLanguage = 'profile.placeholders.language';
   static const profilePlaceholdersCountry = 'profile.placeholders.country';
 

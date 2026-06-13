@@ -17,12 +17,16 @@ class EnumResolver {
   /// Find enum item by id
   EnumItem? findById(EnumType enumType, int id) {
     final items = getEnum(enumType);
-    if (items == null) return null;
+    if (items == null) {
+      // Fallback: create an EnumItem with the given id
+      return EnumItem(id: id, name: id.toString(), displayName: id.toString());
+    }
 
     try {
       return items.firstWhere((item) => item.id == id);
     } catch (e) {
-      return null;
+      // Fallback if id not present in the list
+      return EnumItem(id: id, name: id.toString(), displayName: id.toString());
     }
   }
 

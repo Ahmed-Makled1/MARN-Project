@@ -138,15 +138,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                           CustomTextFormField(
                             controller: firstNameController,
-                            hintText: LocaleKeys.profilePlaceholdersFirstName.tr(),
-                            labelText: LocaleKeys.profilePlaceholdersFirstName.tr(),
+                            hintText: LocaleKeys.profilePlaceholdersFirstName
+                                .tr(),
+                            labelText: LocaleKeys.profilePlaceholdersFirstName
+                                .tr(),
                             type: CustomTextFormFieldType.name,
                           ),
 
                           CustomTextFormField(
                             controller: lastNameController,
-                            hintText: LocaleKeys.profilePlaceholdersLastName.tr(),
-                            labelText: LocaleKeys.profilePlaceholdersLastName.tr(),
+                            hintText: LocaleKeys.profilePlaceholdersLastName
+                                .tr(),
+                            labelText: LocaleKeys.profilePlaceholdersLastName
+                                .tr(),
                             type: CustomTextFormFieldType.name,
                           ),
 
@@ -157,9 +161,20 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             type: CustomTextFormFieldType.number,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return LocaleKeys.profileValidationPhoneRequired.tr();
+                                return LocaleKeys.profileValidationPhoneRequired
+                                    .tr();
                               }
                               return null;
+                            },
+                          ),
+
+                          EnumSelectField(
+                            labelText: LocaleKeys.profilePlaceholdersGender
+                                .tr(),
+                            enumType: EnumType.gender,
+                            initialValue: selectedGender,
+                            onChanged: (value) {
+                              if (value != null) selectedGender = value;
                             },
                           ),
 
@@ -167,7 +182,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             initialValue: dateOfBirth,
                             validator: (value) {
                               if (value == null) {
-                                return LocaleKeys.profileValidationDobRequired.tr();
+                                return LocaleKeys.profileValidationDobRequired
+                                    .tr();
                               }
                               return null;
                             },
@@ -211,7 +227,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: LocaleKeys.profilePlaceholdersLanguage.tr(),
+                            labelText: LocaleKeys.profilePlaceholdersLanguage
+                                .tr(),
                             enumType: EnumType.languages,
                             initialValue: selectedLanguage,
                             onChanged: (value) {
@@ -222,7 +239,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           const SizedBox(height: 10),
 
                           EnumSelectField(
-                            labelText: LocaleKeys.profilePlaceholdersCountry.tr(),
+                            labelText: LocaleKeys.profilePlaceholdersCountry
+                                .tr(),
                             enumType: EnumType.countries,
                             initialValue: selectedCountry,
                             onChanged: (value) {

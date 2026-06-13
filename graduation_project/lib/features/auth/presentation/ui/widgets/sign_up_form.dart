@@ -49,7 +49,10 @@ class _SignUpFormState extends State<SignUpForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// TITLE
-            Text(LocaleKeys.authSignUpFormTitle.tr(), style: AppTextStyles.headlineMedium),
+            Text(
+              LocaleKeys.authSignUpFormTitle.tr(),
+              style: AppTextStyles.headlineMedium,
+            ),
 
             const SizedBox(height: 6),
 
@@ -63,7 +66,10 @@ class _SignUpFormState extends State<SignUpForm> {
                   onTap: () {
                     context.pop();
                   },
-                  child: Text(LocaleKeys.authButtonsSignIn.tr(), style: AppTextStyles.bodyBold),
+                  child: Text(
+                    LocaleKeys.authButtonsSignIn.tr(),
+                    style: AppTextStyles.bodyBold,
+                  ),
                 ),
               ],
             ),
@@ -106,8 +112,7 @@ class _SignUpFormState extends State<SignUpForm> {
               controller: passwordController,
               labelText: LocaleKeys.authPlaceholdersPassword.tr(),
               hintText: LocaleKeys.authPlaceholdersCreatePasswordHint.tr(),
-              helperText:
-                  LocaleKeys.authValidationPasswordHelper.tr(),
+              helperText: LocaleKeys.authValidationPasswordHelper.tr(),
             ),
 
             const SizedBox(height: 6),
@@ -132,7 +137,10 @@ class _SignUpFormState extends State<SignUpForm> {
             const SizedBox(height: 6),
 
             /// GENDER
-            Text(LocaleKeys.authPlaceholdersGender.tr(), style: AppTextStyles.bodyLarge),
+            Text(
+              LocaleKeys.authPlaceholdersGender.tr(),
+              style: AppTextStyles.bodyLarge,
+            ),
             const SizedBox(height: 6),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -141,19 +149,13 @@ class _SignUpFormState extends State<SignUpForm> {
                   label: LocaleKeys.authSignUpMale.tr(),
                   icon: Icons.male,
                   isMultiple: true,
-                  isSelected:
-                      selectedGender?.id ==
-                      EnumHelper.findByName(
-                        context,
-                        EnumType.gender,
-                        "Male",
-                      )?.id,
+                  isSelected: selectedGender?.id == 1,
                   onTap: () {
                     setState(() {
                       selectedGender = EnumHelper.findByName(
                         context,
                         EnumType.gender,
-                        "Male",
+                        "male",
                       );
                     });
                   },
@@ -162,19 +164,13 @@ class _SignUpFormState extends State<SignUpForm> {
                   label: LocaleKeys.authSignUpFemale.tr(),
                   icon: Icons.female,
                   isMultiple: true,
-                  isSelected:
-                      selectedGender?.id ==
-                      EnumHelper.findByName(
-                        context,
-                        EnumType.gender,
-                        "Female",
-                      )?.id,
+                  isSelected: selectedGender?.id == 2,
                   onTap: () {
                     setState(() {
                       selectedGender = EnumHelper.findByName(
                         context,
                         EnumType.gender,
-                        "Female",
+                        "female",
                       );
                     });
                   },
@@ -182,7 +178,9 @@ class _SignUpFormState extends State<SignUpForm> {
               ],
             ),
             selectedGender == null
-                ? ErrorMessage(message: LocaleKeys.authValidationGenderRequired.tr())
+                ? ErrorMessage(
+                    message: LocaleKeys.authValidationGenderRequired.tr(),
+                  )
                 : const SizedBox(),
 
             const SizedBox(height: 6),
@@ -196,7 +194,9 @@ class _SignUpFormState extends State<SignUpForm> {
               },
             ),
             selectedBirthdate.isEmpty
-                ? ErrorMessage(message: LocaleKeys.authValidationBirthDateRequired.tr())
+                ? ErrorMessage(
+                    message: LocaleKeys.authValidationBirthDateRequired.tr(),
+                  )
                 : const SizedBox(),
             const SizedBox(height: 6),
 
@@ -215,7 +215,10 @@ class _SignUpFormState extends State<SignUpForm> {
                 Expanded(
                   child: Wrap(
                     children: [
-                      Text(LocaleKeys.authSignUpAgreeTo.tr(), style: AppTextStyles.bodyLarge),
+                      Text(
+                        LocaleKeys.authSignUpAgreeTo.tr(),
+                        style: AppTextStyles.bodyLarge,
+                      ),
                       GestureDetector(
                         onTap: () {
                           context.go(AppRoutes.termsOfUseScreen);
@@ -225,7 +228,10 @@ class _SignUpFormState extends State<SignUpForm> {
                           style: AppTextStyles.bodyBold,
                         ),
                       ),
-                      Text(LocaleKeys.authSignUpAnd.tr(), style: AppTextStyles.bodyLarge),
+                      Text(
+                        LocaleKeys.authSignUpAnd.tr(),
+                        style: AppTextStyles.bodyLarge,
+                      ),
                       GestureDetector(
                         onTap: () {
                           context.go(AppRoutes.privacyPolicyScreen);
@@ -241,7 +247,9 @@ class _SignUpFormState extends State<SignUpForm> {
               ],
             ),
             !termsAndServices
-                ? ErrorMessage(message: LocaleKeys.authValidationAcceptTermsRequired.tr())
+                ? ErrorMessage(
+                    message: LocaleKeys.authValidationAcceptTermsRequired.tr(),
+                  )
                 : const SizedBox(),
             const SizedBox(height: 6),
 

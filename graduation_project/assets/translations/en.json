@@ -204,6 +204,7 @@
       "phoneHint": "Phone",
       "bio": "Bio",
       "bioHint": "Bio",
+      "gender": "Gender",
       "language": "Language",
       "country": "Country"
     },
@@ -484,7 +485,7 @@
       "bathrooms": "Number of bathrooms",
       "bathroomsHint": "Enter number of bathrooms",
       "bathroomsRequired": "Please enter number of bathrooms",
-      "bathroomsLength": "Number of bathrooms must be between 1 and 50",
+      "bathroomsLength": "Number of bathrooms must be between 0 and 50",
       "sqMeters": "Square meters",
       "sqMetersHint": "Enter square meters",
       "sqMetersRequired": "Please enter square meters",

@@ -1,7 +1,7 @@
 import 'package:MARN/features/static_screens/data/models/expansion_model.dart';
 import 'package:flutter/material.dart';
 
-const String privacyPolicyLastUpdatedEn = "April 15, 2026";
+const String privacyPolicyLastUpdatedEn = "June 13, 2026";
 
 final List<ExpansionModel> privacyPolicyDataEn = const [
   ExpansionModel(
@@ -9,8 +9,11 @@ final List<ExpansionModel> privacyPolicyDataEn = const [
     title: "1. What information do we collect?",
     result:
         "We collect personal information such as your name, email address, "
-        "phone number, payment details (for owners), and usage data like "
-        "searches, favorites, and messages to improve your experience.",
+        "phone number, national ID and photographs of identification documents "
+        "(for legal identity verification/KYC), roommate preferences, payment "
+        "details (for owners, processed securely via Stripe), chat history, "
+        "and queries sent to our AI Assistant Chatbot, as well as usage data "
+        "like searches, favorites, and system interactions to improve your experience.",
   ),
   ExpansionModel(
     icon: Icon(Icons.verified_user),
@@ -18,15 +21,20 @@ final List<ExpansionModel> privacyPolicyDataEn = const [
     result:
         "MARN uses industry-standard encryption (SSL/TLS) for data transmission. "
         "Your passwords are hashed, and we regularly audit our systems "
-        "to prevent unauthorized access.",
+        "to prevent unauthorized access. Personal data is stored on secure servers, "
+        "and payment details are handled entirely by Stripe, meaning we do not store "
+        "your raw financial information.",
   ),
   ExpansionModel(
     icon: Icon(Icons.share),
     title: "3. Do we share your information with third parties?",
     result:
         "We only share your data with property owners when you apply for a listing, "
-        "or with service providers who help us operate (e.g., hosting, analytics). "
-        "We never sell your personal information to anyone.",
+        "or with verified service providers who help us operate (e.g., Stripe for payments, "
+        "Firebase for push notifications, and Google for analytics). When you sign a contract, "
+        "a SHA-256 cryptographic hash of the document is anchored to the Bitcoin blockchain "
+        "using OpenTimestamps to verify its integrity. This hash contains no readable personal data. "
+        "We never sell your personal information.",
   ),
   ExpansionModel(
     icon: Icon(Icons.cookie),
@@ -40,9 +48,10 @@ final List<ExpansionModel> privacyPolicyDataEn = const [
     icon: Icon(Icons.delete_forever),
     title: "5. How can you delete your account?",
     result:
-        "Go to Settings > Account > Delete Account. You can also email support@marn.com. "
-        "Once deleted, your personal data will be removed within 30 days, "
-        "except where we are required to keep records for legal reasons.",
+        "Go to Settings > Edit Profile > Delete Profile within the app, or email "
+        "support@marn.com. Once deleted, your personal data will be removed from our active "
+        "databases within 30 days, except where we are required to retain records for legal, "
+        "tax, or regulatory compliance.",
   ),
   ExpansionModel(
     icon: Icon(Icons.update),
@@ -50,15 +59,15 @@ final List<ExpansionModel> privacyPolicyDataEn = const [
     result:
         "We update this policy whenever we change how we handle data. "
         "The 'Last Updated' date at the top will always reflect the latest version. "
-        "We’ll notify you by email for significant changes.",
+        "We’ll notify you via email or in-app notification for significant changes.",
   ),
   ExpansionModel(
     icon: Icon(Icons.email),
     title: "7. How can you contact us about privacy?",
     result:
-        "Email our Privacy Team at privacy@marn.com or write to: "
-        "MARN Privacy, 123 Rental St., Suite 400, Cairo, Egypt. "
-        "We respond within 7 business days.",
+        "Email our Support Team at support@marn.com or write to: "
+        "MARN, 123 Rental St., Suite 400, Cairo, Egypt. "
+        "We respond to all privacy-related inquiries within 7 business days.",
   ),
   ExpansionModel(
     icon: Icon(Icons.location_on),
@@ -72,16 +81,16 @@ final List<ExpansionModel> privacyPolicyDataEn = const [
     icon: Icon(Icons.photo_camera),
     title: "9. Do we access your camera or gallery?",
     result:
-        "When you upload profile pictures or property photos, we request "
-        "camera/gallery access. We never access these without your action, "
-        "and images are stored securely on our servers.",
+        "When you upload profile pictures, property photos, or ID documents for "
+        "identity verification, we request camera/gallery access. We never access "
+        "these without your action, and images are stored securely.",
   ),
   ExpansionModel(
     icon: Icon(Icons.notifications),
     title: "10. How do we use push notifications?",
     result:
-        "We send notifications for new matches, messages, application updates, "
-        "and saved search alerts. You can customize or disable these in "
+        "We send notifications for new messages, booking requests, contract status changes, "
+        "payment schedules, and roommate matches. You can customize or disable these in "
         "Settings > Notifications.",
   ),
   ExpansionModel(
@@ -94,34 +103,35 @@ final List<ExpansionModel> privacyPolicyDataEn = const [
   ),
   ExpansionModel(
     icon: Icon(Icons.child_care),
-    title: "12. What are our policies for children under 16?",
+    title: "12. What are our policies for minors under 18?",
     result:
-        "MARN is not intended for users under 16 years old. We do not knowingly "
-        "collect data from minors. If you believe a child has provided us with "
-        "personal information, please contact us immediately.",
+        "MARN is strictly intended for users who are 18 years of age or older. We do not "
+        "knowingly collect personal data from minors under 18. If we learn that we have "
+        "collected data from a minor under 18, we will take steps to delete the information "
+        "and terminate the account as soon as possible.",
   ),
   ExpansionModel(
     icon: Icon(Icons.business_center),
     title: "13. How long do we retain your data?",
     result:
         "We keep your personal data as long as your account is active. "
-        "After deletion, most data is purged within 30 days. Transaction records "
-        "for owners may be kept for up to 7 years for tax/legal compliance.",
+        "After deletion, most data is purged within 30 days. Financial and transaction "
+        "records for owners and renters may be kept for up to 7 years for tax and legal compliance.",
   ),
   ExpansionModel(
     icon: Icon(Icons.security),
     title: "14. What happens in case of a data breach?",
     result:
         "We have an incident response plan. If a breach affects your personal data, "
-        "we will notify you within 72 hours via email and post a notice on our website. "
-        "We also report to relevant authorities as required by law.",
+        "we will notify you within 72 hours via email and post a notice on our platform. "
+        "We will also report to relevant authorities as required by law.",
   ),
   ExpansionModel(
     icon: Icon(Icons.translate),
     title: "15. Is this policy available in other languages?",
     result:
-        "Currently, our privacy policy is only in English. For Arabic speakers, "
-        "we provide a summary translation upon request. The English version "
-        "remains the legally binding document.",
+        "Our privacy policy is available in both English and Arabic. In the event of "
+        "any discrepancies or conflict between the English and Arabic versions, the "
+        "English version shall prevail and be the legally binding document.",
   ),
 ];

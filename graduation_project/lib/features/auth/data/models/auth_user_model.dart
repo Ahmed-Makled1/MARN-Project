@@ -52,7 +52,7 @@ class AuthUserModel extends AuthUserEntity {
       'firstName': firstName,
       'lastName': lastName,
       'email': email,
-      'dateOfBirth': dateOfBirth,
+      'dateOfBirth': convertArabicToEnglishNumbers(dateOfBirth!),
       'password': password,
       'confirmPassword': confirmPassword,
       'gender': gender?.toBackendValue(),
@@ -62,4 +62,15 @@ class AuthUserModel extends AuthUserEntity {
   Map<String, dynamic> toJsonLogin() {
     return {'email': email, 'password': password, 'rememberMe': rememberMe};
   }
+}
+
+String convertArabicToEnglishNumbers(String input) {
+  const arabicNumbers = '٠١٢٣٤٥٦٧٨٩';
+  const englishNumbers = '0123456789';
+
+  for (int i = 0; i < arabicNumbers.length; i++) {
+    input = input.replaceAll(arabicNumbers[i], englishNumbers[i]);
+  }
+
+  return input;
 }
