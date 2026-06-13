@@ -28,26 +28,104 @@ class StaticDataProvider {
   static bool isArabic(BuildContext context) =>
       context.locale.languageCode == 'ar';
 
-  static List<ExpansionModel> getForTenants(BuildContext context) {
-    return isArabic(context) ? faq_ar.forTenantsAr : faq_en.forTenantsEn;
+  static List<ExpansionModel> getGeneralOverview(BuildContext context) {
+    return isArabic(context)
+        ? faq_ar.generalOverviewAr
+        : faq_en.generalOverviewEn;
   }
 
-  static List<ExpansionModel> getForPropertyOwners(BuildContext context) {
+  static List<ExpansionModel> getAccountAndRegistration(BuildContext context) {
     return isArabic(context)
-        ? faq_ar.forPropertyOwnersAr
-        : faq_en.forPropertyOwners;
+        ? faq_ar.accountAndRegistrationAr
+        : faq_en.accountAndRegistrationEn;
   }
 
-  static List<ExpansionModel> getSafetyAndSecurity(BuildContext context) {
+  static List<ExpansionModel> getIdentityVerification(BuildContext context) {
     return isArabic(context)
-        ? faq_ar.safetyAndSecurityAr
-        : faq_en.safetyAndSecurity;
+        ? faq_ar.identityVerificationAr
+        : faq_en.identityVerificationEn;
   }
 
-  static List<ExpansionModel> getPaymentsAndBilling(BuildContext context) {
+  static List<ExpansionModel> getSearchingForProperties(BuildContext context) {
     return isArabic(context)
-        ? faq_ar.paymentsAndBillingAr
-        : faq_en.paymentsAndBilling;
+        ? faq_ar.searchingForPropertiesAr
+        : faq_en.searchingForPropertiesEn;
+  }
+
+  static List<ExpansionModel> getListingAPropertyOwners(BuildContext context) {
+    return isArabic(context)
+        ? faq_ar.listingAPropertyOwnersAr
+        : faq_en.listingAPropertyOwnersEn;
+  }
+
+  static List<ExpansionModel> getBookingAndRequests(BuildContext context) {
+    return isArabic(context)
+        ? faq_ar.bookingAndRequestsAr
+        : faq_en.bookingAndRequestsEn;
+  }
+
+  static List<ExpansionModel> getRoommateMatching(BuildContext context) {
+    return isArabic(context)
+        ? faq_ar.roommateMatchingAr
+        : faq_en.roommateMatchingEn;
+  }
+
+  static List<ExpansionModel> getAiRecommendationsAndChatbot(
+    BuildContext context,
+  ) {
+    return isArabic(context)
+        ? faq_ar.aiRecommendationsAndChatbotAr
+        : faq_en.aiRecommendationsAndChatbotEn;
+  }
+
+  static List<ExpansionModel> getDigitalContractsAndBlockchain(
+    BuildContext context,
+  ) {
+    return isArabic(context)
+        ? faq_ar.digitalContractsAndBlockchainAr
+        : faq_en.digitalContractsAndBlockchainEn;
+  }
+
+  static List<ExpansionModel> getPayments(BuildContext context) {
+    return isArabic(context) ? faq_ar.paymentsAr : faq_en.paymentsEn;
+  }
+
+  static List<ExpansionModel> getCommunicationAndNotifications(
+    BuildContext context,
+  ) {
+    return isArabic(context)
+        ? faq_ar.communicationAndNotificationsAr
+        : faq_en.communicationAndNotificationsEn;
+  }
+
+  static List<ExpansionModel> getRatingsReviewsAndReporting(
+    BuildContext context,
+  ) {
+    return isArabic(context)
+        ? faq_ar.ratingsReviewsAndReportingAr
+        : faq_en.ratingsReviewsAndReportingEn;
+  }
+
+  static List<ExpansionModel> getAdminAndPlatformGovernance(
+    BuildContext context,
+  ) {
+    return isArabic(context)
+        ? faq_ar.adminAndPlatformGovernanceAr
+        : faq_en.adminAndPlatformGovernanceEn;
+  }
+
+  static List<ExpansionModel> getTechnicalStackAndArchitecture(
+    BuildContext context,
+  ) {
+    return isArabic(context)
+        ? faq_ar.technicalStackAndArchitectureAr
+        : faq_en.technicalStackAndArchitectureEn;
+  }
+
+  static List<ExpansionModel> getFutureImprovements(BuildContext context) {
+    return isArabic(context)
+        ? faq_ar.futureImprovementsAr
+        : faq_en.futureImprovementsEn;
   }
 
   static List<ExpansionModel> getPrivacyPolicy(BuildContext context) {

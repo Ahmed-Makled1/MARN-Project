@@ -601,8 +601,8 @@
     },
     "management": {
       "paymentFrequency": "دورية الدفع: {frequency}",
-      "bookingRequestsCount": "طلبات الحجز ({count})",
-      "propertiesBookedCount": "العقارات التي حجزتها ({count})",
+      "bookingRequestsCount": "طلبات الحجز المعلقة ({count})",
+      "propertiesBookedCount": "طلبات الحجز المعلقة ({count})",
       "renterLabel": "المستأجر: {name}",
       "ownerLabel": "المالك: {name}",
       "expiryDate": "تنتهي في: {date}",
@@ -666,13 +666,12 @@
     "messages": {
       "welcome_greeting": "مرحباً! أنا المساعد الافتراضي لـ MARN. كيف يمكنني مساعدتك اليوم؟",
       "help_header": "كيف يمكنني مساعدتك اليوم؟",
-      "help_desc": "اسألني عن أي شيء يخص العثور على عقارات، جدولة الجولات، أو استخدام MARN"
+      "help_desc": "اسألني عن أي شيء يخص العثور على عقارات أو استخدام MARN"
     },
     "prompts": {
-      "find_properties": "البحث عن عقارات",
-      "schedule_tour": "جدولة جولة",
-      "roommate_matching": "مطابقة شريك السكن",
-      "pricing_info": "معلومات الأسعار"
+      "what_can_you_do": "تقدر تعمل إيه؟",
+      "getting_started": "أبدأ إزاي؟",
+      "find_properties": "البحث عن عقارات"
     },
     "status": {
       "bot_name": "مساعد MARN",
@@ -704,7 +703,7 @@
       "total_value_label": "إجمالي قيمة العقد",
       "total_value_amount": "{amount} ج.م",
       "rental_agreement_pdf": "اتفاقية الإيجار.PDF",
-      "download_desc": "قم بتحميل عقد الإيجار، مراجعة كافة الشروط بدقة، توقيعه، ثم رفع النسخة الموقعة أدناه.",
+      "download_desc": "قم بتحميل عقد الإيجار ومراجعة كافة الشروط بدقة.",
       "proof_file": "ملف إثبات OpenTimestamps",
       "proof_desc": "قم بتحميل ملف إثبات OpenTimestamps المرتبط بهذا العقد. يمكن استخدام هذا الملف للتحقق من الطابع الزمني وسلامة العقد على البلوكشين.",
       "upload_desc": "قم برفع العقد الموقع للتحقق منه على البلوكشين.",
@@ -725,6 +724,7 @@
       "download_disabled_pending": "لا يمكنك تحميل العقد أثناء كونه قيد الانتظار.",
       "proof_disabled_pending": "لا يمكنك تحميل ملف الإثبات أثناء كون العقد قيد الانتظار.",
       "upload_disabled_pending": "لا يمكنك رفع أو التحقق من العقد أثناء كونه قيد الانتظار.",
+      "pending_anchoring": "العقد قيد التوثيق حالياً على البلوكشين. يرجى الانتظار.",
       "upload_disabled_label": "الرفع غير متاح (العقد قيد الانتظار)",
       "pdf_download_success": "تم تحميل وفتح ملف عقد PDF بنجاح!",
       "proof_download_success": "تم تحميل وفتح وثيقة إثبات OTS بنجاح!",
@@ -840,6 +840,21 @@
       "faqForPropertyOwners": "لمالكي العقارات",
       "faqSafetyAndSecurity": "الأمان والحماية",
       "faqPaymentsAndBilling": "المدفوعات والفواتير",
+      "faqGeneralOverview": "عام ونظرة عامة",
+      "faqAccountAndRegistration": "الحساب والتسجيل",
+      "faqIdentityVerification": "التحقق من الهوية",
+      "faqSearchingForProperties": "البحث عن العقارات",
+      "faqListingAPropertyOwners": "إدراج عقار (الملّاك)",
+      "faqBookingAndRequests": "الحجز والطلبات",
+      "faqRoommateMatching": "مطابقة الشركاء في السكن",
+      "faqAiRecommendationsAndChatbot": "التوصيات الذكية والشاتبوت",
+      "faqDigitalContractsAndBlockchain": "العقود الرقمية والبلوك تشين",
+      "faqPayments": "المدفوعات",
+      "faqCommunicationAndNotifications": "التواصل والإشعارات",
+      "faqRatingsReviewsAndReporting": "التقييمات والمراجعات والإبلاغ",
+      "faqAdminAndPlatformGovernance": "الإدارة وحوكمة المنصة",
+      "faqTechnicalStackAndArchitecture": "التقنيات والبنية",
+      "faqFutureImprovements": "التحسينات المستقبلية",
       "whyChooseUs": "لماذا تختار MARN؟"
     },
     "subtitles": {

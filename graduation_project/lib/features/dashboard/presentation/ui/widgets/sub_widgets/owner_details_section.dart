@@ -68,20 +68,26 @@ class OwnerDetailsSection extends StatelessWidget {
                 child: Divider(height: 1, color: AppColors.divider),
               ),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          LocaleKeys.dashboardManagementWithdrawableEarnings.tr(),
+                          LocaleKeys.dashboardManagementWithdrawableEarnings
+                              .tr(),
                           style: AppTextStyles.bodySmall.copyWith(
                             color: AppColors.textTertiary,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          LocaleKeys.dashboardReportsAmountEgp.tr(namedArgs: {'amount': withdrawable.toStringAsFixed(2)}),
+                          LocaleKeys.dashboardReportsAmountEgp.tr(
+                            namedArgs: {
+                              'amount': withdrawable.toStringAsFixed(2),
+                            },
+                          ),
                           style: AppTextStyles.titleMedium.copyWith(
                             color: AppColors.success,
                             fontWeight: FontWeight.bold,
@@ -102,7 +108,9 @@ class OwnerDetailsSection extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          LocaleKeys.dashboardReportsAmountEgp.tr(namedArgs: {'amount': onHold.toStringAsFixed(2)}),
+                          LocaleKeys.dashboardReportsAmountEgp.tr(
+                            namedArgs: {'amount': onHold.toStringAsFixed(2)},
+                          ),
                           style: AppTextStyles.titleMedium.copyWith(
                             color: AppColors.warning,
                             fontWeight: FontWeight.bold,

@@ -6,6 +6,13 @@ class HeadLineWidget extends StatelessWidget {
   final String title;
   @override
   Widget build(BuildContext context) {
-    return Row(children: [Text(title, style: AppTextStyles.headlineSmall)]);
+    return SizedBox(
+      width: double.infinity,
+      child: Text(
+        title,
+        style: AppTextStyles.headlineSmall,
+        textAlign: TextAlign.start,
+      ),
+    );
   }
 }

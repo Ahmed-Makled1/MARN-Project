@@ -78,7 +78,7 @@ class ContractsListSection<T> extends StatelessWidget {
 
                     title: Row(
                       children: [
-                          StatusBadgeWidget(status: contractStatus),
+                        StatusBadgeWidget(status: contractStatus),
 
                         const SizedBox(width: 12),
 
@@ -121,8 +121,10 @@ class ContractsListSection<T> extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 isOwner
-                                    ? LocaleKeys.dashboardManagementRenterLabel.tr(namedArgs: {'name': userName})
-                                    : LocaleKeys.dashboardManagementOwnerLabel.tr(namedArgs: {'name': userName}),
+                                    ? LocaleKeys.dashboardManagementRenterLabel
+                                          .tr(namedArgs: {'name': userName})
+                                    : LocaleKeys.dashboardManagementOwnerLabel
+                                          .tr(namedArgs: {'name': userName}),
                               ),
                             ),
 
@@ -143,7 +145,11 @@ class ContractsListSection<T> extends StatelessWidget {
                         ),
 
                         Text(
-                          LocaleKeys.dashboardManagementExpiryDate.tr(namedArgs: {'date': DateFormatter.format(expiryDate)}),
+                          LocaleKeys.dashboardManagementExpiryDate.tr(
+                            namedArgs: {
+                              'date': DateFormatter.format(expiryDate),
+                            },
+                          ),
                         ),
                       ],
                     ),
@@ -168,17 +174,18 @@ class ContractsListSection<T> extends StatelessWidget {
                             textColor: AppColors.primary,
                           ),
                         ),
-
-                        Expanded(
-                          child: CustomGeneralButton(
-                            text: LocaleKeys.dashboardButtonsSign.tr(),
-                            onPressed: () {
-                              context.read<BookingContractCubit>().signContract(
-                                contractId: contractId,
-                              );
-                            },
+                        if (!isOwner) ...[
+                          Expanded(
+                            child: CustomGeneralButton(
+                              text: LocaleKeys.dashboardButtonsSign.tr(),
+                              onPressed: () {
+                                context
+                                    .read<BookingContractCubit>()
+                                    .signContract(contractId: contractId);
+                              },
+                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
 

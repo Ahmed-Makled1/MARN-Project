@@ -601,8 +601,8 @@
     },
     "management": {
       "paymentFrequency": "Payment Frequency: {frequency}",
-      "bookingRequestsCount": "Booking Requests ({count})",
-      "propertiesBookedCount": "Properties That I Booked ({count})",
+      "bookingRequestsCount": "Pending Booking Requests ({count})",
+      "propertiesBookedCount": "Pending Booking Requests ({count})",
       "renterLabel": "Renter: {name}",
       "ownerLabel": "Owner: {name}",
       "expiryDate": "Expires: {date}",
@@ -666,13 +666,12 @@
     "messages": {
       "welcome_greeting": "Hi! I'm MARN's virtual assistant. How can I help you today?",
       "help_header": "How can I help you today?",
-      "help_desc": "Ask me anything about finding properties, scheduling tours, or using MARN"
+      "help_desc": "Ask me anything about finding properties, using MARN or what can I do for you"
     },
     "prompts": {
-      "find_properties": "Find properties",
-      "schedule_tour": "Schedule a tour",
-      "roommate_matching": "Roommate matching",
-      "pricing_info": "Pricing info"
+      "what_can_you_do": "What can you do?",
+      "getting_started": "Getting Started",
+      "find_properties": "Find Properties"
     },
     "status": {
       "bot_name": "MARN Assistant",
@@ -704,7 +703,7 @@
       "total_value_label": "Total Contract Value",
       "total_value_amount": "EGP {amount}",
       "rental_agreement_pdf": "Rental Agreement. PDF",
-      "download_desc": "Download the rental contract, review all terms carefully, sign it, and upload the signed copy below.",
+      "download_desc": "Download the rental contract, review all terms carefully",
       "proof_file": "OpenTimestamps Proof File",
       "proof_desc": "Download the OpenTimestamps proof file associated with this contract. This file can be used to verify the timestamp and integrity of the contract on the blockchain.",
       "upload_desc": "Upload the signed contract to verify it on the blockchain.",
@@ -725,6 +724,7 @@
       "download_disabled_pending": "You cannot download the contract while it is pending.",
       "proof_disabled_pending": "You cannot download the proof file while the contract is pending.",
       "upload_disabled_pending": "You cannot upload or verify the contract while it is pending.",
+      "pending_anchoring": "The contract is currently pending anchoring on the blockchain. Please wait.",
       "upload_disabled_label": "Upload disabled (Contract Pending)",
       "pdf_download_success": "Contract PDF downloaded and opened successfully!",
       "proof_download_success": "Contract OTS proof downloaded and opened successfully!",
@@ -840,6 +840,21 @@
       "faqForPropertyOwners": "For Property Owners",
       "faqSafetyAndSecurity": "Safety & Security",
       "faqPaymentsAndBilling": "Payments & Billing",
+      "faqGeneralOverview": "General & Overview",
+      "faqAccountAndRegistration": "Account & Registration",
+      "faqIdentityVerification": "Identity Verification",
+      "faqSearchingForProperties": "Searching for Properties",
+      "faqListingAPropertyOwners": "Listing a Property (Owners)",
+      "faqBookingAndRequests": "Booking & Requests",
+      "faqRoommateMatching": "Roommate Matching",
+      "faqAiRecommendationsAndChatbot": "AI Recommendations & Chatbot",
+      "faqDigitalContractsAndBlockchain": "Digital Contracts & Blockchain",
+      "faqPayments": "Payments",
+      "faqCommunicationAndNotifications": "Communication & Notifications",
+      "faqRatingsReviewsAndReporting": "Ratings, Reviews & Reporting",
+      "faqAdminAndPlatformGovernance": "Admin & Platform Governance",
+      "faqTechnicalStackAndArchitecture": "Technical Stack & Architecture",
+      "faqFutureImprovements": "Future Improvements",
       "whyChooseUs": "Why Choose MARN?"
     },
     "subtitles": {

@@ -33,19 +33,24 @@ class _EarningSectionState extends State<EarningSection> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(LocaleKeys.dashboardReportsEarningsOverview.tr(), style: AppTextStyles.titleLarge),
-                  Text(
-                    isMonthly
-                        ? LocaleKeys.dashboardReportsShowingMonthlyGrowth.tr()
-                        : LocaleKeys.dashboardReportsShowingYearlyGrowth.tr(),
-                    style: AppTextStyles.bodySmall.copyWith(
-                      color: AppColors.textTertiary,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      LocaleKeys.dashboardReportsEarningsOverview.tr(),
+                      style: AppTextStyles.titleLarge,
                     ),
-                  ),
-                ],
+                    Text(
+                      isMonthly
+                          ? LocaleKeys.dashboardReportsShowingMonthlyGrowth.tr()
+                          : LocaleKeys.dashboardReportsShowingYearlyGrowth.tr(),
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.textTertiary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               _ToggleButton(
                 isMonthly: isMonthly,
@@ -65,7 +70,10 @@ class _EarningSectionState extends State<EarningSection> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _ChartLegend(label: LocaleKeys.dashboardReportsEarningsLegend.tr(), color: AppColors.primary),
+              _ChartLegend(
+                label: LocaleKeys.dashboardReportsEarningsLegend.tr(),
+                color: AppColors.primary,
+              ),
             ],
           ),
         ],

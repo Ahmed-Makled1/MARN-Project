@@ -473,8 +473,20 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
   }
 
   Widget _buildUploadContract(BuildContext context) {
-    final isPending =
-        widget.contract.contractStatus.name.toLowerCase() == 'pending';
+    final status = widget.contract.contractStatus.name.toLowerCase();
+    final anchoringStatus = widget.contract.anchoringStatus.name.toLowerCase();
+    final isActive = status == 'active' || status == 'expired';
+    final isAnchored = anchoringStatus == 'anchored';
+    final canUpload = isActive && isAnchored;
+    String descriptionText;
+    if (!isAnchored) {
+      descriptionText = LocaleKeys.contractsStatusPendingAnchoring.tr();
+    } else if (!isActive) {
+      descriptionText = LocaleKeys.contractsStatusUploadDisabledPending.tr();
+    } else {
+      descriptionText = LocaleKeys.contractsPlaceholdersUploadDesc.tr();
+    }
+
     return CustomGeneralContainer(
       margin: EdgeInsets.zero,
       child: Column(
@@ -486,16 +498,14 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
           ),
           const SizedBox(height: 16),
           Text(
-            isPending
-                ? LocaleKeys.contractsStatusUploadDisabledPending.tr()
-                : LocaleKeys.contractsPlaceholdersUploadDesc.tr(),
+            descriptionText,
             style: AppTextStyles.bodySmall.copyWith(
-              color: isPending ? AppColors.grey : null,
+              color: !canUpload ? AppColors.grey : null,
             ),
           ),
           const SizedBox(height: 8),
           GestureDetector(
-            onTap: isPending
+            onTap: !canUpload
                 ? null
                 : () async {
                     fp.FilePickerResult? result = await fp.FilePicker.pickFiles(
@@ -516,10 +526,9 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                 color: AppColors.surface,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: isPending
+                  color: !canUpload
                       ? AppColors.grey.withValues(alpha: .2)
                       : AppColors.grey.withValues(alpha: .5),
-                  style: BorderStyle.solid,
                 ),
               ),
               child: Column(
@@ -528,7 +537,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                   Icon(
                     Icons.upload_file,
                     size: 48,
-                    color: isPending
+                    color: !canUpload
                         ? AppColors.grey.withValues(alpha: .5)
                         : (_selectedFile != null
                               ? AppColors.primary
@@ -536,8 +545,11 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    isPending
-                        ? LocaleKeys.contractsStatusUploadDisabledLabel.tr()
+                    !canUpload
+                        ? (!isAnchored
+                              ? LocaleKeys.contractsStatusPendingAnchoring.tr()
+                              : LocaleKeys.contractsStatusUploadDisabledLabel
+                                    .tr())
                         : (_selectedFile != null
                               ? LocaleKeys.contractsPlaceholdersSelectedFile.tr(
                                   namedArgs: {
@@ -551,7 +563,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                               : LocaleKeys.contractsPlaceholdersClickToUpload
                                     .tr()),
                     style: AppTextStyles.titleSmall.copyWith(
-                      color: isPending ? AppColors.grey : null,
+                      color: !canUpload ? AppColors.grey : null,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -560,7 +572,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                         ? LocaleKeys.contractsPlaceholdersPdfFormat.tr()
                         : LocaleKeys.contractsPlaceholdersPdfFormatOnly.tr(),
                     style: AppTextStyles.bodySmall.copyWith(
-                      color: isPending
+                      color: !canUpload
                           ? AppColors.grey.withValues(alpha: .5)
                           : null,
                     ),
@@ -572,7 +584,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
           const SizedBox(height: 16),
           CustomGeneralButton(
             text: LocaleKeys.contractsButtonsSubmitContract.tr(),
-            onPressed: (isPending || _selectedFile == null)
+            onPressed: (!canUpload || _selectedFile == null)
                 ? null
                 : () {
                     context.read<BookingContractCubit>().verifyContract(
@@ -748,9 +760,12 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
         border: Border.all(color: AppColors.grey.withOpacity(0.15)),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Expanded(
             child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Icon(icon, size: 16, color: AppColors.primary.withOpacity(0.7)),
                 const SizedBox(width: 8),
@@ -760,6 +775,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                     color: AppColors.textSecondary,
                   ),
                 ),
+                const SizedBox(width: 8),
                 Text(
                   value,
                   style: AppTextStyles.titleSmall.copyWith(

@@ -53,11 +53,8 @@ class WelcomeSection extends StatelessWidget {
           alignment: WrapAlignment.center,
           children: [
             _buildSuggestionChip(LocaleKeys.chatbotPromptsFindProperties.tr()),
-            _buildSuggestionChip(LocaleKeys.chatbotPromptsScheduleTour.tr()),
-            _buildSuggestionChip(
-              LocaleKeys.chatbotPromptsRoommateMatching.tr(),
-            ),
-            _buildSuggestionChip(LocaleKeys.chatbotPromptsPricingInfo.tr()),
+            _buildSuggestionChip(LocaleKeys.chatbotPromptsWhatCanYouDo.tr()),
+            _buildSuggestionChip(LocaleKeys.chatbotPromptsGettingStarted.tr()),
           ],
         ),
       ],

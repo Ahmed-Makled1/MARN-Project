@@ -560,10 +560,9 @@ class LocaleKeys {
   static const chatbotMessagesWelcomeGreeting = 'chatbot.messages.welcome_greeting';
   static const chatbotMessagesHelpHeader = 'chatbot.messages.help_header';
   static const chatbotMessagesHelpDesc = 'chatbot.messages.help_desc';
+  static const chatbotPromptsWhatCanYouDo = 'chatbot.prompts.what_can_you_do';
+  static const chatbotPromptsGettingStarted = 'chatbot.prompts.getting_started';
   static const chatbotPromptsFindProperties = 'chatbot.prompts.find_properties';
-  static const chatbotPromptsScheduleTour = 'chatbot.prompts.schedule_tour';
-  static const chatbotPromptsRoommateMatching = 'chatbot.prompts.roommate_matching';
-  static const chatbotPromptsPricingInfo = 'chatbot.prompts.pricing_info';
   static const chatbotStatusBotName = 'chatbot.status.bot_name';
   static const chatbotStatusAlwaysHere = 'chatbot.status.always_here';
 
@@ -602,6 +601,7 @@ class LocaleKeys {
   static const contractsButtonsDownloadProof = 'contracts.buttons.download_proof';
   static const contractsButtonsVerifyContractTitle = 'contracts.buttons.verify_contract_title';
   static const contractsStatusUploadDisabledPending = 'contracts.status.upload_disabled_pending';
+  static const contractsStatusPendingAnchoring = 'contracts.status.pending_anchoring';
   static const contractsPlaceholdersUploadDesc = 'contracts.placeholders.upload_desc';
   static const contractsStatusUploadDisabledLabel = 'contracts.status.upload_disabled_label';
   static const contractsPlaceholdersSelectedFile = 'contracts.placeholders.selected_file';
@@ -687,10 +687,28 @@ class LocaleKeys {
   static const staticScreensTitlesStillHaveQuestions = 'staticScreens.titles.stillHaveQuestions';
   static const staticScreensTitlesQuestionsAboutPrivacy = 'staticScreens.titles.questionsAboutPrivacy';
   static const staticScreensTitlesQuestionsAboutTerms = 'staticScreens.titles.questionsAboutTerms';
+  
   static const staticScreensTitlesFaqForTenants = 'staticScreens.titles.faqForTenants';
   static const staticScreensTitlesFaqForPropertyOwners = 'staticScreens.titles.faqForPropertyOwners';
   static const staticScreensTitlesFaqSafetyAndSecurity = 'staticScreens.titles.faqSafetyAndSecurity';
   static const staticScreensTitlesFaqPaymentsAndBilling = 'staticScreens.titles.faqPaymentsAndBilling';
+
+  static const staticScreensTitlesFaqGeneralOverview = 'staticScreens.titles.faqGeneralOverview';
+  static const staticScreensTitlesFaqAccountAndRegistration = 'staticScreens.titles.faqAccountAndRegistration';
+  static const staticScreensTitlesFaqIdentityVerification = 'staticScreens.titles.faqIdentityVerification';
+  static const staticScreensTitlesFaqSearchingForProperties = 'staticScreens.titles.faqSearchingForProperties';
+  static const staticScreensTitlesFaqListingAPropertyOwners = 'staticScreens.titles.faqListingAPropertyOwners';
+  static const staticScreensTitlesFaqBookingAndRequests = 'staticScreens.titles.faqBookingAndRequests';
+  static const staticScreensTitlesFaqRoommateMatching = 'staticScreens.titles.faqRoommateMatching';
+  static const staticScreensTitlesFaqAiRecommendationsAndChatbot = 'staticScreens.titles.faqAiRecommendationsAndChatbot';
+  static const staticScreensTitlesFaqDigitalContractsAndBlockchain = 'staticScreens.titles.faqDigitalContractsAndBlockchain';
+  static const staticScreensTitlesFaqPayments = 'staticScreens.titles.faqPayments';
+  static const staticScreensTitlesFaqCommunicationAndNotifications = 'staticScreens.titles.faqCommunicationAndNotifications';
+  static const staticScreensTitlesFaqRatingsReviewsAndReporting = 'staticScreens.titles.faqRatingsReviewsAndReporting';
+  static const staticScreensTitlesFaqAdminAndPlatformGovernance = 'staticScreens.titles.faqAdminAndPlatformGovernance';
+  static const staticScreensTitlesFaqTechnicalStackAndArchitecture = 'staticScreens.titles.faqTechnicalStackAndArchitecture';
+  static const staticScreensTitlesFaqFutureImprovements = 'staticScreens.titles.faqFutureImprovements';
+
   static const staticScreensTitlesWhyChooseUs = 'staticScreens.titles.whyChooseUs';
 
   static const staticScreensSubtitlesAboutMarn = 'staticScreens.subtitles.aboutMarn';

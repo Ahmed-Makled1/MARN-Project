@@ -90,17 +90,22 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
           Text(
             LocaleKeys.dashboardManagementPaymentFrequency.tr(
               namedArgs: {
-                'frequency': _displayName(ownerRequest?.paymentFrequency) ??
+                'frequency':
+                    _displayName(ownerRequest?.paymentFrequency) ??
                     _displayName(renterRequest?.paymentFrequency) ??
-                    ''
+                    '',
               },
             ),
           ),
           Text(
             LocaleKeys.dashboardManagementDatesRange.tr(
               namedArgs: {
-                'start': ownerRequest?.startDate.toString().split(' ')[0] ?? renterRequest!.startDate.toString().split(' ')[0],
-                'end': ownerRequest?.endDate.toString().split(' ')[0] ?? renterRequest!.endDate.toString().split(' ')[0],
+                'start':
+                    ownerRequest?.startDate.toString().split(' ')[0] ??
+                    renterRequest!.startDate.toString().split(' ')[0],
+                'end':
+                    ownerRequest?.endDate.toString().split(' ')[0] ??
+                    renterRequest!.endDate.toString().split(' ')[0],
               },
             ),
           ),
@@ -137,7 +142,9 @@ class _BookingRequestCardState extends State<BookingRequestCard> {
                     isDeleted = true;
                   });
                 },
-                text: ownerRequest != null ? LocaleKeys.dashboardButtonsDecline.tr() : LocaleKeys.dashboardButtonsCancel.tr(),
+                text: ownerRequest != null
+                    ? LocaleKeys.dashboardButtonsDecline.tr()
+                    : LocaleKeys.dashboardButtonsCancel.tr(),
                 backgroundColor: AppColors.surface,
                 borderColor: AppColors.primary,
                 textColor: AppColors.primary,

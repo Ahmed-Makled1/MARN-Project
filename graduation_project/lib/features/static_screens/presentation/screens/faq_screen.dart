@@ -29,20 +29,60 @@ class _FAQScreenState extends State<FAQScreen> {
       query: value.trim(),
       itemKeys: itemKeys,
       allItems: [
-        ...StaticDataProvider.getForTenants(context),
-        ...StaticDataProvider.getForPropertyOwners(context),
-        ...StaticDataProvider.getSafetyAndSecurity(context),
-        ...StaticDataProvider.getPaymentsAndBilling(context),
+        ...StaticDataProvider.getGeneralOverview(context),
+        ...StaticDataProvider.getAccountAndRegistration(context),
+        ...StaticDataProvider.getIdentityVerification(context),
+        ...StaticDataProvider.getSearchingForProperties(context),
+        ...StaticDataProvider.getListingAPropertyOwners(context),
+        ...StaticDataProvider.getBookingAndRequests(context),
+        ...StaticDataProvider.getRoommateMatching(context),
+        ...StaticDataProvider.getAiRecommendationsAndChatbot(context),
+        ...StaticDataProvider.getDigitalContractsAndBlockchain(context),
+        ...StaticDataProvider.getPayments(context),
+        ...StaticDataProvider.getCommunicationAndNotifications(context),
+        ...StaticDataProvider.getRatingsReviewsAndReporting(context),
+        ...StaticDataProvider.getAdminAndPlatformGovernance(context),
+        ...StaticDataProvider.getTechnicalStackAndArchitecture(context),
+        ...StaticDataProvider.getFutureImprovements(context),
       ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final tenantsList = StaticDataProvider.getForTenants(context);
-    final ownersList = StaticDataProvider.getForPropertyOwners(context);
-    final safetyList = StaticDataProvider.getSafetyAndSecurity(context);
-    final paymentsList = StaticDataProvider.getPaymentsAndBilling(context);
+    final generalOverview = StaticDataProvider.getGeneralOverview(context);
+    final accountAndRegistration = StaticDataProvider.getAccountAndRegistration(
+      context,
+    );
+    final identityVerification = StaticDataProvider.getIdentityVerification(
+      context,
+    );
+    final searchingForProperties = StaticDataProvider.getSearchingForProperties(
+      context,
+    );
+    final listingAPropertyOwners = StaticDataProvider.getListingAPropertyOwners(
+      context,
+    );
+    final bookingAndRequests = StaticDataProvider.getBookingAndRequests(
+      context,
+    );
+    final roommateMatching = StaticDataProvider.getRoommateMatching(context);
+    final aiRecommendationsAndChatbot =
+        StaticDataProvider.getAiRecommendationsAndChatbot(context);
+    final digitalContractsAndBlockchain =
+        StaticDataProvider.getDigitalContractsAndBlockchain(context);
+    final payments = StaticDataProvider.getPayments(context);
+    final communicationAndNotifications =
+        StaticDataProvider.getCommunicationAndNotifications(context);
+    final ratingsReviewsAndReporting =
+        StaticDataProvider.getRatingsReviewsAndReporting(context);
+    final adminAndPlatformGovernance =
+        StaticDataProvider.getAdminAndPlatformGovernance(context);
+    final technicalStackAndArchitecture =
+        StaticDataProvider.getTechnicalStackAndArchitecture(context);
+    final futureImprovements = StaticDataProvider.getFutureImprovements(
+      context,
+    );
 
     return Scaffold(
       backgroundColor: AppColors.transparent,
@@ -67,39 +107,151 @@ class _FAQScreenState extends State<FAQScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    HeadLineWidget(title: LocaleKeys.staticScreensTitlesFaqForTenants.tr()),
-                    ExpansionListItemWidget(
-                      itemKeys: itemKeys,
-                      list: tenantsList,
+                    HeadLineWidget(
+                      title: LocaleKeys.staticScreensTitlesFaqGeneralOverview
+                          .tr(),
                     ),
-                    HeadLineWidget(title: LocaleKeys.staticScreensTitlesFaqForPropertyOwners.tr()),
                     ExpansionListItemWidget(
                       itemKeys: itemKeys,
-                      list: ownersList,
+                      list: generalOverview,
                     ),
-                    HeadLineWidget(title: LocaleKeys.staticScreensTitlesFaqSafetyAndSecurity.tr()),
-                    ExpansionListItemWidget(
-                      itemKeys: itemKeys,
-                      list: safetyList,
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqAccountAndRegistration
+                          .tr(),
                     ),
-                    HeadLineWidget(title: LocaleKeys.staticScreensTitlesFaqPaymentsAndBilling.tr()),
                     ExpansionListItemWidget(
                       itemKeys: itemKeys,
-                      list: paymentsList,
+                      list: accountAndRegistration,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqIdentityVerification
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: identityVerification,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqSearchingForProperties
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: searchingForProperties,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqListingAPropertyOwners
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: listingAPropertyOwners,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys.staticScreensTitlesFaqBookingAndRequests
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: bookingAndRequests,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys.staticScreensTitlesFaqRoommateMatching
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: roommateMatching,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqAiRecommendationsAndChatbot
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: aiRecommendationsAndChatbot,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqDigitalContractsAndBlockchain
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: digitalContractsAndBlockchain,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys.staticScreensTitlesFaqPayments.tr(),
+                    ),
+                    ExpansionListItemWidget(itemKeys: itemKeys, list: payments),
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqCommunicationAndNotifications
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: communicationAndNotifications,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqRatingsReviewsAndReporting
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: ratingsReviewsAndReporting,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqAdminAndPlatformGovernance
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: adminAndPlatformGovernance,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys
+                          .staticScreensTitlesFaqTechnicalStackAndArchitecture
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: technicalStackAndArchitecture,
+                    ),
+                    HeadLineWidget(
+                      title: LocaleKeys.staticScreensTitlesFaqFutureImprovements
+                          .tr(),
+                    ),
+                    ExpansionListItemWidget(
+                      itemKeys: itemKeys,
+                      list: futureImprovements,
                     ),
                     const SizedBox(height: 16),
                     CustomGeneralContainer(
                       child: Column(
                         children: [
-                          const CustomIcon(iconData: Icons.question_mark_rounded),
+                          const CustomIcon(
+                            iconData: Icons.question_mark_rounded,
+                          ),
                           BuildHeader(
-                            title: LocaleKeys.staticScreensTitlesStillHaveQuestions.tr(),
-                            subtitle:
-                                LocaleKeys.staticScreensSubtitlesStillHaveQuestions.tr(),
+                            title: LocaleKeys
+                                .staticScreensTitlesStillHaveQuestions
+                                .tr(),
+                            subtitle: LocaleKeys
+                                .staticScreensSubtitlesStillHaveQuestions
+                                .tr(),
                           ),
                           const SizedBox(height: 20),
                           CustomGeneralButton(
-                            text: LocaleKeys.staticScreensButtonsContactSupport.tr(),
+                            text: LocaleKeys.staticScreensButtonsContactSupport
+                                .tr(),
                             onPressed: () {},
                           ),
                         ],
