@@ -374,55 +374,15 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<void> addRating({required int propertyId, required int rating}) async {
-    await handleRequest(() async {
-      var response = await apiService.post(
-        endPoint: "${ApiEndPoints.addRate}/$propertyId/ratings",
-        body: {'rating': rating},
-      );
-      if (response.statusCode != 201) {
-        throw ServerFailure.fromResponse(response.statusCode!, response.data);
-      }
-    });
-  }
-
-  @override
-  Future<void> updateRating({
+  Future<void> addFeedback({
     required int propertyId,
     required int rating,
-  }) async {
-    await handleRequest(() async {
-      var response = await apiService.put(
-        endPoint: "${ApiEndPoints.updateRate}/$propertyId/ratings/me",
-        body: {'rating': rating},
-      );
-      if (response.statusCode != 200) {
-        throw ServerFailure.fromResponse(response.statusCode!, response.data);
-      }
-    });
-  }
-
-  @override
-  Future<void> deleteRating({required int propertyId}) async {
-    await handleRequest(() async {
-      var response = await apiService.delete(
-        endPoint: "${ApiEndPoints.deleteRate}/$propertyId/ratings/me",
-      );
-      if (response.statusCode != 200) {
-        throw ServerFailure.fromResponse(response.statusCode!, response.data);
-      }
-    });
-  }
-
-  @override
-  Future<void> addComment({
-    required int propertyId,
     required String content,
   }) async {
     await handleRequest(() async {
       var response = await apiService.post(
-        endPoint: "${ApiEndPoints.addComment}/$propertyId/comments",
-        body: {'content': content},
+        endPoint: "${ApiEndPoints.propertyFeedback}/$propertyId/feedback",
+        body: {'rating': rating, 'content': content},
       );
       if (response.statusCode != 201) {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
@@ -431,17 +391,15 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<void> updateComment({
+  Future<void> updateFeedback({
     required int propertyId,
-    required int commentId,
+    required int rating,
     required String content,
   }) async {
     await handleRequest(() async {
-      final endPoint =
-          "${ApiEndPoints.updateComment}/$propertyId/comments/$commentId";
       var response = await apiService.put(
-        endPoint: endPoint,
-        body: {'content': content},
+        endPoint: "${ApiEndPoints.propertyFeedback}/$propertyId/feedback/me",
+        body: {'rating': rating, 'content': content},
       );
       if (response.statusCode != 200) {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
@@ -450,14 +408,10 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<void> deleteComment({
-    required int propertyId,
-    required int commentId,
-  }) async {
+  Future<void> deleteFeedback({required int propertyId}) async {
     await handleRequest(() async {
       var response = await apiService.delete(
-        endPoint:
-            "${ApiEndPoints.deleteComment}/$propertyId/comments/$commentId",
+        endPoint: "${ApiEndPoints.propertyFeedback}/$propertyId/feedback/me",
       );
       if (response.statusCode != 200) {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);

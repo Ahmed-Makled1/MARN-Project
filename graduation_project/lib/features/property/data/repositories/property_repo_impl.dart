@@ -191,75 +191,15 @@ class PropertyRepoImpl implements PropertyRepo {
   }
 
   @override
-  Future<Either<Failure, void>> addRating({
+  Future<Either<Failure, void>> addFeedback({
     required int propertyId,
     required int rating,
+    required String content,
   }) async {
     try {
-      await propertyService.addRating(propertyId: propertyId, rating: rating);
-      return right(null);
-    } on Failure catch (e) {
-      return left(e);
-    } catch (e) {
-      return left(ServerFailure(errorMessage: e.toString()));
-    }
-  }
-
-  @override
-  Future<Either<Failure, void>> updateRating({
-    required int propertyId,
-    required int rating,
-  }) async {
-    try {
-      await propertyService.updateRating(
+      await propertyService.addFeedback(
         propertyId: propertyId,
         rating: rating,
-      );
-      return right(null);
-    } on Failure catch (e) {
-      return left(e);
-    } catch (e) {
-      return left(ServerFailure(errorMessage: e.toString()));
-    }
-  }
-
-  @override
-  Future<Either<Failure, void>> deleteRating({required int propertyId}) async {
-    try {
-      await propertyService.deleteRating(propertyId: propertyId);
-      return right(null);
-    } on Failure catch (e) {
-      return left(e);
-    } catch (e) {
-      return left(ServerFailure(errorMessage: e.toString()));
-    }
-  }
-
-  @override
-  Future<Either<Failure, void>> addComment({
-    required int propertyId,
-    required String content,
-  }) async {
-    try {
-      await propertyService.addComment(propertyId: propertyId, content: content);
-      return right(null);
-    } on Failure catch (e) {
-      return left(e);
-    } catch (e) {
-      return left(ServerFailure(errorMessage: e.toString()));
-    }
-  }
-
-  @override
-  Future<Either<Failure, void>> updateComment({
-    required int propertyId,
-    required int commentId,
-    required String content,
-  }) async {
-    try {
-      await propertyService.updateComment(
-        propertyId: propertyId,
-        commentId: commentId,
         content: content,
       );
       return right(null);
@@ -271,15 +211,31 @@ class PropertyRepoImpl implements PropertyRepo {
   }
 
   @override
-  Future<Either<Failure, void>> deleteComment({
+  Future<Either<Failure, void>> updateFeedback({
     required int propertyId,
-    required int commentId,
+    required int rating,
+    required String content,
   }) async {
     try {
-      await propertyService.deleteComment(
+      await propertyService.updateFeedback(
         propertyId: propertyId,
-        commentId: commentId,
+        rating: rating,
+        content: content,
       );
+      return right(null);
+    } on Failure catch (e) {
+      return left(e);
+    } catch (e) {
+      return left(ServerFailure(errorMessage: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteFeedback({
+    required int propertyId,
+  }) async {
+    try {
+      await propertyService.deleteFeedback(propertyId: propertyId);
       return right(null);
     } on Failure catch (e) {
       return left(e);

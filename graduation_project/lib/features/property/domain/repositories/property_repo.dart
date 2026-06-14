@@ -34,27 +34,15 @@ abstract class PropertyRepo {
   });
   Future<Either<Failure, String>> deleteProperty({required int propertyId});
 
-  Future<Either<Failure, void>> addRating({
+  Future<Either<Failure, void>> addFeedback({
     required int propertyId,
     required int rating,
+    required String content,
   });
-  Future<Either<Failure, void>> updateRating({
+  Future<Either<Failure, void>> updateFeedback({
     required int propertyId,
     required int rating,
-  });
-  Future<Either<Failure, void>> deleteRating({required int propertyId});
-
-  Future<Either<Failure, void>> addComment({
-    required int propertyId,
     required String content,
   });
-  Future<Either<Failure, void>> updateComment({
-    required int propertyId,
-    required int commentId,
-    required String content,
-  });
-  Future<Either<Failure, void>> deleteComment({
-    required int propertyId,
-    required int commentId,
-  });
+  Future<Either<Failure, void>> deleteFeedback({required int propertyId});
 }

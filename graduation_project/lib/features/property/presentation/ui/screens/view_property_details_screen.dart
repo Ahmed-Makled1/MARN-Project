@@ -1473,7 +1473,6 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                                     .validate()) {
                                   context.read<PropertyCubit>().updateFeedback(
                                     propertyId: widget.property.id,
-                                    commentId: comment.commentId,
                                     rating: _editingRating,
                                     content: _editCommentController.text.trim(),
                                   );
@@ -1756,7 +1755,6 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
       onConfirm: () {
         context.read<PropertyCubit>().deleteFeedback(
           propertyId: widget.property.id,
-          commentId: comment.commentId,
         );
       },
       confirmText: LocaleKeys.propertyDetailsDelete.tr(),

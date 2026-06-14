@@ -168,76 +168,40 @@ class PropertyCubit extends Cubit<PropertyState> {
     required String content,
   }) async {
     emit(PropertyFeedbackLoading());
-    final ratingResult = await propertyRepo.addRating(
+    final result = await propertyRepo.addFeedback(
       propertyId: propertyId,
       rating: rating,
+      content: content,
     );
-    await ratingResult.fold(
-      (failure) async =>
-          emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
-      (_) async {
-        final commentResult = await propertyRepo.addComment(
-          propertyId: propertyId,
-          content: content,
-        );
-        commentResult.fold(
-          (failure) =>
-              emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
-          (_) => emit(PropertyFeedbackSuccess()),
-        );
-      },
+    result.fold(
+      (failure) => emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
+      (_) => emit(PropertyFeedbackSuccess()),
     );
   }
 
   Future<void> updateFeedback({
     required int propertyId,
-    required int commentId,
     required int rating,
     required String content,
   }) async {
     emit(PropertyFeedbackLoading());
-    final ratingResult = await propertyRepo.updateRating(
+    final result = await propertyRepo.updateFeedback(
       propertyId: propertyId,
       rating: rating,
+      content: content,
     );
-    await ratingResult.fold(
-      (failure) async =>
-          emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
-      (_) async {
-        final commentResult = await propertyRepo.updateComment(
-          propertyId: propertyId,
-          commentId: commentId,
-          content: content,
-        );
-        commentResult.fold(
-          (failure) =>
-              emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
-          (_) => emit(PropertyFeedbackSuccess()),
-        );
-      },
+    result.fold(
+      (failure) => emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
+      (_) => emit(PropertyFeedbackSuccess()),
     );
   }
 
-  Future<void> deleteFeedback({
-    required int propertyId,
-    required int commentId,
-  }) async {
+  Future<void> deleteFeedback({required int propertyId}) async {
     emit(PropertyFeedbackLoading());
-    final ratingResult = await propertyRepo.deleteRating(propertyId: propertyId);
-    await ratingResult.fold(
-      (failure) async =>
-          emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
-      (_) async {
-        final commentResult = await propertyRepo.deleteComment(
-          propertyId: propertyId,
-          commentId: commentId,
-        );
-        commentResult.fold(
-          (failure) =>
-              emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
-          (_) => emit(PropertyFeedbackSuccess()),
-        );
-      },
+    final result = await propertyRepo.deleteFeedback(propertyId: propertyId);
+    result.fold(
+      (failure) => emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
+      (_) => emit(PropertyFeedbackSuccess()),
     );
   }
 }

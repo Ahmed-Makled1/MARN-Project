@@ -26,15 +26,15 @@ abstract class PropertyService {
   });
   Future<String> deleteProperty({required int propertyId});
 
-  Future<void> addRating({required int propertyId, required int rating});
-  Future<void> updateRating({required int propertyId, required int rating});
-  Future<void> deleteRating({required int propertyId});
-
-  Future<void> addComment({required int propertyId, required String content});
-  Future<void> updateComment({
+  Future<void> addFeedback({
     required int propertyId,
-    required int commentId,
+    required int rating,
     required String content,
   });
-  Future<void> deleteComment({required int propertyId, required int commentId});
+  Future<void> updateFeedback({
+    required int propertyId,
+    required int rating,
+    required String content,
+  });
+  Future<void> deleteFeedback({required int propertyId});
 }
