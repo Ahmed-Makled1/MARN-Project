@@ -12,9 +12,9 @@ const HowItWorksData howItWorksDataEn = HowItWorksData(
       height: 230,
     ),
     StaticCardModel(
-      title: "Schedule Tours",
+      title: "Booking Requests",
       description:
-          "Book virtual or in-person tours at your convenience. View photos and 3D walkthroughs.",
+          "You will receive booking requests from tenants. Review them and accept or decline.",
       icon: Icons.calendar_today,
       height: 230,
     ),
@@ -58,7 +58,7 @@ const HowItWorksData howItWorksDataEn = HowItWorksData(
     StaticCardModel(
       title: "Manage & Earn",
       description:
-          "Accept payments, handle maintenance requests, and track your earnings all from one dashboard.",
+          "Accept payment and track your earnings all from one dashboard.",
       icon: Icons.attach_money,
       height: 230,
     ),

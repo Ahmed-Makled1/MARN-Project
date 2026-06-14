@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 const AboutMarnData aboutMarnDataEn = AboutMarnData(
   missionText:
-      "At MARN, we believe everyone deserves a place they can call home. Our mission is to make the rental process enjoyable, efficient, and transparent for both property owners and tenants. Founded in 2026 as a small startup, we've grown to serve thousands across +100 cities, becoming a trusted platform for rental needs.",
+      "At MARN, we believe everyone deserves a place they can call home. Our mission is to make the rental process enjoyable, efficient, and transparent for both property owners and tenants. Founded in 2026 as a small startup, becoming a trusted platform for rental needs.",
   values: [
     StaticCardModel(
       title: "Transparency",
@@ -29,28 +29,46 @@ const AboutMarnData aboutMarnDataEn = AboutMarnData(
   ],
   team: [
     StaticCardModel(
-      title: "Mobile Developer",
-      description: "Ahmed Makled",
+      title: "Ahmed Makled",
+      description: "Mobile Developer \n Mobile UI/UX Designer",
+      imagePath: "assets/images/team/makled.jpg",
       icon: Icons.phone_android,
-      height: 200,
+      height: 300,
     ),
     StaticCardModel(
-      title: "Back-End Developer",
-      description: "- Fares Eldagen \n- Mazen Rabiaa",
+      title: "Fares Eldagen",
+      description: "Back-End Developer\n Team Lead",
+      imagePath: "assets/images/team/fares.jpg",
       icon: Icons.storage,
-      height: 200,
+      height: 300,
     ),
     StaticCardModel(
-      title: "AI Developers",
-      description: "- Abdelrahman Eissa",
+      title: "Mazen Rabiaa",
+      description: "Back-End Developer",
+      imagePath: "assets/images/team/rabiaa.jpg",
+      icon: Icons.storage,
+      height: 300,
+    ),
+    StaticCardModel(
+      title: "Abdelrahman Eissa",
+      description: "AI Developer",
+      imagePath: "assets/images/team/abdo.jpg",
       icon: Icons.smart_toy,
-      height: 200,
+      height: 300,
     ),
     StaticCardModel(
-      title: "Front-End Developers",
-      description: "- Kaream Foda \n- Mahmoud Elshiha",
+      title: "Kaream Foda",
+      description: "Web Developer\n Web UI/UX Designer",
+      imagePath: "assets/images/team/kareem.jpg",
       icon: Icons.code,
-      height: 200,
+      height: 300,
+    ),
+    StaticCardModel(
+      title: "Mahmoud Elshiha",
+      description: "Web Developer",
+      imagePath: "assets/images/team/sheha.jpg",
+      icon: Icons.code,
+      height: 300,
     ),
   ],
 );

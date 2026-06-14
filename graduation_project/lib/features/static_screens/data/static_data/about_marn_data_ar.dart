@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 const AboutMarnData aboutMarnDataAr = AboutMarnData(
   missionText:
-      "في MARN، نؤمن بأن الجميع يستحق مكانًا يمكنهم تسميته موطنًا لهم. مهمتنا هي جعل عملية الإيجار ممتعة وفعالة وشفافة لكل من أصحاب العقارات والمستأجرين. تأسسنا في عام ٢٠٢٦ كشركة ناشئة صغيرة، ونمونا لنخدم الآلاف في أكثر من ١٠٠ مدينة، لنصبح منصة موثوقة لاحتياجات الإيجار.",
+      "في MARN، نؤمن بأن الجميع يستحق مكانًا يمكنهم تسميته موطنًا لهم. مهمتنا هي جعل عملية الإيجار ممتعة وفعالة وشفافة لكل من أصحاب العقارات والمستأجرين. تأسسنا في عام ٢٠٢٦ كشركة ناشئة صغيرة لنصبح منصة موثوقة لاحتياجات الإيجار.",
   values: [
     StaticCardModel(
       title: "الشفافية",
@@ -29,28 +29,46 @@ const AboutMarnData aboutMarnDataAr = AboutMarnData(
   ],
   team: [
     StaticCardModel(
-      title: "مطور تطبيق الهاتف",
-      description: "أحمد مقلد",
+      title: "أحمد مقلد",
+      description: "مطور تطبيق الهاتف\n مصمم واجهة الهاتف",
+      imagePath: "assets/images/team/makled.jpg",
       icon: Icons.phone_android,
-      height: 200,
+      height: 300,
     ),
     StaticCardModel(
-      title: "مطور الخلفية البرمجية",
-      description: "- فارس الدجن \n- مازن ربيعة",
+      title: "فارس الدجن",
+      description: "مطور الخلفية البرمجية \n قائد الفريق",
+      imagePath: "assets/images/team/fares.jpg",
       icon: Icons.storage,
-      height: 200,
+      height: 300,
     ),
     StaticCardModel(
-      title: "مطور ذكاء اصطناعي",
-      description: "- عبد الرحمن عيسى",
+      title: "مازن ربيع",
+      description: "مطور الخلفية البرمجية",
+      imagePath: "assets/images/team/rabiaa.jpg",
+      icon: Icons.storage,
+      height: 300,
+    ),
+    StaticCardModel(
+      title: "عبد الرحمن عيسى",
+      description: "مطور ذكاء اصطناعي",
+      imagePath: "assets/images/team/abdo.jpg",
       icon: Icons.smart_toy,
-      height: 200,
+      height: 300,
     ),
     StaticCardModel(
-      title: "مطور واجهات الويب",
-      description: "- كريم فودة \n- محمود الشيحة",
+      title: "كريم فودة",
+      description: "مطور واجهات الويب\n مصمم واجهة الويب",
+      imagePath: "assets/images/team/kareem.jpg",
       icon: Icons.code,
-      height: 200,
+      height: 300,
+    ),
+    StaticCardModel(
+      title: "محمود الشيحة",
+      description: "مطور واجهات الويب",
+      imagePath: "assets/images/team/sheha.jpg",
+      icon: Icons.code,
+      height: 300,
     ),
   ],
 );

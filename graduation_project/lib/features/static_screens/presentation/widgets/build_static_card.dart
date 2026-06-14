@@ -5,14 +5,16 @@ import 'package:flutter/material.dart';
 class BuildStaticCard extends StatelessWidget {
   final String title;
   final String description;
-  final IconData icon;
+  final IconData? icon;
   final double? height;
+  final String? imagePath;
   const BuildStaticCard({
     super.key,
     required this.title,
     required this.description,
-    required this.icon,
+    this.icon,
     this.height,
+    this.imagePath,
   });
 
   @override
@@ -29,7 +31,17 @@ class BuildStaticCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: AppColors.primary, size: 40),
+          imagePath != null
+              ? ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.asset(
+                    imagePath!,
+                    width: MediaQuery.of(context).size.width * 0.9,
+                    height: 150,
+                    fit: BoxFit.cover,
+                  ),
+                )
+              : Icon(icon, color: AppColors.primary, size: 40),
           SizedBox(height: 8),
           Text(
             title,

@@ -12,9 +12,9 @@ const HowItWorksData howItWorksDataAr = HowItWorksData(
       height: 230,
     ),
     StaticCardModel(
-      title: "جدولة الجولات",
+      title: "طلبات الحجز",
       description:
-          "احجز جولات افتراضية أو حضورية في الوقت المناسب لك. شاهد الصور واللقطات ثلاثية الأبعاد.",
+          "ستتلقى طلبات حجز من المستأجرين. قم بمراجعتها وقبولها أو رفضها.",
       icon: Icons.calendar_today,
       height: 230,
     ),
@@ -57,8 +57,7 @@ const HowItWorksData howItWorksDataAr = HowItWorksData(
     ),
     StaticCardModel(
       title: "الإدارة والربح",
-      description:
-          "اقبل المدفوعات، وتعامل مع طلبات الصيانة، وتتبع أرباحك كلها من لوحة تحكم واحدة.",
+      description: "اقبل المدفوعات، وتتبع أرباحك كلها من لوحة تحكم واحدة.",
       icon: Icons.attach_money,
       height: 230,
     ),

@@ -94,7 +94,7 @@ class AboutMarnScreen extends StatelessWidget {
                     .map((t) => BuildStaticCard(
                           title: t.title,
                           description: t.description,
-                          icon: t.icon,
+                          imagePath: t.imagePath,
                           height: t.height,
                         ))
                     .toList(),
