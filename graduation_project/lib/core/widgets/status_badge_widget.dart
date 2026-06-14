@@ -53,7 +53,7 @@ class StatusBadgeWidget extends StatelessWidget {
     if (lowerName == 'unverified' || lowerName == 'draft') {
       return AppColors.unverified;
     }
-    
+
     // Neutral color for unknown or empty states
     if (lowerName == 'unknown' || lowerName.isEmpty || lowerName == 'none') {
       return Colors.grey;

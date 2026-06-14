@@ -60,7 +60,9 @@ class _SettingScreenState extends State<SettingScreen> {
                 title: LocaleKeys.mainLayoutSettingsChangePassword.tr(),
                 route: AppRoutes.changePasswordScreen,
               ),
-              CustomDivider(text: LocaleKeys.mainLayoutSettingsPreferences.tr()),
+              CustomDivider(
+                text: LocaleKeys.mainLayoutSettingsPreferences.tr(),
+              ),
               BuildSettingDrawerItem(
                 icon: Icons.person_2,
                 title: LocaleKeys.mainLayoutSettingsRoommatePreferences.tr(),
@@ -91,7 +93,9 @@ class _SettingScreenState extends State<SettingScreen> {
                 secondary: const Icon(Icons.language),
                 onChanged: _onLanguageToggle,
               ),
-              CustomDivider(text: LocaleKeys.mainLayoutSettingsHelpSupport.tr()),
+              CustomDivider(
+                text: LocaleKeys.mainLayoutSettingsHelpSupport.tr(),
+              ),
               BuildSettingDrawerItem(
                 icon: Icons.info,
                 title: LocaleKeys.mainLayoutSettingsAboutMarn.tr(),
@@ -156,7 +160,9 @@ class _SettingScreenState extends State<SettingScreen> {
                           children: [
                             ListTile(
                               leading: const Icon(Icons.logout),
-                              title: Text(LocaleKeys.mainLayoutSettingsLogout.tr()),
+                              title: Text(
+                                LocaleKeys.mainLayoutSettingsLogout.tr(),
+                              ),
                               onTap: () {
                                 context.read<AuthCubit>().logout();
                                 context
@@ -176,10 +182,15 @@ class _SettingScreenState extends State<SettingScreen> {
                               onTap: () {
                                 myShowDialog(
                                   context,
-                                  title: LocaleKeys.mainLayoutSettingsDeleteAccountConfirmTitle.tr(),
-                                  content:
-                                      LocaleKeys.mainLayoutSettingsDeleteAccountConfirmContent.tr(),
-                                  confirmText: LocaleKeys.mainLayoutSettingsDelete.tr(),
+                                  title: LocaleKeys
+                                      .mainLayoutSettingsDeleteAccountConfirmTitle
+                                      .tr(),
+                                  content: LocaleKeys
+                                      .mainLayoutSettingsDeleteAccountConfirmContent
+                                      .tr(),
+                                  confirmText: LocaleKeys
+                                      .mainLayoutSettingsDelete
+                                      .tr(),
                                   onConfirm: () {
                                     context.read<AuthCubit>().deleteAccount();
                                     context

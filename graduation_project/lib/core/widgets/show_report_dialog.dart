@@ -98,7 +98,11 @@ class _ReportDialogState extends State<ReportDialog> {
           );
         }
       } else {
-        throw Exception(LocaleKeys.reportFailedWithStatus.tr(args: [response.statusCode.toString()]));
+        throw Exception(
+          LocaleKeys.reportFailedWithStatus.tr(
+            args: [response.statusCode.toString()],
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
@@ -146,7 +150,13 @@ class _ReportDialogState extends State<ReportDialog> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        LocaleKeys.reportReportTarget.tr(args: [widget.reportableType.displayName.isNotEmpty ? widget.reportableType.displayName : widget.reportableType.name]),
+                        LocaleKeys.reportReportTarget.tr(
+                          args: [
+                            widget.reportableType.displayName.isNotEmpty
+                                ? widget.reportableType.displayName
+                                : widget.reportableType.name,
+                          ],
+                        ),
                         style: AppTextStyles.titleLarge.copyWith(
                           fontWeight: FontWeight.bold,
                           color: AppColors.textPrimary,
@@ -225,6 +235,15 @@ class _ReportDialogState extends State<ReportDialog> {
                   controller: _reasonController,
                   hintText: LocaleKeys.reportPleaseSelectReason.tr(),
                   type: CustomTextFormFieldType.text,
+                  validator: (value) {
+                    final isOtherSelected =
+                        _selectedReason == LocaleKeys.reportOther.tr();
+                    if (isOtherSelected &&
+                        (value == null || value.trim().isEmpty)) {
+                      return LocaleKeys.reportPleaseSelectReason.tr();
+                    }
+                    return null;
+                  },
                   maxLines: 4,
                   minLines: 2,
                 ),
@@ -255,7 +274,11 @@ class _ReportDialogState extends State<ReportDialog> {
                     Expanded(
                       child: CustomGeneralButton(
                         text: LocaleKeys.commonSave.tr(),
-                        onPressed: _submitReport,
+                        onPressed: () {
+                          if (_formKey.currentState!.validate()) {
+                            _submitReport();
+                          }
+                        },
                         isLoading: _isLoading,
                         backgroundColor: AppColors.error,
                         textColor: AppColors.white,

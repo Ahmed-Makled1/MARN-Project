@@ -211,36 +211,34 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
             icon: Icons.calendar_today,
             title: LocaleKeys.contractsPlaceholdersRentalPeriodLabel.tr(),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        LocaleKeys.contractsPlaceholdersStartDateLabel.tr(),
-                        style: AppTextStyles.labelSmall,
-                      ),
-                      Text(
-                        DateFormatter.format(widget.contract.startDate!),
-                        style: AppTextStyles.titleSmall,
-                      ),
-                    ],
-                  ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      LocaleKeys.contractsPlaceholdersStartDateLabel.tr(),
+                      style: AppTextStyles.labelSmall,
+                    ),
+                    Text(
+                      DateFormatter.format(widget.contract.startDate!),
+                      style: AppTextStyles.titleSmall,
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        LocaleKeys.contractsPlaceholdersEndDateLabel.tr(),
-                        style: AppTextStyles.labelSmall,
-                      ),
-                      Text(
-                        DateFormatter.format(widget.contract.endDate!),
-                        style: AppTextStyles.titleSmall,
-                      ),
-                    ],
-                  ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      LocaleKeys.contractsPlaceholdersEndDateLabel.tr(),
+                      style: AppTextStyles.labelSmall,
+                    ),
+                    Text(
+                      DateFormatter.format(widget.contract.endDate!),
+                      style: AppTextStyles.titleSmall,
+                    ),
+                  ],
                 ),
               ],
             ),

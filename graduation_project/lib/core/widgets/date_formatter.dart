@@ -1,9 +1,10 @@
+import 'package:MARN/core/localization/language_manager.dart';
 import 'package:intl/intl.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/core/localization/locale_keys.dart';
 
 class DateFormatter {
-  // Helper to convert Arabic-Indic digits to English digits
+  // Convert Arabic-Indic digits to English digits
   static String arabicToEnglish(String input) {
     const arabicNumbers = '٠١٢٣٤٥٦٧٨٩';
     const englishNumbers = '0123456789';
@@ -14,6 +15,7 @@ class DateFormatter {
     return result;
   }
 
+  // Format a DateTime to a localized string with time.
   static String format(DateTime dateTime) {
     final now = DateTime.now();
     final localDate = dateTime.toLocal();
@@ -24,44 +26,50 @@ class DateFormatter {
       localDate.day,
     );
     final difference = today.difference(messageDate).inDays;
-    final time = DateFormat('h:mm a').format(localDate);
+
+    final locale = LanguageManager.getSavedLanguage();
+    final time = DateFormat('h:mm a', locale).format(localDate);
     String result;
+
     if (difference < 0) {
+      // Future dates
       if (now.year == localDate.year) {
-        result = DateFormat('d MMMM').format(localDate);
+        result = DateFormat('d MMMM', locale).format(localDate);
       } else {
-        result = DateFormat('d MMMM yyyy').format(localDate);
+        result = DateFormat('d MMMM yyyy', locale).format(localDate);
       }
     } else if (difference == 0) {
       result = time;
     } else if (difference == 1) {
       result = LocaleKeys.commonYesterdayTime.tr(args: [time]);
     } else if (difference < 7) {
-      final dayName = DateFormat('EEEE').format(localDate);
-      result = "$dayName $time";
+      final dayName = DateFormat('EEEE', locale).format(localDate);
+      result = '$dayName $time';
     } else if (now.year == localDate.year) {
-      final date = DateFormat('d MMM').format(localDate);
-      result = "$date $time";
+      final date = DateFormat('d MMM', locale).format(localDate);
+      result = '$date $time';
     } else {
-      final fullDate = DateFormat('d MMM yyyy').format(localDate);
-      result = "$fullDate $time";
+      final fullDate = DateFormat('d MMM yyyy', locale).format(localDate);
+      result = '$fullDate $time';
     }
-    // Convert any Arabic-Indic digits to English digits while keeping localized month/day names.
+
     return arabicToEnglish(result);
   }
 
+  // Parse a date string, format it and convert Arabic digits.
   static String formatString(String dateString) {
-    if (dateString.isEmpty) return "";
+    if (dateString.isEmpty) return '';
     try {
       DateTime dateTime = DateTime.parse(dateString);
+      // Ensure UTC handling if needed
       if (!dateTime.isUtc &&
           !dateString.contains('Z') &&
           !dateString.contains('+')) {
-        dateTime = DateTime.parse("${dateString}Z");
+        dateTime = DateTime.parse('${dateString}Z');
       }
       final formatted = format(dateTime);
       return arabicToEnglish(formatted);
-    } catch (e) {
+    } catch (_) {
       return arabicToEnglish(dateString);
     }
   }
