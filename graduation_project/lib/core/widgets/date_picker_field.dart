@@ -1,3 +1,4 @@
+import 'package:MARN/core/widgets/date_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:MARN/core/theme/app_colors.dart';
 import 'package:MARN/core/theme/app_text_styles.dart';
@@ -68,7 +69,7 @@ class _DatePickerFieldState extends State<DatePickerField> {
     if (picked != null) {
       setState(() {
         selectedDate = picked;
-        formattedDate = DateFormat('dd-MM-yyyy').format(picked);
+        formattedDate = DateFormatter.arabicToEnglish(DateFormat('dd-MM-yyyy').format(picked));
       });
 
       state.didChange(picked);

@@ -254,7 +254,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 if (value == null || value.isEmpty) {
                   return LocaleKeys.propertyFormBedroomsRequired.tr();
                 }
-                if (int.parse(value) >= 0 && int.parse(value) <= 50) {
+                if (!(int.parse(value) >= 0 && int.parse(value) <= 50)) {
                   return LocaleKeys.propertyFormBedroomsLength.tr();
                 }
                 return null;
@@ -273,7 +273,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 if (value == null || value.isEmpty) {
                   return LocaleKeys.propertyFormBathroomsRequired.tr();
                 }
-                if (int.parse(value) >= 0 && int.parse(value) <= 50) {
+                if (!(int.parse(value) >= 0 && int.parse(value) <= 50)) {
                   return LocaleKeys.propertyFormBathroomsLength.tr();
                 }
                 return null;
@@ -292,7 +292,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 if (value == null || value.isEmpty) {
                   return LocaleKeys.propertyFormBedsRequired.tr();
                 }
-                if (int.parse(value) >= 0 && int.parse(value) <= 50) {
+                if (!(int.parse(value) >= 0 && int.parse(value) <= 50)) {
                   return LocaleKeys.propertyFormBedsLength.tr();
                 }
                 return null;
@@ -311,7 +311,7 @@ class _PropertyDetailsStepState extends State<PropertyDetailsStep> {
                 if (value == null || value.isEmpty) {
                   return LocaleKeys.propertyFormMaxOccupantsRequired.tr();
                 }
-                if (int.parse(value) >= 1 && int.parse(value) <= 50) {
+                if (!(int.parse(value) >= 1 && int.parse(value) <= 50)) {
                   return LocaleKeys.propertyFormMaxOccupantsLength.tr();
                 }
                 return null;

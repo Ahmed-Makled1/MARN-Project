@@ -38,7 +38,10 @@ class EnumHelper {
   /// Get enum item by id
   static EnumItem? findById(BuildContext context, EnumType enumType, int id) {
     final resolver = of(context);
-    if (resolver == null) return null;
+    if (resolver == null) {
+      // Return a fallback EnumItem with given id as name/displayName
+      return EnumItem(id: id, name: id.toString(), displayName: id.toString());
+    }
     return resolver.findById(enumType, id);
   }
 
@@ -50,7 +53,15 @@ class EnumHelper {
   ) {
     final resolver = of(context);
     if (resolver == null) return null;
-    return resolver.findByName(enumType, name);
+    // Try exact name match (case‑insensitive)
+    final item = resolver.findByName(enumType, name);
+    if (item != null) return item;
+    // Fallback: if name looks like an integer, treat it as an id
+    final id = int.tryParse(name);
+    if (id != null) {
+      return resolver.findById(enumType, id);
+    }
+    return null;
   }
 
   /// Get all enum items for a type

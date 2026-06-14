@@ -92,15 +92,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           listener: (context, state) {
             if (state is GetProfileSettingsInfoLoaded) {
               final data = state.profileSettingsEntity;
-              firstNameController.text = data.firstName;
-              lastNameController.text = data.lastName;
-              phoneController.text = data.phoneNumber ?? "";
-              dateOfBirth = DateTime.tryParse(data.dateOfBirth ?? "");
-              profileImagePath = data.profileImage;
-              bioController.text = data.bio ?? "";
-              selectedGender = data.gender;
-              selectedCountry = data.country;
-              selectedLanguage = data.language;
+              setState(() {
+                firstNameController.text = data.firstName;
+                lastNameController.text = data.lastName;
+                phoneController.text = data.phoneNumber ?? "";
+                dateOfBirth = DateTime.tryParse(data.dateOfBirth ?? "");
+                profileImagePath = data.profileImage;
+                bioController.text = data.bio ?? "";
+                selectedGender = data.gender;
+                selectedCountry = data.country;
+                selectedLanguage = data.language;
+              });
             }
             if (state is SettingsError) {
               buildSnackBar(

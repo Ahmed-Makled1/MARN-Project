@@ -133,9 +133,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                     FormField<EnumItem>(
                       initialValue: paymentFrequency,
                       validator: (val) {
-                        if (val == null ||
-                            val == EnumItem.empty ||
-                            val.id == 0) {
+                        if (val == null || val == EnumItem.empty) {
                           return LocaleKeys
                               .propertyBookingSelectPaymentFrequency
                               .tr();
@@ -157,7 +155,9 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                                 );
                               },
                               onChanged: (val) {
-                                setState(() => paymentFrequency = val);
+                                setState(() {
+                                  paymentFrequency = val;
+                                });
                                 state.didChange(val);
                               },
                             ),

@@ -50,7 +50,7 @@ class _EnumSelectFieldState extends State<EnumSelectField> {
       _loadItemsAndMatchSelected();
     }
 
-    if (widget.initialValue != null && widget.initialValue!.id != 0) {
+    if (widget.initialValue != null) {
       selectedValue = items.firstWhere(
         (e) => e.id == widget.initialValue!.id,
         orElse: () => widget.initialValue!,
@@ -67,7 +67,7 @@ class _EnumSelectFieldState extends State<EnumSelectField> {
     }
 
     // Ensure selectedValue matches the exact reference in the list for DropdownButton
-    if (selectedValue != null && selectedValue!.id != 0) {
+    if (selectedValue != null) {
       try {
         selectedValue = items.firstWhere((e) => e.id == selectedValue!.id);
       } catch (e) {

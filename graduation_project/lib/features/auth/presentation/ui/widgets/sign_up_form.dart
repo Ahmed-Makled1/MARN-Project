@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:MARN/core/widgets/date_formatter.dart';
 import 'package:MARN/core/localization/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -152,10 +153,11 @@ class _SignUpFormState extends State<SignUpForm> {
                   isSelected: selectedGender?.id == 1,
                   onTap: () {
                     setState(() {
-                      selectedGender = EnumHelper.findByName(
+                      // Updated gender selection using findById for reliability
+                      selectedGender = EnumHelper.findById(
                         context,
                         EnumType.gender,
-                        "male",
+                        1,
                       );
                     });
                   },
@@ -167,10 +169,10 @@ class _SignUpFormState extends State<SignUpForm> {
                   isSelected: selectedGender?.id == 2,
                   onTap: () {
                     setState(() {
-                      selectedGender = EnumHelper.findByName(
+                      selectedGender = EnumHelper.findById(
                         context,
                         EnumType.gender,
-                        "female",
+                        2,
                       );
                     });
                   },
@@ -189,7 +191,10 @@ class _SignUpFormState extends State<SignUpForm> {
               hintText: LocaleKeys.authPlaceholdersBirthDateHint.tr(),
               onDateSelected: (date) {
                 setState(() {
-                  selectedBirthdate = DateFormat('yyyy-MM-dd').format(date);
+                  // Ensure numeric date uses English digits
+                  selectedBirthdate = DateFormatter.arabicToEnglish(
+                    DateFormat('yyyy-MM-dd').format(date),
+                  );
                 });
               },
             ),
