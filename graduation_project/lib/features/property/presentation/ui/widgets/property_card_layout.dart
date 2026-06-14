@@ -93,9 +93,7 @@ class _PropertyCardLayoutState extends State<PropertyCardLayout> {
             children: [
               PropertyCardInfoItem(
                 title: LocaleKeys.propertyDetailsRentLabel.tr(
-                  namedArgs: {
-                    'unit': widget.property.rentalUnit.displayName,
-                  },
+                  namedArgs: {'unit': widget.property.rentalUnit.displayName},
                 ),
                 value: "${widget.property.price} EGP",
                 isPrimary: true,
@@ -104,7 +102,7 @@ class _PropertyCardLayoutState extends State<PropertyCardLayout> {
               PropertyCardInfoItem(
                 title: LocaleKeys.propertyDetailsRatingLabel.tr(),
                 value:
-                    "${widget.property.averageRating} (${widget.property.ratings})",
+                    "${widget.property.averageRating.toStringAsFixed(1)} (${widget.property.ratings})",
                 icon: Icons.star_outline,
               ),
             ],

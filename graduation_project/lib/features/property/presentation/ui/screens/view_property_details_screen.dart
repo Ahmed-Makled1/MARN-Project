@@ -437,59 +437,65 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                 ],
               ),
               const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 8,
-                children: [
-                  const Icon(
-                    Icons.star_rounded,
-                    size: 16,
-                    color: AppColors.available,
-                  ),
-                  Text(
-                    '${widget.property.averageRating}',
-                    style: AppTextStyles.labelMedium.copyWith(
-                      color: AppColors.warning,
-                      fontWeight: FontWeight.bold,
+              Center(
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  runAlignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  children: [
+                    const Icon(
+                      Icons.star_rounded,
+                      size: 16,
+                      color: AppColors.available,
                     ),
-                  ),
-                  Text(
-                    LocaleKeys.propertyDetailsReviewsCount.tr(
-                      namedArgs: {
-                        'count': widget.property.ratingsCount.toString(),
-                      },
+                    Text(
+                      widget.property.averageRating.toStringAsFixed(1),
+                      style: AppTextStyles.labelMedium.copyWith(
+                        color: AppColors.warning,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                    style: AppTextStyles.bodySmall.copyWith(
-                      color: AppColors.textTertiary,
-                      fontWeight: FontWeight.w500,
+                    Text(
+                      LocaleKeys.propertyDetailsReviewsCount.tr(
+                        namedArgs: {
+                          'count': widget.property.ratingsCount.toString(),
+                        },
+                      ),
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.textTertiary,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    "|",
-                    style: AppTextStyles.bodySmall.copyWith(
-                      color: AppColors.textTertiary,
-                      fontWeight: FontWeight.w500,
+                    const SizedBox(width: 8),
+                    Text(
+                      "|",
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.textTertiary,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Icon(
-                    Icons.visibility,
-                    size: 16,
-                    color: AppColors.primary,
-                  ),
-                  Text(
-                    LocaleKeys.propertyCardViews.tr(
-                      namedArgs: {
-                        'count': widget.property.viewsCount.toString(),
-                      },
+                    const SizedBox(width: 8),
+                    const Icon(
+                      Icons.visibility,
+                      size: 16,
+                      color: AppColors.primary,
                     ),
-                    style: AppTextStyles.bodySmall.copyWith(
-                      color: AppColors.textTertiary,
-                      fontWeight: FontWeight.w500,
+                    Text(
+                      LocaleKeys.propertyCardViews.tr(
+                        namedArgs: {
+                          'count': widget.property.viewsCount.toStringAsFixed(
+                            1,
+                          ),
+                        },
+                      ),
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.textTertiary,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: 16),
               Row(

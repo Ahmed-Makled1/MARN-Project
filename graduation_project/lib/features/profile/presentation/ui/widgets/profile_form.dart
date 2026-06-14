@@ -151,39 +151,53 @@ class ProfileForm extends StatelessWidget {
                       ),
                       if (profileEntity.isOwner) ...[
                         const SizedBox(height: 8),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        Wrap(
+                          alignment: WrapAlignment.center,
                           children: [
-                            const Icon(
-                              Icons.star,
-                              color: Colors.amber,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              LocaleKeys.profileStatisticsReviewsCount.tr(
-                                args: [
-                                  (profileEntity.averageRating ?? 0).toString(),
-                                  (profileEntity.ratingsCount ?? 0).toString(),
-                                ],
-                              ),
-                              style: AppTextStyles.labelLarge,
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.star,
+                                  color: Colors.amber,
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  LocaleKeys.profileStatisticsReviewsCount.tr(
+                                    args: [
+                                      (profileEntity.averageRating ?? 0)
+                                          .toStringAsFixed(1),
+                                      (profileEntity.ratingsCount ?? 0)
+                                          .toStringAsFixed(1),
+                                    ],
+                                  ),
+                                  style: AppTextStyles.labelLarge,
+                                ),
+                              ],
                             ),
                             const SizedBox(width: 16),
-                            const Icon(
-                              Icons.house,
-                              color: AppColors.primary,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              LocaleKeys.profileStatisticsPropertiesCount.tr(
-                                args: [
-                                  (profileEntity.ownedPropertiesCount ?? 0)
-                                      .toString(),
-                                ],
-                              ),
-                              style: AppTextStyles.labelLarge,
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.house,
+                                  color: AppColors.primary,
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  LocaleKeys.profileStatisticsPropertiesCount
+                                      .tr(
+                                        args: [
+                                          (profileEntity.ownedPropertiesCount ??
+                                                  0)
+                                              .toString(),
+                                        ],
+                                      ),
+                                  style: AppTextStyles.labelLarge,
+                                ),
+                              ],
                             ),
                           ],
                         ),

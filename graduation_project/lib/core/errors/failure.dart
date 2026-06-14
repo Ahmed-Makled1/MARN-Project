@@ -31,10 +31,14 @@ class ServerFailure extends Failure {
   factory ServerFailure.fromDioException(DioException dioException) {
     switch (dioException.type) {
       case DioExceptionType.connectionTimeout:
-        return ServerFailure(errorMessage: LocaleKeys.apiErrorsConnectionTimeout.tr());
+        return ServerFailure(
+          errorMessage: LocaleKeys.apiErrorsConnectionTimeout.tr(),
+        );
 
       case DioExceptionType.sendTimeout:
-        return ServerFailure(errorMessage: LocaleKeys.apiErrorsSendTimeout.tr());
+        return ServerFailure(
+          errorMessage: LocaleKeys.apiErrorsSendTimeout.tr(),
+        );
 
       case DioExceptionType.receiveTimeout:
         return ServerFailure(
@@ -42,7 +46,9 @@ class ServerFailure extends Failure {
         );
 
       case DioExceptionType.badCertificate:
-        return ServerFailure(errorMessage: LocaleKeys.apiErrorsBadCertificate.tr());
+        return ServerFailure(
+          errorMessage: LocaleKeys.apiErrorsBadCertificate.tr(),
+        );
 
       case DioExceptionType.badResponse:
         final response = dioException.response;
@@ -52,7 +58,9 @@ class ServerFailure extends Failure {
             response.data,
           );
         } else {
-          return ServerFailure(errorMessage: LocaleKeys.apiErrorsNoResponse.tr());
+          return ServerFailure(
+            errorMessage: LocaleKeys.apiErrorsNoResponse.tr(),
+          );
         }
 
       case DioExceptionType.cancel:
@@ -61,9 +69,7 @@ class ServerFailure extends Failure {
         );
 
       case DioExceptionType.connectionError:
-        return ServerFailure(
-          errorMessage: LocaleKeys.apiErrorsNoInternet.tr(),
-        );
+        return ServerFailure(errorMessage: LocaleKeys.apiErrorsNoInternet.tr());
 
       case DioExceptionType.unknown:
         return ServerFailure(
