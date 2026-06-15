@@ -73,4 +73,10 @@ class DateFormatter {
       return arabicToEnglish(dateString);
     }
   }
+
+  static String formatContract(DateTime dateTime) {
+    final localDate = dateTime.toLocal();
+
+    return arabicToEnglish(DateFormat('dd/MM/yyyy').format(localDate));
+  }
 }

@@ -222,7 +222,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                       style: AppTextStyles.labelSmall,
                     ),
                     Text(
-                      DateFormatter.format(widget.contract.startDate!),
+                      DateFormatter.formatContract(widget.contract.startDate!),
                       style: AppTextStyles.titleSmall,
                     ),
                   ],
@@ -235,7 +235,7 @@ class _ContractViewWidgetState extends State<ContractViewWidget> {
                       style: AppTextStyles.labelSmall,
                     ),
                     Text(
-                      DateFormatter.format(widget.contract.endDate!),
+                      DateFormatter.formatContract(widget.contract.endDate!),
                       style: AppTextStyles.titleSmall,
                     ),
                   ],
