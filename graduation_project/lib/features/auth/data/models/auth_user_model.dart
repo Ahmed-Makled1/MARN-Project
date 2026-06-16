@@ -47,7 +47,6 @@ class AuthUserModel extends AuthUserEntity {
   }
 
   Map<String, dynamic> toJsonRegister() {
-    print("gender: ${gender?.toBackendValue()}");
     return {
       'firstName': firstName,
       'lastName': lastName,

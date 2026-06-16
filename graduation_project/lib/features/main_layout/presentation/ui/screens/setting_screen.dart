@@ -166,25 +166,15 @@ class _SettingScreenState extends State<SettingScreen> {
                               ),
                               onTap: () async {
                                 await context.read<MessageCubit>().disconnect();
-                                print(
-                                  "================== MessageCubit disconnecting ==================",
-                                );
+                                
                                 await context.read<NotificationCubit>().disconnect();
-                                print(
-                                  "================== NotificationCubit disconnected ==================",
-                                );
+                                
                                 context
                                     .read<NotificationCubit>()
                                     .deleteFCMToken();
-                                print(
-                                  "================== deleteFCMToken ==================",
-                                );
+                                
                                 context.read<AuthCubit>().logout();
-                                print(
-                                  "================== Logout ==================",
-                                );
-                                print(DateTime.now());
-                                print("====================================");
+                                
                               },
                             ),
                             ListTile(

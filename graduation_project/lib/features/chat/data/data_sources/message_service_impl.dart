@@ -26,9 +26,6 @@ class MessageServiceImpl implements MessageService {
   // ================= CONNECT =================
   @override
   Future<void> connect() async {
-    print("=============== called connect ==================");
-    print("connection?.state ${connection?.state}");
-    print(DateTime.now());
     if (connection != null &&
         connection!.state == HubConnectionState.Connected) {
       return;
@@ -45,10 +42,7 @@ class MessageServiceImpl implements MessageService {
                 if (token == null || token.isEmpty) {
                   throw Failure(errorMessage: "Unauthorized user");
                 }
-                print("============== my token ==============");
-                print("my token: ${token}");
-                print(DateTime.now());
-                print("======================================");
+
                 return token;
               },
             ),
@@ -58,15 +52,8 @@ class MessageServiceImpl implements MessageService {
       if (connection!.state != HubConnectionState.Connected) {
         await connection!.start();
       }
-      print("============== Connection Established ==============");
-      print("Connection State: ${connection!.state}");
-      print(DateTime.now());
-      print("======================================");
+
       connection!.on("ReceiveMessage", (data) {
-        print("============== ReceiveMessage ==============");
-        print("ReceiveMessage: $data");
-        print(DateTime.now());
-        print("======================================");
         if (_messageController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final json = data.first as Map<String, dynamic>;
@@ -77,10 +64,6 @@ class MessageServiceImpl implements MessageService {
       });
 
       connection!.on("SendMessage", (data) {
-        print("============== SendMessage ==============");
-        print("SendMessage: $data");
-        print(DateTime.now());
-        print("======================================");
         if (_messageController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final json = data.first as Map<String, dynamic>;
@@ -91,10 +74,6 @@ class MessageServiceImpl implements MessageService {
       });
 
       connection!.on("UserOnline", (data) {
-        print("============== UserOnline ==============");
-        print("UserOnline: $data");
-        print(DateTime.now());
-        print("======================================");
         if (_userOnlineController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final userId = data.first as String;
@@ -104,10 +83,6 @@ class MessageServiceImpl implements MessageService {
       });
 
       connection!.on("UserOffline", (data) {
-        print("============== UserOffline ==============");
-        print("UserOffline: $data");
-        print(DateTime.now());
-        print("======================================");
         if (_userOnlineController.isClosed) return;
         if (data == null || data.isEmpty) return;
         final userId = data.first as String;
@@ -159,10 +134,6 @@ class MessageServiceImpl implements MessageService {
     }
     try {
       await connection!.send("SendMessage", args: [receiverId, content]);
-      print("============== SendMessage ==============");
-      print("SendMessage invoked: $content");
-      print(DateTime.now());
-      print("======================================");
     } catch (e) {
       throw Failure(errorMessage: e.toString());
     }
@@ -175,10 +146,6 @@ class MessageServiceImpl implements MessageService {
     }
     try {
       await connection!.send("MarkChatAsRead", args: [otherUserId]);
-      print("============== MarkChatAsRead ==============");
-      print("MarkChatAsRead invoked: $otherUserId");
-      print(DateTime.now());
-      print("======================================");
     } catch (e) {
       throw Failure(errorMessage: e.toString());
     }
@@ -191,10 +158,6 @@ class MessageServiceImpl implements MessageService {
     }
     try {
       await connection!.send("InActiveChatWith", args: [otherUserId]);
-      print("============== InActiveChatWith ==============");
-      print("InActiveChatWith invoked: $otherUserId");
-      print(DateTime.now());
-      print("======================================");
     } catch (e) {
       throw Failure(errorMessage: e.toString());
     }
@@ -207,10 +170,6 @@ class MessageServiceImpl implements MessageService {
     }
     try {
       await connection!.send("LeaveActiveChat", args: [otherUserId]);
-      print("============== LeaveActiveChat ==============");
-      print("LeaveActiveChat invoked: $otherUserId");
-      print(DateTime.now());
-      print("======================================");
     } catch (e) {
       throw Failure(errorMessage: e.toString());
     }
