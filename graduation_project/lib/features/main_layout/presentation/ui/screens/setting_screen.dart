@@ -9,6 +9,7 @@ import 'package:MARN/core/widgets/my_show_dialog.dart';
 import 'package:MARN/core/localization/language_manager.dart';
 import 'package:MARN/features/auth/presentation/state_management/cubit/auth_cubit.dart';
 import 'package:MARN/features/main_layout/presentation/state_management/cubit/notification_cubit.dart';
+import 'package:MARN/features/chat/presentation/state_management/cubit/message_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -163,11 +164,27 @@ class _SettingScreenState extends State<SettingScreen> {
                               title: Text(
                                 LocaleKeys.mainLayoutSettingsLogout.tr(),
                               ),
-                              onTap: () {
-                                context.read<AuthCubit>().logout();
+                              onTap: () async {
+                                await context.read<MessageCubit>().disconnect();
+                                print(
+                                  "================== MessageCubit disconnecting ==================",
+                                );
+                                await context.read<NotificationCubit>().disconnect();
+                                print(
+                                  "================== NotificationCubit disconnected ==================",
+                                );
                                 context
                                     .read<NotificationCubit>()
                                     .deleteFCMToken();
+                                print(
+                                  "================== deleteFCMToken ==================",
+                                );
+                                context.read<AuthCubit>().logout();
+                                print(
+                                  "================== Logout ==================",
+                                );
+                                print(DateTime.now());
+                                print("====================================");
                               },
                             ),
                             ListTile(
@@ -191,11 +208,15 @@ class _SettingScreenState extends State<SettingScreen> {
                                   confirmText: LocaleKeys
                                       .mainLayoutSettingsDelete
                                       .tr(),
-                                  onConfirm: () {
-                                    context.read<AuthCubit>().deleteAccount();
+                                  onConfirm: () async {
+                                    await context.read<MessageCubit>().disconnect();
+                                    await context
+                                        .read<NotificationCubit>()
+                                        .disconnect();
                                     context
                                         .read<NotificationCubit>()
                                         .deleteFCMToken();
+                                    context.read<AuthCubit>().deleteAccount();
                                   },
                                 );
                               },

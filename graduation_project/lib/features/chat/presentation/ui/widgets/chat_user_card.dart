@@ -9,10 +9,20 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:MARN/core/localization/locale_keys.dart';
+import 'package:MARN/core/widgets/date_formatter.dart';
 
 class ChatUserCard extends StatelessWidget {
   final ChatUserEntity user;
+
   const ChatUserCard({super.key, required this.user});
+
+  String _formatDate(String dateStr) {
+    final dt = DateTime.tryParse(dateStr);
+    if (dt != null) {
+      return DateFormatter.format(dt);
+    }
+    return dateStr;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +34,7 @@ class ChatUserCard extends StatelessWidget {
             imagePath: user.profileImage,
             isDeleted: user.isDeleted,
           ),
-          if (!user.isDeleted) OnlineState(isOnline: user.isOnline),
+          if (user.isOnline) OnlineState(isOnline: user.isOnline),
         ],
       ),
       title: Row(
@@ -42,7 +52,7 @@ class ChatUserCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: 8.0, left: 4),
               child: Text(
-                user.lastMessage!.sentAt,
+                _formatDate(user.lastMessage!.sentAt),
                 style: AppTextStyles.chatMessageTime,
               ),
             ),
@@ -54,7 +64,10 @@ class ChatUserCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 if (user.lastMessage!.isMine) ...[
-                  Text(LocaleKeys.chatMessagesYouPrefix.tr(), style: AppTextStyles.chatUserSubtitle),
+                  Text(
+                    LocaleKeys.chatMessagesYouPrefix.tr(),
+                    style: AppTextStyles.chatUserSubtitle,
+                  ),
                 ],
                 Expanded(
                   child: Text(
@@ -88,7 +101,7 @@ class ChatUserCard extends StatelessWidget {
       onTap: () async {
         context.push(
           AppRoutes.chatScreen,
-          extra: ChatScreenArguments(userId: user.id),
+          extra: ChatScreenArguments(userId: user.id, isOnline: user.isOnline),
         );
       },
     );

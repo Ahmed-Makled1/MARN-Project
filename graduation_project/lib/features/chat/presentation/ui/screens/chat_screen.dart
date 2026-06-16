@@ -21,7 +21,8 @@ import 'package:MARN/core/localization/locale_keys.dart';
 
 class ChatScreen extends StatefulWidget {
   final String userId;
-  const ChatScreen({super.key, required this.userId});
+  final bool? isOnline;
+  const ChatScreen({super.key, required this.userId, this.isOnline});
   @override
   State<ChatScreen> createState() => _ChatScreenState();
 }
@@ -30,12 +31,13 @@ class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
   late MessageCubit messageCubit;
   List<ChatMessageEntity> messages = [];
-  bool isOnline = false;
+  bool? isOnline;
   ProfileEntity? profileEntity;
 
   @override
   void initState() {
     super.initState();
+    isOnline = widget.isOnline;
     messageCubit = context.read<MessageCubit>();
     messageCubit.getChatHistory(widget.userId);
     messageCubit.connect();
@@ -91,13 +93,14 @@ class _ChatScreenState extends State<ChatScreen> {
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                       ),
-                      Text(
-                        isOnline ? LocaleKeys.chatStatusOnline.tr() : LocaleKeys.chatStatusOffline.tr(),
-                        style: AppTextStyles.chatMessageTime.copyWith(
-                          color: isOnline ? AppColors.success : AppColors.grey,
-                          fontSize: 12,
+                      if (isOnline != null)
+                        Text(
+                          isOnline! ? LocaleKeys.chatStatusOnline.tr() : LocaleKeys.chatStatusOffline.tr(),
+                          style: AppTextStyles.chatMessageTime.copyWith(
+                            color: isOnline! ? AppColors.success : AppColors.grey,
+                            fontSize: 12,
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),

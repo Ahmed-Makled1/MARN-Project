@@ -32,6 +32,9 @@ class ApiAuthService implements AuthService {
 
   @override
   Future<String> login(AuthUserModel user) async {
+    print("============= callig login ===========");
+    print(user.toJsonLogin());
+    print(DateTime.now());
     return await handleRequest(() async {
       var response = await apiService.post(
         endPoint: ApiEndPoints.login,
@@ -208,7 +211,7 @@ class ApiAuthService implements AuthService {
         await logout();
         return false;
       }
-      print("token auth: $token");
+      // print("token auth: $token");
       return true;
     });
   }

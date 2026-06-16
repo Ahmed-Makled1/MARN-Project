@@ -160,8 +160,10 @@ List<GoRoute> routes = [
             path: AppPaths.chatScreen,
             builder: (context, state) {
               String? userId;
+              bool? isOnline;
               if (state.extra is ChatScreenArguments) {
                 userId = (state.extra as ChatScreenArguments).userId;
+                isOnline = (state.extra as ChatScreenArguments).isOnline;
               } else if (state.pathParameters['id'] != null) {
                 userId = state.pathParameters['id'];
               }
@@ -172,7 +174,7 @@ List<GoRoute> routes = [
                 create: (_) =>
                     ProfileCubit(profileRepo: getIt<ProfileRepo>())
                       ..getUserProfile(userId: userId!),
-                child: ChatScreen(userId: userId),
+                child: ChatScreen(userId: userId, isOnline: isOnline),
               );
             },
           ),
@@ -325,7 +327,8 @@ class TwoFactorAuthArguments {
 
 class ChatScreenArguments {
   final String userId;
-  ChatScreenArguments({required this.userId});
+  final bool? isOnline;
+  ChatScreenArguments({required this.userId, this.isOnline});
 }
 
 class ViewPropertyDetailsScreenArguments {

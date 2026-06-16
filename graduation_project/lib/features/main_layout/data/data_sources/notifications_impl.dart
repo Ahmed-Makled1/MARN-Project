@@ -160,6 +160,7 @@ class NotificationsServiceImpl implements NotificationService {
   @override
   Future<void> disconnect() async {
     await connection?.stop();
+    connection = null;
   }
 
   @override

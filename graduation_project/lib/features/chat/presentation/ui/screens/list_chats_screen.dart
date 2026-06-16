@@ -75,7 +75,11 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                     cubit.activeChatUserId?.toLowerCase() != otherUserIdLower) {
                   user.unreadCount += 1;
                 }
-                users.insert(0, user);
+                setState(() {
+                  users.insert(0, user);
+                });
+              } else {
+                cubit.getUsers();
               }
             }
             if (state is MarMessageAsReadSuccess) {
@@ -83,8 +87,9 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
                 (u) => u.id.toLowerCase() == state.otherUserId.toLowerCase(),
               );
               if (index != -1) {
-                final user = users[index];
-                user.unreadCount = 0;
+                setState(() {
+                  users[index].unreadCount = 0;
+                });
               }
             }
             if (state is ListenToUserOnline) {
@@ -100,7 +105,9 @@ class _ListChatsScreenState extends State<ListChatsScreen> {
               }
             }
             if (state is GetUsersLoaded) {
-              users = state.users;
+              setState(() {
+                users = state.users;
+              });
             }
           },
           buildWhen: (previous, current) {
