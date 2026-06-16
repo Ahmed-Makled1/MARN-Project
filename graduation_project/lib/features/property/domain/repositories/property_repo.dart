@@ -18,9 +18,13 @@ abstract class PropertyRepo {
   });
   Future<Either<Failure, bool>> saveProperty({required int propertyId});
   Future<Either<Failure, List<ViewerPropertyCardEntity>>> getSavedProperties();
-  Future<Either<Failure, List<ViewerPropertyCardEntity>>> searchProperties(
-    PropertySearchParameters params,
-  );
+  Future<
+    Either<
+      Failure,
+      ({List<ViewerPropertyCardEntity> items, int totalCount, int totalPages})
+    >
+  >
+  searchProperties(PropertySearchParameters params);
   Future<Either<Failure, List<ViewerPropertyCardEntity>>>
   recommendedProperties();
   Future<Either<Failure, PropertyEditEntity>> getPropertyForEdit({

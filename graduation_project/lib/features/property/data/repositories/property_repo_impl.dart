@@ -99,12 +99,20 @@ class PropertyRepoImpl implements PropertyRepo {
   }
 
   @override
-  Future<Either<Failure, List<ViewerPropertyCardEntity>>> searchProperties(
-    PropertySearchParameters params,
-  ) async {
+  Future<
+    Either<
+      Failure,
+      ({List<ViewerPropertyCardEntity> items, int totalCount, int totalPages})
+    >
+  >
+  searchProperties(PropertySearchParameters params) async {
     try {
       var result = await propertyService.searchProperties(params: params);
-      return right(result);
+      return right((
+        items: result.items,
+        totalCount: result.totalCount,
+        totalPages: result.totalPages,
+      ));
     } on Failure catch (e) {
       return left(e);
     } catch (e) {

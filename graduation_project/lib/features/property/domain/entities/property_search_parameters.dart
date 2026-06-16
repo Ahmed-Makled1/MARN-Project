@@ -82,4 +82,56 @@ class PropertySearchParameters {
     if (pageSize != null) map['PageSize'] = pageSize;
     return map;
   }
+
+  PropertySearchParameters copyWith({
+    String? keyword,
+    double? latitude,
+    double? longitude,
+    double? radiusKm,
+    EnumItem? city,
+    EnumItem? governorate,
+    EnumItem? type,
+    EnumItem? rentalUnit,
+    bool? isShared,
+    double? minPrice,
+    double? maxPrice,
+    int? minBedrooms,
+    int? minBeds,
+    int? minBathrooms,
+    int? minMaxOccupants,
+    double? minSquareMeters,
+    double? maxSquareMeters,
+    double? minRating,
+    List<EnumItem>? amenities,
+    EnumItem? sortBy,
+    bool? sortAscending,
+    int? page,
+    int? pageSize,
+  }) {
+    return PropertySearchParameters(
+      keyword: keyword ?? this.keyword,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      radiusKm: radiusKm ?? this.radiusKm,
+      city: city ?? this.city,
+      governorate: governorate ?? this.governorate,
+      type: type ?? this.type,
+      rentalUnit: rentalUnit ?? this.rentalUnit,
+      isShared: isShared ?? this.isShared,
+      minPrice: minPrice ?? this.minPrice,
+      maxPrice: maxPrice ?? this.maxPrice,
+      minBedrooms: minBedrooms ?? this.minBedrooms,
+      minBeds: minBeds ?? this.minBeds,
+      minBathrooms: minBathrooms ?? this.minBathrooms,
+      minMaxOccupants: minMaxOccupants ?? this.minMaxOccupants,
+      minSquareMeters: minSquareMeters ?? this.minSquareMeters,
+      maxSquareMeters: maxSquareMeters ?? this.maxSquareMeters,
+      minRating: minRating ?? this.minRating,
+      amenities: amenities ?? this.amenities,
+      sortBy: sortBy ?? this.sortBy,
+      sortAscending: sortAscending ?? this.sortAscending,
+      page: page ?? this.page,
+      pageSize: pageSize ?? this.pageSize,
+    );
+  }
 }

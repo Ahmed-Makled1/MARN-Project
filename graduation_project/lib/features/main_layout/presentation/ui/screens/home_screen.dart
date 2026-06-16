@@ -24,14 +24,49 @@ class _HomeScreenState extends State<HomeScreen> {
   List<ViewerPropertyCardEntity> recommendedProperties = [];
   List<ViewerPropertyCardEntity> searchedProperties = [];
 
-  PropertySearchParameters searchParams = PropertySearchParameters();
+  PropertySearchParameters searchParams = PropertySearchParameters(
+    page: 1,
+    pageSize: 20,
+  );
   final TextEditingController searchController = TextEditingController();
+  final ScrollController _searchScrollController = ScrollController();
+  bool _isPaginationLoading = false;
+  bool _hasReachedMax = false;
+  int _totalCount = 0;
 
   @override
   void initState() {
     super.initState();
     // Fetch recommendedProperties list on init
     context.read<PropertyCubit>().recommendedProperties();
+    _searchScrollController.addListener(_onSearchScroll);
+  }
+
+  void _onSearchScroll() {
+    if (_searchScrollController.position.pixels >=
+            _searchScrollController.position.maxScrollExtent * 0.7 &&
+        !_isPaginationLoading &&
+        !_hasReachedMax) {
+      _loadNextPage();
+    }
+  }
+
+  void _loadNextPage() {
+    _isPaginationLoading = true;
+    setState(() {
+      searchParams = searchParams.copyWith(page: (searchParams.page ?? 1) + 1);
+    });
+    context.read<PropertyCubit>().searchProperties(
+      searchParams,
+      isPagination: true,
+    );
+  }
+
+  @override
+  void dispose() {
+    _searchScrollController.dispose();
+    searchController.dispose();
+    super.dispose();
   }
 
   void _openFilterBottomSheet() {
@@ -50,7 +85,8 @@ class _HomeScreenState extends State<HomeScreen> {
               initialParams: searchParams,
               onApply: (params) {
                 setState(() {
-                  searchParams = params;
+                  searchParams = params.copyWith(page: 1);
+                  _hasReachedMax = false;
                 });
                 context.read<PropertyCubit>().searchProperties(searchParams);
               },
@@ -77,18 +113,12 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               onPressed: (value) {
                 setState(() {
-                  searchParams = PropertySearchParameters(
+                  searchParams = searchParams.copyWith(
                     keyword: value,
-                    city: searchParams.city,
-                    type: searchParams.type,
-                    rentalUnit: searchParams.rentalUnit,
-                    sortBy: searchParams.sortBy,
-                    minPrice: searchParams.minPrice,
-                    maxPrice: searchParams.maxPrice,
-                    minBedrooms: searchParams.minBedrooms,
-                    minBathrooms: searchParams.minBathrooms,
-                    isShared: searchParams.isShared,
+                    page: 1,
+                    pageSize: 20,
                   );
+                  _hasReachedMax = false;
                 });
                 context.read<PropertyCubit>().searchProperties(searchParams);
               },
@@ -99,6 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
             BlocConsumer<PropertyCubit, PropertyState>(
               listener: (context, state) {
                 if (state is PropertySearchFailure) {
+                  _isPaginationLoading = false;
                   buildSnackBar(
                     context,
                     isError: true,
@@ -113,7 +144,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 }
                 if (state is PropertySearchSuccess) {
-                  searchedProperties = state.properties;
+                  _isPaginationLoading = false;
+                  if (state.isPagination) {
+                    searchedProperties.addAll(state.properties);
+                  } else {
+                    searchedProperties = state.properties;
+                  }
+                  _hasReachedMax = state.hasReachedMax;
+                  _totalCount = state.totalCount;
                 }
                 if (state is PropertyRecommendedPropertiesSuccess) {
                   recommendedProperties = state.properties;
@@ -121,7 +159,9 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               buildWhen: (previous, current) {
                 return current is PropertySearchLoading ||
+                    current is PropertySearchPaginationLoading ||
                     current is PropertySearchSuccess ||
+                    current is PropertySearchFailure ||
                     current is PropertyRecommendedPropertiesLoading ||
                     current is PropertyRecommendedPropertiesSuccess;
               },
@@ -134,30 +174,68 @@ class _HomeScreenState extends State<HomeScreen> {
                 return Expanded(
                   child: Column(
                     children: [
-                      if (state is PropertySearchSuccess) ...[
+                      if (state is PropertySearchSuccess ||
+                          state is PropertySearchPaginationLoading ||
+                          (state is PropertySearchFailure &&
+                              searchedProperties.isNotEmpty)) ...[
                         Expanded(
                           child: RefreshIndicator(
                             color: AppColors.primary,
                             onRefresh: () async {
+                              setState(() {
+                                searchParams = searchParams.copyWith(page: 1);
+                                _hasReachedMax = false;
+                              });
                               context.read<PropertyCubit>().searchProperties(
                                 searchParams,
                               );
                             },
                             child: ListView.builder(
-                              itemCount: searchedProperties.length + 1,
+                              controller: _searchScrollController,
+                              itemCount: searchedProperties.length + 1 + 1,
                               itemBuilder: (context, index) {
                                 if (index == 0) {
                                   return _title(
-                                    LocaleKeys.mainLayoutHomeSearchResult.tr(),
+                                    "${LocaleKeys.mainLayoutHomeSearchResult.tr()} ($_totalCount)",
                                   );
                                 }
 
-                                final property = searchedProperties[index - 1];
-
-                                return PropertyCard(
-                                  property: property,
-                                  index: index - 1,
-                                );
+                                if (index - 1 < searchedProperties.length) {
+                                  final property =
+                                      searchedProperties[index - 1];
+                                  return PropertyCard(
+                                    property: property,
+                                    index: index - 1,
+                                  );
+                                } else {
+                                  if (searchedProperties.isEmpty)
+                                    return const SizedBox.shrink();
+                                  if (_hasReachedMax) {
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 16.0,
+                                      ),
+                                      child: Center(
+                                        child: Text(
+                                          "No more results",
+                                          style: AppTextStyles.bodyMedium
+                                              .copyWith(color: AppColors.grey),
+                                        ),
+                                      ),
+                                    );
+                                  } else {
+                                    return const Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 16.0,
+                                      ),
+                                      child: Center(
+                                        child: CircularProgressIndicator(
+                                          color: AppColors.primary,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                }
                               },
                             ),
                           ),

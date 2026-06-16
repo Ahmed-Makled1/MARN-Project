@@ -183,9 +183,10 @@ class ApiPropertyService implements PropertyService {
   }
 
   @override
-  Future<List<ViewerPropertyCardModel>> searchProperties({
-    required PropertySearchParameters params,
-  }) async {
+  Future<
+    ({List<ViewerPropertyCardModel> items, int totalCount, int totalPages})
+  >
+  searchProperties({required PropertySearchParameters params}) async {
     return await handleRequest(() async {
       var response = await apiService.get(
         endPoint: ApiEndPoints.propertySearch,
@@ -197,7 +198,11 @@ class ApiPropertyService implements PropertyService {
         for (var property in response.data['data']['items']) {
           properties.add(ViewerPropertyCardModel.fromJson(property));
         }
-        return properties;
+        return (
+          items: properties,
+          totalCount: response.data['data']['totalCount'] as int? ?? 0,
+          totalPages: response.data['data']['totalPages'] as int? ?? 0,
+        );
       } else {
         throw ServerFailure.fromResponse(response.statusCode!, response.data);
       }

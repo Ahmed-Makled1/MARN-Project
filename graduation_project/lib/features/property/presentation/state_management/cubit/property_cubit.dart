@@ -138,13 +138,32 @@ class PropertyCubit extends Cubit<PropertyState> {
     );
   }
 
-  Future<void> searchProperties(PropertySearchParameters params) async {
-    emit(PropertySearchLoading());
+  Future<void> searchProperties(
+    PropertySearchParameters params, {
+    bool isPagination = false,
+  }) async {
+    if (isPagination) {
+      emit(PropertySearchPaginationLoading());
+    } else {
+      emit(PropertySearchLoading());
+    }
+
     final result = await propertyRepo.searchProperties(params);
     result.fold(
       (failure) =>
           emit(PropertySearchFailure(errorMessage: failure.errorMessage)),
-      (properties) => emit(PropertySearchSuccess(properties: properties)),
+      (data) {
+        final hasReachedMax =
+            (params.page ?? 1) >= data.totalPages || data.items.isEmpty;
+        emit(
+          PropertySearchSuccess(
+            properties: data.items,
+            isPagination: isPagination,
+            hasReachedMax: hasReachedMax,
+            totalCount: data.totalCount,
+          ),
+        );
+      },
     );
   }
 
@@ -174,7 +193,8 @@ class PropertyCubit extends Cubit<PropertyState> {
       content: content,
     );
     result.fold(
-      (failure) => emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
+      (failure) =>
+          emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
       (_) => emit(PropertyFeedbackSuccess()),
     );
   }
@@ -191,7 +211,8 @@ class PropertyCubit extends Cubit<PropertyState> {
       content: content,
     );
     result.fold(
-      (failure) => emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
+      (failure) =>
+          emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
       (_) => emit(PropertyFeedbackSuccess()),
     );
   }
@@ -200,7 +221,8 @@ class PropertyCubit extends Cubit<PropertyState> {
     emit(PropertyFeedbackLoading());
     final result = await propertyRepo.deleteFeedback(propertyId: propertyId);
     result.fold(
-      (failure) => emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
+      (failure) =>
+          emit(PropertyFeedbackFailure(errorMessage: failure.errorMessage)),
       (_) => emit(PropertyFeedbackSuccess()),
     );
   }

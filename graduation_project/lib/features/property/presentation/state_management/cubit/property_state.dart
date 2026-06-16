@@ -134,9 +134,20 @@ final class PropertyDeleteFailure extends PropertyState {
 /// Search properties
 final class PropertySearchLoading extends PropertyState {}
 
+final class PropertySearchPaginationLoading extends PropertyState {}
+
 final class PropertySearchSuccess extends PropertyState {
   final List<ViewerPropertyCardEntity> properties;
-  PropertySearchSuccess({required this.properties});
+  final bool isPagination;
+  final bool hasReachedMax;
+  final int totalCount;
+
+  PropertySearchSuccess({
+    required this.properties,
+    this.isPagination = false,
+    this.hasReachedMax = false,
+    this.totalCount = 0,
+  });
 }
 
 final class PropertySearchFailure extends PropertyState {
@@ -146,10 +157,12 @@ final class PropertySearchFailure extends PropertyState {
 
 /// for recommended properties
 final class PropertyRecommendedPropertiesLoading extends PropertyState {}
+
 final class PropertyRecommendedPropertiesSuccess extends PropertyState {
   final List<ViewerPropertyCardEntity> properties;
   PropertyRecommendedPropertiesSuccess({required this.properties});
 }
+
 final class PropertyRecommendedPropertiesFailure extends PropertyState {
   final String errorMessage;
   PropertyRecommendedPropertiesFailure({required this.errorMessage});
@@ -157,7 +170,9 @@ final class PropertyRecommendedPropertiesFailure extends PropertyState {
 
 /// Feedback states
 final class PropertyFeedbackLoading extends PropertyState {}
+
 final class PropertyFeedbackSuccess extends PropertyState {}
+
 final class PropertyFeedbackFailure extends PropertyState {
   final String errorMessage;
   PropertyFeedbackFailure({required this.errorMessage});

@@ -12,9 +12,10 @@ abstract class PropertyService {
   Future<PropertyViewModel> getProperty({required int propertyId});
   Future<bool> saveProperty({required int propertyId});
   Future<List<ViewerPropertyCardModel>> getSavedProperties();
-  Future<List<ViewerPropertyCardModel>> searchProperties({
-    required PropertySearchParameters params,
-  });
+  Future<
+    ({List<ViewerPropertyCardModel> items, int totalCount, int totalPages})
+  >
+  searchProperties({required PropertySearchParameters params});
 
   Future<List<ViewerPropertyCardModel>> recommendedProperties();
 
