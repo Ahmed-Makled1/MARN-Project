@@ -120,136 +120,143 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             return Stack(
               alignment: Alignment.center,
               children: [
-                SingleChildScrollView(
-                  child: CustomGeneralContainer(
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        children: [
-                          ProfileImageWidget(
-                            imagePath: profileImagePath,
-                            radius: 80,
-                            isEditable: true,
-                            onImagePicked: (file) {
-                              profileImage = file;
-                              profileImagePath = file.path;
-                            },
-                          ),
+                Center(
+                  child: SingleChildScrollView(
+                    child: CustomGeneralContainer(
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          children: [
+                            ProfileImageWidget(
+                              imagePath: profileImagePath,
+                              radius: 80,
+                              isEditable: true,
+                              onImagePicked: (file) {
+                                profileImage = file;
+                                profileImagePath = file.path;
+                              },
+                            ),
 
-                          const SizedBox(height: 20),
+                            const SizedBox(height: 20),
 
-                          CustomTextFormField(
-                            controller: firstNameController,
-                            hintText: LocaleKeys.profilePlaceholdersFirstName
-                                .tr(),
-                            labelText: LocaleKeys.profilePlaceholdersFirstName
-                                .tr(),
-                            type: CustomTextFormFieldType.name,
-                          ),
+                            CustomTextFormField(
+                              controller: firstNameController,
+                              hintText: LocaleKeys.profilePlaceholdersFirstName
+                                  .tr(),
+                              labelText: LocaleKeys.profilePlaceholdersFirstName
+                                  .tr(),
+                              type: CustomTextFormFieldType.name,
+                            ),
 
-                          CustomTextFormField(
-                            controller: lastNameController,
-                            hintText: LocaleKeys.profilePlaceholdersLastName
-                                .tr(),
-                            labelText: LocaleKeys.profilePlaceholdersLastName
-                                .tr(),
-                            type: CustomTextFormFieldType.name,
-                          ),
+                            CustomTextFormField(
+                              controller: lastNameController,
+                              hintText: LocaleKeys.profilePlaceholdersLastName
+                                  .tr(),
+                              labelText: LocaleKeys.profilePlaceholdersLastName
+                                  .tr(),
+                              type: CustomTextFormFieldType.name,
+                            ),
 
-                          CustomTextFormField(
-                            controller: phoneController,
-                            hintText: LocaleKeys.profilePlaceholdersPhone.tr(),
-                            labelText: LocaleKeys.profilePlaceholdersPhone.tr(),
-                            type: CustomTextFormFieldType.number,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return LocaleKeys.profileValidationPhoneRequired
-                                    .tr();
-                              }
-                              return null;
-                            },
-                          ),
+                            CustomTextFormField(
+                              controller: phoneController,
+                              hintText: LocaleKeys.profilePlaceholdersPhone
+                                  .tr(),
+                              labelText: LocaleKeys.profilePlaceholdersPhone
+                                  .tr(),
+                              type: CustomTextFormFieldType.number,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return LocaleKeys
+                                      .profileValidationPhoneRequired
+                                      .tr();
+                                }
+                                return null;
+                              },
+                            ),
 
-                          EnumSelectField(
-                            labelText: LocaleKeys.profilePlaceholdersGender
-                                .tr(),
-                            enumType: EnumType.gender,
-                            initialValue: selectedGender,
-                            onChanged: (value) {
-                              if (value != null) selectedGender = value;
-                            },
-                          ),
+                            EnumSelectField(
+                              labelText: LocaleKeys.profilePlaceholdersGender
+                                  .tr(),
+                              enumType: EnumType.gender,
+                              initialValue: selectedGender,
+                              onChanged: (value) {
+                                if (value != null) selectedGender = value;
+                              },
+                            ),
 
-                          FormField<DateTime>(
-                            initialValue: dateOfBirth,
-                            validator: (value) {
-                              if (value == null) {
-                                return LocaleKeys.profileValidationDobRequired
-                                    .tr();
-                              }
-                              return null;
-                            },
-                            builder: (FormFieldState<DateTime> state) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  DatePickerField(
-                                    hintText: LocaleKeys.profileInfoDob.tr(),
-                                    labelText: LocaleKeys.profileInfoDob.tr(),
-                                    initialValue: dateOfBirth,
-                                    onDateSelected: (date) {
-                                      state.didChange(date);
-                                      dateOfBirth = date;
-                                    },
-                                  ),
-                                  if (state.hasError)
-                                    Padding(
-                                      padding: const EdgeInsets.only(left: 16),
-                                      child: Text(
-                                        state.errorText!,
-                                        style: const TextStyle(
-                                          color: AppColors.error,
-                                          fontSize: 12,
+                            FormField<DateTime>(
+                              initialValue: dateOfBirth,
+                              validator: (value) {
+                                if (value == null) {
+                                  return LocaleKeys.profileValidationDobRequired
+                                      .tr();
+                                }
+                                return null;
+                              },
+                              builder: (FormFieldState<DateTime> state) {
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    DatePickerField(
+                                      hintText: LocaleKeys.profileInfoDob.tr(),
+                                      labelText: LocaleKeys.profileInfoDob.tr(),
+                                      initialValue: dateOfBirth,
+                                      onDateSelected: (date) {
+                                        state.didChange(date);
+                                        dateOfBirth = date;
+                                      },
+                                    ),
+                                    if (state.hasError)
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          left: 16,
+                                        ),
+                                        child: Text(
+                                          state.errorText!,
+                                          style: const TextStyle(
+                                            color: AppColors.error,
+                                            fontSize: 12,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                ],
-                              );
-                            },
-                          ),
+                                  ],
+                                );
+                              },
+                            ),
 
-                          CustomTextFormField(
-                            controller: bioController,
-                            hintText: LocaleKeys.profilePlaceholdersBio.tr(),
-                            labelText: LocaleKeys.profilePlaceholdersBio.tr(),
-                            type: CustomTextFormFieldType.text,
-                            maxLines: 4,
-                          ),
+                            CustomTextFormField(
+                              controller: bioController,
+                              hintText: LocaleKeys.profilePlaceholdersBio.tr(),
+                              labelText: LocaleKeys.profilePlaceholdersBio.tr(),
+                              type: CustomTextFormFieldType.text,
+                              maxLines: 4,
+                            ),
 
-                          const SizedBox(height: 10),
+                            const SizedBox(height: 10),
 
-                          EnumSelectField(
-                            labelText: LocaleKeys.profilePlaceholdersLanguage
-                                .tr(),
-                            enumType: EnumType.languages,
-                            initialValue: selectedLanguage,
-                            onChanged: (value) {
-                              if (value != null) selectedLanguage = value;
-                            },
-                          ),
+                            EnumSelectField(
+                              labelText: LocaleKeys.profilePlaceholdersLanguage
+                                  .tr(),
+                              enumType: EnumType.languages,
+                              initialValue: selectedLanguage,
+                              onChanged: (value) {
+                                if (value != null) selectedLanguage = value;
+                              },
+                            ),
 
-                          const SizedBox(height: 10),
+                            const SizedBox(height: 10),
 
-                          EnumSelectField(
-                            labelText: LocaleKeys.profilePlaceholdersCountry
-                                .tr(),
-                            enumType: EnumType.countries,
-                            initialValue: selectedCountry,
-                            onChanged: (value) {
-                              if (value != null) selectedCountry = value;
-                            },
-                          ),
-                        ],
+                            EnumSelectField(
+                              labelText: LocaleKeys.profilePlaceholdersCountry
+                                  .tr(),
+                              enumType: EnumType.countries,
+                              initialValue: selectedCountry,
+                              onChanged: (value) {
+                                if (value != null) selectedCountry = value;
+                              },
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

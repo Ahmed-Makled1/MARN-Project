@@ -49,9 +49,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             profileEntity != null) {
           return ProfileForm(profileEntity: profileEntity!, isMyProfile: isMe);
         } else if (state is ProfileLoading || state is GetUserProfileLoading) {
-          return buildLoading();
+          return Center(child: buildLoading());
         } else {
-          return buildLoading();
+          return Center(child: buildLoading());
         }
       },
     );

@@ -80,7 +80,7 @@ class _EditPropertyScreenState extends State<EditPropertyScreen> {
                 propertyToEdit: loadedProperty,
                 index: widget.index,
               ),
-              if (state is PropertyEditLoading) buildLoading(),
+              if (state is PropertyEditLoading) Center(child: buildLoading()),
             ],
           );
         }

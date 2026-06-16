@@ -123,7 +123,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
                       padding: const EdgeInsets.all(16.0),
                       child: Column(
                         spacing: 24,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           _buildHeaderInfo(),
                           _buildAboutSection(),
@@ -321,6 +321,7 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
   Widget _buildHeaderInfo() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(widget.property.title, style: AppTextStyles.titleLarge),
         Wrap(
@@ -590,18 +591,23 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           style: AppTextStyles.titleLarge,
         ),
         const SizedBox(height: 16),
-        Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          children: widget.property.amenities
-              .map(
-                (amenity) => AmenityBox(
-                  label: amenity.amenity.displayName,
-                  borderColor: AppColors.primary,
-                  boxColor: AppColors.onPrimary,
-                ),
-              )
-              .toList(),
+        SizedBox(
+          width: MediaQuery.of(context).size.width * 0.9 > 1000
+              ? 1000
+              : MediaQuery.of(context).size.width * 0.9,
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: widget.property.amenities
+                .map(
+                  (amenity) => AmenityBox(
+                    label: amenity.amenity.displayName,
+                    borderColor: AppColors.primary,
+                    boxColor: AppColors.onPrimary,
+                  ),
+                )
+                .toList(),
+          ),
         ),
       ],
     );
@@ -886,29 +892,28 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          LocaleKeys.propertyDetailsOwnerWorkspace.tr(),
-          style: AppTextStyles.titleLarge,
-        ),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                LocaleKeys.propertyDetailsPropertyStatus.tr(),
-                style: AppTextStyles.bodyMedium,
+        Column(
+          children: [
+            Text(
+              LocaleKeys.propertyDetailsOwnerWorkspace.tr(),
+              style: AppTextStyles.titleLarge,
+            ),
+            const SizedBox(height: 16),
+            CustomGeneralContainer(
+              margin: EdgeInsets.zero,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    LocaleKeys.propertyDetailsPropertyStatus.tr(),
+                    style: AppTextStyles.bodyMedium,
+                  ),
+                  if (extras.propertyStatus != null)
+                    StatusBadgeWidget(status: extras.propertyStatus!),
+                ],
               ),
-              if (extras.propertyStatus != null)
-                StatusBadgeWidget(status: extras.propertyStatus!),
-            ],
-          ),
+            ),
+          ],
         ),
         if (extras.pendingBookingRequests.isNotEmpty) ...[
           const SizedBox(height: 24),
@@ -1165,6 +1170,9 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
           ],
         ),
         const SizedBox(height: 16),
+        // Add feedback section
+        if (isAllowed && !hasUserFeedback) _buildAddFeedbackSection(),
+        const SizedBox(height: 16),
         // List of reviews
         if (widget.property.comments.isNotEmpty)
           Builder(
@@ -1203,11 +1211,6 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
               ),
             ),
           ),
-
-        const SizedBox(height: 16),
-
-        // Add feedback section
-        if (isAllowed && !hasUserFeedback) _buildAddFeedbackSection(),
       ],
     );
   }
@@ -1593,161 +1596,163 @@ class _ViewPropertyDetailsScreenState extends State<ViewPropertyDetailsScreen> {
   }
 
   Widget _buildAddFeedbackSection() {
-    return CustomGeneralContainer(
-      margin: EdgeInsets.zero,
-      child: Form(
-        key: _addFeedbackFormKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              LocaleKeys.propertyDetailsShareExperience.tr(),
-              style: AppTextStyles.titleMedium.copyWith(
-                fontWeight: FontWeight.bold,
+    return Center(
+      child: CustomGeneralContainer(
+        margin: EdgeInsets.zero,
+        child: Form(
+          key: _addFeedbackFormKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                LocaleKeys.propertyDetailsShareExperience.tr(),
+                style: AppTextStyles.titleMedium.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-            // Star selector
-            FormField<int>(
-              initialValue: _selectedRating == 0 ? null : _selectedRating,
-              validator: (value) {
-                if (value == null || value == 0) {
-                  return LocaleKeys.propertyDetailsRatingRequired.tr();
-                }
-                return null;
-              },
-              builder: (FormFieldState<int> state) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
+              // Star selector
+              FormField<int>(
+                initialValue: _selectedRating == 0 ? null : _selectedRating,
+                validator: (value) {
+                  if (value == null || value == 0) {
+                    return LocaleKeys.propertyDetailsRatingRequired.tr();
+                  }
+                  return null;
+                },
+                builder: (FormFieldState<int> state) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            LocaleKeys.propertyDetailsYourRatingLabel.tr(),
+                            style: AppTextStyles.bodyMedium.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Row(
+                            children: List.generate(5, (index) {
+                              final ratingValue = index + 1;
+                              final isLit = _selectedRating >= ratingValue;
+                              return GestureDetector(
+                                onTap: _isSubmitting
+                                    ? null
+                                    : () {
+                                        setState(() {
+                                          _selectedRating = ratingValue;
+                                        });
+                                        state.didChange(ratingValue);
+                                      },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 2.0,
+                                  ),
+                                  child: TweenAnimationBuilder<double>(
+                                    tween: Tween<double>(
+                                      begin: 1.0,
+                                      end: isLit ? 1.2 : 1.0,
+                                    ),
+                                    duration: const Duration(milliseconds: 150),
+                                    builder: (context, scale, child) {
+                                      return Transform.scale(
+                                        scale: scale,
+                                        child: Icon(
+                                          isLit
+                                              ? Icons.star_rounded
+                                              : Icons.star_outline_rounded,
+                                          color: AppColors.available,
+                                          size: 28,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              );
+                            }),
+                          ),
+                        ],
+                      ),
+                      if (state.hasError) ...[
+                        const SizedBox(height: 4),
                         Text(
-                          LocaleKeys.propertyDetailsYourRatingLabel.tr(),
-                          style: AppTextStyles.bodyMedium.copyWith(
-                            color: AppColors.textSecondary,
+                          state.errorText!,
+                          style: AppTextStyles.labelSmall.copyWith(
+                            color: AppColors.error,
+                            fontSize: 11,
                           ),
                         ),
-                        const SizedBox(width: 12),
-                        Row(
-                          children: List.generate(5, (index) {
-                            final ratingValue = index + 1;
-                            final isLit = _selectedRating >= ratingValue;
-                            return GestureDetector(
-                              onTap: _isSubmitting
-                                  ? null
-                                  : () {
-                                      setState(() {
-                                        _selectedRating = ratingValue;
-                                      });
-                                      state.didChange(ratingValue);
-                                    },
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 2.0,
-                                ),
-                                child: TweenAnimationBuilder<double>(
-                                  tween: Tween<double>(
-                                    begin: 1.0,
-                                    end: isLit ? 1.2 : 1.0,
-                                  ),
-                                  duration: const Duration(milliseconds: 150),
-                                  builder: (context, scale, child) {
-                                    return Transform.scale(
-                                      scale: scale,
-                                      child: Icon(
-                                        isLit
-                                            ? Icons.star_rounded
-                                            : Icons.star_outline_rounded,
-                                        color: AppColors.available,
-                                        size: 28,
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            );
-                          }),
-                        ),
                       ],
-                    ),
-                    if (state.hasError) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        state.errorText!,
-                        style: AppTextStyles.labelSmall.copyWith(
-                          color: AppColors.error,
-                          fontSize: 11,
-                        ),
-                      ),
                     ],
-                  ],
-                );
-              },
-            ),
-
-            const SizedBox(height: 16),
-
-            // Comment box
-            CustomTextFormField(
-              controller: _commentController,
-              hintText: LocaleKeys.propertyDetailsWriteReviewHere.tr(),
-              type: CustomTextFormFieldType.text,
-              maxLines: 4,
-              minLines: 4,
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return LocaleKeys.propertyDetailsCommentRequired.tr();
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: 12),
-
-            Align(
-              alignment: Alignment.centerRight,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: _isSubmitting
-                    ? null
-                    : () {
-                        if (_addFeedbackFormKey.currentState!.validate()) {
-                          context.read<PropertyCubit>().submitFeedback(
-                            propertyId: widget.property.id,
-                            rating: _selectedRating,
-                            content: _commentController.text.trim(),
-                          );
-                        }
-                      },
-                child: _isSubmitting
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: AppColors.white,
-                        ),
-                      )
-                    : Text(
-                        LocaleKeys.propertyDetailsSubmitReview.tr(),
-                        style: AppTextStyles.bodyMedium.copyWith(
-                          color: AppColors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                  );
+                },
               ),
-            ),
-          ],
+
+              const SizedBox(height: 16),
+
+              // Comment box
+              CustomTextFormField(
+                controller: _commentController,
+                hintText: LocaleKeys.propertyDetailsWriteReviewHere.tr(),
+                type: CustomTextFormFieldType.text,
+                maxLines: 4,
+                minLines: 4,
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return LocaleKeys.propertyDetailsCommentRequired.tr();
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 12),
+
+              Align(
+                alignment: Alignment.centerRight,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 12,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: _isSubmitting
+                      ? null
+                      : () {
+                          if (_addFeedbackFormKey.currentState!.validate()) {
+                            context.read<PropertyCubit>().submitFeedback(
+                              propertyId: widget.property.id,
+                              rating: _selectedRating,
+                              content: _commentController.text.trim(),
+                            );
+                          }
+                        },
+                  child: _isSubmitting
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.white,
+                          ),
+                        )
+                      : Text(
+                          LocaleKeys.propertyDetailsSubmitReview.tr(),
+                          style: AppTextStyles.bodyMedium.copyWith(
+                            color: AppColors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

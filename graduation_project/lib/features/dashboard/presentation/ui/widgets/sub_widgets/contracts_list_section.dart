@@ -147,7 +147,7 @@ class ContractsListSection<T> extends StatelessWidget {
                         Text(
                           LocaleKeys.dashboardManagementExpiryDate.tr(
                             namedArgs: {
-                              'date': DateFormatter.format(expiryDate),
+                              'date': DateFormatter.formatContract(expiryDate),
                             },
                           ),
                         ),

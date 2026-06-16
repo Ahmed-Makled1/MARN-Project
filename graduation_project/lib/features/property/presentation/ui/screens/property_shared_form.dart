@@ -169,73 +169,75 @@ class _PropertySharedFormState extends State<PropertySharedForm> {
           },
         ],
       ),
-      body: CustomGeneralContainer(
-        child: Column(
-          children: [
-            StepTitle(stepNumber: currentStep),
-
-            const SizedBox(height: 10),
-
-            Expanded(
-              child: PageView(
-                controller: _controller,
-                physics: const NeverScrollableScrollPhysics(),
-                onPageChanged: (index) {
-                  setState(() => currentStep = index);
-                },
-                children: [
-                  PropertyDetailsStep(
-                    formKey: formKeyDetails,
-                    property: formState,
-                  ),
-                  PropertyAmenitiesStep(
-                    formKey: formKeyAmenities,
-                    property: formState,
-                  ),
-                  PropertyPhotosStep(
-                    formKey: formKeyPhotos,
-                    property: formState,
-                  ),
-                  PropertyPricingStep(
-                    formKey: formKeyPricing,
-                    property: formState,
-                  ),
-                  PropertyRulesStep(
-                    formKey: formKeyAvailability,
-                    property: formState,
-                  ),
-                  PropertyLegalDocumentsStep(
-                    formKey: formKeyLegalDocuments,
-                    property: formState,
-                  ),
-                ],
+      body: Center(
+        child: CustomGeneralContainer(
+          child: Column(
+            children: [
+              StepTitle(stepNumber: currentStep),
+        
+              const SizedBox(height: 10),
+        
+              Expanded(
+                child: PageView(
+                  controller: _controller,
+                  physics: const NeverScrollableScrollPhysics(),
+                  onPageChanged: (index) {
+                    setState(() => currentStep = index);
+                  },
+                  children: [
+                    PropertyDetailsStep(
+                      formKey: formKeyDetails,
+                      property: formState,
+                    ),
+                    PropertyAmenitiesStep(
+                      formKey: formKeyAmenities,
+                      property: formState,
+                    ),
+                    PropertyPhotosStep(
+                      formKey: formKeyPhotos,
+                      property: formState,
+                    ),
+                    PropertyPricingStep(
+                      formKey: formKeyPricing,
+                      property: formState,
+                    ),
+                    PropertyRulesStep(
+                      formKey: formKeyAvailability,
+                      property: formState,
+                    ),
+                    PropertyLegalDocumentsStep(
+                      formKey: formKeyLegalDocuments,
+                      property: formState,
+                    ),
+                  ],
+                ),
               ),
-            ),
-
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                children: [
-                  if (currentStep > 0)
+        
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    if (currentStep > 0)
+                      Expanded(
+                        child: CustomGeneralButton(
+                          text: LocaleKeys.propertyButtonsBack.tr(),
+                          onPressed: previousStep,
+                        ),
+                      ),
+                    if (currentStep > 0) const SizedBox(width: 10),
                     Expanded(
                       child: CustomGeneralButton(
-                        text: LocaleKeys.propertyButtonsBack.tr(),
-                        onPressed: previousStep,
+                        text: currentStep == 5
+                            ? LocaleKeys.propertyButtonsSubmit.tr()
+                            : LocaleKeys.propertyButtonsNext.tr(),
+                        onPressed: nextStep,
                       ),
                     ),
-                  if (currentStep > 0) const SizedBox(width: 10),
-                  Expanded(
-                    child: CustomGeneralButton(
-                      text: currentStep == 5
-                          ? LocaleKeys.propertyButtonsSubmit.tr()
-                          : LocaleKeys.propertyButtonsNext.tr(),
-                      onPressed: nextStep,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

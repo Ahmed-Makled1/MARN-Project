@@ -29,8 +29,10 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
 
   @override
   Widget build(BuildContext context) {
-    final totalMediaCount = widget.property.existingMedia.length +
+    final totalMediaCount =
+        widget.property.existingMedia.length +
         widget.property.addedMediaFiles.length;
+    double boxWidth = MediaQuery.of(context).size.width * 0.35;
 
     return Form(
       key: widget.formKey,
@@ -40,18 +42,20 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
             FormField<File>(
               initialValue: widget.property.newPrimaryImage,
               validator: (value) {
-                if (value == null && widget.property.existingPrimaryImageUrl == null) {
+                if (value == null &&
+                    widget.property.existingPrimaryImageUrl == null) {
                   return LocaleKeys.propertyFormPhotosPrimaryRequired.tr();
                 }
                 return null;
               },
               builder: (state) {
                 return ImageCardWidget(
-                  imagePath: widget.property.newPrimaryImage?.path ??
+                  imagePath:
+                      widget.property.newPrimaryImage?.path ??
                       widget.property.existingPrimaryImageUrl,
                   labelText: LocaleKeys.propertyFormPhotosPrimaryLabel.tr(),
-                  width: 300,
-                  height: 175,
+                  width: MediaQuery.of(context).size.width * 0.8,
+                  height: MediaQuery.of(context).size.height * 0.25,
                   isEditable: true,
                   isRequired: true,
                   showError: state.hasError,
@@ -64,20 +68,20 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                 );
               },
             ),
-            GridView.count(
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              alignment: WrapAlignment.start,
+              runAlignment: WrapAlignment.start,
+              crossAxisAlignment: WrapCrossAlignment.start,
               children: [
                 // Render Existing Media
                 ...widget.property.existingMedia.map((media) {
                   return ImageCardWidget(
                     key: ValueKey(media.id),
                     imagePath: media.path,
-                    width: 120,
-                    height: 120,
+                    width: boxWidth,
+                    height: boxWidth,
                     isDeleteButton: true,
                     onDelete: () {
                       setState(() {
@@ -93,8 +97,8 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                   return ImageCardWidget(
                     key: ValueKey(file.path),
                     imagePath: file.path,
-                    width: 120,
-                    height: 120,
+                    width: boxWidth,
+                    height: boxWidth,
                     isDeleteButton: true,
                     onDelete: () {
                       setState(() {
@@ -107,8 +111,8 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                 // Add new media button
                 if (totalMediaCount < 8)
                   ImageCardWidget(
-                    width: 120,
-                    height: 120,
+                    width: boxWidth,
+                    height: boxWidth,
                     isAddButton: true,
                     onImagePicked: (file) {
                       if (widget.property.addedMediaFiles
@@ -116,7 +120,8 @@ class _PropertyPhotosStepState extends State<PropertyPhotosStep> {
                           .contains(file.path)) {
                         buildSnackBar(
                           context,
-                          message: LocaleKeys.propertyFormPhotosAlreadyAdded.tr(),
+                          message: LocaleKeys.propertyFormPhotosAlreadyAdded
+                              .tr(),
                         );
                         return;
                       }

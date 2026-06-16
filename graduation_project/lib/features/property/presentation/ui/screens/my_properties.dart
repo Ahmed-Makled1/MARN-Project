@@ -57,7 +57,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
               },
             );
           } else if (state is PropertyGetUserPropertiesLoading) {
-            return buildLoading();
+            return Center(child: buildLoading());
           } else {
             return Center(child: Text(LocaleKeys.propertyEmptyState.tr()));
           }

@@ -133,81 +133,83 @@ class _IdentityVerificationScreenState
             return Stack(
               alignment: Alignment.center,
               children: [
-                SingleChildScrollView(
-                  child: CustomGeneralContainer(
-                    child: Form(
-                      key: _formKey,
-                      child: Column(
-                        children: [
-                          Wrap(
-                            spacing: 20,
-                            runSpacing: 20,
-                            alignment: WrapAlignment.center,
-                            children: [
-                              ImageCardWidget(
-                                imagePath: frontIdImagePath,
-                                labelText: LocaleKeys.profileVerificationFrontIdCard.tr(),
-                                width: 300,
-                                height: 175,
-                                isEditable: true,
-                                isRequired: true,
-                                showError: showErrorIdFront,
-                                errorText: LocaleKeys.profileVerificationFrontIdRequired.tr(),
-                                onImagePicked: (file) {
-                                  frontIdImage = file;
-                                  frontIdImagePath = file.path;
-                                },
-                              ),
-                              ImageCardWidget(
-                                imagePath: backIdImagePath,
-                                labelText: LocaleKeys.profileVerificationBackIdCard.tr(),
-                                width: 300,
-                                height: 175,
-                                isEditable: true,
-                                isRequired: true,
-                                showError: showErrorIdBack,
-                                errorText: LocaleKeys.profileVerificationBackIdRequired.tr(),
-                                onImagePicked: (file) {
-                                  backIdImage = file;
-                                  backIdImagePath = file.path;
-                                },
-                              ),
-                            ],
-                          ),
-
-                          const SizedBox(height: 20),
-
-                          CustomTextFormField(
-                            controller: arabicAddressController,
-                            hintText: LocaleKeys.profileVerificationArabicAddress.tr(),
-                            labelText: LocaleKeys.profileVerificationArabicAddress.tr(),
-                            type: CustomTextFormFieldType.name,
-                          ),
-
-                          CustomTextFormField(
-                            controller: arabicFullNameController,
-                            hintText: LocaleKeys.profileVerificationArabicFullName.tr(),
-                            labelText: LocaleKeys.profileVerificationArabicFullName.tr(),
-                            type: CustomTextFormFieldType.name,
-                          ),
-
-                          CustomTextFormField(
-                            controller: nationalIDNumberController,
-                            hintText: LocaleKeys.profileVerificationNationalId.tr(),
-                            labelText: LocaleKeys.profileVerificationNationalId.tr(),
-                            prefixIcon: Icons.person_outline,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return LocaleKeys.profileVerificationNationalIdRequired.tr();
-                              }
-                              if (value.length != 14) {
-                                return LocaleKeys.profileVerificationNationalIdLength.tr();
-                              }
-                              return null;
-                            },
-                            type: CustomTextFormFieldType.number,
-                          ),
-                        ],
+                Center(
+                  child: SingleChildScrollView(
+                    child: CustomGeneralContainer(
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          children: [
+                            Wrap(
+                              spacing: 20,
+                              runSpacing: 20,
+                              alignment: WrapAlignment.center,
+                              children: [
+                                ImageCardWidget(
+                                  imagePath: frontIdImagePath,
+                                  labelText: LocaleKeys.profileVerificationFrontIdCard.tr(),
+                                  width: 300,
+                                  height: 175,
+                                  isEditable: true,
+                                  isRequired: true,
+                                  showError: showErrorIdFront,
+                                  errorText: LocaleKeys.profileVerificationFrontIdRequired.tr(),
+                                  onImagePicked: (file) {
+                                    frontIdImage = file;
+                                    frontIdImagePath = file.path;
+                                  },
+                                ),
+                                ImageCardWidget(
+                                  imagePath: backIdImagePath,
+                                  labelText: LocaleKeys.profileVerificationBackIdCard.tr(),
+                                  width: 300,
+                                  height: 175,
+                                  isEditable: true,
+                                  isRequired: true,
+                                  showError: showErrorIdBack,
+                                  errorText: LocaleKeys.profileVerificationBackIdRequired.tr(),
+                                  onImagePicked: (file) {
+                                    backIdImage = file;
+                                    backIdImagePath = file.path;
+                                  },
+                                ),
+                              ],
+                            ),
+                  
+                            const SizedBox(height: 20),
+                  
+                            CustomTextFormField(
+                              controller: arabicAddressController,
+                              hintText: LocaleKeys.profileVerificationArabicAddress.tr(),
+                              labelText: LocaleKeys.profileVerificationArabicAddress.tr(),
+                              type: CustomTextFormFieldType.name,
+                            ),
+                  
+                            CustomTextFormField(
+                              controller: arabicFullNameController,
+                              hintText: LocaleKeys.profileVerificationArabicFullName.tr(),
+                              labelText: LocaleKeys.profileVerificationArabicFullName.tr(),
+                              type: CustomTextFormFieldType.name,
+                            ),
+                  
+                            CustomTextFormField(
+                              controller: nationalIDNumberController,
+                              hintText: LocaleKeys.profileVerificationNationalId.tr(),
+                              labelText: LocaleKeys.profileVerificationNationalId.tr(),
+                              prefixIcon: Icons.person_outline,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return LocaleKeys.profileVerificationNationalIdRequired.tr();
+                                }
+                                if (value.length != 14) {
+                                  return LocaleKeys.profileVerificationNationalIdLength.tr();
+                                }
+                                return null;
+                              },
+                              type: CustomTextFormFieldType.number,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

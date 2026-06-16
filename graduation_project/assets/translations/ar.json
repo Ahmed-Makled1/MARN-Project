@@ -606,7 +606,7 @@
       "propertiesBookedCount": "طلبات الحجز المعلقة ({count})",
       "renterLabel": "المستأجر: {name}",
       "ownerLabel": "المالك: {name}",
-      "expiryDate": "تنتهي في: {date}",
+      "expiryDate": "تاريخ الانتهاء: {date}",
       "paymentOnlyAvailableSevenDays": "الدفع متاح فقط قبل 7 أيام من تاريخ الاستحقاق (بدءاً من {date})",
       "chatWithOwner": "دردش مع المالك",
       "ownerProfileStripe": "ملف المالك ولوحة تحكم Stripe",

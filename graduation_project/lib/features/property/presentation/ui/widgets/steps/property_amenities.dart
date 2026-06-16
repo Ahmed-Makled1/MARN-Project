@@ -100,6 +100,7 @@ class _PropertyAmenitiesStepState extends State<PropertyAmenitiesStep> {
         child: Wrap(
           spacing: 8,
           runSpacing: 12,
+          alignment: WrapAlignment.center,
           children: amenitiesList.map((amenity) {
             final nameStr = amenity.name.toLowerCase();
             final isSelected = selectedAmenityNames.contains(nameStr);

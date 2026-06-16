@@ -35,7 +35,7 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
         return Stack(
           children: [
             PropertySharedForm(),
-            if (state is PropertyAddLoading) buildLoading(),
+            if (state is PropertyAddLoading) Center(child: buildLoading()),
           ],
         );
       },

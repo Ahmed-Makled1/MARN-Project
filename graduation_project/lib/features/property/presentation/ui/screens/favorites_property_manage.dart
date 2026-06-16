@@ -52,7 +52,7 @@ class _FavoritesPropertyManageState extends State<FavoritesPropertyManage> {
               },
             );
           } else if (state is PropertyGetSavedPropertiesLoading) {
-            return buildLoading();
+            return Center(child: buildLoading());
           } else {
             return Center(child: Text(LocaleKeys.propertyEmptyState.tr()));
           }

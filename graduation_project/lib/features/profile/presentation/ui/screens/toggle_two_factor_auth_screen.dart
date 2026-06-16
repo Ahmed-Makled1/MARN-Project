@@ -38,6 +38,7 @@ class _ToggleTwoFactorAuthScreenState extends State<ToggleTwoFactorAuthScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              SizedBox(height: MediaQuery.of(context).size.height * 0.1),
               BlocConsumer<ProfileSettingCubit, ProfileSettingState>(
                 listener: (context, state) {
                   if (state is GetProfileSettingsInfoLoaded) {
@@ -73,8 +74,10 @@ class _ToggleTwoFactorAuthScreenState extends State<ToggleTwoFactorAuthScreen> {
                   return Stack(
                     alignment: Alignment.center,
                     children: [
-                      ToggleTwoFactorAuthForm(
-                        isTwoFactorEnabled: _isTwoFactorEnabled!,
+                      Center(
+                        child: ToggleTwoFactorAuthForm(
+                          isTwoFactorEnabled: _isTwoFactorEnabled!,
+                        ),
                       ),
                       if (state is SettingsLoading)
                         Center(child: buildLoading()),

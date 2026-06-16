@@ -606,7 +606,7 @@
       "propertiesBookedCount": "Pending Booking Requests ({count})",
       "renterLabel": "Renter: {name}",
       "ownerLabel": "Owner: {name}",
-      "expiryDate": "Expires: {date}",
+      "expiryDate": "Expiry Date: {date}",
       "paymentOnlyAvailableSevenDays": "The payment is only available 7 days before the due date (starting from {date})",
       "chatWithOwner": "Chat with the owner",
       "ownerProfileStripe": "Owner Profile & Stripe Dashboard",

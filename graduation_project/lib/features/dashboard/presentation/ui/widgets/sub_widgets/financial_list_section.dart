@@ -56,66 +56,78 @@ class PaymentsListSection<T> extends StatelessWidget {
                 : null;
 
             return CustomGeneralContainer(
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
 
-                leading: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: AppColors.successContainer,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    isReceived ? Icons.arrow_downward : Icons.check,
-                    color: AppColors.success,
-                    size: 20,
-                  ),
-                ),
-
-                title: Text(
-                  LocaleKeys.dashboardReportsAmountEgp.tr(namedArgs: {'amount': amount.toStringAsFixed(0)}),
-                  style: AppTextStyles.titleMedium,
-                ),
-
-                subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isReceived
-                          ? LocaleKeys.dashboardReportsReceivedOn.tr(namedArgs: {'date': DateFormatter.format(paidAt)})
-                          : LocaleKeys.dashboardReportsPaidOn.tr(namedArgs: {'date': DateFormatter.format(paidAt)}),
-                    ),
-
-                    if (availableAt != null)
-                      Text(
-                        LocaleKeys.dashboardReportsAvailableOn.tr(namedArgs: {'date': DateFormatter.format(availableAt)}),
+                    leading: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: AppColors.successContainer,
+                        shape: BoxShape.circle,
                       ),
-
-                    const SizedBox(height: 8),
-
-                    CustomGeneralButton(
-                      text: LocaleKeys.dashboardButtonsViewContract.tr(),
-                      isWidthLessThanDefault: true,
-                      onPressed: () {
-                        context.push(
-                          AppRoutes.contractScreen,
-                          extra: ContractScreenArguments(
-                            contractId: contractId,
-                          ),
-                        );
-                      },
+                      child: Icon(
+                        isReceived ? Icons.arrow_downward : Icons.check,
+                        color: AppColors.success,
+                        size: 20,
+                      ),
                     ),
-                  ],
-                ),
 
-                trailing: status != null
-                    ? Text(
-                        _getTranslatedStatus(status.name),
-                        style: AppTextStyles.labelSmall.copyWith(
-                          color: _getPaymentStatusColor(status),
+                    title: Text(
+                      LocaleKeys.dashboardReportsAmountEgp.tr(
+                        namedArgs: {'amount': amount.toStringAsFixed(0)},
+                      ),
+                      style: AppTextStyles.titleMedium,
+                    ),
+                    subtitle: Wrap(
+                      alignment: WrapAlignment.spaceEvenly,
+                      runAlignment: WrapAlignment.spaceEvenly,
+                      children: [
+                        Text(
+                          isReceived
+                              ? LocaleKeys.dashboardReportsReceivedOn.tr(
+                                  namedArgs: {
+                                    'date': DateFormatter.format(paidAt),
+                                  },
+                                )
+                              : LocaleKeys.dashboardReportsPaidOn.tr(
+                                  namedArgs: {
+                                    'date': DateFormatter.format(paidAt),
+                                  },
+                                ),
                         ),
-                      )
-                    : const SizedBox(),
+
+                        if (availableAt != null)
+                          Text(
+                            LocaleKeys.dashboardReportsAvailableOn.tr(
+                              namedArgs: {
+                                'date': DateFormatter.format(availableAt),
+                              },
+                            ),
+                          ),
+                      ],
+                    ),
+
+                    trailing: status != null
+                        ? Text(
+                            _getTranslatedStatus(status.name),
+                            style: AppTextStyles.labelSmall.copyWith(
+                              color: _getPaymentStatusColor(status),
+                            ),
+                          )
+                        : const SizedBox(),
+                  ),
+                  CustomGeneralButton(
+                    text: LocaleKeys.dashboardButtonsViewContract.tr(),
+                    onPressed: () {
+                      context.push(
+                        AppRoutes.contractScreen,
+                        extra: ContractScreenArguments(contractId: contractId),
+                      );
+                    },
+                  ),
+                ],
               ),
             );
           }, childCount: payments.length),

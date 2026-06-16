@@ -23,7 +23,7 @@ class PropertyLegalDocumentsStep extends StatefulWidget {
 class _PropertyLegalDocumentsStepState
     extends State<PropertyLegalDocumentsStep> {
   File? proofOfOwnership;
-  
+
   @override
   void initState() {
     super.initState();
@@ -41,14 +41,17 @@ class _PropertyLegalDocumentsStepState
             FormField<File>(
               initialValue: proofOfOwnership,
               validator: (value) {
-                if (value == null && widget.property.existingProofOfOwnershipUrl == null) {
+                if (value == null &&
+                    widget.property.existingProofOfOwnershipUrl == null) {
                   return LocaleKeys.propertyFormLegalProofRequired.tr();
                 }
                 return null;
               },
               builder: (state) {
                 return ImageCardWidget(
-                  imagePath: proofOfOwnership?.path ?? widget.property.existingProofOfOwnershipUrl,
+                  imagePath:
+                      proofOfOwnership?.path ??
+                      widget.property.existingProofOfOwnershipUrl,
                   labelText: LocaleKeys.propertyFormLegalProofLabel.tr(),
                   width: MediaQuery.of(context).size.width * 0.8,
                   height: MediaQuery.of(context).size.height * 0.5,

@@ -45,7 +45,7 @@ class ChangePasswordScreen extends StatelessWidget {
                   return Stack(
                     alignment: Alignment.center,
                     children: [
-                      const ChangePasswordForm(),
+                      Center(child: const ChangePasswordForm()),
                       if (isLoading) Center(child: buildLoading()),
                     ],
                   );
