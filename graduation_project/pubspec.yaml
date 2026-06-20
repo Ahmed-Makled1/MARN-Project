@@ -132,6 +132,8 @@ flutter_icons:
 
 flutter_native_splash:
   image: assets/images/logo_main.png
+  color: "#FFFFFF"
+  
   android_gravity: center
   fullscreen: true
   android: true
