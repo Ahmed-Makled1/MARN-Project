@@ -9,13 +9,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.graduation_project"
+    namespace = "com.marn.graduation_project"
 
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
     defaultConfig {
-        applicationId = "com.example.graduation_project"
+        applicationId = "com.marn.graduation_project"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

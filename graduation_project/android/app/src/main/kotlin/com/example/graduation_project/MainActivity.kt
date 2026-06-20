@@ -1,4 +1,4 @@
-package com.example.graduation_project
+package com.marn.graduation_project
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 
