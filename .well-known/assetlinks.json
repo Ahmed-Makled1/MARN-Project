@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.marn.graduation_project",
+      "sha256_cert_fingerprints": [
+        "84:18:DC:85:7D:43:6F:00:AF:D9:93:DC:E5:E5:19:E6:CB:FB:14:5D:19:C5:E4:FC:63:7D:67:4E:BE:4F:AB:06"
+      ]
+    }
+  }
+]

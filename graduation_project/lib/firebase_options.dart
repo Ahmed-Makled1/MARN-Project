@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyB47W8rOSWdLYiXQlVJNnA7VqIdrhTXEiU',
-    appId: '1:7797512915:android:f40590ae07f493b1b35226',
+    appId: '1:7797512915:android:a7035a8d0d32ea2fb35226',
     messagingSenderId: '7797512915',
     projectId: 'marn-48249',
     storageBucket: 'marn-48249.firebasestorage.app',
@@ -63,6 +63,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '7797512915',
     projectId: 'marn-48249',
     storageBucket: 'marn-48249.firebasestorage.app',
+    iosClientId: '7797512915-ln13u60kmlibikmlaobdsgtqda559rbu.apps.googleusercontent.com',
     iosBundleId: 'com.example.graduationProject',
   );
 
@@ -72,6 +73,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '7797512915',
     projectId: 'marn-48249',
     storageBucket: 'marn-48249.firebasestorage.app',
+    iosClientId: '7797512915-ln13u60kmlibikmlaobdsgtqda559rbu.apps.googleusercontent.com',
     iosBundleId: 'com.example.graduationProject',
   );
 
